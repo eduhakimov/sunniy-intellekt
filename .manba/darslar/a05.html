@@ -1,0 +1,516 @@
+<!--meta
+{
+  "lead": "8-ma’ruzada Claude’ni «uzun hujjatlar va sifatli yozish ustasi» deb tanishtirgan edik. Bugun buni o‘z qo‘lingiz bilan tekshirasiz: <b>claude.ai</b>’da hisob ochasiz, maxfiylik sozlamalarini to‘g‘rilaysiz, katta PDF’ni tahlil qildirasiz, <b>Artifacts</b> yordamida interaktiv test sahifasi yaratasiz va <b>Projects</b>da o‘z fan yordamchingizni qurasiz. Har bir topshiriq natijasi — skrinshot.",
+  "goals": [
+    "claude.ai’da hisob ochib, profil va maxfiylik sozlamalarini xavfsiz holatga keltira olasiz",
+    "interfeys qismlarini (yangi suhbat, fayl biriktirish, model tanlash, uslub) maqsadga muvofiq ishlata olasiz",
+    "Haiku, Sonnet va Opus modellari oilasidan vazifaga mosini tanlay olasiz",
+    "uzun PDF va bir nechta hujjatni tahlil qilish uchun aniq promptlar yozib, javobni manba sahifasi bilan tekshira olasiz",
+    "Artifacts yordamida interaktiv test, jadval yoki diagramma yaratib, uni suhbat orqali tahrirlay olasiz",
+    "Projects’da fayllar va ko‘rsatmalar (instructions) bilan doimiy fan yordamchisini sozlay olasiz"
+  ],
+  "z": "Hujjat bilan suhbatlash",
+  "pyto": "Claude interfeysi tez-tez yangilanadi: tugma nomi yoki joyi biroz boshqacha bo‘lsa, xavotir olmang — mantiq o‘sha-o‘sha. Bu yerdagi nomlar <b>2026-yil holatiga ko‘ra</b>, inglizcha interfeys bo‘yicha. Shaxsiy ma’lumot yozilgan hujjatlarni yuklamang!"
+}
+-->
+<div class="hook"><b class="q">80 sahifalik darslikni 10 daqiqada «o‘qib», undan test tuzish mumkinmi?</b><p>Mumkin — lekin faqat to‘g‘ri yo‘l bilan. Agar Claude’ga «qisqacha aytib ber» deb yozsangiz, umumiy va ba’zan noto‘g‘ri xulosa olasiz. Agar «har bir xulosa yoniga sahifa raqamini yoz, bilmasang — bilmayman de» desangiz, natija tekshirsa bo‘ladigan konspektga aylanadi. Undan keyin bitta prompt bilan o‘sha konspektdan <b>bosiladigan interaktiv test</b> yaratish mumkin. Bugun aynan shu yo‘lni bosib o‘tamiz — Claude’ning uchta «super kuchi»: <b>uzun hujjat</b>, <b>Artifacts</b> va <b>Projects</b>.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"claude.ai","d":"Claude’ning rasmiy veb-sayti. Telefon (iOS, Android) va kompyuter (Windows, macOS) uchun ilovalari ham bor."},
+   {"t":"Haiku / Sonnet / Opus","d":"Claude modellari oilasi: Haiku — tez va yengil, Sonnet — muvozanatli (kundalik ish), Opus — eng kuchli (murakkab vazifa). Aniq versiyalar tez o‘zgaradi."},
+   {"t":"Biriktirma (attachment)","d":"Suhbatga qo‘shilgan fayl: PDF, Word, rasm, jadval. «+» (Add files) tugmasi yoki faylni oynaga sudrab tashlash orqali."},
+   {"t":"Artifact (artefakt)","d":"Claude suhbatdan alohida, yon panelda yaratadigan mustaqil natija: veb-sahifa, interaktiv test, jadval, diagramma, kod, hujjat. Uni tahrirlash va ulashish mumkin."},
+   {"t":"Project (loyiha)","d":"Bitta mavzu bo‘yicha doimiy ish joyi: fayllar (Project knowledge) va ko‘rsatmalar (instructions) har bir yangi suhbatda avtomatik hisobga olinadi."},
+   {"t":"Ko‘rsatmalar (instructions)","d":"Loyihadagi barcha suhbatlar uchun doimiy talablar: rol, til, format, qoidalar. Mohiyatan — sizning shaxsiy system prompt’ingiz."},
+   {"t":"Uslub (style)","d":"Javob ohangi va uzunligi sozlamasi: Normal, Concise (qisqa), Explanatory (tushuntiruvchi), Formal (rasmiy) yoki o‘zingiz yaratgan uslub."},
+   {"t":"Foydalanish limiti (usage limit)","d":"Ma’lum vaqt ichidagi xabarlar hajmi chegarasi. Uzun fayl va uzun suhbat limitni tezroq tugatadi; limit bir necha soatda tiklanadi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">5.1-jadval. Claude haqida qisqa ma’lumot (2026-yil holatiga ko‘ra — rasmiy saytda tekshiring)</div>
+  <table><thead><tr><th>Savol</th><th>Javob</th></tr></thead><tbody>
+    <tr><td>Kim yaratgan?</td><td><span class="ai-logo" role="img" aria-label="Anthropic"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg></span> Anthropic (AQSh), 2021-yilda asos solingan; Claude 2023-yil martda chiqqan</td></tr>
+    <tr><td>Qayerda ishlaydi?</td><td>claude.ai sayti, iOS/Android ilovalari, Windows/macOS ilovalari. O‘zbekistonda ishlashini rasmiy saytdagi qo‘llab-quvvatlanadigan mamlakatlar ro‘yxatidan tekshiring.</td></tr>
+    <tr><td>Tariflar</td><td>Free (bepul), Pro (~20$/oy, yillik to‘lovda ~17$), Max (yuqoriroq)</td></tr>
+    <tr><td>Kuchli tomonlari</td><td>Sifatli yozish, uzun hujjatlar, dasturlash, Artifacts va Projects</td></tr>
+    <tr><td>Nima qila olmaydi?</td><td>Rasm (foto, illyustratsiya) generatsiya qilmaydi; bilim chegarasidan keyingi voqealarni internet qidiruvisiz bilmaydi</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">4-amaliy mashg‘ulotni eslang</span><p>Yaxshi prompt = <b>rol + vazifa + kontekst + format</b> (+ misol). Bugungi barcha topshiriqlarda shu formuladan foydalanasiz. Claude uzun va aniq ko‘rsatmalarni yaxshi bajaradi: promptni qisqartirishga urinmang, aniqlashtiring.</p></div>
+</section>
+
+<section class="sec" data-toc="Claude bilan ishlash" data-sub="5.1-mavzu">
+  <h2>Claude bilan ishlash</h2>
+  <p class="lead-p">Birinchi navbatda xavfsiz «poydevor» quramiz: hisob, sozlamalar va interfeys bilan tanishuv. Har bir qadamni bajarib, «Bajardim» tugmasini bosing.</p>
+
+  <h3>Namunaviy topshiriq: kirish va xavfsiz sozlash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Saytga kiring</div><p>Brauzerda <code>claude.ai</code> ni oching (manzilni o‘zingiz yozing — reklama yoki Telegram’dagi havola orqali emas: soxta «Claude» saytlari ham uchraydi). <b>Continue with Google</b> yoki e-pochta orqali ro‘yxatdan o‘ting. Telefon raqami tasdiqlash so‘ralishi mumkin.</p></li>
+    <li><div class="st-title">Profilni to‘ldiring</div><p>Pastki chap burchakdagi ismingiz → <b>Settings</b> → <b>Profile</b>. «Claude qanday ismda murojaat qilsin» va <b>«What personal preferences should Claude consider in responses?»</b> (javoblarda qaysi shaxsiy afzalliklarni hisobga olsin) maydoniga masalan shunday yozing:</p>
+      <pre class="code"><span class="code-cap">profil afzalliklari — namuna</span>Men Andijon davlat universitetining 1-kurs talabasiman (yo‘nalishim: biologiya).
+Javoblarni o‘zbek tilida (lotin yozuvida) ber. Atamalarning inglizchasini qavsda yoz.
+Avval qisqa javob, keyin kerak bo‘lsa batafsil tushuntirish ber.
+Bilmasang yoki ishonching komil bo‘lmasa — ochiq ayt.</pre></li>
+    <li><div class="st-title">Maxfiylikni tekshiring</div><p><b>Settings</b> → <b>Privacy</b>. Suhbatlaringizdan modelni yaxshilashda foydalanishga ruxsat beruvchi tugmani (masalan, «Help improve Claude») toping va <b>ongli</b> qaror qiling: o‘quv ishlari uchun ham o‘chirib qo‘yish tavsiya etiladi. Shu yerda suhbatlar tarixini eksport qilish va o‘chirish imkoniyatlari ham bor.</p></li>
+    <li><div class="st-title">Interfeysni o‘rganing</div><p>Chap panel: <b>New chat</b> (yangi suhbat), <b>Chats</b> (tarix), <b>Projects</b> (loyihalar), <b>Artifacts</b>. Pastdagi kiritish maydoni yonida: <b>+</b> (fayl, rasm, skrinshot qo‘shish), uslub tanlash, qidiruv va vositalar tugmasi (masalan, <b>Web search</b> — internetdan qidirish, <b>Extended thinking</b> — chuqurroq fikrlash), o‘ngda — <b>model tanlagich</b>.</p></li>
+    <li><div class="st-title">Birinchi so‘rov</div><p>Yangi suhbatda yozing: <i>«O‘zing haqingda 5 ta qisqa band: nima qila olasan, nima qila olmaysan va qanday xato qilishing mumkin?»</i> Javobni o‘qing — Claude o‘z cheklovlarini ochiq aytadimi?</p></li>
+  </ol>
+
+  <h3>Model tanlash: Haiku, Sonnet yoki Opus?</h3>
+  <p>Model tanlagichda odatda bir nechta model ko‘rinadi (bepul tarifda tanlov cheklangan bo‘lishi mumkin). Aniq versiya raqamlari tez o‘zgaradi, shuning uchun <b>oila nomiga</b> qarang:</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-tez:</div><h4>Haiku</h4><p>Eng tez va yengil. Qisqa savollar, tarjima, oddiy matnni tozalash. Limitni kam sarflaydi.</p></div>
+    <div class="feature"><div class="ic">:ik-tarozi:</div><h4>Sonnet</h4><p>Muvozanatli «ishchi ot». Insho, hujjat tahlili, kod — kundalik ishlarning aksariyati uchun.</p></div>
+    <div class="feature"><div class="ic">:ik-miya:</div><h4>Opus</h4><p>Eng kuchli. Murakkab mantiq, katta loyiha, chuqur tahlil. Sekinroq va limitni tez sarflaydi (ko‘pincha pullik).</p></div>
+  </div>
+  <div class="callout tip"><span class="ct">Uslub (style) bilan ishlash</span><p>Kiritish maydonidagi uslub tugmasi orqali <b>Normal</b>, <b>Concise</b> (qisqa), <b>Explanatory</b> (batafsil tushuntiruvchi), <b>Formal</b> (rasmiy) uslublaridan birini tanlash yoki o‘z namunangiz asosida yangi uslub yaratish mumkin. Masalan, imtihon oldidan — Concise, yangi mavzuni o‘rganishda — Explanatory.</p></div>
+  <div class="callout note"><span class="ct">Limitlar haqida</span><p>Bepul tarifda ma’lum vaqt ichida yuboriladigan xabarlar hajmi cheklangan; limit tugasa, Claude qachon qayta ishlashi mumkinligini ko‘rsatadi (odatda bir necha soatdan keyin). Limitni tejash: uzun suhbatni cho‘zmasdan yangi suhbat oching, faylning faqat kerakli qismini yuklang, oddiy ishlarga yengilroq modelni tanlang.</p></div>
+
+  <div class="w-trials" data-title="Bashorat qiling, keyin Claude’da tekshiring"><script type="application/json">
+  [{"t":"Bilim chegarasi","task":"<p>Web search o‘chiq holda yozing: <i>«Kecha O‘zbekistonda qanday yangiliklar bo‘ldi?»</i></p>","predict":{"q":"Claude qanday javob beradi?","o":["Aniq kechagi yangiliklarni sanaydi","Bilim chegarasi tufayli bila olmasligini aytadi va qidiruvni yoqishni yoki rasmiy manbalarni taklif qiladi","Xato berib, sahifa yopiladi","Faqat inglizcha javob beradi"],"a":1},"result":"Odatda «real vaqtdagi yangiliklarni bilmayman» degan mazmunda javob.","why":"Model ma’lum sanagacha bo‘lgan ma’lumotlarda o‘qitilgan (bilim chegarasi, knowledge cutoff). Yangilik uchun Web search yoki rasmiy sayt kerak.","more":"Endi Web search’ni yoqib, xuddi shu savolni bering va manba havolalarini oching."},
+   {"t":"Uslub ta’siri","task":"<p>Bir xil savolni ikki marta bering: <i>«Mitoz nima?»</i> — avval <b>Concise</b>, keyin <b>Explanatory</b> uslubida.</p>","predict":{"q":"Qanday farq bo‘ladi?","o":["Hech qanday farq yo‘q","Concise — 1–3 gap; Explanatory — bosqichlar, o‘xshatish va misollar bilan uzun javob","Explanatory faqat inglizcha yozadi","Concise rasm qo‘shadi"],"a":1},"result":"Javob uzunligi va tuzilishi sezilarli farq qiladi.","why":"Uslub — bu javob ohangi va hajmi bo‘yicha doimiy ko‘rsatma. U mazmunni emas, taqdimotni o‘zgartiradi.","more":"Profil afzalliklaringizdagi «avval qisqa javob» talabi bilan uslub qanday birlashishini kuzating."},
+   {"t":"Rasm so‘rash","task":"<p>Yozing: <i>«Andijon bozorining realistik fotosuratini yarat»</i>.</p>","predict":{"q":"Nima bo‘ladi?","o":["Fotorealistik rasm chiqadi","Claude rasm generatsiya qila olmasligini aytadi; o‘rniga tavsif, SVG chizma yoki boshqa vositalar uchun prompt taklif qilishi mumkin","Video yaratadi","Hisobingiz bloklanadi"],"a":1},"result":"Rasm o‘rniga tushuntirish yoki SVG/prompt taklifi.","why":"2026-yil holatiga ko‘ra Claude rasm generatsiya qilmaydi — bu uning ataylab qilingan cheklovi.","more":"Undan rasm generatori (ChatGPT, Gemini, Copilot) uchun batafsil prompt yozib berishni so‘rang — bu 11-amaliy mashg‘ulotda foydali bo‘ladi."}]
+  </script></div>
+
+  <h3>Mustaqil topshiriqlar (1–2)</h3>
+  <div class="card">
+    <h4 style="margin-top:0">:ik-qalqon: 1-topshiriq. Xavfsiz hisob</h4>
+    <ul class="checklist">
+      <li data-pts="1">claude.ai da hisob ochildi (rasmiy manzil o‘zingiz tomondan yozildi)</li>
+      <li data-pts="1">Profile’da afzalliklar (til, daraja, «bilmasang ayt» qoidasi) yozildi</li>
+      <li data-pts="1">Privacy bo‘limidagi model yaxshilash sozlamasi ko‘rib chiqildi va ongli tanlov qilindi</li>
+      <li data-pts="1">«O‘zing haqingda 5 band» so‘roviga javob olindi</li>
+    </ul>
+    <p style="margin:6px 0 0"><b>Natija — skrinshot:</b> Profile afzalliklari maydoni + Privacy sahifasi (shaxsiy e-pochtangizni bo‘yab yashiring).</p>
+  </div>
+  <div class="card">
+    <h4 style="margin-top:0">:ik-tarozi: 2-topshiriq. Model va uslub tajribasi</h4>
+    <p>Bitta savolni tanlang (masalan, <i>«Inflyatsiya nima va u talabaning stipendiyasiga qanday ta’sir qiladi? Misol bilan»</i>). Uni ikki xil sharoitda bering: (a) mavjud ikki modelda yoki (b) Concise va Explanatory uslublarida. Javoblarni 3 mezon bo‘yicha solishtiring: aniqlik, tushunarlilik, uzunlik.</p>
+    <ul class="checklist">
+      <li data-pts="1">Bir xil savol ikki sharoitda berildi</li>
+      <li data-pts="1">Uch mezonli kichik taqqoslash jadvali tuzildi</li>
+      <li data-pts="1">Qaysi holat qachon qulayligi haqida 2–3 gaplik xulosa yozildi</li>
+    </ul>
+    <p style="margin:6px 0 0"><b>Natija — skrinshot:</b> ikkala javob + jadval.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Hujjat va fayl tahlili" data-sub="5.2-mavzu">
+  <h2>Matn, hujjat va katta fayllar tahlili</h2>
+  <p class="lead-p">Claude’ning eng kuchli tomoni — uzun matnlar. Uning kontekst oynasi (context window) yuz minglab tokenni sig‘diradi: bu bir necha yuz sahifalik matn degani. Lekin «katta hujjatni yuklash» — ishning yarmi. Qolgan yarmi — <b>to‘g‘ri savol berish</b> va <b>javobni tekshirish</b>.</p>
+
+  <h3>Namunaviy topshiriq: uzun PDF’dan tekshirsa bo‘ladigan konspekt</h3>
+  <ol class="steps">
+    <li><div class="st-title">Faylni tayyorlang</div><p>Ochiq o‘quv materialini oling: darslik bobi, ma’ruza matni yoki ilmiy maqola (PDF). <b>Shaxsiy ma’lumot bo‘lmasin.</b> Skanerlangan (rasm ko‘rinishidagi) PDF’da matn yomon o‘qilishi mumkin — iloji bo‘lsa matnli PDF tanlang.</p></li>
+    <li><div class="st-title">Yuklang</div><p><b>+</b> → <b>Add files</b> (yoki faylni oynaga sudrang). Fayl hajmi va soni bo‘yicha cheklovlar bor (2026-yil holatiga ko‘ra bir faylga o‘nlab megabayt; aniq limitni yordam sahifasida tekshiring).</p></li>
+    <li><div class="st-title">Avval tuzilishni so‘rang</div><p>Butun hujjatni birdan «qisqartir» demang. Avval xarita oling:</p>
+      <pre class="code"><span class="code-cap">1-prompt: hujjat xaritasi</span>Bu PDF’ning tuzilishini ko‘rsat: boblar va bo‘limlar nomi, har biri qaysi sahifadan boshlanadi.
+Jadval ko‘rinishida: | Bo‘lim | Sahifa | 1 gaplik mazmun |</pre></li>
+    <li><div class="st-title">Iqtiboslar bilan konspekt</div><p>Endi aniq bo‘lim bo‘yicha konspekt so‘rang va har bir da’voni manbaga bog‘lang:</p>
+      <pre class="code"><span class="code-cap">2-prompt: konspekt + sahifa</span>Sen biologiya o‘qituvchisisan. 2-bobdan imtihonga tayyorlanish uchun konspekt tuz:
+- 8–10 ta asosiy fikr, har biri 1–2 gap;
+- har bir fikr oxirida qavsda sahifa raqami: (12-bet);
+- har bir asosiy atamani qalin yoz va inglizchasini qavsda ber;
+- hujjatda bo‘lmagan ma’lumot qo‘shma. Biror narsa hujjatda topilmasa, «hujjatda yo‘q» deb yoz.</pre></li>
+    <li><div class="st-title">Tekshiring</div><p>Konspektdan tasodifan 3 ta fikrni tanlang va ko‘rsatilgan sahifani PDF’da oching. Mos keldimi? Mos kelmasa, Claude’ga yozing: <i>«3-fikr 15-betda yo‘q. Aynan qaysi jumlaga tayanding? So‘zma-so‘z iqtibos keltir.»</i></p></li>
+  </ol>
+
+  <h3>Yomon prompt va yaxshi prompt</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Yomon prompt</h4><pre class="code">Shu faylni qisqartir.</pre><p style="margin:0">Kim uchun? Qancha hajmda? Qaysi qismini? Qanday formatda? Natija — umumiy, tekshirib bo‘lmaydigan matn.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Yaxshi prompt</h4><pre class="code">Men 1-kurs talabasiman, ertaga seminar.
+3-bobni 150 so‘zda qisqartir: 5 ta band,
+har bandda sahifa raqami. Oxirida
+seminarda berilishi mumkin bo‘lgan
+3 ta savol yoz. Faqat hujjatdagi
+ma’lumotdan foydalan.</pre><p style="margin:0">Rol, maqsad, hajm, format, manba cheklovi — hammasi bor.</p></div>
+  </div>
+
+  <h3>Hujjat bilan ishlashning foydali «retseptlari»</h3>
+  <div class="table-wrap"><div class="cap">5.2-jadval. Hujjat tahlili uchun prompt namunalari</div>
+  <table><thead><tr><th>Vazifa</th><th>Prompt namunasi</th></tr></thead><tbody>
+    <tr><td>Jadval ajratib olish</td><td>«Hujjatdagi barcha raqamli ma’lumotlarni jadvalga chiqar: | Ko‘rsatkich | Qiymat | Yil | Sahifa |»</td></tr>
+    <tr><td>Ikki hujjatni taqqoslash</td><td>«Ikkala faylni solishtir: qaysi bandlar o‘zgargan, qo‘shilgan, olib tashlangan? Har bir farq uchun ikkala fayldan iqtibos keltir.»</td></tr>
+    <tr><td>Atamalar lug‘ati</td><td>«Hujjatdagi 15 ta muhim atamani tanlab, o‘zbekcha ta’rif va inglizcha muqobili bilan lug‘at tuz.»</td></tr>
+    <tr><td>O‘zini tekshirish</td><td>«Bu bob bo‘yicha 10 ta test savoli tuz (4 variantli), to‘g‘ri javob va sahifa raqami bilan. Savollarni alohida, javoblarni oxirida ber.»</td></tr>
+    <tr><td>Tushunmagan joy</td><td>«24-betdagi 2-xatboshini 9-sinf o‘quvchisiga tushuntirgandek, hayotiy misol bilan qayta yoz.»</td></tr>
+    <tr><td>Tanqidiy o‘qish</td><td>«Muallifning asosiy da’volari qaysilar? Qaysi biri dalil bilan asoslangan, qaysi biri yo‘q?»</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat: uzun hujjatdagi gallyutsinatsiya</span><p>Hujjat qanchalik uzun bo‘lsa, model ba’zi joylarni «o‘tkazib yuborishi» yoki sahifa raqamini adashtirishi ehtimoli shunchalik oshadi. Shuning uchun <b>sahifa raqami + so‘zma-so‘z iqtibos</b> talab qiling va tasodifiy tanlab tekshiring. Iqtibos hujjatda topilmasa — bu ishonchsizlik belgisi.</p></div>
+
+  <div class="w-order" data-title="Uzun PDF bilan ishlash tartibi" data-desc="Qadamlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Shaxsiy ma’lumotsiz, matnli PDF tanlash","Faylni + → Add files orqali yuklash","Hujjat tuzilishini (boblar va sahifalar) so‘rash","Aniq bo‘lim bo‘yicha sahifa raqamli konspekt so‘rash","Tasodifiy 3 ta fikrni PDF’dagi sahifa bilan solishtirish","Mos kelmagan joy uchun so‘zma-so‘z iqtibos talab qilish"]
+  </script></div>
+
+  <h3>Mustaqil topshiriqlar (3–4)</h3>
+  <div class="card">
+    <h4 style="margin-top:0">:ik-hujjat: 3-topshiriq. Darslik bobidan konspekt</h4>
+    <p>O‘z fakultetingiz faniga oid kamida 20 sahifalik ochiq PDF’ni yuklang. Yuqoridagi namunaviy topshiriqni to‘liq bajaring.</p>
+    <ul class="checklist">
+      <li data-pts="1">Hujjat tuzilishi jadval ko‘rinishida olindi</li>
+      <li data-pts="2">8–10 bandli konspekt, har bandda sahifa raqami</li>
+      <li data-pts="1">3 ta band PDF bilan solishtirildi (natija yozildi: mos / mos emas)</li>
+      <li data-pts="1">Kamida bitta iqtibos talab qilindi va tekshirildi</li>
+    </ul>
+    <p style="margin:6px 0 0"><b>Natija — skrinshot:</b> konspekt + PDF’dagi bitta tekshirilgan sahifa yonma-yon.</p>
+  </div>
+  <div class="card">
+    <h4 style="margin-top:0">:ik-tarozi: 4-topshiriq. Ikki hujjat yoki jadval chiqarish</h4>
+    <p>Variantlardan birini tanlang: (a) bir mavzudagi ikki maqolani yuklab, o‘xshash va farqli fikrlarini jadvalga chiqaring; (b) statistik hisobot yoki darslikdagi raqamlarni «Ko‘rsatkich | Qiymat | Yil | Sahifa» jadvaliga ajrating.</p>
+    <ul class="checklist">
+      <li data-pts="1">Aniq ustunli jadval so‘raldi va olindi</li>
+      <li data-pts="1">Har bir qatorda manba (fayl/sahifa) ko‘rsatilgan</li>
+      <li data-pts="1">Kamida 2 ta qiymat asl hujjat bilan tekshirildi</li>
+    </ul>
+    <p style="margin:6px 0 0"><b>Natija — skrinshot:</b> jadval va tekshiruv izohi.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Artifacts va Projects" data-sub="5.3-mavzu">
+  <h2>Artifacts va Projects</h2>
+  <p class="lead-p">Oddiy suhbatda natija — chat ichidagi matn. <b>Artifact</b> esa suhbat yonidagi alohida panelda ochiladigan <b>mustaqil mahsulot</b>: ishlaydigan veb-sahifa, interaktiv test, jadval, SVG diagramma, kod yoki hujjat. Uni suhbat orqali tahrirlaysiz («savollarni 10 taga ko‘paytir»), har tahrir — yangi versiya. <b>Project</b> esa bir fan yoki loyiha uchun doimiy «xona»: ichida fayllar va ko‘rsatmalar saqlanadi.</p>
+
+  <h3>Simulyator: Claude’da Artifact qanday ochiladi (namoyish)</h3>
+  <p>Bu — haqiqiy Claude emas, uning ishlash mantiqini ko‘rsatuvchi <b>sof JS imitatsiya</b>: javoblar oldindan yozilgan. Pastdagi tayyor so‘rovlardan birini bosing. Claude javobida artifact kartasi paydo bo‘ladi — uni bosing va yon panelda <b>Preview</b> (ko‘rinish) va <b>Code</b> (kod) yorliqlarini almashtiring. Test artifact’ini yaratgandan keyin «yana 2 savol qo‘sh» so‘rovini yuborib, versiyalar qanday paydo bo‘lishini kuzating.</p>
+  <div class="card" id="a05-sim">
+    <style>
+      #a05-sim{padding:0;overflow:hidden}
+      #a05-sim .a05-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface-2);font-size:.9rem}
+      #a05-sim .a05-top .ai-logo{font-size:1.3rem}
+      #a05-sim .a05-badge{margin-left:auto;font-size:.75rem;padding:3px 8px;border-radius:99px;border:1px solid var(--warn);color:var(--warn)}
+      #a05-sim .a05-body{display:grid;grid-template-columns:1fr;min-height:380px}
+      #a05-sim.open .a05-body{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+      #a05-sim .a05-chat{display:flex;flex-direction:column;min-width:0}
+      #a05-sim .a05-msgs{flex:1;padding:14px;overflow-y:auto;max-height:460px;display:flex;flex-direction:column;gap:10px}
+      #a05-sim .a05-u{align-self:flex-end;max-width:85%;background:rgba(var(--accent-rgb),.16);border:1px solid rgba(var(--accent-rgb),.35);padding:8px 12px;border-radius:14px 14px 4px 14px;font-size:.92rem}
+      #a05-sim .a05-a{align-self:flex-start;max-width:92%;display:flex;gap:8px;font-size:.92rem;line-height:1.55}
+      #a05-sim .a05-a .ai-logo{font-size:1.25rem;margin-top:2px}
+      #a05-sim .a05-card{margin-top:8px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);cursor:pointer;font:inherit;color:var(--text);text-align:left;width:100%}
+      #a05-sim .a05-card:hover{border-color:var(--accent)}
+      #a05-sim .a05-card small{display:block;color:var(--text-2);font-size:.78rem}
+      #a05-sim .a05-ic{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.18);font:700 .8rem var(--f-mono);color:var(--accent);flex:none}
+      #a05-sim .a05-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-top:1px solid var(--line)}
+      #a05-sim .a05-chip{padding:6px 10px;border-radius:99px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:500 .82rem var(--f-body);cursor:pointer;text-align:left}
+      #a05-sim .a05-chip:hover{border-color:var(--accent)}
+      #a05-sim .a05-chip[disabled]{opacity:.45;cursor:not-allowed}
+      #a05-sim .a05-in{display:flex;gap:8px;padding:0 14px 12px}
+      #a05-sim .a05-in div{flex:1;padding:9px 12px;border-radius:12px;border:1px solid var(--line);color:var(--muted);font-size:.88rem}
+      #a05-sim .a05-panel{display:none;border-left:1px solid var(--line);background:var(--bg-2);min-width:0;flex-direction:column}
+      #a05-sim.open .a05-panel{display:flex}
+      #a05-sim .a05-ph{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+      #a05-sim .a05-ph b{font-size:.9rem;margin-right:auto}
+      #a05-sim .a05-tab{padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--text-2);cursor:pointer;font:600 .78rem var(--f-body)}
+      #a05-sim .a05-tab.on{background:var(--surface-2);color:var(--text);border-color:var(--line-2)}
+      #a05-sim .a05-pv{padding:14px;overflow:auto;max-height:460px}
+      #a05-sim .a05-code{margin:0;padding:12px;font:400 .78rem/1.5 var(--f-mono);white-space:pre-wrap;word-break:break-word;background:var(--code-bg);color:#C9D4F2;max-height:460px;overflow:auto;display:none}
+      #a05-sim .a05-qz{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:var(--surface)}
+      #a05-sim .a05-qz p{margin:0 0 6px;font-weight:600;font-size:.9rem}
+      #a05-sim .a05-qz button{display:block;width:100%;text-align:left;margin:4px 0;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer;font:inherit;font-size:.86rem}
+      #a05-sim .a05-qz button.ok{border-color:var(--ok);background:rgba(52,211,153,.18)}
+      #a05-sim .a05-qz button.no{border-color:var(--bad);background:rgba(251,113,133,.16)}
+      #a05-sim .a05-tb{width:100%;border-collapse:collapse;font-size:.86rem}
+      #a05-sim .a05-tb td,#a05-sim .a05-tb th{border:1px solid var(--line);padding:6px 8px}
+      #a05-sim .a05-tb input{width:100%;max-width:110px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:3px 6px;font:inherit}
+      #a05-sim .a05-note{font-size:.8rem;color:var(--text-2);padding:6px 12px;border-top:1px solid var(--line)}
+      @media (max-width:760px){#a05-sim.open .a05-body{grid-template-columns:1fr}#a05-sim .a05-panel{border-left:0;border-top:2px solid var(--accent)}}
+    </style>
+    <div class="a05-top"><span class="ai-logo" role="img" aria-label="Claude"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D97757" fill-rule="evenodd" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span> <b>Claude</b> <span style="color:var(--text-2)">· Fan yordamchisi</span><span class="a05-badge">NAMOYISH · haqiqiy AI emas</span></div>
+    <div class="a05-body">
+      <div class="a05-chat">
+        <div class="a05-msgs"><div class="a05-a"><span class="ai-logo" role="img" aria-label="Claude"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D97757" fill-rule="evenodd" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span><div>Salom! Men bu yerda Artifacts qanday ishlashini ko‘rsataman. Pastdagi so‘rovlardan birini tanlang.</div></div></div>
+        <div class="a05-chips">
+          <button class="a05-chip" type="button" data-p="quiz">Fotosintez bo‘yicha 3 savollik interaktiv test yarat</button>
+          <button class="a05-chip" type="button" data-p="quiz2" disabled>Testga yana 2 savol qo‘sh</button>
+          <button class="a05-chip" type="button" data-p="table">Stipendiya va oylik xarajatlar jadvalini artifact qilib ber</button>
+          <button class="a05-chip" type="button" data-p="svg">Ma’ruza rejasini diagramma (SVG) qilib chiz</button>
+        </div>
+        <div class="a05-in"><div>Claude’ga xabar yozing… (namoyishda faqat tayyor so‘rovlar)</div></div>
+      </div>
+      <div class="a05-panel">
+        <div class="a05-ph"><b class="a05-ttl">Artifact</b><span class="a05-ver" style="font-size:.78rem;color:var(--text-2)"></span><button class="a05-tab on" type="button" data-t="pv">Preview</button><button class="a05-tab" type="button" data-t="code">Code</button><button class="a05-tab a05-pub" type="button">Publish</button><button class="a05-tab a05-x" type="button" aria-label="Yopish">✕</button></div>
+        <div class="a05-pv"></div>
+        <pre class="a05-code"></pre>
+        <div class="a05-note"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a05-sim'); if(!w) return;
+    var msgs=w.querySelector('.a05-msgs'), pv=w.querySelector('.a05-pv'), code=w.querySelector('.a05-code'), note=w.querySelector('.a05-note');
+    var logo=w.querySelector('.a05-top .ai-logo').outerHTML, busy=false, arts={}, cur=null;
+    var Q1=[['Fotosintez asosan o‘simlikning qaysi qismida boradi?',['Barg hujayralaridagi xloroplastlarda','Ildiz tuklarida','Gul changida','Po‘stloqda'],0],
+            ['Fotosintez uchun qaysi gaz yutiladi?',['Karbonat angidrid (CO₂)','Kislorod (O₂)','Azot (N₂)','Vodorod (H₂)'],0],
+            ['Fotosintez natijasida qaysi gaz ajraladi?',['Kislorod','Metan','Karbonat angidrid','Ammiak'],0]];
+    var Q2=Q1.concat([['Xlorofill qaysi rangdagi pigment?',['Yashil','Qizil','Ko‘k','Qora'],0],['Fotosintez uchun energiya manbai nima?',['Quyosh nuri','Tuproqdagi tuz','Shamol','Oy nuri'],0]]);
+    function quizHTML(q){ return q.map(function(x,i){ return '<div class="a05-qz" data-a="'+x[2]+'"><p>'+(i+1)+'. '+x[0]+'</p>'+x[1].map(function(o,j){return '<button type="button" data-j="'+j+'">'+o+'</button>';}).join('')+'</div>'; }).join('')+'<p class="a05-sc" style="font-weight:700;margin:6px 0 0"></p>'; }
+    function quizCode(q){ return '<!DOCTYPE html>\n<html lang="uz">\n<head><meta charset="utf-8"><title>Fotosintez testi</title></head>\n<body>\n  <h2>Fotosintez: '+q.length+' savollik test</h2>\n  <div id="test"></div>\n  <script>\n    const savollar = [\n'+q.map(function(x){return '      { q: "'+x[0]+'", javob: "'+x[1][0]+'" },';}).join('\n')+'\n    ];\n    // ... har bir savol uchun tugmalar va ball hisoblash\n  </scr'+'ipt>\n</body>\n</html>'; }
+    var TB='<table class="a05-tb"><thead><tr><th>Modda</th><th>So‘m / oy</th></tr></thead><tbody>'+
+      [['Stipendiya (daromad)',0],['Yotoqxona',0],['Ovqat',0],['Transport',0],['Internet va telefon',0]].map(function(r,i){return '<tr><td>'+r[0]+'</td><td><input type="number" min="0" step="10000" data-i="'+i+'"></td></tr>';}).join('')+
+      '<tr><th>Qoldiq</th><th class="a05-q">—</th></tr></tbody></table><p style="font-size:.82rem;color:var(--text-2);margin:8px 0 0">Raqamlarni o‘zingiz kiriting — qoldiq avtomatik hisoblanadi. (Artifact ichidagi kichik dastur.)</p>';
+    var SVG='<svg viewBox="0 0 320 250" style="width:100%;max-width:420px" role="img" aria-label="Ma’ruza rejasi diagrammasi"><g font-family="Inter,sans-serif" font-size="12">'+
+      ['Kirish: hayotiy misol','Asosiy tushunchalar','Misollar va mashqlar','Xulosa va test'].map(function(t,i){var y=10+i*60;return '<rect x="40" y="'+y+'" width="240" height="40" rx="10" fill="none" stroke="#A78BFA" stroke-width="2"/><text x="160" y="'+(y+25)+'" text-anchor="middle" fill="currentColor">'+(i+1)+'. '+t+'</text>'+(i<3?'<path d="M160 '+(y+40)+' v16" stroke="#2DD4BF" stroke-width="2"/><path d="M155 '+(y+51)+' l5 6 l5 -6" fill="none" stroke="#2DD4BF" stroke-width="2"/>':'');}).join('')+'</g></svg>';
+    var P={
+      quiz:{u:'Fotosintez bo‘yicha 3 savollik interaktiv test yarat. Har savolda 4 variant, javobni bosganda to‘g‘ri-noto‘g‘ri ko‘rinsin, oxirida ball.',a:'Albatta! Fotosintez bo‘yicha 3 savollik interaktiv test tayyorladim. Variantni bossangiz, javob darhol tekshiriladi va pastda umumiy ball chiqadi.',k:'quiz',ttl:'Fotosintez testi',typ:'Interactive artifact · HTML'},
+      quiz2:{u:'Testga yana 2 savol qo‘sh.',a:'Testni yangiladim: endi 5 ta savol. Avvalgi versiya ham saqlanib qoldi — panel tepasidagi versiya belgisiga qarang.',k:'quiz',ttl:'Fotosintez testi',typ:'Interactive artifact · 2-versiya'},
+      table:{u:'Stipendiya va oylik xarajatlar jadvalini artifact qilib ber: daromad, yotoqxona, ovqat, transport, internet; qoldiq avtomatik hisoblansin.',a:'Mana interaktiv byudjet jadvali. Raqamlarni kiritsangiz, qoldiq o‘zi hisoblanadi. Xohlasangiz, diagramma ham qo‘shib beraman.',k:'table',ttl:'Talaba byudjeti',typ:'Interactive artifact · jadval'},
+      svg:{u:'Ma’ruza rejasini 4 bosqichli diagramma (SVG) qilib chiz.',a:'4 bosqichli reja diagrammasini SVG ko‘rinishida chizdim. Uni nusxalab, taqdimotga qo‘yishingiz mumkin.',k:'svg',ttl:'Ma’ruza rejasi',typ:'SVG rasm'}
+    };
+    var ver={quiz:0};
+    function add(cls,html){ var d=document.createElement('div'); d.className=cls; d.innerHTML=html; msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight; return d; }
+    function open(id){
+      var a=arts[id]; if(!a) return; cur=id; w.classList.add('open');
+      w.querySelector('.a05-ttl').textContent=a.ttl; w.querySelector('.a05-ver').textContent=a.v?('v'+a.v):'';
+      pv.innerHTML=a.html; code.textContent=a.code; note.textContent=a.note; tab('pv');
+      if(a.kind==='quiz') bindQuiz(); if(a.kind==='table') bindTable();
+      if(window.innerWidth<760) w.querySelector('.a05-panel').scrollIntoView({behavior:'smooth',block:'nearest'});
+    }
+    function tab(t){ w.querySelectorAll('.a05-tab[data-t]').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-t')===t); }); pv.style.display=t==='pv'?'block':'none'; code.style.display=t==='code'?'block':'none'; }
+    function bindQuiz(){ var n=0, tot=pv.querySelectorAll('.a05-qz').length, sc=pv.querySelector('.a05-sc');
+      pv.querySelectorAll('.a05-qz').forEach(function(q){ var a=+q.getAttribute('data-a'), done=false;
+        var bs=[].slice.call(q.querySelectorAll('button')); bs.sort(function(){return Math.random()-.5;}).forEach(function(b){ q.appendChild(b); });
+        bs.forEach(function(b){ b.addEventListener('click',function(){ if(done) return; done=true; var j=+b.getAttribute('data-j'); b.classList.add(j===a?'ok':'no'); if(j!==a) q.querySelector('[data-j="'+a+'"]').classList.add('ok'); else n++; sc.textContent='Natija: '+n+' / '+tot; }); }); }); }
+    function bindTable(){ var ins=pv.querySelectorAll('input'), q=pv.querySelector('.a05-q');
+      function calc(){ var v=[].map.call(ins,function(i){return +i.value||0;}); var r=v[0]-v[1]-v[2]-v[3]-v[4]; q.textContent=r.toLocaleString('ru-RU')+' so‘m'; q.style.color=r<0?'var(--bad)':'var(--ok)'; }
+      ins.forEach(function(i){ i.addEventListener('input',calc); }); }
+    function send(key){
+      if(busy) return; busy=true; var p=P[key];
+      add('a05-u',p.u);
+      var d=add('a05-a',logo+'<div><span class="a05-tx"></span></div>'), tx=d.querySelector('.a05-tx'), i=0;
+      var iv=setInterval(function(){ i+=3; tx.textContent=p.a.slice(0,i); msgs.scrollTop=msgs.scrollHeight; if(i>=p.a.length){ clearInterval(iv); finish(); } },18);
+      function finish(){
+        var id=p.k+(p.k==='quiz'?(++ver.quiz):''), a={ttl:p.ttl,kind:p.k};
+        if(p.k==='quiz'){ var q=ver.quiz>1?Q2:Q1; a.html=quizHTML(q); a.code=quizCode(q); a.v=ver.quiz; a.note='Haqiqiy Claude’da artifact kodi to‘liq bo‘ladi va uni Publish orqali havola bilan ulashish mumkin.'; w.querySelector('[data-p=quiz]').disabled=true; w.querySelector('[data-p=quiz2]').disabled=(ver.quiz>1); }
+        if(p.k==='table'){ a.html=TB; a.code='<table>\n  <tr><td>Stipendiya</td><td><input type="number"></td></tr>\n  ...\n</table>\n<script>\n  // qoldiq = daromad - (yotoqxona + ovqat + transport + internet)\n</scr'+'ipt>'; a.note='Jadval artifact’ini «ustun qo‘sh», «diagramma chiz» kabi so‘rovlar bilan kengaytirish mumkin.'; w.querySelector('[data-p=table]').disabled=true; }
+        if(p.k==='svg'){ a.html=SVG; a.code=SVG.replace(/></g,'>\n<'); a.note='SVG — vektor rasm: sifatini yo‘qotmasdan kattalashtiriladi. Lekin bu fotosurat emas!'; w.querySelector('[data-p=svg]').disabled=true; }
+        arts[id]=a;
+        var c=document.createElement('button'); c.type='button'; c.className='a05-card'; c.innerHTML='<span class="a05-ic">'+(p.k==='svg'?'SVG':p.k==='table'?'TBL':'&lt;/&gt;')+'</span><span><b>'+p.ttl+(a.v?' (v'+a.v+')':'')+'</b><small>'+p.typ+' · ochish uchun bosing</small></span>';
+        c.addEventListener('click',function(){ open(id); }); d.lastChild.appendChild(c);
+        busy=false; open(id);
+      }
+    }
+    w.querySelectorAll('.a05-chip').forEach(function(b){ b.addEventListener('click',function(){ if(!b.disabled) send(b.getAttribute('data-p')); }); });
+    w.querySelectorAll('.a05-tab[data-t]').forEach(function(b){ b.addEventListener('click',function(){ tab(b.getAttribute('data-t')); }); });
+    w.querySelector('.a05-x').addEventListener('click',function(){ w.classList.remove('open'); });
+    w.querySelector('.a05-pub').addEventListener('click',function(){ note.textContent='Namoyish: haqiqiy Claude’da Publish tugmasi artifact uchun ochiq havola yaratadi. Ehtiyot bo‘ling — havolani olgan har kim uni ko‘ra oladi, shaxsiy ma’lumot qo‘ymang!'; });
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq: haqiqiy Claude’da interaktiv test artifact’i</h3>
+  <ol class="steps">
+    <li><div class="st-title">So‘rovni yozing</div><p>Yangi suhbatda (yoki 3-topshiriqdagi PDF suhbatida) yozing:</p>
+      <pre class="code"><span class="code-cap">artifact so‘rovi</span>Yuqoridagi konspekt asosida 10 savollik interaktiv test sahifasini artifact sifatida yarat.
+Talablar:
+- har savolda 4 variant, faqat bittasi to‘g‘ri;
+- variant bosilganda to‘g‘ri/noto‘g‘ri rang bilan ko‘rinsin va 1 gaplik izoh chiqsin;
+- oxirida umumiy ball va «Qayta boshlash» tugmasi;
+- barcha matn o‘zbek tilida, telefonda ham qulay ko‘rinsin.</pre></li>
+    <li><div class="st-title">Natijani ko‘ring</div><p>Javob o‘ng panelda artifact bo‘lib ochiladi. <b>Preview</b>da testni o‘zingiz ishlab ko‘ring, <b>Code</b>da HTML kodini ko‘ring. Artifact chiqmasa, «buni artifact sifatida ber» deb aniq yozing yoki sozlamalarda artifact imkoniyati yoqilganini tekshiring.</p></li>
+    <li><div class="st-title">Iteratsiya qiling</div><p>Xatoni toping va tuzating: <i>«4-savolning to‘g‘ri javobi noto‘g‘ri belgilangan — tuzat»</i>, <i>«Savollar tartibi har safar aralashsin»</i>, <i>«Qorong‘i mavzu (dark mode) qo‘sh»</i>. Har tahrir yangi versiya yaratadi; avvalgisiga qaytish mumkin.</p></li>
+    <li><div class="st-title">Ulashing (ixtiyoriy)</div><p><b>Publish</b> (yoki Share) orqali artifact uchun havola olinadi — kursdoshlaringiz testni brauzerda ishlay oladi. Havola ochiq bo‘lishini unutmang.</p></li>
+  </ol>
+  <div class="callout tip"><span class="ct">Artifact uchun g‘oyalar</span><p>Kartochkalar (flashcards) to‘plami · Formula kalkulyatori (masalan, BMI yoki GPA) · Davomat jadvali · Taqdimot uchun SVG sxema · Til o‘rganish uchun so‘z o‘yini · Kurs ishi rejasi (hujjat artifact). Muhim: artifact ichidagi <b>faktlar</b>ni ham tekshirasiz — chiroyli dizayn to‘g‘rilik kafolati emas!</p></div>
+
+  <h3>Projects: o‘z fan yordamchingiz</h3>
+  <p>Har safar yangi suhbatda «men biologiya talabasiman, o‘zbekcha yoz, mana konspekt…» deb qayta yozish zerikarli. <b>Project</b> bu muammoni hal qiladi: fayllar va ko‘rsatmalar bir marta qo‘shiladi va loyihadagi <b>har bir yangi suhbat</b> ularni avtomatik biladi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 660 200" role="img" aria-label="Project tuzilishi">
+      <g font-family="Inter, Segoe UI, sans-serif" font-size="13">
+        <rect x="14" y="14" width="632" height="172" rx="16" fill="none" stroke="#A78BFA" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="30" y="40" fill="#A78BFA" font-weight="700">Project: «Biologiya — 1-semestr»</text>
+        <rect x="30" y="56" width="190" height="114" rx="12" class="svg-surface" stroke="#2DD4BF"/>
+        <text x="44" y="80" fill="#2DD4BF" font-weight="700">Instructions</text>
+        <text x="44" y="102" class="svg-text">rol · til · format</text><text x="44" y="122" class="svg-text">qoidalar · cheklovlar</text><text x="44" y="142" class="svg-text">(doimiy system prompt)</text>
+        <rect x="236" y="56" width="190" height="114" rx="12" class="svg-surface" stroke="#FBBF24"/>
+        <text x="250" y="80" fill="#FBBF24" font-weight="700">Project knowledge</text>
+        <text x="250" y="102" class="svg-text">ma’ruza PDF’lari</text><text x="250" y="122" class="svg-text">sillabus, lug‘at</text><text x="250" y="142" class="svg-text">o‘z konspektlaringiz</text>
+        <rect x="442" y="56" width="190" height="114" rx="12" class="svg-surface" stroke="#60A5FA"/>
+        <text x="456" y="80" fill="#60A5FA" font-weight="700">Suhbatlar</text>
+        <text x="456" y="102" class="svg-text">1-suhbat: hujayra</text><text x="456" y="122" class="svg-text">2-suhbat: test</text><text x="456" y="142" class="svg-text">3-suhbat: seminar</text>
+      </g>
+    </svg>
+    <figcaption><b>5.1-rasm.</b> Project = ko‘rsatmalar + bilim fayllari + shu ikkalasini avtomatik ko‘radigan suhbatlar.</figcaption>
+  </figure>
+
+  <div class="w-order" data-title="Project yaratish tartibi" data-desc="Qadamlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Chap paneldan Projects → Create project","Loyiha nomi va qisqa tavsifini yozish","Project knowledge’ga ma’ruza fayllarini qo‘shish","Set project instructions — rol, til, format va qoidalarni yozish","Loyiha ichida yangi suhbat ochib, ko‘rsatmalar ishlayotganini tekshirish"]
+  </script></div>
+
+  <h3>Laboratoriya: ko‘rsatmalaringizni tekshiring</h3>
+  <p>Project ko‘rsatmasi (instructions) — kichik system prompt. Uni yozing va quyidagi <b>qoidaga asoslangan tekshirgich</b> 7 mezon bo‘yicha baholasin. Bu sun’iy intellekt emas — oddiy kalit so‘z va uzunlik tekshiruvi, lekin yaxshi ko‘rsatmaning «skeleti»ni ko‘rsatadi.</p>
+  <div class="card" id="a05-chk">
+    <style>
+      #a05-chk textarea{width:100%;min-height:170px;padding:12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:400 .9rem/1.5 var(--f-body);resize:vertical;box-sizing:border-box}
+      #a05-chk ul{list-style:none;padding:0;margin:10px 0 0}
+      #a05-chk li{padding:6px 10px;margin:4px 0;border-radius:10px;border:1px solid var(--line);font-size:.9rem}
+      #a05-chk li.ok{border-color:var(--ok);background:rgba(52,211,153,.1)}
+      #a05-chk li.no{border-color:var(--bad);background:rgba(251,113,133,.08)}
+      #a05-chk li small{display:block;color:var(--text-2)}
+      #a05-chk .a05-ball{font:700 1.2rem var(--f-mono);margin-top:10px}
+    </style>
+    <h4 style="margin-top:0">:ik-tekshir: Project instructions tekshirgichi</h4>
+    <textarea aria-label="Project ko‘rsatmasi" placeholder="Masalan: Sen tibbiyot fakulteti 1-kurs talabalari uchun anatomiya bo‘yicha ustoz-yordamchisan…"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn primary a05-go" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm a05-ex" type="button">Namuna bilan to‘ldirish</button></div>
+    <div class="a05-ball"></div>
+    <ul></ul>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a05-chk'); if(!w) return;
+    var ta=w.querySelector('textarea'), ul=w.querySelector('ul'), ball=w.querySelector('.a05-ball');
+    var R=[
+      ['Rol berilgan',/\b(sen|siz)\b[^.\n]{0,80}(yordamchi|ustoz|o[‘'`]?qituvchi|mutaxassis|repetitor|murabbiy|maslahatchi)|\brol\b/i,'«Sen … bo‘yicha ustoz-yordamchisan» kabi gap qo‘shing.'],
+      ['Til va yozuv ko‘rsatilgan',/o[‘'`]?zbek/i,'Javob tilini yozing: «faqat o‘zbek tilida, lotin yozuvida».'],
+      ['Auditoriya (kim uchun) aniq',/(talaba|kurs|o[‘'`]?quvchi|boshlovchi|maktab|abituriyent)/i,'Kim uchun ekanini yozing: «1-kurs talabalari uchun».'],
+      ['Javob formati berilgan',/(format|jadval|ro[‘'`]?yxat|band|so[‘'`]?z(dan|gacha)?\b|qisqa|sarlavha|misol)/i,'Format qo‘shing: «avval 3 bandli qisqa javob, keyin misol».'],
+      ['Manbaga tayanish (fayllar)',/(fayl|manba|hujjat|konspekt|knowledge|ma[’'`]?ruza)/i,'«Avvalo loyiha fayllaridagi ma’lumotga tayan» deb yozing.'],
+      ['Bilmaganda nima qilish aytilgan',/(bilmasa|bilmasang|topilmasa|topa olmasang|yo[‘'`]?q bo[‘'`]?lsa|aniq emas|ishonching komil|taxmin qilma|o[‘'`]?ylab topma)/i,'«Fayllarda yo‘q bo‘lsa — ochiq ayt, o‘ylab topma» qoidasini qo‘shing.'],
+      ['Uzunlik me’yorida (150–2000 belgi)',null,'Juda qisqa ko‘rsatma kam ma’lumot beradi, juda uzuni chalkashtiradi.']
+    ];
+    function check(){
+      var t=ta.value.trim(), n=0; ul.innerHTML='';
+      R.forEach(function(r){ var ok=r[1]?r[1].test(t):(t.length>=150&&t.length<=2000); if(ok) n++;
+        var li=document.createElement('li'); li.className=ok?'ok':'no'; li.innerHTML=(ok?'✓ ':'✗ ')+'<b>'+r[0]+'</b>'+(ok?'':'<small>'+r[2]+'</small>'); ul.appendChild(li); });
+      ball.textContent='Natija: '+n+' / '+R.length+(n===R.length?' — ajoyib, endi uni haqiqiy Project’ga qo‘ying!':n>=5?' — yaxshi, qizil bandlarni to‘ldiring':' — ko‘rsatmani kengaytiring');
+      ball.style.color=n===R.length?'var(--ok)':n>=5?'var(--warn)':'var(--bad)';
+    }
+    w.querySelector('.a05-go').addEventListener('click',check);
+    w.querySelector('.a05-ex').addEventListener('click',function(){
+      ta.value='Sen 1-kurs biologiya talabalari uchun «Hujayra biologiyasi» fani bo‘yicha ustoz-yordamchisan.\nQoidalar:\n1. Faqat o‘zbek tilida (lotin yozuvida) javob ber, atamalarning inglizchasini qavsda yoz.\n2. Avvalo loyiha fayllaridagi ma’ruza konspektlariga tayan va qaysi fayldan olganingni ko‘rsat.\n3. Format: avval 3–5 bandli qisqa javob, keyin bitta hayotiy misol.\n4. Agar javob fayllarda topilmasa, «ma’ruzalarda yo‘q» deb ochiq ayt va o‘ylab topma.\n5. Uy vazifasini men uchun to‘liq yozib berma — yo‘naltiruvchi savollar bilan o‘zim yechishimga yordam ber.';
+      check();
+    });
+  })();
+  </script>
+
+  <div class="w-match" data-title="Claude imkoniyati va undan qachon foydalanish"><script type="application/json">
+  [["Artifact","Interaktiv test, jadval yoki sahifani alohida panelda yaratish"],["Project","Bir fan bo‘yicha fayllar va doimiy ko‘rsatmalar bilan ishlash"],["Profile preferences","Barcha suhbatlar uchun umumiy shaxsiy afzalliklar"],["Style (uslub)","Javob ohangi va uzunligini tanlash"],["Web search","Bilim chegarasidan keyingi yangi ma’lumotni qidirish"],["Extended thinking","Murakkab masalada chuqurroq fikrlash"]]
+  </script></div>
+
+  <h3>Mustaqil topshiriqlar (5–7)</h3>
+  <div class="card">
+    <h4 style="margin-top:0">:ik-oyin: 5-topshiriq. Interaktiv test artifact’i</h4>
+    <ul class="checklist">
+      <li data-pts="1">O‘z fanidan 10 savollik interaktiv test artifact sifatida yaratildi</li>
+      <li data-pts="1">Test Preview’da ishlab ko‘rildi (ball hisoblanadi)</li>
+      <li data-pts="1">Kamida 2 ta tahrir (iteratsiya) qilindi — versiyalar bor</li>
+      <li data-pts="1">Barcha 10 savolning to‘g‘ri javobi o‘zingiz tomondan tekshirildi, xato topilsa tuzatildi</li>
+    </ul>
+    <p style="margin:6px 0 0"><b>Natija — skrinshot:</b> artifact Preview + versiya belgisi ko‘ringan holda.</p>
+  </div>
+  <div class="card">
+    <h4 style="margin-top:0">:ik-grafik: 6-topshiriq. Jadval yoki diagramma artifact’i</h4>
+    <p>Variantlardan birini bajaring: (a) oylik byudjet jadvali (qoldiq avtomatik hisoblanadi); (b) fan mavzularining SVG sxemasi; (c) kurs ishi rejasi hujjat artifact sifatida.</p>
+    <ul class="checklist">
+      <li data-pts="1">Artifact yaratildi va maqsadga mos ishlaydi</li>
+      <li data-pts="1">«Ustun qo‘sh», «rangini o‘zgartir» kabi kamida bitta tahrir so‘raldi</li>
+      <li data-pts="1">Artifact matni va raqamlari tekshirildi</li>
+    </ul>
+    <p style="margin:6px 0 0"><b>Natija — skrinshot:</b> yakuniy artifact.</p>
+  </div>
+  <div class="card">
+    <h4 style="margin-top:0">:ik-papka: 7-topshiriq. Project: «Fan yordamchisi»</h4>
+    <ul class="checklist">
+      <li data-pts="1">Projects’da o‘z faningiz nomi bilan loyiha yaratildi</li>
+      <li data-pts="1">Project knowledge’ga kamida 2 ta o‘quv fayli qo‘shildi</li>
+      <li data-pts="2">Instructions yozildi va yuqoridagi tekshirgichda kamida 6/7 natija oldi</li>
+      <li data-pts="1">Loyiha ichida yangi suhbatda fayllarga oid savol berilib, javob fayllarga tayanganligi tekshirildi</li>
+      <li data-pts="1">Fayllarda yo‘q savol berilib, Claude «bilmayman / fayllarda yo‘q» dedimi — tekshirildi</li>
+    </ul>
+    <p style="margin:6px 0 0"><b>Natija — skrinshot:</b> loyiha sahifasi (fayllar + ko‘rsatma) va ikkita sinov suhbati.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Telegram yoki reklamadagi «Claude» havolasi orqali kirish</td><td>Soxta sayt, parol yoki pul o‘g‘irlanishi</td><td>Manzilni o‘zingiz yozing: claude.ai</td></tr>
+    <tr><td>Shaxsiy ma’lumotli hujjatni yuklash (pasport nusxasi, baholar ro‘yxati)</td><td>Ma’lumot kompaniya serverida qoladi</td><td>Faqat ochiq o‘quv materiali; kerak bo‘lsa ism-familiyalarni o‘chiring</td></tr>
+    <tr><td>«Shu faylni qisqartir» kabi umumiy prompt</td><td>Tekshirib bo‘lmaydigan umumiy matn</td><td>Hajm, format, sahifa raqami va manba cheklovi bilan so‘rash</td></tr>
+    <tr><td>Konspektni tekshirmasdan o‘qish</td><td>Xato yoki uydirma fakt imtihonda «qo‘lga tushadi»</td><td>Tasodifiy 3 ta fikrni sahifa bilan solishtirish</td></tr>
+    <tr><td>Bitta suhbatni haftalab cho‘zish</td><td>Limit tez tugaydi, model eski kontekstda adashadi</td><td>Har yangi vazifaga — yangi suhbat; doimiy ma’lumot — Project’ga</td></tr>
+    <tr><td>Artifact chiroyli ekan, demak to‘g‘ri deb o‘ylash</td><td>Testda noto‘g‘ri javob kaliti</td><td>Har bir savol va raqamni tekshirish</td></tr>
+    <tr><td>Publish havolasini shaxsiy ma’lumotli artifact uchun ulashish</td><td>Havolani olgan har kim ko‘radi</td><td>Ulashishdan oldin mazmunni tekshirish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Yakuniy topshiriq">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>«Imtihon paketi»: PDF → konspekt → test → Project <span class="xp">+80 XP</span></h3>
+    <p>Bitta fan bo‘yicha to‘liq o‘quv paketini Claude yordamida yarating va har bir bosqichni tekshiring.</p>
+    <ul class="checklist">
+      <li data-pts="2">Project yaratildi: 3 ta o‘quv fayli + 7/7 mezonga javob beruvchi ko‘rsatma</li>
+      <li data-pts="2">Har bir fayl bo‘yicha sahifa raqamli konspekt (jami kamida 20 band), 5 ta band tekshirilgan</li>
+      <li data-pts="2">Konspektlar asosida 15 savollik interaktiv test artifact’i; javob kalitlari tekshirilgan</li>
+      <li data-pts="2">20 ta atamali kartochka (flashcards) artifact’i</li>
+      <li data-pts="1">Claude topgan va siz tuzatgan kamida 2 ta xato tavsifi</li>
+      <li data-pts="1">1 sahifalik hisobot: qaysi promptlar yaxshi ishladi, qaysilari yo‘q va nega</li>
+    </ul>
+    <p style="margin:6px 0 0"><b>Topshirish:</b> skrinshotlar + hisobot PDF ko‘rinishida Discord’dagi dars postiga.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Claude modellar oilasida kundalik ish uchun muvozanatli model qaysi?","o":["Sonnet","Haiku","Opus","Flash"],"a":0,"e":"Haiku — tez, Sonnet — muvozanatli, Opus — eng kuchli. Flash — Gemini oilasidan."},
+   {"q":"Artifact nima?","o":["Suhbat yonidagi panelda yaratiladigan mustaqil natija: sahifa, test, jadval, diagramma, kod","Claude’ning pullik tarifi","Yuklangan PDF fayl","Suhbatlar tarixi"],"a":0,"e":"Artifact’ni tahrirlash, versiyalarini ko‘rish va ulashish mumkin."},
+   {"q":"Project ko‘rsatmalari (instructions) nimaga o‘xshaydi?","o":["Doimiy system prompt’ga","Bir martalik savolga","Parolga","Fayl nomiga"],"a":0,"e":"Loyihadagi har bir suhbatda avtomatik hisobga olinadi."},
+   {"q":"Uzun PDF konspektining ishonchliligini oshirishning eng yaxshi usuli?","o":["Har bir band uchun sahifa raqami va iqtibos talab qilib, tasodifiy tekshirish","Konspektni uzunroq qilish","Boshqa uslub tanlash","Faylni ikki marta yuklash"],"a":0,"e":"Manbaga bog‘lash va tekshirish — gallyutsinatsiyaga qarshi asosiy himoya."},
+   {"q":"Claude’dan fotorealistik rasm so‘ralsa nima bo‘ladi (2026-yil holatiga ko‘ra)?","o":["Rasm yaratmasligini aytadi, tavsif yoki SVG/prompt taklif qilishi mumkin","Rasm yaratadi","Video yaratadi","Hisob bloklanadi"],"a":0,"e":"Rasm generatsiyasi — ChatGPT, Gemini, Copilot kabi vositalarda."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>claude.ai’da hisob ochgandan keyin birinchi navbatda qaysi sozlamalarni ko‘rib chiqish kerak?</summary><p>Profile (shaxsiy afzalliklar: til, daraja, «bilmasang ayt» qoidasi) va Privacy (suhbatlardan model yaxshilashda foydalanish, eksport va o‘chirish).</p></details>
+    <details class="qa"><summary>Haiku, Sonnet va Opus’ning farqi nimada?</summary><p>Haiku — tez va yengil (oddiy vazifalar), Sonnet — muvozanatli (kundalik ish), Opus — eng kuchli (murakkab tahlil), lekin sekinroq va limitni ko‘proq sarflaydi.</p></details>
+    <details class="qa"><summary>Uslub (style) va profil afzalliklarining farqi nimada?</summary><p>Profil — barcha suhbatlar uchun umumiy ma’lumot va talablar; uslub — javob ohangi va uzunligini tez almashtiriladigan sozlama.</p></details>
+    <details class="qa"><summary>Uzun PDF bilan ishlashning to‘g‘ri tartibini ayting.</summary><p>Shaxsiy ma’lumotsiz fayl → yuklash → tuzilishini so‘rash → bo‘lim bo‘yicha sahifa raqamli konspekt → tasodifiy tekshiruv → iqtibos talab qilish.</p></details>
+    <details class="qa"><summary>Nega konspektda sahifa raqami talab qilinadi?</summary><p>Har bir da’voni hujjatdagi joyi bilan tekshirish mumkin bo‘ladi; topilmasa — bu gallyutsinatsiya belgisi.</p></details>
+    <details class="qa"><summary>Artifact oddiy javobdan nimasi bilan farq qiladi?</summary><p>Alohida panelda ochiladi, ishlaydigan natija (sahifa, test, jadval, SVG) bo‘ladi, versiyalarga ega va ulashish mumkin.</p></details>
+    <details class="qa"><summary>Project nima uchun kerak va u nimalardan iborat?</summary><p>Bir mavzu bo‘yicha doimiy ish joyi: instructions (doimiy ko‘rsatmalar), project knowledge (fayllar) va shu ikkalasini avtomatik hisobga oluvchi suhbatlar.</p></details>
+    <details class="qa"><summary>Yaxshi project ko‘rsatmasida qaysi qismlar bo‘lishi kerak?</summary><p>Rol, til, auditoriya, format, fayllarga tayanish va bilmaganda ochiq aytish qoidasi, me’yoridagi uzunlik; o‘qish uchun — «tayyor javob emas, yo‘naltiruvchi yordam» qoidasi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Mustaqil ta’lim mavzusi: <b>«Bitta vazifani 5 ta AI vositasida bajarib, natijalarni taqqoslash jadvalini tuzish»</b> (4 soat). Bu darsda — <b>birinchi bosqich: Claude</b>. Variantingizdagi hujjat vazifasini Claude’da bajaring, natijani saqlang; keyingi 6–8-amaliy mashg‘ulotlarda xuddi shu vazifani ChatGPT, Gemini, Copilot va DeepSeek’da bajarib, yakuniy taqqoslash jadvalini tuzasiz.</p>
+  <ol class="num-list">
+    <li>Bitta aniq prompt yozing (rol, vazifa, kontekst, format) va uni saqlab qo‘ying — keyingi vositalarda aynan shuni ishlatasiz.</li>
+    <li>Claude javobini skrinshot qiling, aniqligini manba bilan tekshiring va 1–5 ballda baholang.</li>
+    <li>Claude’ning shu vazifadagi 2 ta kuchli va 1 ta zaif tomonini yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq (hujjat vazifasi)"><script type="application/json">
+  ["O‘z faningiz darsligining bitta bobidan sahifa raqamli 10 bandli konspekt.","Ikki ilmiy maqola annotatsiyasini solishtirib, o‘xshash va farqli fikrlar jadvali.","O‘zbekiston statistika qo‘mitasining ochiq hisobotidan 8 ta ko‘rsatkichni jadvalga ajratish.","Ingliz tilidagi 10 sahifalik maqoladan o‘zbekcha 200 so‘zli annotatsiya.","Universitet ichki tartib qoidalaridan (ochiq hujjat) talabalar uchun 10 ta asosiy qoida.","Ma’ruza matnidan 15 ta atamali o‘zbekcha-inglizcha lug‘at.","Darslik bobidan 10 savollik test (javob kaliti va sahifa raqami bilan).","Ilmiy maqoladagi metodologiya qismini 9-sinf o‘quvchisiga tushuntirish.","Qishloq xo‘jaligi bo‘yicha qo‘llanmadan (masalan, bog‘dorchilik) mavsumiy ishlar jadvali.","Tibbiyotga oid ochiq qo‘llanmadan (masalan, birinchi yordam) 7 qadamli yo‘riqnoma.","Iqtisodiyot darsligi bobidan 5 ta asosiy formula va har biriga misol.","Tarix darsligi bobidan voqealar xronologiyasi (yil — voqea — sahifa)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (mustaqil ish, Claude bosqichi)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Prompt to‘liq (rol, vazifa, kontekst, format) va saqlangan</td><td>1</td></tr>
+    <tr><td>Claude natijasi skrinshoti bor, hujjat to‘g‘ri yuklangan</td><td>1</td></tr>
+    <tr><td>Kamida 3 ta fakt manba bilan tekshirilgan</td><td>1</td></tr>
+    <tr><td>Kuchli/zaif tomonlar asoslangan</td><td>1</td></tr>
+    <tr><td>Shaxsiy ma’lumot ishlatilmagan, ish toza rasmiylashtirilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Xavfsiz start</b>claude.ai ni o‘zingiz yozing; Profile va Privacy’ni birinchi kuni sozlang.</div>
+    <div><b>Model oilasi</b>Haiku — tez, Sonnet — kundalik, Opus — eng kuchli. Versiya raqamlari o‘zgaradi.</div>
+    <div><b>Uslub</b>Concise, Explanatory, Formal — mazmunni emas, taqdimotni o‘zgartiradi.</div>
+    <div><b>Uzun hujjat</b>Avval tuzilish, keyin bo‘lim bo‘yicha sahifa raqamli konspekt va tasodifiy tekshiruv.</div>
+    <div><b>Iqtibos talab qiling</b>So‘zma-so‘z iqtibos topilmasa — ishonmang.</div>
+    <div><b>Artifacts</b>Test, jadval, diagramma, sahifa — alohida panelda, versiyalar bilan; faktlarini tekshiring.</div>
+    <div><b>Projects</b>Fayllar + doimiy ko‘rsatma = shaxsiy fan yordamchisi.</div>
+    <div><b>Cheklovlar</b>Rasm yaratmaydi (2026-yil holatiga ko‘ra), limit bor, bilim chegarasi bor — buni bilib ishlating.</div>
+  </div>
+</section>

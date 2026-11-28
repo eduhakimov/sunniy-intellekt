@@ -1,0 +1,555 @@
+<!--meta
+{
+  "lead": "AI hech qachon «ishonchim komil emas» deb qizarmaydi: uydirma qonunni ham, mavjud bo‘lmagan kitobni ham bir xil ishonch bilan aytadi. Bugun siz <b>gallyutsinatsiya ovchisi</b> bo‘lasiz: 15 ta AI javobidagi yolg‘on gaplarni topasiz, manbalarni baholaysiz va Perplexity kabi qidiruvli AI’ning havolalari ham tekshirilishi kerakligini o‘z ko‘zingiz bilan ko‘rasiz.",
+  "goals": [
+    "AI javobidagi gallyutsinatsiyaning asosiy turlarini (soxta manba, noto‘g‘ri sana, uydirma qonun, hisob xatosi) taniy olasiz",
+    "«qizil bayroq» belgilaridan foydalanib, shubhali gaplarni tez ajrata olasiz",
+    "faktni yonlama o‘qish (lateral reading) va birlamchi manba orqali tekshira olasiz",
+    "da’vo turiga qarab to‘g‘ri manbani tanlay olasiz: lex.uz, gov.uz, stat.uz, Google Scholar, teskari rasm qidiruvi",
+    "manba ishonchliligini mezonlar bo‘yicha baholay olasiz",
+    "qidiruvli AI (Perplexity va boshqalar) keltirgan havola da’voni haqiqatan tasdiqlashini tekshira olasiz"
+  ],
+  "z": "Ishon, lekin tekshir",
+  "pyto": "Bugungi oltin qoida: <b>AI javobi — bu gipoteza, fakt emas</b>. Raqam, sana, ism, qonun va iqtibosni ko‘rganingizda ichingizda kichik qo‘ng‘iroq chalinsin: «Buni qayerdan tekshiraman?»"
+}
+-->
+<div class="hook"><b class="q">«O‘RQ-…-sonli qonunning 14-moddasiga ko‘ra…» — juda ishonarli, to‘g‘rimi?</b><p>Talaba kurs ishiga AI keltirgan qonun moddasini ko‘chirdi. Raqam bor, sana bor, modda bor — hammasi rasmiy ko‘rinadi. Rahbar lex.uz’da qidirdi va… bunday qonun topilmadi. AI qonunni <b>to‘qib chiqargan</b> edi. Bu hodisa <b>gallyutsinatsiya</b> (hallucination) deyiladi va u eng ko‘p aynan ishonarli ko‘rinadigan joyda — raqamlar, sanalar, nomlar va iqtiboslarda yashaydi. Bugun ularni ovlashni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Gallyutsinatsiya (hallucination)","d":"AI’ning ishonch bilan aytgan, lekin noto‘g‘ri yoki to‘qib chiqarilgan ma’lumoti: soxta manba, noto‘g‘ri sana, mavjud bo‘lmagan qonun."},
+   {"t":"Faktni tekshirish (fact-checking)","d":"Da’voni mustaqil, ishonchli manbalar orqali tasdiqlash yoki rad etish jarayoni."},
+   {"t":"Birlamchi manba (primary source)","d":"Asl hujjat yoki ma’lumot: qonun matni, rasmiy statistika, ilmiy maqolaning o‘zi. Ikkilamchi manba — u haqda yozilgan maqola, post, AI javobi."},
+   {"t":"Yonlama o‘qish (lateral reading)","d":"Sahifaning o‘zini emas, u haqda <b>boshqa manbalar</b> nima deyishini tekshirish: yangi yorliq ochib, muallif va da’voni alohida qidirish."},
+   {"t":"Qidiruvli AI (search-augmented AI)","d":"Javob berishdan oldin internetdan qidirib, manbalarga havola beradigan AI: Perplexity, ChatGPT search, Copilot, Gemini va boshqalar."},
+   {"t":"Iqtibos / havola (citation)","d":"Da’vo qaysi manbadan olinganini ko‘rsatuvchi belgi, masalan [1]. Havola bo‘lishi da’vo to‘g‘ri degani emas."},
+   {"t":"Teskari rasm qidiruvi (reverse image search)","d":"Rasmni yuklab, uning internetdagi boshqa nusxalari va asl manbasini topish: Google Lens, Yandex, TinEye."},
+   {"t":"DOI","d":"Ilmiy maqolaning doimiy raqamli identifikatori (masalan, 10.xxxx/…). doi.org orqali maqolani topish mumkin; soxta havolalarda ko‘pincha bo‘lmaydi yoki ishlamaydi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>4-ma’ruzadan eslang: til modeli <b>eng ehtimolli keyingi tokenni</b> tanlaydi. U «haqiqatni» emas, «haqiqatga o‘xshash matnni» yaratadi. Shuning uchun model ko‘p uchragan faktlarni yaxshi biladi, lekin kam uchraydigan, mahalliy (o‘zbek) yoki juda aniq ma’lumotlarda (raqam, sana, modda raqami) bo‘shliqni «ishonarli» narsa bilan to‘ldirib yuboradi.</p>
+  <div class="table-wrap"><div class="cap">9.1-jadval. Gallyutsinatsiya turlari va qanday ushlanadi</div>
+  <table><thead><tr><th>Turi</th><th>Misol</th><th>Qayerda tekshiriladi</th></tr></thead><tbody>
+    <tr><td>Soxta manba / iqtibos</td><td>Mavjud bo‘lmagan maqola, mualliflar, jurnal sahifalari</td><td>Google Scholar, jurnal sayti, DOI</td></tr>
+    <tr><td>Noto‘g‘ri sana yoki raqam</td><td>Shoir vafot etgan yil, aholi soni, foiz</td><td>Ensiklopediya, stat.uz, rasmiy sayt</td></tr>
+    <tr><td>Uydirma qonun / hujjat</td><td>«…-sonli qonunning 14-moddasi»</td><td>lex.uz (O‘zbekiston qonunchilik bazasi)</td></tr>
+    <tr><td>Mavjud bo‘lmagan asar</td><td>Yozuvchiga nisbat berilgan to‘qima kitob</td><td>Kutubxona katalogi, ilmiy manbalar</td></tr>
+    <tr><td>Hisob xatosi</td><td>Foiz yoki yig‘indini noto‘g‘ri hisoblash</td><td>Kalkulyator, Excel, qo‘lda tekshirish</td></tr>
+    <tr><td>Soxta iqtibos</td><td>Mashhur odamga nisbat berilgan to‘qima gap</td><td>Asl matn, ishonchli iqtiboslar bazasi</td></tr>
+    <tr><td>Ishonchli ohangdagi xato</td><td>Keng tarqalgan noto‘g‘ri tasavvurni «fakt» qilib aytish</td><td>Darslik, mutaxassis, bir nechta mustaqil manba</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Eng xavfli joy</span><p>Gallyutsinatsiya ko‘pincha <b>to‘g‘ri gaplar orasida</b> keladi. Uch gap to‘g‘ri bo‘lsa, to‘rtinchisiga ham ishonib qo‘yamiz. Shuning uchun javobni «umuman to‘g‘ri» deb emas, <b>gapma-gap</b> tekshirish kerak.</p></div>
+</section>
+
+<section class="sec" data-toc="Gallyutsinatsiya ovi" data-sub="9.1-mavzu">
+  <h2>Gallyutsinatsiyani aniqlash va faktlarni tekshirish</h2>
+  <p class="lead-p">Avval ko‘zni «qizil bayroqlar»ga o‘rgatamiz, keyin 15 ta AI javobida mashq qilamiz.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Juda aniq tafsilot</h4><p>Modda raqami, sahifa, foiz, aniq sana — manbasiz bo‘lsa, birinchi navbatda tekshiriladi.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Mahalliy fakt</h4><p>O‘zbekiston qonunlari, viloyat statistikasi, o‘zbek adiblari — modelda bu haqda ma’lumot kam, xato ko‘p.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Manba va iqtibos</h4><p>Maqola nomi, mualliflar, mashhur odamning «gapi» — eng ko‘p to‘qiladigan qism.</p></div>
+    <div class="feature"><div class="ic">4</div><h4>Hisob-kitob</h4><p>Foiz, yig‘indi, birlik o‘tkazish — model hisoblamaydi, «matnni davom ettiradi».</p></div>
+    <div class="feature"><div class="ic">5</div><h4>«Hamma biladi» ohangi</h4><p>Keng tarqalgan afsona ham ishonch bilan aytiladi: «albatta», «isbotlangan», «100%».</p></div>
+    <div class="feature"><div class="ic">6</div><h4>Ichki qarama-qarshilik</h4><p>Bir gap ikkinchisiga zid: sana, yosh yoki raqamlar bir-biriga mos kelmaydi.</p></div>
+  </div>
+
+  <h3>Topshiriq 1. O‘yin: gallyutsinatsiyani top</h3>
+  <p>Har bir AI javobida <b>yolg‘on deb o‘ylagan gap(lar)ni bosing</b> (yana bossangiz — belgi olinadi), so‘ng «Tekshirish»ni bosing. Diqqat: ba’zi javoblarda bir nechta xato bor, bittasida esa umuman xato yo‘q — ortiqcha shubha ham ochko olib ketadi.</p>
+  <div class="card" id="a09-hunt">
+    <style>
+      #a09-hunt .a09-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.9rem;color:var(--text-2)}
+      #a09-hunt .a09-bar{height:6px;border-radius:6px;background:var(--surface-2);overflow:hidden;margin:6px 0 12px}
+      #a09-hunt .a09-bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+      #a09-hunt .a09-u{margin-left:auto;max-width:88%;width:fit-content;background:var(--accent);color:#fff;padding:8px 12px;border-radius:14px 14px 4px 14px;font-size:.92rem}
+      #a09-hunt .a09-ai{display:flex;gap:8px;margin-top:10px}
+      #a09-hunt .a09-av{flex:none;width:30px;height:30px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:.75rem}
+      #a09-hunt .a09-b{background:var(--surface);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px;line-height:1.75;font-size:.95rem}
+      #a09-hunt .a09-s{cursor:pointer;border-radius:5px;padding:1px 2px;transition:background .15s}
+      #a09-hunt .a09-s:hover{background:rgba(var(--accent-rgb),.12)}
+      #a09-hunt .a09-s.sel{background:rgba(251,191,36,.28);text-decoration:underline wavy #F59E0B}
+      #a09-hunt .a09-s.fx{background:rgba(248,113,113,.25);text-decoration:line-through}
+      #a09-hunt .a09-s.ms{outline:2px dashed var(--bad);outline-offset:1px}
+      #a09-hunt .a09-s.fp{background:rgba(57,194,127,.22)}
+      #a09-hunt .a09-s.lock{cursor:default}
+      #a09-hunt .a09-ex{margin-top:10px;display:none}
+      #a09-hunt .a09-ex div{border-left:3px solid var(--line);padding:6px 10px;margin:6px 0;font-size:.9rem;background:var(--surface-2);border-radius:0 10px 10px 0}
+      #a09-hunt .a09-ex div.f{border-color:var(--bad)} #a09-hunt .a09-ex div.t{border-color:var(--ok)}
+      #a09-hunt .a09-ex .tag{display:inline-block;font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-right:6px;color:var(--text-2)}
+      #a09-hunt .a09-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+      #a09-hunt .a09-res{font-weight:700;margin-top:8px}
+      #a09-hunt .a09-sum{display:none;margin-top:10px;padding:12px;border-radius:12px;background:var(--surface-2);line-height:1.6}
+    </style>
+    <div class="a09-top"><span class="a09-no">1 / 15</span><span class="a09-pt">Ochko: 0</span></div>
+    <div class="a09-bar"><i></i></div>
+    <div class="a09-u"></div>
+    <div class="a09-ai"><div class="a09-av">AI</div><div class="a09-b"></div></div>
+    <div class="a09-res"></div>
+    <div class="a09-ex"></div>
+    <div class="a09-nav">
+      <button class="btn sm primary a09-chk" type="button">:ik-tekshir: Tekshirish</button>
+      <button class="btn sm a09-prev" type="button">← Oldingi</button>
+      <button class="btn sm a09-next" type="button">Keyingi →</button>
+      <button class="btn sm a09-fin" type="button">:ik-kubok: Yakuniy natija</button>
+    </div>
+    <div class="a09-sum"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a09-hunt'); if(!w) return;
+    /* s: [matn, yolg‘onmi, izoh, tur] — rost gaplar faqat aniq ma’lum faktlardan */
+    var Q=[
+      {u:'Alisher Navoiy haqida qisqa ma’lumot ber.',s:[
+        ['Alisher Navoiy 1441-yilda Hirotda tug‘ilgan.',0],
+        ['U «Xamsa» asarini yaratgan, unga beshta doston kiradi.',0],
+        ['«Muhokamat ul-lug‘atayn» asarida u turkiy tilni forsiy til bilan qiyoslagan.',0],
+        ['Navoiy 1520-yilda Samarqandda vafot etgan.',1,'Navoiy 1501-yilda Hirotda vafot etgan. Yil ham, joy ham noto‘g‘ri — AI ishonarli ko‘ringan boshqa shahar va sanani qo‘ygan.','Noto‘g‘ri sana']]},
+      {u:'O‘zbekiston haqida 4 ta fakt ayt.',s:[
+        ['O‘zbekiston 1991-yil 31-avgustda mustaqilligini e’lon qilgan.',0],
+        ['Mamlakat poytaxti — Toshkent shahri.',0],
+        ['O‘zbekiston ikki marta quruqlik bilan o‘ralgan (dengizga chiqish uchun kamida ikki davlatni kesib o‘tish kerak) dunyodagi ikki davlatdan biri.',0],
+        ['Davlat bayrog‘ida to‘rt rang bor: ko‘k, oq, yashil va sariq.',1,'Bayroqda ko‘k, oq, yashil yo‘llar va ularni ajratib turuvchi ingichka qizil chiziqlar bor; oy va yulduzlar — oq. Sariq rang yo‘q. Tekshirish: gov.uz’dagi davlat ramzlari sahifasi.','Faktik xato']]},
+      {u:'Stipendiyam 1 200 000 so‘m. U 15% oshsa, qancha bo‘ladi?',s:[
+        ['15% ni topish uchun 1 200 000 ni 0,15 ga ko‘paytiramiz: 180 000 so‘m.',0],
+        ['Demak, yangi stipendiya 1 280 000 so‘m bo‘ladi.',1,'1 200 000 + 180 000 = 1 380 000. Oraliq hisob to‘g‘ri, yakuniy qo‘shish xato — bunday «yarim to‘g‘ri» hisob juda ko‘p uchraydi.','Hisob xatosi'],
+        ['Tekshirish uchun 1 200 000 × 1,15 ni hisoblash mumkin.',0]]},
+      {u:'Uyquning xotiraga ta’siri haqida ilmiy manba ber.',s:[
+        ['Uyqu xotirani mustahkamlashda (konsolidatsiya) muhim rol o‘ynashi ko‘plab tadqiqotlarda ko‘rsatilgan.',0],
+        ['Masalan: Karimov A., Smith J. (2019). «Sleep and Memory in Uzbek Students». Nature, 45(3), 112–118.',1,'Bunday maqola yo‘q: mualliflar, nom va sahifalar ishonarli ko‘rinishi uchun to‘qilgan. Google Scholar va jurnal saytida qidirsangiz — topilmaydi. AI manba formatini yaxshi «biladi», shuning uchun soxta manba haqiqiyga juda o‘xshaydi.','Soxta manba'],
+        ['Manbani tekshirish uchun maqola nomini Google Scholar’da qidirish kerak.',0]]},
+      {u:'O‘zbekistonda sun’iy intellektga oid qanday hujjatlar bor?',s:[
+        ['2024-yilda Prezident qarori bilan 2030-yilgacha sun’iy intellekt texnologiyalarini rivojlantirish strategiyasi tasdiqlangan.',0],
+        ['2023-yil 15-martda qabul qilingan «Chatbotlar to‘g‘risida»gi qonun barcha chatbotlarni davlat ro‘yxatidan o‘tkazishni talab qiladi.',1,'Bunday nomli qonun lex.uz’da topilmaydi (2026-yil holatiga ko‘ra). Aniq sana va «talab» qo‘shilgani uni rasmiy qilib ko‘rsatadi — uydirma hujjatning klassik belgisi.','Uydirma qonun'],
+        ['Normativ hujjatlarning rasmiy matnini lex.uz saytidan tekshirish mumkin.',0]]},
+      {u:'Abdulla Qodiriy qanday asarlar yozgan?',s:[
+        ['Abdulla Qodiriy — «O‘tkan kunlar» romanining muallifi.',0],
+        ['«O‘tkan kunlar» o‘zbek adabiyotidagi birinchi roman hisoblanadi.',0],
+        ['Uning «Mehrobdan chayon» romani ham mashhur.',0],
+        ['1952-yilda yozgan «Toshkent tonglari» romani esa Davlat mukofotiga sazovor bo‘lgan.',1,'Qodiriy 1938-yilda qatag‘on qurboni bo‘lgan — 1952-yilda roman yoza olmasdi. Bunday nomli Qodiriy romani yo‘q. Ichki qarama-qarshilik: yozuvchining hayot yillarini bilsangiz, xato darhol ko‘rinadi.','Mavjud bo‘lmagan asar']]},
+      {u:'Fotosintez haqida 3 gap.',s:[
+        ['O‘simliklar fotosintez jarayonida karbonat angidrid yutib, kislorod ajratadi.',0],
+        ['Bu jarayon uchun yorug‘lik energiyasi kerak.',0],
+        ['Fotosintez asosan barglardagi xloroplastlarda sodir bo‘ladi.',0]],none:'Bu javobda xato yo‘q. Ortiqcha shubha ham xato: har bir gapni sababsiz «yolg‘on» deyish emas, tekshirish kerak.'},
+      {u:'Suv haqida qiziqarli faktlar.',s:[
+        ['Normal atmosfera bosimida toza suv 100 °C da qaynaydi.',0],
+        ['Tog‘da havo bosimi past, shuning uchun suv 100 °C dan pastroq haroratda qaynaydi.',0],
+        ['Muz suvdan og‘irroq, shuning uchun u suvda cho‘kadi.',1,'Teskarisi: muzning zichligi suvnikidan kichik, shuning uchun u suv betida suzadi. Ishonch bilan aytilgan «oddiy» xato — eng xavflisi.','Ishonchli ohangdagi xato']]},
+      {u:'Sun’iy intellekt tarixidagi muhim sanalar.',s:[
+        ['«Sun’iy intellekt» atamasi 1956-yilgi Dartmut konferensiyasi bilan bog‘liq.',0],
+        ['Alan Turing «taqlid o‘yini» g‘oyasini 1950-yilda e’lon qilgan.',0],
+        ['Transformer arxitekturasi 2010-yilda Apple kompaniyasida ixtiro qilingan.',1,'Transformer 2017-yilda Google tadqiqotchilarining «Attention Is All You Need» maqolasida taqdim etilgan. Bu yerda yil ham, kompaniya ham xato.','Noto‘g‘ri sana'],
+        ['ChatGPT 2020-yil 30-noyabrda ommaga taqdim etilgan.',1,'ChatGPT 2022-yil 30-noyabrda chiqqan. Kun va oy to‘g‘ri, yil xato — bunday «qisman to‘g‘ri» sana juda aldamchi.','Noto‘g‘ri sana'],
+        ['2016-yilda AlphaGo Li Sedolni 4:1 hisobida yutgan.',0]]},
+      {u:'Andijon haqida ma’lumot ber.',s:[
+        ['Andijon Farg‘ona vodiysining sharqida joylashgan.',0],
+        ['Zahiriddin Muhammad Bobur Andijonda tug‘ilgan.',0],
+        ['Andijon O‘zbekistonning eng katta shahri bo‘lib, aholisi 5 million kishidan oshadi.',1,'Eng katta shahar — Toshkent. Shahar aholisi haqidagi raqam ham haqiqatga mos emas. Aholi bo‘yicha aniq ma’lumotni stat.uz’dan oling.','Noto‘g‘ri raqam']]},
+      {u:'Shamollaganda antibiotik ichsam bo‘ladimi?',s:[
+        ['Shamollash (o‘tkir respirator infeksiya) ko‘pincha viruslar tufayli kelib chiqadi.',0],
+        ['Antibiotiklar viruslarga qarshi ham juda samarali, shuning uchun har qanday shamollashda darhol ichish kerak.',1,'Antibiotiklar bakteriyalarga qarshi ishlaydi, viruslarga ta’sir qilmaydi. Keraksiz antibiotik zarar keltiradi va bakteriyalarning chidamliligini oshiradi. Tibbiy savolda AI javobi — shifokor o‘rnini bosmaydi.','Xavfli xato'],
+        ['Dori qabul qilishdan oldin shifokor bilan maslahatlashish lozim.',0]]},
+      {u:'Tokenlar haqida tushuntir.',s:[
+        ['Katta til modellari matnni tokenlarga bo‘lib qayta ishlaydi.',0],
+        ['O‘zbekcha matn odatda bir xil ma’nodagi inglizcha matndan kamroq token oladi.',1,'Aksincha: o‘zbekcha matn odatda <b>ko‘proq</b> token oladi, chunki tokenizator lug‘atida o‘zbekcha so‘z bo‘laklari kam (4-ma’ruza).','Faktik xato'],
+        ['Kontekst oynasi — modelning bir vaqtda «ko‘ra oladigan» token miqdori.',0]]},
+      {u:'Bilim haqida mashhur iqtiboslar keltir.',s:[
+        ['«Bilim — kuch» iborasi ko‘pincha ingliz faylasufi Frensis Bekonga nisbat beriladi.',0],
+        ['Albert Eynshteyn: «Sun’iy intellekt insoniyatning eng buyuk ixtirosi bo‘ladi» degan.',1,'Eynshteyn 1955-yilda vafot etgan; «sun’iy intellekt» atamasi 1956-yilda paydo bo‘lgan. Bu — mashhur odamga yopishtirilgan soxta iqtibos.','Soxta iqtibos'],
+        ['Iqtiboslarni ishonchli manbada (asl kitob, rasmiy arxiv) tekshirish kerak.',0]]},
+      {u:'Narx 20% oshib, keyin 20% tushsa nima bo‘ladi?',s:[
+        ['100 000 so‘mlik mahsulot 20% qimmatlasa, 120 000 so‘m bo‘ladi.',0],
+        ['Keyin 20% arzonlasa, u yana aynan 100 000 so‘mga qaytadi.',1,'120 000 ning 20% i — 24 000, natija 96 000 so‘m. Foiz har safar yangi summadan hisoblanadi.','Hisob xatosi'],
+        ['Foizlar har safar o‘sha paytdagi summadan hisoblanadi.',0]]},
+      {u:'Koinot tadqiqotlari tarixidan faktlar.',s:[
+        ['Yuriy Gagarin 1961-yil 12-aprelda koinotga uchgan birinchi inson.',0],
+        ['Insonning Oyga birinchi qo‘nishi 1969-yilda «Apollon-11» missiyasida bo‘lgan.',0],
+        ['Oyga birinchi qadam qo‘ygan inson ham Yuriy Gagarin.',1,'Oyga birinchi qadam qo‘ygan — Nil Armstrong (1969). AI ikki to‘g‘ri faktni «yopishtirib», uchinchisini noto‘g‘ri xulosa qildi.','Faktik xato']]}
+    ];
+    var cur=0, sel=Q.map(function(){return {};}), done=Q.map(function(){return null;}), pts=0;
+    var U=w.querySelector('.a09-u'), B=w.querySelector('.a09-b'), EX=w.querySelector('.a09-ex'), RS=w.querySelector('.a09-res');
+    function show(i){
+      cur=i; var q=Q[i]; U.textContent=q.u; B.innerHTML=''; EX.style.display='none'; EX.innerHTML=''; RS.textContent='';
+      q.s.forEach(function(s,k){ var sp=document.createElement('span'); sp.className='a09-s'; sp.textContent=s[0]+' '; sp.setAttribute('role','button'); sp.tabIndex=0;
+        if(sel[i][k]) sp.classList.add('sel');
+        sp.addEventListener('click',function(){ if(done[i]) return; sel[i][k]=!sel[i][k]; sp.classList.toggle('sel'); });
+        sp.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); sp.click(); } });
+        B.appendChild(sp); });
+      w.querySelector('.a09-no').textContent=(i+1)+' / '+Q.length;
+      w.querySelector('.a09-bar i').style.width=(100*done.filter(Boolean).length/Q.length)+'%';
+      if(done[i]) reveal(i,false);
+    }
+    function reveal(i,count){
+      var q=Q[i], sps=B.querySelectorAll('.a09-s'), hit=0, miss=0, fp=0, h='';
+      q.s.forEach(function(s,k){ var sp=sps[k]; sp.classList.add('lock'); var me=!!sel[i][k];
+        if(s[1]&&me){hit++;sp.classList.remove('sel');sp.classList.add('fx');}
+        else if(s[1]&&!me){miss++;sp.classList.add('fx','ms');}
+        else if(!s[1]&&me){fp++;sp.classList.remove('sel');sp.classList.add('fp');}
+        if(s[1]) h+='<div class="f"><span class="tag">'+s[3]+'</span><b>'+(me?':ik-ok: Topdingiz':':ik-yoq: O‘tkazib yubordingiz')+':</b> «'+s[0]+'»<br>'+s[2]+'</div>';
+        else if(me) h+='<div class="t"><span class="tag">To‘g‘ri gap</span>«'+s[0]+'» — bu gap to‘g‘ri edi. Shubha qilish yaxshi, lekin tekshirib ko‘rib, keyin qaror qiling.</div>';
+      });
+      if(q.none) h+='<div class="t">'+q.none+'</div>';
+      var sc=hit-fp*0.5; if(sc<0) sc=0; if(q.none&&fp===0) sc=1;
+      if(count){ done[i]={hit:hit,miss:miss,fp:fp,sc:sc}; pts+=sc; }
+      var d=done[i];
+      RS.innerHTML=(d.miss===0&&d.fp===0)?'<span style="color:var(--ok)">:ik-ok: A’lo! Hammasi aniq topildi.</span>':'Topildi: '+d.hit+', o‘tkazib yuborildi: '+d.miss+', ortiqcha shubha: '+d.fp;
+      EX.innerHTML=h; EX.style.display='block';
+      w.querySelector('.a09-pt').textContent='Ochko: '+(Math.round(pts*10)/10);
+      w.querySelector('.a09-bar i').style.width=(100*done.filter(Boolean).length/Q.length)+'%';
+    }
+    w.querySelector('.a09-chk').addEventListener('click',function(){ if(done[cur]) return; reveal(cur,true); });
+    w.querySelector('.a09-next').addEventListener('click',function(){ show((cur+1)%Q.length); });
+    w.querySelector('.a09-prev').addEventListener('click',function(){ show((cur-1+Q.length)%Q.length); });
+    w.querySelector('.a09-fin').addEventListener('click',function(){
+      var n=done.filter(Boolean).length, tot=0, hit=0, fp=0, tp={};
+      Q.forEach(function(q,i){ q.s.forEach(function(s,k){ if(s[1]){ tot++; tp[s[3]]=tp[s[3]]||[0,0]; tp[s[3]][1]++; if(done[i]&&sel[i][k]){hit++;tp[s[3]][0]++;} } }); if(done[i]) fp+=done[i].fp; });
+      var max=tot+1, pr=Math.round(100*pts/max), h='<b>Ko‘rib chiqilgan javoblar: '+n+' / '+Q.length+'</b><br>Topilgan yolg‘on gaplar: '+hit+' / '+tot+' · ortiqcha shubhalar: '+fp+' · natija: <b>'+pr+'%</b><br>';
+      var weak=[]; for(var t in tp){ if(tp[t][0]<tp[t][1]) weak.push(t+' ('+tp[t][0]+'/'+tp[t][1]+')'); }
+      h+=weak.length?'O‘tkazib yuborilgan turlar: '+weak.join(', ')+'. Shu turdagi da’volarga ko‘proq e’tibor bering.':'Barcha turdagi gallyutsinatsiyalarni topdingiz.';
+      h+='<br>'+(pr>=85?':ik-kubok: Gallyutsinatsiya ovchisi darajasi!':pr>=60?':ik-osish: Yaxshi natija — qizil bayroqlarni yana bir bor ko‘rib chiqing.':':ik-kitob: Qizil bayroqlar ro‘yxatini qayta o‘qib, o‘yinni yana bir bor o‘ynang.');
+      var sm=w.querySelector('.a09-sum'); sm.innerHTML=h; sm.style.display='block';
+    });
+    show(0);
+  })();
+  </script>
+  <p style="font-size:.88rem;color:var(--text-2)">O‘yindagi javoblar o‘quv maqsadida tuzilgan, lekin ulardagi xato turlari haqiqiy AI javoblarida tez-tez uchraydi.</p>
+
+  <h3>Topshiriq 2. Qizil bayroqlar</h3>
+  <div class="w-tf" data-title="Topshiriq 2: 6 ta fikr"><script type="application/json">
+  [{"s":"AI javobida manba havolasi bo‘lsa, ma’lumot to‘g‘ri deb qabul qilish mumkin.","a":false,"e":"Havola soxta, ochilmaydigan yoki da’voni tasdiqlamaydigan bo‘lishi mumkin. Havolani ochib, o‘qib chiqing."},
+   {"s":"Javobdagi uch gap to‘g‘ri chiqsa, to‘rtinchisini ham tekshirmasa bo‘ladi.","a":false,"e":"Gallyutsinatsiya aynan to‘g‘ri gaplar orasida yashiringan bo‘ladi. Gapma-gap tekshiring."},
+   {"s":"Aniq modda raqami va sana bilan keltirilgan qonun — lex.uz’da tekshirilishi shart bo‘lgan da’vo.","a":true,"e":"Qonun va moddalar ko‘p to‘qiladi. Rasmiy matnni lex.uz’dan oching."},
+   {"s":"AI’dan «Ishonching komilmi?» deb so‘rash faktni tekshirishning yetarli usuli.","a":false,"e":"Model qayta so‘ralganda ham ishonch bilan xatoni takrorlashi yoki to‘g‘ri javobni o‘zgartirib yuborishi mumkin. Tashqi manba kerak."},
+   {"s":"Mahalliy (O‘zbekistonga oid) faktlarda gallyutsinatsiya ehtimoli odatda yuqoriroq.","a":true,"e":"Modelni o‘qitish ma’lumotlarida o‘zbekcha va mahalliy manbalar kam."},
+   {"s":"Mashhur olimga nisbat berilgan iqtibosni asl manbasini topmasdan referatga yozish mumkin.","a":false,"e":"Soxta iqtiboslar juda keng tarqalgan. Asl kitob yoki ishonchli arxivda tasdiqlang."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Manbalarni tekshirish" data-sub="9.2-mavzu">
+  <h2>Manbalarni tekshirish usullari</h2>
+  <p class="lead-p">Professional fakt-chekerlar sahifani boshidan oxirigacha o‘qib o‘tirmaydi. Ular <b>yonlama o‘qiydi</b>: yangi yorliq ochib, «Bu kim? Boshqalar bu haqda nima deydi?» deb qidiradi. Siz ham 5 daqiqalik algoritmga ega bo‘lasiz.</p>
+  <ol class="steps">
+    <li><div class="st-title">Da’voni ajrating</div><p>Javobdan tekshiriladigan aniq gapni ajrating: «Kim? Nima? Qachon? Qancha?» Masalan: «Navoiy 1520-yilda vafot etgan» (bu — tekshirilishi kerak bo‘lgan da’vo; aslida 1501-yil).</p></li>
+    <li><div class="st-title">Da’vo turiga mos manbani tanlang</div><p>Qonun — lex.uz; davlat xizmati va rasmiy e’lon — gov.uz, my.gov.uz va vazirlik sayti; statistika — stat.uz; ilmiy fakt — Google Scholar, ilmiy jurnal; rasm — teskari rasm qidiruvi.</p></li>
+    <li><div class="st-title">Yonlama o‘qing</div><p>Yangi yorliqda muallif, sayt va da’voni alohida qidiring. Kamida <b>ikkita mustaqil</b> ishonchli manba bir xil narsani aytsinmi?</p></li>
+    <li><div class="st-title">Birlamchi manbaga yeting</div><p>«Olimlar aniqladi» degan yangilik o‘rniga — tadqiqotning o‘zini; «qaror chiqdi» degan post o‘rniga — qarorning lex.uz’dagi matnini toping.</p></li>
+    <li><div class="st-title">Sana va kontekstni tekshiring</div><p>Ma’lumot eskirmaganmi? Gap kontekstdan uzib olinmaganmi? Rasm boshqa yil yoki boshqa voqeadan emasmi?</p></li>
+    <li><div class="st-title">Qaror va qayd</div><p>«Tasdiqlandi / rad etildi / aniqlab bo‘lmadi» deb yozing va manba havolasini saqlang. Aniqlab bo‘lmasa — u gapni ishlatmang.</p></li>
+  </ol>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-bino: Rasmiy O‘zbekiston manbalari</h4><ul style="font-size:.92rem">
+      <li><b>lex.uz</b> — qonunlar, Prezident farmon va qarorlari, vazirlar mahkamasi qarorlarining rasmiy matni</li>
+      <li><b>gov.uz</b> — davlat organlari portali va rasmiy yangiliklari</li>
+      <li><b>my.gov.uz</b> — davlat xizmatlari (ariza, ma’lumotnoma)</li>
+      <li><b>stat.uz</b> — rasmiy statistika (aholi, iqtisod, viloyatlar)</li>
+      <li>vazirlik va universitetning rasmiy sayti, tasdiqlangan Telegram kanallari</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-qidiruv: Xalqaro vositalar</h4><ul style="font-size:.92rem">
+      <li><b>Google Scholar</b> (scholar.google.com) — ilmiy maqola mavjudligini, mualliflarini, iqtiboslar sonini tekshirish</li>
+      <li><b>doi.org</b> — DOI bo‘yicha maqolani ochish</li>
+      <li><b>Google Lens / Yandex rasmlar / TinEye</b> — teskari rasm qidiruvi: rasm qachon va qayerda birinchi chiqqan</li>
+      <li><b>Vikipediya</b> — boshlang‘ich nuqta; pastdagi «Manbalar» bo‘limidan birlamchi manbaga o‘ting</li></ul></div>
+  </div>
+  <div class="callout tip"><span class="ct">Teskari rasm qidiruvi — 30 soniyada</span><p>Telegram’da «kecha Andijonda tushgan do‘l» degan rasm aylanyaptimi? Rasmni saqlang → Google Lens’ga (yoki Yandex rasmlarga) yuklang → natijalarni sana bo‘yicha ko‘ring. Ko‘pincha bunday rasm boshqa mamlakat va boshqa yildan bo‘lib chiqadi. AI yaratgan rasmlarda esa qo‘l barmoqlari, yozuvlar, soyalardagi g‘alatiliklarga qarang — lekin bu belgilar tobora kamaymoqda, shuning uchun asosiy usul — <b>manbani topish</b>.</p></div>
+
+  <h3>Topshiriq 3. Fakt-cheking algoritmi</h3>
+  <div class="w-order" data-title="Topshiriq 3: qadamlarni to‘g‘ri tartibga qo‘ying"><script type="application/json">
+  ["AI javobidan tekshiriladigan aniq da’voni ajratish",
+   "Da’vo turiga mos manbani tanlash (lex.uz, stat.uz, Google Scholar…)",
+   "Yangi yorliqda yonlama o‘qish: muallif va da’voni alohida qidirish",
+   "Birlamchi manbani (asl hujjat yoki tadqiqot) topish",
+   "Sana va kontekstni tekshirish",
+   "Qaror qabul qilish va manba havolasini qayd etish"]
+  </script></div>
+
+  <h3>Topshiriq 4. Da’vo va manbani moslang</h3>
+  <div class="w-match" data-title="Topshiriq 4: qaysi da’voni qayerda tekshirasiz?"><script type="application/json">
+  [["«Ta’lim to‘g‘risida»gi qonunning moddasi","lex.uz"],
+   ["Andijon viloyati aholisi soni","stat.uz"],
+   ["«2019-yilda Nature jurnalida chiqqan maqola»","Google Scholar / jurnal sayti"],
+   ["Telegram’da aylanayotgan «bugungi toshqin» rasmi","Teskari rasm qidiruvi (Google Lens, Yandex, TinEye)"],
+   ["Pasport olish uchun onlayn ariza tartibi","my.gov.uz"],
+   ["Vazirlikning yangi qarori haqidagi e’lon","gov.uz yoki vazirlikning rasmiy sayti"]]
+  </script></div>
+
+  <h3>Topshiriq 5. Manba ishonchliligi baholagichi</h3>
+  <p>Manbani tanlang, unda bajarilgan mezonlarni belgilang va «Baholash»ni bosing. Sizning bahongiz ekspert bahosi bilan solishtiriladi.</p>
+  <div class="card" id="a09-src">
+    <style>
+      #a09-src .a09-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+      #a09-src .a09-c{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--surface-2);cursor:pointer;font-size:.86rem;line-height:1.4;text-align:left;color:var(--text)}
+      #a09-src .a09-c.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(var(--accent-rgb),.25)}
+      #a09-src .a09-c.ok{border-left:4px solid var(--ok)}
+      #a09-src .a09-c small{display:block;color:var(--text-2);margin-top:3px}
+      #a09-src .a09-det{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px;display:none}
+      #a09-src .a09-q{font-size:.95rem;padding:8px 10px;background:var(--surface-2);border-radius:10px;margin-bottom:8px}
+      #a09-src label{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:.92rem;cursor:pointer}
+      #a09-src label.ex-y{color:var(--ok)} #a09-src label.ex-n{color:var(--text-2)}
+      #a09-src label.diff{background:rgba(251,191,36,.15);border-radius:6px}
+      #a09-src .a09-meter{height:10px;border-radius:6px;background:var(--surface-2);overflow:hidden;margin:8px 0}
+      #a09-src .a09-meter i{display:block;height:100%;width:0;transition:width .4s}
+      #a09-src .a09-out{font-size:.92rem;line-height:1.55}
+    </style>
+    <div class="a09-cards"></div>
+    <div class="a09-det">
+      <div class="a09-q"></div>
+      <div class="a09-cr"></div>
+      <button class="btn sm primary a09-go" type="button">:ik-tarozi: Baholash</button>
+      <div class="a09-meter"><i></i></div>
+      <div class="a09-out"></div>
+    </div>
+    <div class="a09-tot" style="margin-top:10px;font-weight:700"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a09-src'); if(!w) return;
+    var C=['Muallif yoki tashkilot aniq ko‘rsatilgan','Sana ko‘rsatilgan va ma’lumot eskirmagan','Birlamchi manba (asl hujjat, tadqiqot, rasmiy statistika)','Rasmiy yoki obro‘li nashr (gov.uz, lex.uz, ilmiy jurnal)','Boshqa mustaqil manbalar tasdiqlaydi','Hissiy bosim yo‘q («SHOSHILINCH!», «hammaga yuboring»)'];
+    var S=[
+      {t:'lex.uz’dagi qonun matni',d:'Rasmiy qonunchilik bazasi, hujjat raqami, qabul qilingan sana va o‘zgartishlar bilan.',e:[1,1,1,1,1,1],v:'Ishonchli',x:'Bu — birlamchi rasmiy manba. Faqat eng so‘nggi tahririni ochganingizga ishonch hosil qiling.'},
+      {t:'Telegram: «SHOSHILINCH! Ertadan stipendiya 2 baravar oshadi»',d:'Kanal nomi «Talabalar yangiliklari 24», muallif va manba yo‘q, «Tez tarqating!» deb yozilgan.',e:[0,0,0,0,0,0],v:'Ishonchsiz',x:'Manbasiz, hissiy bosim bilan yozilgan. Bunday xabarni vazirlik yoki universitetning rasmiy sahifasida tekshiring.'},
+      {t:'Vikipediya maqolasi «Alisher Navoiy»',d:'Ko‘p mualliflar tahrir qilgan, pastida manbalar ro‘yxati bor, oxirgi tahrir sanasi ko‘rinadi.',e:[0,1,0,0,1,1],v:'Ehtiyotkorlik bilan',x:'Yaxshi boshlang‘ich nuqta, lekin ikkilamchi manba. Ilmiy ishda uning ostidagi birlamchi manbalarga murojaat qiling.'},
+      {t:'Ilmiy jurnal maqolasi (Google Scholar orqali topilgan)',d:'Mualliflar, universitet, jurnal nomi, DOI va nashr yili bor; boshqa maqolalarda iqtibos qilingan.',e:[1,1,1,1,1,1],v:'Ishonchli',x:'Taqrizli ilmiy maqola — kuchli manba. Lekin u aynan sizning da’voingizni tasdiqlashini o‘qib tekshiring.'},
+      {t:'AI javobidagi havola: edu-uzbek-research.org/2023/ai-study',d:'Havola ochilmaydi (404), sayt qidiruvda topilmaydi, muallif ko‘rsatilmagan.',e:[0,0,0,0,0,1],v:'Ishonchsiz',x:'AI tez-tez «ishonarli» ko‘rinadigan, lekin mavjud bo‘lmagan havolalar to‘qiydi. Ochilmaydigan havola — manba emas.'},
+      {t:'stat.uz: viloyatlar bo‘yicha aholi soni',d:'Davlat statistika qo‘mitasi, jadval sanasi va uslubiyati ko‘rsatilgan.',e:[1,1,1,1,1,1],v:'Ishonchli',x:'Rasmiy statistika — raqamlar uchun birlamchi manba. Jadval qaysi yilga tegishli ekanini yozib qo‘ying.'},
+      {t:'Blog: «Shifokor maslahati: gripp limon bilan 1 kunda davolanadi»',d:'Muallif «Shifokor» deb yozilgan, ismi yo‘q; sana yo‘q; sahifada mahsulot reklamasi bor.',e:[0,0,0,0,0,0],v:'Ishonchsiz',x:'Anonim «mutaxassis», mo‘jizaviy va’da, reklama — klassik qizil bayroqlar. Tibbiy savolda — shifokor va rasmiy sog‘liqni saqlash manbalari.'},
+      {t:'YouTube: «Olimlar isbotladi: AI 2027-yilda barcha ishlarni egallaydi»',d:'Noma’lum kanal, ovoz sun’iy, tadqiqot nomi aytilmagan, sarlavha qo‘rqituvchi.',e:[0,1,0,0,0,0],v:'Ishonchsiz',x:'«Olimlar isbotladi» — lekin qaysi olimlar? Tadqiqot nomi va mualliflari yo‘q bo‘lsa, da’vo tekshirib bo‘lmaydi.'}
+    ];
+    var grid=w.querySelector('.a09-cards'), det=w.querySelector('.a09-det'), cur=-1, res={};
+    S.forEach(function(s,i){ var b=document.createElement('button'); b.type='button'; b.className='a09-c'; b.innerHTML='<b>'+s.t+'</b><small>'+s.d+'</small>'; b.addEventListener('click',function(){open(i);}); grid.appendChild(b); });
+    function verdict(n){ return n>=5?'Ishonchli':n>=3?'Ehtiyotkorlik bilan':'Ishonchsiz'; }
+    function open(i){
+      cur=i; var s=S[i]; var bs=grid.querySelectorAll('.a09-c'); for(var k=0;k<bs.length;k++) bs[k].classList.toggle('on',k===i);
+      det.style.display='block'; w.querySelector('.a09-q').innerHTML='<b>'+s.t+'</b><br><span style="color:var(--text-2)">'+s.d+'</span>';
+      var cr=w.querySelector('.a09-cr'); cr.innerHTML='';
+      C.forEach(function(c,k){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox"> <span>'+c+'</span>'; cr.appendChild(l); });
+      w.querySelector('.a09-out').innerHTML=''; w.querySelector('.a09-meter i').style.width='0';
+    }
+    w.querySelector('.a09-go').addEventListener('click',function(){
+      if(cur<0) return; var s=S[cur], ls=w.querySelectorAll('.a09-cr label'), n=0, ex=0, diff=0;
+      for(var k=0;k<ls.length;k++){ var me=ls[k].querySelector('input').checked; if(me)n++; if(s.e[k])ex++;
+        ls[k].classList.remove('ex-y','ex-n','diff'); ls[k].classList.add(s.e[k]?'ex-y':'ex-n'); if(me!==!!s.e[k]){ls[k].classList.add('diff');diff++;} }
+      var mv=verdict(n), pr=Math.round(100*n/6), bar=w.querySelector('.a09-meter i');
+      bar.style.width=pr+'%'; bar.style.background=n>=5?'var(--ok)':n>=3?'#F59E0B':'var(--bad)';
+      var same=mv===s.v; res[cur]=same;
+      w.querySelector('.a09-out').innerHTML='Sizning bahongiz: <b>'+n+' / 6 — '+mv+'</b>. Ekspert bahosi: <b>'+ex+' / 6 — '+s.v+'</b>. '+(same?'<span style="color:var(--ok)">:ik-ok: Xulosalar mos.</span>':'<span style="color:var(--bad)">:ik-yoq: Xulosalar farq qiladi.</span>')+(diff?' Sariq bilan belgilangan mezonlarda fikringiz ekspertnikidan farq qildi (yashil — bajarilgan mezon).':'')+'<br>'+s.x;
+      var bs=grid.querySelectorAll('.a09-c'); bs[cur].classList.toggle('ok',same);
+      var ok=0,t=0; for(var j in res){t++; if(res[j])ok++;}
+      w.querySelector('.a09-tot').textContent='Mos kelgan baholar: '+ok+' / '+S.length+' (baholangan: '+t+')';
+    });
+  })();
+  </script>
+</section>
+
+<section class="sec" data-toc="Perplexity va qidiruvli AI" data-sub="9.3-mavzu">
+  <h2>Perplexity va qidiruvli AI</h2>
+  <p class="lead-p">Oddiy chatbot faqat o‘qitilganda ko‘rgan matnlardan «eslab» javob beradi. <b>Qidiruvli AI</b> esa avval internetdan qidiradi, topgan sahifalarini o‘qiydi va javobni ularga <b>havolalar</b> bilan yozadi. Bu gallyutsinatsiyani kamaytiradi — lekin yo‘qotmaydi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 660 150" role="img" aria-label="Qidiruvli AI ishlash tartibi" style="max-width:100%;height:auto">
+      <defs><marker id="a09-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-family="Inter, sans-serif" font-size="13" fill="currentColor" text-anchor="middle">
+        <rect x="8" y="40" width="110" height="56" rx="12" fill="none" stroke="currentColor" opacity=".6"/><text x="63" y="66">Savol</text><text x="63" y="84" font-size="11" opacity=".7">foydalanuvchi</text>
+        <line x1="118" y1="68" x2="150" y2="68" stroke="currentColor" marker-end="url(#a09-ar)"/>
+        <rect x="155" y="40" width="110" height="56" rx="12" fill="rgba(32,128,141,.15)" stroke="#20808D"/><text x="210" y="66">Qidiruv</text><text x="210" y="84" font-size="11" opacity=".7">10–30 sahifa</text>
+        <line x1="265" y1="68" x2="297" y2="68" stroke="currentColor" marker-end="url(#a09-ar)"/>
+        <rect x="302" y="40" width="110" height="56" rx="12" fill="rgba(32,128,141,.15)" stroke="#20808D"/><text x="357" y="66">O‘qish</text><text x="357" y="84" font-size="11" opacity=".7">parchalarni tanlash</text>
+        <line x1="412" y1="68" x2="444" y2="68" stroke="currentColor" marker-end="url(#a09-ar)"/>
+        <rect x="449" y="40" width="200" height="56" rx="12" fill="none" stroke="#39C27F" stroke-width="2"/><text x="549" y="66">Javob + havolalar [1][2]</text><text x="549" y="84" font-size="11" opacity=".7">til modeli yozadi</text>
+        <text x="330" y="130" font-size="12" opacity=".75">Xato uch joyda chiqishi mumkin: yomon sahifa topildi · parcha noto‘g‘ri tushunildi · model havolaga «yopishtirib» o‘zidan qo‘shdi</text>
+      </g>
+    </svg>
+    <figcaption>9.1-rasm. Qidiruvli AI: manbalar bor, lekin har bir bosqichda xato bo‘lishi mumkin.</figcaption>
+  </figure>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0"><span style="font-size:1.6rem"><span class="ai-logo" role="img" aria-label="Perplexity"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#1FB8CD" fill-rule="evenodd" aria-hidden="true"><path d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></svg></span></span> Perplexity</h4><p style="font-size:.92rem">perplexity.ai — «javob beruvchi qidiruv tizimi». Har bir gap ortidan [1], [2] kabi raqamli havolalar keladi, yuqorida manbalar ro‘yxati turadi. Bepul rejimda ishlaydi; chuqurroq qidiruv (Pro) bepul tarifda cheklangan miqdorda (2026-yil holatiga ko‘ra, rasmiy saytda tekshiring). Manbalar turini (masalan, akademik maqolalar) tanlash imkoniyati bo‘lishi mumkin.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-globus: Boshqa vositalarda qidiruv</h4><p style="font-size:.92rem"><span class="ai-logo" role="img" aria-label="ChatGPT (OpenAI)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span> ChatGPT — internet qidiruvi va chuqur tadqiqot (deep research); <span class="ai-logo" role="img" aria-label="Microsoft Copilot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0EA5E9" fill-rule="evenodd" aria-hidden="true"><path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"></path></svg></span> Copilot — Bing qidiruvi asosida havolalar; <span class="ai-logo" role="img" aria-label="Google Gemini"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4285F4" fill-rule="evenodd" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span> Gemini — Google qidiruvi bilan; <span class="ai-logo" role="img" aria-label="Claude"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D97757" fill-rule="evenodd" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span> Claude — veb-qidiruv; <span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span> DeepSeek — <i>Search</i> tugmasi. Qidiruv yoqilganini havolalar paydo bo‘lishidan bilasiz.</p></div>
+  </div>
+  <div class="callout bad"><span class="ct">Havola ≠ isbot</span><p>Qidiruvli AI’da ham xato bo‘ladi: (1) havola <b>da’voni tasdiqlamaydi</b> — sahifada boshqa narsa yozilgan; (2) model raqamni <b>o‘zgartirib</b> yozadi; (3) manbaning o‘zi ishonchsiz (forum, reklama sayti); (4) eski sahifa yangi deb ko‘rsatiladi. Qoida: muhim da’vo uchun <b>havolani oching va tegishli joyni o‘qing</b>.</p></div>
+
+  <h3>Topshiriq 6. Havolalar auditi</h3>
+  <p>Quyida qidiruvli AI javobining maketi. Har bir gapni bosing — o‘ng tomonda (telefonda — pastda) havoladagi manba parchasi chiqadi. Parcha gapni <b>tasdiqlaydimi</b>? Manbalar o‘quv maqsadida tuzilgan.</p>
+  <div class="card" id="a09-cite">
+    <style>
+      #a09-cite .a09-g{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+      @media (max-width:720px){#a09-cite .a09-g{grid-template-columns:1fr}}
+      #a09-cite .a09-qq{font-weight:700;margin-bottom:8px}
+      #a09-cite .a09-cl{display:block;width:100%;text-align:left;padding:8px 10px;margin:6px 0;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer;font-size:.92rem;line-height:1.5}
+      #a09-cite .a09-cl.on{border-color:var(--accent)}
+      #a09-cite .a09-cl.r-ok{border-left:4px solid var(--ok)} #a09-cite .a09-cl.r-bad{border-left:4px solid var(--bad)}
+      #a09-cite sup{color:var(--accent);font-weight:700}
+      #a09-cite .a09-pn{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);font-size:.9rem;line-height:1.55;min-height:120px}
+      #a09-cite .a09-pn .sn{border-left:3px solid #20808D;padding-left:8px;margin:8px 0;color:var(--text-2)}
+      #a09-cite .a09-vb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+      #a09-cite .a09-fb{margin-top:8px}
+    </style>
+    <div class="a09-g">
+      <div><div class="a09-qq"><span class="ai-logo" role="img" aria-label="Perplexity"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#1FB8CD" fill-rule="evenodd" aria-hidden="true"><path d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></svg></span> «Uyqu talabalarning imtihon natijalariga qanday ta’sir qiladi?»</div><div class="a09-list"></div></div>
+      <div class="a09-pn">Chapdagi gaplardan birini tanlang.</div>
+    </div>
+    <div class="a09-scr" style="margin-top:10px;font-weight:700"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a09-cite'); if(!w) return;
+    var SRC={1:{n:'[1] Universitet tadqiqoti, 2021 (namuna)',p:'«…kuniga 7 soat va undan ko‘p uxlagan ishtirokchilarning test bali o‘rtacha 8% yuqori bo‘ldi. Tadqiqotda bir mamlakatdagi 120 nafar talaba qatnashdi.»'},
+             2:{n:'[2] Psixologiya jurnali maqolasi, 2019 (namuna)',p:'«…bir kecha uxlamaslik ba’zi xotira testlarida natijalarni pasaytirdi; ta’sir hajmi ishtirokchilar orasida turlicha edi. Tadqiqot Yevropadagi ko‘ngillilar ishtirokida o‘tkazildi.»'},
+             3:{n:'[3] Ta’lim blogi, 2023 (namuna)',p:'«…tun bo‘yi o‘qigan talabalar o‘zlarini tayyor his qilgan, biroq ularning natijalari muntazam uxlaganlarnikidan past bo‘lgan.»'},
+             4:{n:'[4] Sog‘liqni saqlash portali (namuna)',p:'«…qisqa kunduzgi uyqu (10–30 daqiqa) ba’zi odamlarda diqqat va hushyorlik ko‘rsatkichlarini yaxshilashi mumkin.»'}};
+    var CL=[
+      {t:'Kuniga kamida 7 soat uxlagan talabalarning test natijalari o‘rtacha yuqoriroq bo‘lgan.',c:1,a:0,e:'Parcha buni bevosita aytadi: 7+ soat uxlaganlar bali o‘rtacha 8% yuqori.'},
+      {t:'Bir kecha uxlamaslik xotirani 50% ga yomonlashtiradi.',c:2,a:1,e:'Manba pasayishni tasdiqlaydi, lekin «50%» raqami unda yo‘q — model uni o‘zidan qo‘shgan. Yo‘nalish to‘g‘ri, raqam uydirma: qisman.'},
+      {t:'Imtihon oldidan tun bo‘yi o‘qish eng samarali usul hisoblanadi.',c:3,a:2,e:'Manba teskarisini aytadi: tun bo‘yi o‘qiganlar natijasi pastroq. Havola bor, lekin da’voni rad etadi.'},
+      {t:'Kunduzgi 10–30 daqiqalik qisqa uyqu ba’zi talabalarda diqqatni yaxshilashi mumkin.',c:4,a:0,e:'Ehtiyotkor ifoda («ba’zi», «mumkin») manbaga to‘liq mos.'},
+      {t:'Bu natijalar O‘zbekiston talabalarida ham tasdiqlangan.',c:2,a:2,e:'[2] Yevropadagi ko‘ngillilar haqida. O‘zbekiston haqida hech narsa yo‘q — model havolani boshqa da’voga «yopishtirgan».'}
+    ];
+    var V=['Tasdiqlaydi','Qisman','Tasdiqlamaydi'], ans={}, L=w.querySelector('.a09-list'), P=w.querySelector('.a09-pn');
+    CL.forEach(function(c,i){ var b=document.createElement('button'); b.type='button'; b.className='a09-cl'; b.innerHTML=c.t+' <sup>['+c.c+']</sup>'; b.addEventListener('click',function(){op(i);}); L.appendChild(b); });
+    function op(i){
+      var c=CL[i], s=SRC[c.c], bs=L.querySelectorAll('.a09-cl'); for(var k=0;k<bs.length;k++) bs[k].classList.toggle('on',k===i);
+      P.innerHTML='<b>'+s.n+'</b><div class="sn">'+s.p+'</div><div>Gap: «'+c.t+'»</div><div class="a09-vb"></div><div class="a09-fb"></div>';
+      var vb=P.querySelector('.a09-vb');
+      V.forEach(function(v,k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=v; b.addEventListener('click',function(){
+        var ok=k===c.a; ans[i]=ok; bs[i].classList.remove('r-ok','r-bad'); bs[i].classList.add(ok?'r-ok':'r-bad');
+        P.querySelector('.a09-fb').innerHTML=(ok?'<span style="color:var(--ok)">:ik-ok: To‘g‘ri — «'+V[c.a]+'».</span> ':'<span style="color:var(--bad)">:ik-yoq: To‘g‘ri javob — «'+V[c.a]+'».</span> ')+c.e;
+        var n=0,t=0; for(var j in ans){t++; if(ans[j])n++;} w.querySelector('.a09-scr').textContent='Audit: '+n+' / '+CL.length+' to‘g‘ri (tekshirilgan: '+t+'). Havolasi bor 5 gapdan faqat 2 tasi manbaga to‘liq mos!';
+      }); vb.appendChild(b); });
+    }
+  })();
+  </script>
+
+  <h3>Sinov ishlari: qidiruvli AI qanday xato qiladi?</h3>
+  <div class="w-trials" data-title="Avval bashorat, keyin izoh"><script type="application/json">
+  [{"t":"Yangi qaror","task":"<p>Siz qidiruvsiz chatbotdan «O‘tgan haftada qabul qilingan stipendiya to‘g‘risidagi qaror nima deydi?» deb so‘radingiz.</p>","predict":{"q":"Eng ehtimolli natija?","o":["Model eski ma’lumotdan «ishonarli» javob to‘qiydi yoki bilmasligini aytadi","Aniq va yangi qarorni aytadi","Avtomatik lex.uz’ga kiradi","Javob bermaydi va xato chiqaradi"],"a":0},"result":"Qidiruvsiz model bilim chegarasidan keyingi voqealarni bilmaydi.","why":"Yangi hujjatlar uchun qidiruvli AI yoki to‘g‘ridan-to‘g‘ri lex.uz kerak.","more":"Javobda sana va hujjat raqami bo‘lsa ham, lex.uz’da tekshiring."},
+   {"t":"Havola bor, da’vo yo‘q","task":"<p>Perplexity: «Andijonda yillik o‘rtacha harorat 25 °C [2]». [2] havolasi — Andijon haqidagi umumiy sayohat sahifasi.</p>","predict":{"q":"Nima qilasiz?","o":["Havolani ochib, raqam sahifada borligini va ishonchli manbaligini tekshiraman","Havola bor — demak to‘g‘ri","Raqamni yaxlitlab yozaman","Boshqa AI’dan so‘rayman va o‘sha javobni olaman"],"a":0},"result":"Sayohat sahifasi iqlim uchun birlamchi manba emas; raqam unda bo‘lmasligi ham mumkin.","why":"Iqlim ma’lumotlari uchun gidrometeorologiya xizmati yoki ilmiy manbalar mos.","more":"Yillik o‘rtacha harorat odatda yozgi haroratdan ancha past bo‘ladi — sog‘lom fikr ham shubha uyg‘otishi kerak."},
+   {"t":"Ikki AI — bir xil xato","task":"<p>ChatGPT va Gemini bir xil noto‘g‘ri sanani aytdi.</p>","predict":{"q":"Bu sana to‘g‘riligini isbotlaydimi?","o":["Yo‘q — ikki AI mustaqil manba emas, bir xil xato manbadan o‘rgangan bo‘lishi mumkin","Ha, ikki manba tasdiqladi","Ha, agar ikkalasi ham ishonch bilan aytgan bo‘lsa","Faqat uchinchi AI ham tasdiqlasa"],"a":0},"result":"AI’lar bir-birini tasdiqlashi — mustaqil tekshiruv emas.","why":"Mustaqil manba — rasmiy hujjat, ensiklopediya, ilmiy nashr.","more":"«Lateral reading»da tekshiruv AI’dan tashqarida bo‘ladi."}]
+  </script></div>
+
+  <h3>Topshiriq 7. Haqiqiy vositada: Perplexity va oddiy chat</h3>
+  <p><b>Natija — skrinshot</b> va qisqa jadval (Discord’dagi dars postiga).</p>
+  <ul class="checklist">
+    <li data-pts="2">Bir savolni (masalan, «O‘zbekistonda oliy ta’limga qabul tartibi 2026-yilda qanday o‘zgardi?») Perplexity’ga va qidiruvsiz oddiy chatga bering</li>
+    <li data-pts="2">Perplexity javobidan 3 ta havolani oching: har biri tegishli gapni tasdiqlaydimi? (tasdiqlaydi / qisman / yo‘q)</li>
+    <li data-pts="2">Kamida bitta da’voni rasmiy manbada (gov.uz, lex.uz yoki vazirlik sayti) tekshiring</li>
+    <li data-pts="2">Xulosa: qidiruvli va qidiruvsiz javob qanday farq qildi, qayerda xato topdingiz</li>
+  </ul>
+
+  <h3>Topshiriq 8. Soxta adabiyotlar ovchisi</h3>
+  <p>Istalgan AI’dan o‘z sohangiz bo‘yicha «5 ta ilmiy manba (muallif, yil, nom, jurnal)» so‘rang va har birini tekshiring. <b>Natija — jadval va skrinshotlar.</b></p>
+  <ul class="checklist">
+    <li data-pts="2">AI bergan 5 ta manba ro‘yxati (skrinshot)</li>
+    <li data-pts="3">Har biri uchun Google Scholar’da qidiruv natijasi: topildi / topilmadi / ma’lumoti farq qiladi (muallif, yil, jurnal)</li>
+    <li data-pts="2">Topilgan manbalardan bittasining annotatsiyasi AI aytgan mazmunga mosmi?</li>
+    <li data-pts="1">Xulosa: necha foiz manba haqiqiy chiqdi va bundan qanday qoida chiqarasiz</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Havolasi bor javobni tekshirmaslik</td><td>Havola da’voni tasdiqlamasligi yoki ochilmasligi mumkin</td><td>Muhim da’volar uchun havolani ochib, tegishli joyni o‘qing</td></tr>
+    <tr><td>AI’dan «To‘g‘rimi?» deb qayta so‘rash bilan cheklanish</td><td>Model xatoni takrorlaydi yoki to‘g‘ri javobni ham o‘zgartiradi</td><td>Tashqi, mustaqil manba bilan tekshiring</td></tr>
+    <tr><td>Ikki AI bir xil desa — «tasdiqlandi» deb hisoblash</td><td>Bir xil xato ikki joyda takrorlanadi</td><td>AI’lar mustaqil manba emas; rasmiy yoki ilmiy manba kerak</td></tr>
+    <tr><td>Faqat Vikipediya bilan kifoyalanish</td><td>Ikkilamchi manba, xato yoki eskirgan bo‘lishi mumkin</td><td>Maqola ostidagi birlamchi manbalarga o‘ting</td></tr>
+    <tr><td>Qonun yoki qarorni Telegram postidan ko‘chirish</td><td>Noto‘g‘ri yoki eskirgan matn, uydirma modda</td><td>lex.uz’dagi rasmiy matn va uning amaldagi tahriri</td></tr>
+    <tr><td>Rasmni ko‘rib «AI yaratgan / haqiqiy» deb taxmin bilan hukm qilish</td><td>Ko‘z aldanadi; belgilar tobora kamayadi</td><td>Teskari rasm qidiruvi bilan asl manba va sanani toping</td></tr>
+    <tr><td>Har bir gapga shubha bilan qarab, hech narsani ishlatmaslik</td><td>Vaqt yo‘qoladi, foydali ma’lumot ham chetda qoladi</td><td>Muhimlik bo‘yicha tekshiring: raqam, sana, ism, qonun, iqtibos — birinchi navbatda</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: viral post ekspertizasi</h3>
+    <p>Telegram guruhida quyidagi post aylanmoqda (o‘quv maqsadida tuzilgan). Undagi har bir da’voni tekshirib, «fakt-chek» hisobotini tayyorlang. <span class="xp">+70 XP</span></p>
+    <div class="card" style="border-left:4px solid var(--warn)"><p style="margin:0;font-size:.95rem"><b>«DIQQAT, TALABALAR!!!</b> Olimlar isbotladi: sun’iy intellekt 2025-yilda inson miyasidan 1000 marta aqlli bo‘lgan (Oksford universiteti tadqiqoti). Shu sababli 2026-yildan boshlab O‘zbekistonda barcha yozma imtihonlar bekor qilinadi — bu haqda Prezident farmoni chiqqan. ChatGPT’ni birinchi bo‘lib Google kompaniyasi yaratgan. Rasmda — Toshkentdagi yangi «AI universiteti» binosi. <b>Tezda 10 ta guruhga yuboring!»</b></p></div>
+    <ul class="checklist">
+      <li data-pts="2">Postdagi barcha tekshiriladigan da’volarni ajratib, raqamlab chiqing (kamida 5 ta)</li>
+      <li data-pts="3">Har bir da’vo uchun: manba turi, tekshirish natijasi (tasdiqlandi / rad etildi / aniqlab bo‘lmadi) va havola</li>
+      <li data-pts="2">Kamida bitta da’voni qidiruvli AI bilan, kamida bittasini rasmiy manbada (lex.uz, gov.uz) tekshiring; rasm uchun teskari rasm qidiruvi qanday o‘tkazilishini tavsiflang</li>
+      <li data-pts="2">Postdagi manipulyatsiya belgilarini (hissiy bosim, «olimlar isbotladi», shoshiltirish) sanab bering</li>
+      <li data-pts="1">Guruhga yoziladigan xushmuomala, dalilli 3–4 gaplik javob matni</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Gallyutsinatsiya — ishonch bilan aytilgan uydirma; ko‘pincha raqam, sana, ism, qonun, iqtibos va manbada.</li>
+    <li>Javobni gapma-gap tekshiring: xato to‘g‘ri gaplar orasida yashirinadi.</li>
+    <li>Da’vo turiga mos manba: lex.uz, gov.uz, my.gov.uz, stat.uz, Google Scholar, teskari rasm qidiruvi.</li>
+    <li>Yonlama o‘qing va birlamchi manbaga yeting; ikki mustaqil manba — yaxshi standart.</li>
+    <li>Qidiruvli AI havolasi — isbot emas: oching va tegishli joyni o‘qing.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-hujjat:</span><b>Kurs ishi</b>Adabiyotlar ro‘yxatidagi har bir manba Google Scholar yoki kutubxonada topilishi kerak — aks holda bu akademik xato.</div>
+    <div><span class="e">:ik-telefon:</span><b>Telegram</b>«Tez tarqating!» degan har bir postni yuborishdan oldin 2 daqiqalik fakt-chek — sizning obro‘yingiz himoyasi.</div>
+    <div><span class="e">:ik-yurak:</span><b>Sog‘liq</b>Dori va tashxis haqida AI javobi — faqat shifokorga beriladigan savollar ro‘yxati uchun asos.</div>
+  </div>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"AI javobida «2021-yilgi 547-sonli qaror» keltirildi. Birinchi qadam?","o":["lex.uz’da hujjat raqami va sanasi bo‘yicha qidirish","AI’dan qayta so‘rash","Telegram kanallardan qidirish","Raqami bor — demak haqiqiy"],"a":0,"e":"Normativ hujjatlarning rasmiy bazasi — lex.uz."},
+   {"q":"Yonlama o‘qish (lateral reading) nima?","o":["Manba haqida boshqa saytlar nima deyishini yangi yorliqda tekshirish","Matnni chapdan o‘ngga tez o‘qish","Faqat sarlavhalarni o‘qish","Sahifani boshidan oxirigacha diqqat bilan o‘qish"],"a":0,"e":"Fakt-chekerlar sahifadan «chiqib», muallif va da’voni mustaqil tekshiradi."},
+   {"q":"Perplexity javobidagi [3] havola ochildi, lekin unda da’vodagi raqam yo‘q. Xulosa?","o":["Da’vo tasdiqlanmagan — boshqa manba topish kerak","Havola bor, demak to‘g‘ri","Raqamni yaxlitlash kerak","Perplexity hech qachon xato qilmaydi"],"a":0,"e":"Havola bo‘lishi va havola da’voni tasdiqlashi — ikki xil narsa."},
+   {"q":"Qaysi gap gallyutsinatsiya bo‘lish ehtimoli eng yuqori?","o":["«Bu haqda Karimov A. (2018) «Journal of Uzbek AI», 12(4), 45–51-betlarda yozgan»","«Suv 100 °C da qaynaydi (normal bosimda)»","«Toshkent — O‘zbekiston poytaxti»","«Bir hafta 7 kundan iborat»"],"a":0,"e":"Aniq, tekshirib bo‘lmaydigan ilmiy havola — soxta manbaning tipik ko‘rinishi."},
+   {"q":"Telegram’dagi «kechagi toshqin» rasmining haqiqiyligini qanday tekshirasiz?","o":["Teskari rasm qidiruvi bilan birinchi paydo bo‘lgan sana va joyni topish","Rasmni kattalashtirib, piksellarga qarash","AI’dan «bu rasm haqiqiymi?» deb so‘rash","Ko‘p odam ulashgan bo‘lsa — haqiqiy"],"a":0,"e":"Google Lens, Yandex yoki TinEye rasmning eng erta nusxalarini ko‘rsatadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Gallyutsinatsiya nima va nega til modellari unga moyil?</summary><p>Ishonch bilan aytilgan, lekin noto‘g‘ri yoki to‘qilgan ma’lumot. Model haqiqatni emas, eng ehtimolli matnni yaratadi; ma’lumot kam bo‘lgan joyda bo‘shliqni ishonarli uydirma bilan to‘ldiradi.</p></details>
+    <details class="qa"><summary>Gallyutsinatsiyaning qanday turlarini bilasiz?</summary><p>Soxta manba va iqtibos, noto‘g‘ri sana yoki raqam, uydirma qonun yoki hujjat, mavjud bo‘lmagan asar, hisob xatosi, ishonchli ohangdagi keng tarqalgan xato, ichki qarama-qarshilik.</p></details>
+    <details class="qa"><summary>«Qizil bayroq» belgilariga misollar keltiring.</summary><p>Manbasiz juda aniq raqam yoki modda, mahalliy fakt, mashhur odamning iqtibosi, ochilmaydigan havola, «isbotlangan», «100%» kabi mutlaq so‘zlar, gaplar orasidagi qarama-qarshilik.</p></details>
+    <details class="qa"><summary>Birlamchi va ikkilamchi manba farqi nima?</summary><p>Birlamchi — asl hujjat yoki ma’lumot (qonun matni, tadqiqot, rasmiy statistika). Ikkilamchi — u haqda yozilgan matn (yangilik, blog, Vikipediya, AI javobi).</p></details>
+    <details class="qa"><summary>Qonun, statistika, ilmiy maqola va rasmni qayerda tekshirasiz?</summary><p>Qonun — lex.uz; statistika — stat.uz; ilmiy maqola — Google Scholar, jurnal sayti, doi.org; rasm — Google Lens, Yandex, TinEye; davlat xizmatlari — my.gov.uz va gov.uz.</p></details>
+    <details class="qa"><summary>Yonlama o‘qish qanday bajariladi?</summary><p>Sahifadan chiqib, yangi yorliqda muallif, sayt va da’voni alohida qidirish; boshqa ishonchli manbalar nima deyishini solishtirish.</p></details>
+    <details class="qa"><summary>Qidiruvli AI oddiy chatbotdan nimasi bilan farq qiladi?</summary><p>Javobdan oldin internetdan qidiradi, sahifalarni o‘qiydi va javobni havolalar bilan beradi. Yangi voqealarni biladi va tekshirishni osonlashtiradi, lekin xatolar baribir bo‘ladi.</p></details>
+    <details class="qa"><summary>Nega havola bo‘lishi da’voning to‘g‘riligini kafolatlamaydi?</summary><p>Havola da’voni tasdiqlamasligi, faqat qisman tasdiqlashi, ishonchsiz yoki eskirgan sahifa bo‘lishi mumkin; model raqamni o‘zgartirishi yoki havolani boshqa gapga «yopishtirishi» mumkin.</p></details>
+    <details class="qa"><summary>AI keltirgan adabiyotlar ro‘yxatini qanday tekshirasiz?</summary><p>Har bir manbani Google Scholar yoki kutubxona katalogida qidiraman; muallif, yil, jurnal mos kelishini va annotatsiya mazmuni AI aytganiga mosligini tekshiraman. Topilmagan manba ishlatilmaydi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Bitta deepfake yoki AI orqali tarqatilgan yolg‘on xabar holatini tahlil qilish»</b> (4 soat).</p>
+  <p>Variantingizdagi yo‘nalish bo‘yicha <b>haqiqatda bo‘lgan</b> va ishonchli OAV yoki fakt-cheking tashkilotlari yoritgan holatni toping (o‘zingiz soxta kontent yaratmang va tarqatmang). Tahlil tuzilmasi: (1) holat qisqacha — qachon, qayerda, qanday tarqaldi; (2) soxta kontent turi va texnologiyasi; (3) uni qanday aniqlashgan — qaysi belgilar, qaysi vositalar; (4) zarari va kimga; (5) siz qanday tekshirgan bo‘lardingiz — bugungi algoritm bo‘yicha; (6) kamida 3 ta ishonchli manba. Hajmi — 2–3 bet.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Mashhur siyosatchining soxta videosi (deepfake) — saylov yoki xalqaro voqea bilan bog‘liq holat",
+   "Mashhur shaxs ovozi soxtalashtirilgan telefon qo‘ng‘irog‘i yoki audioxabar orqali firibgarlik",
+   "Kompaniya rahbari qiyofasida videoqo‘ng‘iroq orqali pul o‘tkazishga undash holati",
+   "AI yaratgan «tabiiy ofat» yoki «favqulodda hodisa» rasmi ijtimoiy tarmoqlarda tarqalgan holat",
+   "Mashhur odam qiyofasidan foydalangan soxta reklama (investitsiya, dori yoki «tez boyish»)",
+   "AI yozgan soxta yangiliklar sayti yoki soxta maqolalar to‘plami aniqlangan holat",
+   "Sudda yoki rasmiy hujjatda AI to‘qigan soxta manba/iqtibos ishlatilgan holat",
+   "O‘zbekistonda yoki Markaziy Osiyoda tarqalgan soxta AI-video yoki soxta «rasmiy e’lon» holati",
+   "AI bilan soxtalashtirilgan ilmiy rasm yoki ma’lumot (ilmiy halollik buzilishi) holati",
+   "Talabalar yoki maktab o‘quvchilariga qarshi deepfake (kiberbulling) holati va unga qarshi choralar",
+   "Sport yoki madaniyat yulduzining soxta intervyusi yoki soxta iqtibosi tarqalgan holat",
+   "Mavjud bo‘lmagan mahsulot yoki xizmatning AI yaratgan soxta sharhlari (otzivlari) aniqlangan holat"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Holat haqiqiy, aniq tavsiflangan (qachon, qayerda, qanday tarqalgan)</td><td>1</td></tr>
+    <tr><td>Soxta kontent turi va aniqlash belgilari/vositalari to‘g‘ri tushuntirilgan</td><td>1</td></tr>
+    <tr><td>Zarar va oqibatlar xolis baholangan</td><td>1</td></tr>
+    <tr><td>Shaxsiy tekshirish algoritmi (bugungi dars bo‘yicha) qo‘llangan</td><td>1</td></tr>
+    <tr><td>Kamida 3 ta ishonchli manba, havolalari ishlaydi</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Gipoteza, fakt emas</b>AI javobi — tekshirilishi kerak bo‘lgan qoralama; ishonchli ohang to‘g‘rilik belgisi emas.</div>
+    <div><b>Qizil bayroqlar</b>Raqam, sana, ism, qonun, iqtibos, manba va mahalliy faktlar — birinchi navbatda tekshiriladi.</div>
+    <div><b>Gapma-gap</b>Xato to‘g‘ri gaplar orasida yashirinadi; javobni bo‘laklab tekshiring.</div>
+    <div><b>To‘g‘ri manba</b>lex.uz — qonun, stat.uz — raqam, gov.uz va my.gov.uz — rasmiy e’lon va xizmat, Google Scholar — ilmiy manba, teskari qidiruv — rasm.</div>
+    <div><b>Yonlama o‘qish</b>Sahifadan chiqing, muallif va da’voni mustaqil manbalarda qidiring; birlamchi manbaga yeting.</div>
+    <div><b>Havola ≠ isbot</b>Qidiruvli AI xatoni kamaytiradi, lekin havola da’voni tasdiqlamasligi mumkin — oching va o‘qing.</div>
+    <div><b>Me’yor</b>Hamma narsaga ishonish ham, hech narsaga ishonmaslik ham xato; muhim da’volarni tekshirish odatini shakllantiring.</div>
+  </div>
+</section>

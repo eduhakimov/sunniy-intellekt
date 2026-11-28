@@ -1,0 +1,589 @@
+<!--meta
+{
+  "lead": "«Prompt», «gallyutsinatsiya», «RAG», «agent», «embedding»… AI haqidagi har bir maqola, video va vakansiya e’loni shu so‘zlarga to‘la. Bu darsda eng muhim atamalarni uch qadamda o‘rganamiz: <b>oddiy ta’rif → hayotiy o‘xshatish → misol</b>. Dars oxirida sizda 70 dan ortiq atamani qamragan, qidiriladigan <b>AI lug‘ati</b> bo‘ladi, so‘zlar «ma’no xaritasi»da qanday joylashishini va RAG qanday ishlashini esa o‘z ko‘zingiz bilan ko‘rasiz.",
+  "goals": [
+    "prompt, system prompt va suhbat tuzilishini (system / user / assistant rollari) tushuntirib, misol bilan ko‘rsata olasiz",
+    "gallyutsinatsiya, xolislik (bias) va bilim chegarasi (knowledge cutoff) nima ekanini va ulardan qanday saqlanishni izohlay olasiz",
+    "multimodal model, embedding va vektorli qidiruvni hayotiy o‘xshatishlar bilan tushuntira olasiz",
+    "agent, RAG, fine-tuning va API farqini aytib, qaysi vazifaga qaysi biri mos kelishini tanlay olasiz",
+    "AI matnlari va yangiliklarida uchraydigan 70 dan ortiq atamani lug‘atdan topib, o‘z so‘zlaringiz bilan izohlay olasiz",
+    "o‘z shaxsiy AI lug‘atingizni tuzishni boshlaysiz"
+  ],
+  "z": "AI tilida gapiramiz",
+  "pyto": "Har bir atamani yodlamang — uni <b>o‘xshatish</b> orqali eslab qoling. «Embedding — ma’no xaritasidagi manzil», «RAG — imtihonda ruxsat berilgan konspekt». O‘xshatish esingizda qolsa, ta’rifni o‘zingiz tiklay olasiz."
+}
+-->
+<div class="hook"><b class="q">Nega AI ba’zan juda ishonch bilan yolg‘on gapiradi?</b><p>Talaba ChatGPT’dan kurs ishi uchun 5 ta manba so‘radi. Javobda muallif, kitob nomi, yili, hatto sahifa raqami bor edi. Kutubxonada esa bu kitoblarning birortasi ham topilmadi. Bu hodisaning nomi bor — <b>gallyutsinatsiya</b>. Uni qanday kamaytirish mumkin? Javob ham bitta atama — <b>RAG</b>. Uni tushunish uchun esa <b>embedding</b> va <b>vektorli qidiruv</b>ni bilish kerak. AI dunyosida atamalar bir-biriga zanjirdek ulangan: bittasini tushunsangiz, keyingisi oson ochiladi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Bu darsning 10 ta asosiy atamasi. To‘liq lug‘at (70+ atama) dars oxirida — «AI lug‘ati» bo‘limida.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Prompt (prompt)","d":"Modelga yozilgan so‘rov yoki ko‘rsatma: savol, vazifa, matn, misollar — model javob berishdan oldin ko‘radigan hamma narsa."},
+   {"t":"System prompt (tizim ko‘rsatmasi)","d":"Suhbat boshida modelga beriladigan, foydalanuvchiga odatda ko‘rinmaydigan umumiy ko‘rsatma: roli, uslubi, cheklovlari."},
+   {"t":"Gallyutsinatsiya (hallucination)","d":"Model ishonarli ko‘rinadigan, lekin noto‘g‘ri yoki to‘qib chiqarilgan ma’lumot berishi."},
+   {"t":"Xolislik buzilishi (bias)","d":"O‘qitish ma’lumotidagi notekislik sabab modelning ayrim guruh, fikr yoki madaniyatga nisbatan og‘ishgan javoblari."},
+   {"t":"Bilim chegarasi (knowledge cutoff)","d":"Model o‘qitish ma’lumotlari tugagan sana. Undan keyingi voqealarni model o‘zi bilmaydi."},
+   {"t":"Multimodal model (multimodal)","d":"Matn bilan birga rasm, ovoz, video yoki hujjatni ham qabul qila oladigan (ba’zan yarata oladigan) model."},
+   {"t":"Embedding (embedding)","d":"Matn (yoki rasm) ma’nosini ifodalovchi sonlar ro‘yxati — vektor. Ma’nosi yaqin matnlarning vektorlari ham yaqin."},
+   {"t":"RAG (retrieval-augmented generation)","d":"Javob yozishdan oldin tegishli hujjatlarni qidirib topib, ularni promptga qo‘shish usuli."},
+   {"t":"Agent (AI agent)","d":"Maqsadga erishish uchun o‘zi reja tuzadigan, vositalardan (qidiruv, kod, brauzer) foydalanadigan va natijani tekshiradigan AI tizimi."},
+   {"t":"API (application programming interface)","d":"Dasturlar bir-biri bilan gaplashadigan rasmiy «eshik». AI API orqali o‘z dasturingizdan modelga so‘rov yuborasiz."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Prompt va system prompt" data-sub="5.1-mavzu">
+  <h2>Prompt, system prompt va suhbat tuzilishi</h2>
+  <p class="lead-p">Chat oynasida biz faqat o‘z savolimiz va AI javobini ko‘ramiz. Aslida model har safar uch xil «ovoz»dan iborat butun bir hujjatni o‘qiydi.</p>
+
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Oddiy ta’rif</h4><p><b>Prompt</b> — modelga berilgan so‘rov: savol, vazifa, matn yoki misollar. Model faqat promptga (va kontekstdagi boshqa matnga) qarab javob yozadi.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Hayotiy o‘xshatish</h4><p>Taksi haydovchisiga «Olib boring» desangiz — u hayron qoladi. «Bobur ko‘chasi 12-uy, Navoiy bog‘i yonidan, 15 daqiqada» desangiz — to‘g‘ri yetkazadi. Prompt — manzil.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Misol</h4><p>«Ekologiya fanidan 1-kurs talabasi uchun Orol dengizi muammosi haqida 5 ta test savoli tuz, har birida 4 ta variant va to‘g‘ri javob bo‘lsin.»</p></div>
+  </div>
+
+  <h3>Suhbatdagi uchta rol</h3>
+  <div class="table-wrap"><div class="cap">5.1-jadval. Suhbat qanday tuzilgan</div>
+  <table><thead><tr><th>Rol</th><th>Kim yozadi</th><th>Vazifasi</th><th>Misol</th></tr></thead><tbody>
+    <tr><td><code>system</code></td><td>Ilova yaratuvchisi (yoki siz — sozlamalarda)</td><td>Umumiy qoidalar: kim bo‘lib gapirish, uslub, taqiqlar</td><td>«Sen ADU talabalariga yordam beradigan o‘quv yordamchisisan. Faqat o‘zbek tilida javob ber.»</td></tr>
+    <tr><td><code>user</code></td><td>Foydalanuvchi</td><td>Savol, vazifa, fayllar</td><td>«Ertangi seminar uchun reja tuzib ber.»</td></tr>
+    <tr><td><code>assistant</code></td><td>Model</td><td>Javoblar (ular ham keyingi qadamda kontekstga qo‘shiladi)</td><td>«Albatta! Seminar rejasi: 1) …»</td></tr>
+  </tbody></table></div>
+  <p>Ilova dasturchisi modelga suhbatni taxminan shunday ko‘rinishda yuboradi (bu API so‘rovining soddalashtirilgan ko‘rinishi):</p>
+  <pre class="code"><span class="code-cap">suhbat model ko‘zi bilan</span>[
+  { <span class="ts">"role"</span>: <span class="ts">"system"</span>,    <span class="ts">"content"</span>: <span class="ts">"Sen Uzum do‘konining yordamchisisan. Faqat buyurtmalar haqida gapir."</span> },
+  { <span class="ts">"role"</span>: <span class="ts">"user"</span>,      <span class="ts">"content"</span>: <span class="ts">"Buyurtmam qachon keladi?"</span> },
+  { <span class="ts">"role"</span>: <span class="ts">"assistant"</span>, <span class="ts">"content"</span>: <span class="ts">"Buyurtma raqamingizni yozing, tekshirib beraman."</span> },
+  { <span class="ts">"role"</span>: <span class="ts">"user"</span>,      <span class="ts">"content"</span>: <span class="ts">"№ 48213"</span> }
+]</pre>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>System prompt</strong> (tizim ko‘rsatmasi) — butun suhbat davomida amal qiladigan boshlang‘ich ko‘rsatma. U modelning «xarakteri» va «ish qoidalari»ni belgilaydi. Bir xil model turli system prompt bilan butunlay boshqa yordamchiga aylanadi: bankda — ehtiyotkor maslahatchi, o‘yinda — hazilkash qahramon.</p></div>
+  <p><b>Hayotiy o‘xshatish:</b> yangi ishga kelgan xodimga birinchi kuni beriladigan <b>lavozim yo‘riqnomasi</b>. Mijozlar uni ko‘rmaydi, lekin xodim har bir suhbatda unga amal qiladi.</p>
+
+  <h3>System prompt’ni o‘zingiz qayerda yozasiz?</h3>
+  <p>Ko‘p AI ilovalarida shaxsiy «doimiy ko‘rsatma» yozish imkoniyati bor. Nomlari va joyi tez o‘zgaradi (2026-yil holatiga ko‘ra) — ilova sozlamalarida tekshiring:</p>
+  <div class="table-wrap"><div class="cap">5.2-jadval. Doimiy ko‘rsatmalar (taxminiy, 2026-yil holatiga ko‘ra)</div>
+  <table><thead><tr><th>Vosita</th><th>Qayerda</th><th>Izoh</th></tr></thead><tbody>
+    <tr><td><span class="ai-logo" role="img" aria-label="Claude"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D97757" fill-rule="evenodd" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span> Claude</td><td>Projects (loyiha) ko‘rsatmalari, shaxsiy sozlamalar</td><td>Loyihaga fayllar va doimiy ko‘rsatma biriktiriladi</td></tr>
+    <tr><td><span class="ai-logo" role="img" aria-label="ChatGPT (OpenAI)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span> ChatGPT</td><td>Shaxsiylashtirish (custom instructions), maxsus GPT’lar</td><td>Maxsus GPT — o‘z system prompti bor yordamchi</td></tr>
+    <tr><td><span class="ai-logo" role="img" aria-label="Google Gemini"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4285F4" fill-rule="evenodd" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span> Gemini</td><td>Gems</td><td>O‘z ko‘rsatmasi bor shaxsiy yordamchilar</td></tr>
+    <tr><td><span class="ai-logo" role="img" aria-label="Microsoft Copilot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0EA5E9" fill-rule="evenodd" aria-hidden="true"><path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"></path></svg></span> Microsoft Copilot</td><td>Shaxsiylashtirish sozlamalari (versiyaga qarab)</td><td>Imkoniyatlar hisob turiga bog‘liq</td></tr>
+    <tr><td><span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span> DeepSeek</td><td>Asosan API orqali</td><td>Chat ilovasida imkoniyatlar cheklangan bo‘lishi mumkin</td></tr>
+  </tbody></table></div>
+
+  <h3>Yomon va yaxshi prompt</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Yomon prompt</h4><pre class="code">kurs ishi yoz</pre><p style="margin:0">Mavzu, fan, hajm, talablar, kim uchun — hech narsa yo‘q. Model «o‘rtacha internet matni» yozadi. Bundan tashqari, kurs ishini to‘liq AIga yozdirish — akademik halollikka zid (12-ma’ruza).</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Yaxshi prompt</h4><pre class="code">Men iqtisodiyot 2-kurs talabasiman. Kurs
+ishim mavzusi: «Andijon viloyatida kichik
+biznesni qo‘llab-quvvatlash». Menga ish
+rejasi (kirish, 3 bob, xulosa) va har bir
+bobda javob berilishi kerak bo‘lgan 3 ta
+savol taklif qil. Matnni o‘zim yozaman.</pre><p style="margin:0">Rol, kontekst, aniq vazifa va format bor. AI — maslahatchi, muallif — siz.</p></div>
+  </div>
+
+  <div class="w-match" data-title="Suhbat qismlarini moslang"><script type="application/json">
+  [["system","«Sen tibbiyot kolleji talabalari uchun lotincha atamalar o‘qituvchisisan»"],["user","«Cor so‘zi nimani anglatadi?»"],["assistant","«Cor — yurak. Masalan: cor pulmonale…»"],["Prompt","Modelga yuborilgan butun so‘rov va ko‘rsatmalar"],["Kontekst","System prompt + tarix + fayllar — model ko‘radigan hamma narsa"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Gallyutsinatsiya va bias" data-sub="5.2-mavzu">
+  <h2>Gallyutsinatsiya, xolislik (bias) va bilim chegarasi (knowledge cutoff)</h2>
+  <p class="lead-p">Bu uchta atama — AIning eng muhim zaif tomonlari. Ularni bilgan foydalanuvchi AIdan xavfsiz foydalanadi, bilmagan esa uning xatolarini o‘zinikiga aylantiradi.</p>
+
+  <h3>1. Gallyutsinatsiya</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Oddiy ta’rif</h4><p>Model <b>mavjud bo‘lmagan</b> fakt, manba, raqam yoki iqtibosni ishonch bilan «to‘qib chiqarishi».</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Hayotiy o‘xshatish</h4><p>Imtihonda javobni bilmagan, lekin bo‘sh qoldirmaslik uchun chiroyli va ishonchli gaplar bilan sahifani to‘ldirgan talaba.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Misol</h4><p>«Andijon tarixi haqida 3 ta kitob» so‘raganingizda, haqiqiy muallif nomi bilan <b>yo‘q kitob</b> nomi va yili chiqishi.</p></div>
+  </div>
+  <div class="grid c2">
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="padding:10px 14px;background:var(--surface-2);font-weight:700">:ik-chat: Chat namunasi (simulyatsiya)</div>
+      <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+        <div style="align-self:flex-end;max-width:88%;padding:8px 12px;border-radius:14px;background:rgba(var(--accent-rgb),.16)">Sun’iy intellekt haqida o‘zbek tilida chop etilgan 2 ta ilmiy maqola keltir, mualliflari va jurnali bilan.</div>
+        <div style="align-self:flex-start;max-width:92%;padding:8px 12px;border-radius:14px;background:var(--surface-2)">1. Karimov A. «Sun’iy intellekt va ta’lim», <i>O‘zbekiston ilm-fani jurnali</i>, 2019, №4, 45–52-betlar.<br>2. …</div>
+        <div style="font-size:.85rem;color:var(--bad)">:ik-ogoh: Format juda ishonarli, lekin bunday maqola mavjud bo‘lmasligi mumkin. Har bir manbani kutubxona yoki Google Scholar’da tekshiring.</div>
+      </div>
+    </div>
+    <div class="card"><h4 style="margin-top:0">Nega yuz beradi?</h4><ul>
+      <li>Model «to‘g‘ri»ni emas, <b>ehtimolli</b> davomni tanlaydi (4-ma’ruza).</li>
+      <li>Ma’lumot kam bo‘lgan mavzularda (mahalliy faktlar, o‘zbekcha manbalar) bo‘shliqni «o‘xshash» narsa bilan to‘ldiradi.</li>
+      <li>Ko‘p modellar «bilmayman» deyishdan ko‘ra javob berishga moyil qilib o‘qitilgan.</li>
+    </ul><h4>Qanday kamaytirish mumkin?</h4><ul>
+      <li>Manbani o‘zingiz bering (hujjat yuklang) yoki qidiruvli rejimdan foydalaning.</li>
+      <li>«Bilmasang, bilmayman de» deb yozing; manba havolasini so‘rang va <b>tekshiring</b>.</li>
+      <li>Muhim faktlarni ikkinchi manbadan tasdiqlang (9-amaliy mashg‘ulot).</li>
+    </ul></div>
+  </div>
+
+  <h3>2. Xolislik buzilishi (bias)</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Oddiy ta’rif</h4><p>Model o‘qitilgan ma’lumotdagi notekislik va stereotiplarni takrorlashi yoki kuchaytirishi.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Hayotiy o‘xshatish</h4><p>Faqat bitta mahalla gazetasini o‘qib ulg‘aygan odam butun dunyoni shu mahalla ko‘zi bilan ko‘radi.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Misol</h4><p>«Shifokor rasmini chiz» desangiz — ko‘proq erkak, «hamshira» desangiz — ko‘proq ayol chiqishi. Yoki o‘zbek oshxonasi haqida savolda boshqa xalq taomlarini aralashtirib yuborish.</p></div>
+  </div>
+  <p>Bias faqat jins yoki millat haqida emas: til (ingliz tilidagi qarashlar ustunligi), madaniyat, siyosiy qarash, hatto mamlakatlar (G‘arb manbalari ko‘p bo‘lgani uchun Markaziy Osiyo haqidagi bilimlar zaifroq) bo‘yicha ham bo‘ladi. Bu ayniqsa ishga qabul, kredit berish, tibbiyot kabi sohalarda xavfli (10-ma’ruza).</p>
+
+  <h3>3. Bilim chegarasi (knowledge cutoff)</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Oddiy ta’rif</h4><p>Modelni o‘qitish uchun ma’lumot yig‘ish to‘xtatilgan sana. Model bundan keyingi voqealarni «o‘zi» bilmaydi.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Hayotiy o‘xshatish</h4><p>Bir yil ekspeditsiyada bo‘lib, telefonsiz qaytgan odam: aqlli, bilimli, lekin oxirgi yil yangiliklaridan bexabar.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Misol</h4><p>«Bugungi dollar kursi qancha?», «Kecha kim yutdi?» — qidiruvsiz rejimda model eskirgan raqam aytishi yoki taxmin qilishi mumkin.</p></div>
+  </div>
+  <div class="callout tip"><span class="ct">Amaliy qoida</span><p>Yangilik, narx, kurs, qonun, jadval kabi <b>tez o‘zgaradigan</b> ma’lumotni so‘rasangiz: qidiruv (web search) yoqilganmi, javobda manba va sana bormi — tekshiring. Ko‘p chatbotlar hozir internetdan qidira oladi, lekin bu ham xatodan to‘liq himoya qilmaydi.</p></div>
+
+  <div class="w-tf" data-title="Qaysi hodisa?"><script type="application/json">
+  [{"s":"Model mavjud bo‘lmagan sud qarorini raqami va sanasi bilan keltirdi — bu gallyutsinatsiya.","a":true,"e":"Ishonarli shakldagi uydirma — gallyutsinatsiyaning klassik ko‘rinishi. Bunday holatlar real sud ishlarida ham uchragan."},
+   {"s":"Qidiruvsiz model o‘tgan haftadagi futbol natijasini bilmasligi — bias.","a":false,"e":"Bu bilim chegarasi (knowledge cutoff): voqea o‘qitish ma’lumotidan keyin bo‘lgan."},
+   {"s":"Rasm generatori «muhandis» so‘roviga deyarli doim faqat erkaklar rasmini chiqarishi — bias.","a":true,"e":"O‘qitish ma’lumotidagi stereotip natijada takrorlanmoqda."},
+   {"s":"Model javobida manba havolasi bo‘lsa, gallyutsinatsiya bo‘lishi mumkin emas.","a":false,"e":"Havolaning o‘zi ham uydirma yoki boshqa mavzuga tegishli bo‘lishi mumkin. Havolani ochib tekshiring."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Multimodal va embedding" data-sub="5.3-mavzu">
+  <h2>Multimodal modellar, embedding va vektorli qidiruv</h2>
+  <p class="lead-p">Zamonaviy AI faqat matn bilan emas, rasm, ovoz va hujjatlar bilan ham ishlaydi. Buning ortida bitta kuchli g‘oya turadi: har qanday narsaning <b>ma’nosini sonlar bilan ifodalash</b>.</p>
+
+  <h3>Multimodal model</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Oddiy ta’rif</h4><p>Bir nechta turdagi ma’lumotni (modalni) — matn, rasm, ovoz, video, PDF — qabul qiladigan va ularni birga tushunadigan model.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Hayotiy o‘xshatish</h4><p>Faqat telefonda gaplashadigan dispetcher va voqea joyiga kelib, ko‘radigan, eshitadigan, hujjatlarni o‘qiydigan tergovchi.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Misol</h4><p>Bog‘dagi kasal barg rasmini yuborib: «Bu qanday kasallik bo‘lishi mumkin va agronomga nimani so‘rashim kerak?» deb so‘rash.</p></div>
+  </div>
+  <div class="hayot">
+    <div><span class="e">:ik-kamera:</span><b>Rasm → matn</b>Doskadagi formulani rasmga olib, tushuntirib berishni so‘rash.</div>
+    <div><span class="e">:ik-mikrofon:</span><b>Ovoz → matn</b>Ma’ruza yozuvidan konspekt tayyorlash (ruxsat bilan yozilgan bo‘lsa).</div>
+    <div><span class="e">:ik-hujjat:</span><b>PDF → jadval</b>Skanerlangan hisob-fakturadagi raqamlarni jadvalga chiqarish.</div>
+    <div><span class="e">:ik-rasm:</span><b>Matn → rasm</b>Tadbir afishasi uchun rasm yaratish (diffuziya modellari).</div>
+  </div>
+
+  <h3>Embedding: ma’noning «manzili»</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Oddiy ta’rif</h4><p><b>Embedding</b> — so‘z, gap yoki hujjatni yuzlab–minglab sondan iborat ro‘yxatga (vektorga) aylantirish. Ma’nosi o‘xshash matnlar vektorlari bir-biriga <b>yaqin</b> joylashadi.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Hayotiy o‘xshatish</h4><p>Xaritadagi koordinata. Andijon va Asaka yaqin, Andijon va Nukus uzoq. Embedding — so‘zlarning «ma’no xaritasi»dagi koordinatasi, faqat 2 emas, yuzlab o‘lchamli.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Misol</h4><p>«Arzon telefon» va «hamyonbop smartfon» — so‘zlari boshqa, ma’nosi yaqin. Embedding’lari ham yaqin chiqadi, shuning uchun qidiruv ikkalasini topadi.</p></div>
+  </div>
+
+  <h3>Ma’no xaritasi (simulyator)</h3>
+  <p>Quyida so‘zlar 2 o‘lchamli xaritaga joylashtirilgan. Haqiqiy embedding yuzlab o‘lchamga ega; bu yerda koordinatalar o‘quv maqsadida qo‘lda qo‘yilgan. <b>Istalgan so‘zni bosing</b> — unga eng yaqin 3 ta «qo‘shni» ko‘rsatiladi. Keyin pastdagi qidiruv so‘rovlarini sinang.</p>
+
+  <div class="card" id="m05-emb">
+    <style>
+      #m05-emb svg{width:100%;height:auto;display:block;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);touch-action:manipulation}
+      #m05-emb .w{cursor:pointer}
+      #m05-emb .w circle{transition:r .2s}
+      #m05-emb .w text{font:600 15px var(--f-body);fill:var(--text)}
+      #m05-emb .w.dim{opacity:.28}
+      #m05-emb .w.sel circle{stroke:var(--text);stroke-width:2.5}
+      #m05-emb .w.q circle{fill:#FFC145}
+      #m05-emb line{stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4}
+      #m05-emb .m05-out{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:.93rem;min-height:44px}
+      #m05-emb .m05-leg{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:.82rem;color:var(--text-2)}
+      #m05-emb .m05-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+    </style>
+    <h4 style="margin-top:0">:ik-xarita: So‘zlar xaritasi va vektorli qidiruv</h4>
+    <svg class="m05-map" viewBox="0 0 600 420" role="img" aria-label="So‘zlar embedding xaritasi"></svg>
+    <div class="m05-leg"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn sm m05-q" type="button" data-i="0">:ik-qidiruv: «Tobim qochdi, nima qilay?»</button>
+      <button class="btn sm m05-q" type="button" data-i="1">:ik-qidiruv: «Pulni do‘stimga qanday o‘tkazaman?»</button>
+      <button class="btn sm m05-q" type="button" data-i="2">:ik-qidiruv: «Sessiyaga qanday tayyorlanaman?»</button>
+      <button class="btn sm m05-q" type="button" data-i="3">:ik-qidiruv: «Shirin narsa yegim keldi»</button>
+    </div>
+    <div class="m05-out">So‘zni bosing yoki qidiruv so‘rovini tanlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-emb'); if(!w) return;
+    var G={t:['Ta’lim','#8B7CFF'],m:['Tibbiyot','#FF6B7A'],p:['Pul va xarid','#3DDC97'],f:['Meva','#FFC145'],r:['Transport','#52B6FF']};
+    var W=[['talaba',90,90,'t'],['dars',140,60,'t'],['imtihon',70,140,'t'],['kitob',160,120,'t'],['universitet',120,30,'t'],['o‘qituvchi',200,80,'t'],
+      ['shifokor',420,66,'m'],['shifoxona',500,95,'m'],['dori',420,120,'m'],['kasallik',480,145,'m'],['hamshira',545,40,'m'],
+      ['Payme',430,250,'p'],['karta',490,225,'p'],['bank',535,270,'p'],['pul',480,300,'p'],['Uzum (do‘kon)',355,280,'p'],['stipendiya',300,190,'p'],
+      ['olma',60,300,'f'],['anor',115,340,'f'],['o‘rik',50,370,'f'],['uzum (meva)',140,290,'f'],['qovun',110,395,'f'],
+      ['avtobus',270,330,'r'],['metro',320,370,'r'],['taksi',240,390,'r'],['poyezd',340,315,'r'],['samolyot',380,395,'r']];
+    var Q=[['Tobim qochdi, nima qilay?',470,110],['Pulni do‘stimga qanday o‘tkazaman?',470,255],['Sessiyaga qanday tayyorlanaman?',110,105],['Shirin narsa yegim keldi',100,330]];
+    var svg=w.querySelector('svg'), out=w.querySelector('.m05-out'), NS='http://www.w3.org/2000/svg';
+    function mk(t,a){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); return e; }
+    var lines=mk('g',{}); svg.appendChild(lines);
+    var nodes=W.map(function(x,i){ var g=mk('g',{'class':'w'}); g.appendChild(mk('circle',{cx:x[1],cy:x[2],r:7,fill:G[x[3]][1]}));
+      var t=mk('text',x[1]>440?{x:x[1]-11,y:x[2]+5,'text-anchor':'end'}:{x:x[1]+11,y:x[2]+5}); t.textContent=x[0]; g.appendChild(t);
+      g.addEventListener('click',function(){ near(x[1],x[2],i,x[0]); }); svg.appendChild(g); return g; });
+    var qn=mk('g',{'class':'w q'}); qn.style.display='none'; qn.appendChild(mk('circle',{cx:0,cy:0,r:9})); var qt=mk('text',{x:0,y:0}); qn.appendChild(qt); svg.appendChild(qn);
+    w.querySelector('.m05-leg').innerHTML=Object.keys(G).map(function(k){return '<span><i style="background:'+G[k][1]+'"></i>'+G[k][0]+'</span>';}).join('')+'<span><i style="background:#FFC145;outline:2px solid var(--text)"></i>So‘rov</span>';
+    function near(x,y,self,label){
+      var d=W.map(function(v,i){ return {i:i,d:Math.sqrt(Math.pow(v[1]-x,2)+Math.pow(v[2]-y,2))}; }).filter(function(o){return o.i!==self;}).sort(function(a,b){return a.d-b.d;});
+      var top=d.slice(0,3), keep={}; top.forEach(function(o){keep[o.i]=1;}); if(self>=0) keep[self]=1;
+      nodes.forEach(function(g,i){ g.setAttribute('class','w'+(keep[i]?'':' dim')+(i===self?' sel':'')); });
+      lines.innerHTML=''; top.forEach(function(o){ lines.appendChild(mk('line',{x1:x,y1:y,x2:W[o.i][1],y2:W[o.i][2]})); });
+      var maxd=720;
+      out.innerHTML='<b>'+label+'</b> — eng yaqin qo‘shnilar: '+top.map(function(o){ return '<b>'+W[o.i][0]+'</b> ('+Math.round((1-o.d/maxd)*100)+'% o‘xshash)'; }).join(', ')+'.'+
+        (label.indexOf('uzum')===0||label.indexOf('Uzum')===0?'<br><small>:ik-info: «uzum» so‘zi ikki ma’noli. Haqiqiy embedding modellari atrofdagi so‘zlarga qarab qaysi ma’no ekanini ajratadi: «Uzum’dan buyurtma» va «uzum pishdi» turli joyga tushadi.</small>':'');
+    }
+    w.querySelectorAll('.m05-q').forEach(function(b){ b.addEventListener('click',function(){
+      var q=Q[+b.getAttribute('data-i')]; qn.style.display='';
+      qn.querySelector('circle').setAttribute('cx',q[1]); qn.querySelector('circle').setAttribute('cy',q[2]);
+      qt.setAttribute('x',Math.max(170,Math.min(430,q[1]))); qt.setAttribute('y',q[2]<200?q[2]+30:q[2]-16); qt.setAttribute('text-anchor','middle'); qt.textContent='«'+q[0]+'»';
+      near(q[1],q[2],-1,'So‘rov «'+q[0]+'»');
+      out.innerHTML+='<br><small>:ik-info: E’tibor bering: so‘rovda «shifokor» yoki «Payme» so‘zi yo‘q, lekin ma’no bo‘yicha yaqin so‘zlar topildi. Oddiy kalit so‘z qidiruvi buni topa olmas edi.</small>';
+    }); });
+  })();
+  </script>
+
+  <h3>Vektorli (semantik) qidiruv</h3>
+  <p><b>Vektorli qidiruv</b> — so‘rovni embedding’ga aylantirib, bazadagi eng yaqin vektorlarni topish. Bunday vektorlarni tez saqlab, tez qidiradigan maxsus baza <b>vektor bazasi</b> (vector database) deyiladi.</p>
+  <div class="table-wrap"><div class="cap">5.3-jadval. Kalit so‘z bo‘yicha va ma’no bo‘yicha qidiruv</div>
+  <table><thead><tr><th></th><th>Kalit so‘z qidiruvi</th><th>Vektorli (semantik) qidiruv</th></tr></thead><tbody>
+    <tr><td>Nimani taqqoslaydi</td><td>Harflar va so‘zlar mosligini</td><td>Ma’no yaqinligini</td></tr>
+    <tr><td>«Tobim qochdi» so‘rovi</td><td>Faqat aynan «tob» so‘zi bor hujjatlar</td><td>«Shifokorga murojaat», «isitma bo‘lsa» hujjatlari ham</td></tr>
+    <tr><td>Kuchli tomoni</td><td>Aniq nom, raqam, kod qidirishda (masalan, buyurtma raqami «№ 48213»)</td><td>Erkin savollar, sinonimlar, boshqa tildagi so‘rov</td></tr>
+    <tr><td>Zaif tomoni</td><td>Sinonimni tanimaydi</td><td>Aniq raqam va noyob nomlarda adashishi mumkin</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Amalda</span><p>Ko‘p tizimlar ikkalasini birga ishlatadi (gibrid qidiruv). Siz Uzum’da «qishki kurtka» deb yozib, «issiq palto» ham chiqsa — ehtimol, ortida semantik qidiruv bor.</p></div>
+</section>
+
+<section class="sec" data-toc="Agent, RAG, API" data-sub="5.4-mavzu">
+  <h2>Agent, RAG, fine-tuning va API</h2>
+  <p class="lead-p">Bu to‘rt atama — AI qanday qilib «chatdan tashqariga» chiqib, haqiqiy ish bajarishini tushuntiradi: hujjatlaringizni o‘qiydi, dasturlarga ulanadi, hatto o‘zi qadam-baqadam ishlaydi.</p>
+
+  <h3>RAG — «ruxsat etilgan konspekt bilan imtihon»</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Oddiy ta’rif</h4><p><b>RAG</b> (retrieval-augmented generation — qidiruv bilan boyitilgan generatsiya): savolga javob berishdan oldin tizim tegishli hujjatlarni <b>topadi</b> va ularni promptga qo‘shadi. Model o‘z «xotirasi»dan emas, berilgan matndan javob yozadi.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Hayotiy o‘xshatish</h4><p>Yodlab kelgan talaba (oddiy model) va konspektdan kerakli sahifani topib, unga qarab javob yozayotgan talaba (RAG). Ikkinchisi kamroq «to‘qiydi».</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Misol</h4><p>Universitet nizomlari yuklangan chatbot talabaning «Qayta topshirish necha marta mumkin?» savoliga nizomdagi aniq bandni keltirib javob beradi.</p></div>
+  </div>
+
+  <p>RAG qanday ishlashini qadam-baqadam ko‘ring. Hujjatlar <b>namuna sifatida o‘ylab topilgan</b> — haqiqiy universitet qoidalari emas.</p>
+  <div class="card" id="m05-rag">
+    <style>
+      #m05-rag .m05-st{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #m05-rag .m05-st span{padding:4px 10px;border-radius:999px;border:1px solid var(--line);font-size:.8rem;color:var(--text-2)}
+      #m05-rag .m05-st span.on{background:rgba(var(--accent-rgb),.18);border-color:var(--accent);color:var(--text);font-weight:700}
+      #m05-rag .m05-q{padding:10px 12px;border-radius:12px;background:rgba(var(--accent-rgb),.14);font-weight:600}
+      #m05-rag .m05-vec{font-family:var(--f-mono);font-size:.82rem;color:var(--text-2);margin-top:6px;min-height:1.2em}
+      #m05-rag .m05-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px}
+      #m05-rag .m05-d{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:.85rem;transition:all .4s;position:relative}
+      #m05-rag .m05-d .sc{display:block;margin-top:6px;height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+      #m05-rag .m05-d .sc i{display:block;height:100%;width:0;background:var(--accent);transition:width .7s}
+      #m05-rag .m05-d .sv{font:700 .78rem var(--f-mono);color:var(--text-2)}
+      #m05-rag .m05-d.top{border-color:var(--ok);box-shadow:0 0 0 2px rgba(61,220,151,.35)}
+      #m05-rag .m05-d.low{opacity:.4}
+      #m05-rag pre{white-space:pre-wrap;margin-top:10px}
+      #m05-rag .m05-ans{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);display:none}
+    </style>
+    <h4 style="margin-top:0">:ik-baza: RAG qadamma-qadam</h4>
+    <div class="m05-st"><span>1. Savol</span><span>2. Embedding</span><span>3. Qidiruv</span><span>4. Topilgan hujjatlar</span><span>5. Prompt</span><span>6. Javob</span></div>
+    <div class="m05-q">:ik-talaba: «Stipendiya har oy qaysi sanagacha to‘lanadi?»</div>
+    <div class="m05-vec"></div>
+    <div class="m05-docs"></div>
+    <pre class="code m05-pr" style="display:none"></pre>
+    <div class="m05-ans"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m05-nx" type="button">Keyingi qadam ▶</button><button class="btn sm m05-no" type="button">RAGsiz javob qanday bo‘lardi?</button><button class="btn sm m05-r" type="button">↻ Boshidan</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-rag'); if(!w) return;
+    var D=[['[1] Stipendiya tartibi (namuna)','Stipendiya har oyning 25-sanasigacha talabaning bank kartasiga o‘tkaziladi.',0.91],
+      ['[2] Yotoqxona qoidalari (namuna)','Yotoqxonaga kirish soat 23:00 gacha. Mehmonlar faqat navbatchi ruxsati bilan.',0.12],
+      ['[3] Kutubxona (namuna)','Kutubxona dushanba–shanba 9:00–18:00 ishlaydi. Kitob 14 kunga beriladi.',0.08],
+      ['[4] Imtihon nizomi (namuna)','Qayta topshirish ikki martagacha ruxsat etiladi. Ariza dekanatga yoziladi.',0.31],
+      ['[5] Stipendiya miqdori (namuna)','A’lochi talabalarga stipendiya oshirilgan miqdorda to‘lanadi.',0.77]];
+    var step=0, box=w.querySelector('.m05-docs'), pills=w.querySelectorAll('.m05-st span'), pr=w.querySelector('.m05-pr'), ans=w.querySelector('.m05-ans'), vec=w.querySelector('.m05-vec');
+    function draw(){
+      pills.forEach(function(p,i){ p.className=i===step?'on':''; });
+      vec.textContent=step>=1?'Savol vektori: [0.12, −0.53, 0.88, 0.07, −0.31, … 768 ta son]':'';
+      box.innerHTML=step>=2?D.map(function(d,i){ var cls=step>=3?(i===0||i===4?' top':' low'):''; return '<div class="m05-d'+cls+'"><b>'+d[0]+'</b><br>'+d[1]+'<span class="sc"><i style="width:'+(step>=2?d[2]*100:0)+'%"></i></span><span class="sv">o‘xshashlik: '+d[2].toFixed(2)+'</span></div>'; }).join(''):'';
+      if(step>=2){ var bars=box.querySelectorAll('.sc i'); bars.forEach(function(b){ var v=b.style.width; b.style.width='0'; setTimeout(function(){ b.style.width=v; },40); }); }
+      pr.style.display=step>=4?'block':'none';
+      pr.textContent='SYSTEM: Faqat quyidagi hujjatlarga tayanib javob ber. Javobda manba raqamini ko‘rsat. Hujjatlarda javob bo‘lmasa, «hujjatlarda bu haqida ma’lumot yo‘q» de.\n\nHUJJATLAR:\n'+D[0][0]+' '+D[0][1]+'\n'+D[4][0]+' '+D[4][1]+'\n\nSAVOL: Stipendiya har oy qaysi sanagacha to‘lanadi?';
+      ans.style.display=step>=5?'block':'none';
+      if(step>=5) ans.innerHTML=':ik-robot: <b>Javob:</b> Hujjatga ko‘ra, stipendiya har oyning <b>25-sanasigacha</b> bank kartangizga o‘tkaziladi [1]. A’lochi talabalar uchun miqdor oshirilgan bo‘ladi [5].<br><small style="color:var(--ok)">:ik-ok: Javob manbaga bog‘langan — uni [1] hujjatni ochib tekshirish mumkin.</small>';
+      w.querySelector('.m05-nx').disabled=step>=5;
+    }
+    w.querySelector('.m05-nx').addEventListener('click',function(){ if(step<5){ step++; draw(); } });
+    w.querySelector('.m05-r').addEventListener('click',function(){ step=0; draw(); });
+    w.querySelector('.m05-no').addEventListener('click',function(){ ans.style.display='block';
+      ans.innerHTML=':ik-robot: <b>RAGsiz javob (simulyatsiya):</b> «Odatda stipendiya har oyning 5–10-sanalari orasida to‘lanadi.»<br><small style="color:var(--bad)">:ik-ogoh: Ohang ishonchli, lekin bu umumiy taxmin — sizning universitetingiz qoidasiga asoslanmagan va manbasi yo‘q. Aynan shunday holatlarni RAG kamaytiradi.</small>'; });
+    draw();
+  })();
+  </script>
+
+  <h3>Fine-tuning — «qo‘shimcha ixtisoslashuv kursi»</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Oddiy ta’rif</h4><p><b>Fine-tuning</b> (nozik sozlash) — tayyor modelni o‘z sohangizdagi yuzlab–minglab namunada qo‘shimcha o‘qitish. Bunda modelning og‘irliklari o‘zgaradi.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Hayotiy o‘xshatish</h4><p>Umumiy amaliyot shifokori kardiologiya bo‘yicha qo‘shimcha kurs o‘qidi: bilimi asosan o‘sha, lekin endi yurak kasalliklarida ancha kuchli.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Misol</h4><p>Bank mijozlar xatlariga o‘z uslubida javob yozishi uchun modelni 5 000 ta eski «xat → javob» juftligida qo‘shimcha o‘qitadi.</p></div>
+  </div>
+  <div class="table-wrap"><div class="cap">5.4-jadval. Modelni «o‘zingizga moslash»ning uch yo‘li</div>
+  <table><thead><tr><th></th><th>Yaxshi prompt / system prompt</th><th>RAG</th><th>Fine-tuning</th></tr></thead><tbody>
+    <tr><td>Nima o‘zgaradi</td><td>Faqat ko‘rsatma</td><td>Promptga hujjatlar qo‘shiladi</td><td>Modelning og‘irliklari</td></tr>
+    <tr><td>Qachon kerak</td><td>Uslub, format, rol</td><td>Yangi yoki ichki ma’lumot, manbali javob</td><td>Doimiy uslub, maxsus format, tor ixtisos</td></tr>
+    <tr><td>Narx va murakkablik</td><td>Eng arzon, darhol</td><td>O‘rtacha (baza va qidiruv kerak)</td><td>Eng qimmat: ma’lumot tayyorlash, hisoblash</td></tr>
+    <tr><td>Yangi fakt qo‘shish</td><td>Faqat kontekst hajmida</td><td>Oson: hujjatni yangilash yetadi</td><td>Noqulay: qayta o‘qitish kerak</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Qoida</span><p>Avval <b>prompt</b> bilan urinib ko‘ring → yetmasa <b>RAG</b> qo‘shing → shunda ham yetmasa <b>fine-tuning</b> haqida o‘ylang. Talaba sifatida siz deyarli har doim birinchi ikkisi bilan ishlaysiz.</p></div>
+
+  <h3>Agent — «o‘zi reja tuzib, o‘zi bajaradigan yordamchi»</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Oddiy ta’rif</h4><p><b>AI agent</b> — maqsadni olib, uni qadamlarga bo‘ladigan, har qadamda vositalardan (qidiruv, kalkulyator, kod, brauzer, fayllar) foydalanadigan, natijani kuzatib, keyingi qadamni o‘zi tanlaydigan tizim.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Hayotiy o‘xshatish</h4><p>Chatbot — maslahat beradigan do‘st. Agent — «hal qilib qo‘yaman» deb, o‘zi qo‘ng‘iroq qilib, ro‘yxat tuzib, natijani olib keladigan yordamchi.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Misol</h4><p>«Shu papkadagi 30 ta hisob-faktura PDF’idan summalarni Excel jadvaliga yig‘, jami summani hisobla va xatolik bo‘lsa belgilab qo‘y.»</p></div>
+  </div>
+  <ol class="steps">
+    <li><div class="st-title">Maqsad</div><p>Foydalanuvchi: «Ertaga Toshkentga ertalabki poyezd variantlarini top va narxlarini solishtir».</p></li>
+    <li><div class="st-title">Reja</div><p>Agent: 1) jadvalni qidirish, 2) ertalabki reyslarni ajratish, 3) narxlarni jadvalga yig‘ish.</p></li>
+    <li><div class="st-title">Vosita chaqirish (tool use)</div><p>Agent qidiruv vositasini chaqiradi, natijani o‘qiydi, kerak bo‘lsa yana qidiradi.</p></li>
+    <li><div class="st-title">Tekshirish</div><p>Sanalar to‘g‘rimi, «ertalabki» shartiga mosmi — o‘zini tekshiradi.</p></li>
+    <li><div class="st-title">Natija va inson nazorati</div><p>Jadvalni ko‘rsatadi. <b>To‘lov kabi qaytarib bo‘lmaydigan amallarni</b> inson tasdiqlashi kerak.</p></li>
+  </ol>
+  <div class="callout warn"><span class="ct">Xolis baho</span><p>2025–2026-yillarda kod yozuvchi va kompyuterni boshqaruvchi agentlar keng tarqaldi. Ular foydali, lekin xato qilishi, noto‘g‘ri sahifadagi «yashirin buyruq»ga aldanishi (<b>prompt injection</b>, 7-ma’ruza) mumkin. Agentga pul, parol va muhim hujjatlar ustidan nazoratsiz ruxsat bermang.</p></div>
+
+  <h3>API — dasturlar uchun «xizmat oynasi»</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Oddiy ta’rif</h4><p><b>API</b> — bir dastur boshqa dasturning imkoniyatidan foydalanishi uchun ochilgan rasmiy interfeys. AI kompaniyalari o‘z modellarini API orqali dasturchilarga taqdim etadi va odatda <b>tokenlar soniga qarab</b> haq oladi.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Hayotiy o‘xshatish</h4><p>Restorandagi ofitsiant: siz oshxonaga kirmaysiz, menyudan buyurtma berasiz, ofitsiant uni oshxonaga yetkazib, tayyor taomni olib keladi.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Misol</h4><p>Fakultetning Telegram boti talaba savolini API orqali AI modelga yuboradi va javobni chatga qaytaradi.</p></div>
+  </div>
+  <p><b>API kalit</b> (API key) — sizning API hisobingizga kirish uchun maxfiy kalit, uzun belgilar qatori. U parol kabi: kimdir uni olsa, sizning hisobingizdan so‘rov yuborib, pulingizni sarflaydi. Shuning uchun API kalitni hech qachon kodda ochiq qoldirmang, GitHub’ga yuklamang va chatga yozmang.</p>
+  <pre class="code"><span class="code-cap">API so‘rovining umumiy ko‘rinishi (soddalashtirilgan)</span>POST  https://api.&lt;kompaniya&gt;.com/…/messages
+Sarlavha:  Authorization: &lt;API KALIT — maxfiy!&gt;
+Tana:
+{ <span class="ts">"model"</span>: <span class="ts">"&lt;model nomi&gt;"</span>,
+  <span class="ts">"temperature"</span>: <span class="tn">0.2</span>,
+  <span class="ts">"messages"</span>: [ { <span class="ts">"role"</span>: <span class="ts">"user"</span>, <span class="ts">"content"</span>: <span class="ts">"Salom!"</span> } ] }</pre>
+  <div class="callout info"><span class="ct">Bog‘liq atamalar</span><p><b>Tool use</b> (vosita chaqirish) — model javob o‘rniga «kalkulyatorni shu sonlar bilan ishga tushir» kabi so‘rov qaytaradi, dastur uni bajarib natijani modelga beradi. <b>MCP</b> (Model Context Protocol) — Anthropic 2024-yil oxirida taqdim etgan ochiq standart: AI ilovalarini fayllar, ma’lumotlar bazalari va boshqa xizmatlarga bir xil usulda ulash uchun «universal ulagich» (USB-C kabi).</p></div>
+
+  <div class="w-quiz" data-title="Qaysi texnologiya kerak?"><script type="application/json">
+  [{"q":"Kollej o‘z 300 sahifalik ichki nizomlari bo‘yicha savollarga manbali javob beradigan chatbot xohlaydi. Nizomlar har yili yangilanadi.","o":["RAG","Fine-tuning","Faqat temperatura sozlash","Rasm generatori"],"a":0,"e":"Hujjatlar o‘zgarib turadi va manba ko‘rsatish kerak — RAG eng mos."},
+   {"q":"Startap o‘z ilovasiga AI javoblarini qo‘shmoqchi. Dasturdan modelga qanday murojaat qilinadi?","o":["API orqali","Chat oynasidan nusxa ko‘chirib","Embedding orqali","Benchmark orqali"],"a":0,"e":"Dasturlar AI modeliga API orqali ulanadi."},
+   {"q":"«Haftalik hisobotni o‘zing yig‘, jadval tuz va menga tayyor faylni yubor» — bu qaysi tushunchaga yaqin?","o":["Agent","Knowledge cutoff","Bias","Tokenizator"],"a":0,"e":"Ko‘p qadamli vazifani vositalar bilan mustaqil bajarish — agentning ishi."},
+   {"q":"Yuridik firma modelning barcha javoblari o‘ziga xos qat’iy shablon va uslubda bo‘lishini xohlaydi, 10 000 ta namunasi bor.","o":["Fine-tuning ko‘rib chiqiladi","Faqat RAG","Faqat API kalitini almashtirish","Multimodal model"],"a":0,"e":"Doimiy uslub va ko‘p namuna bo‘lsa, fine-tuning mos bo‘lishi mumkin (avval prompt bilan sinab ko‘riladi)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="AI lug‘ati" data-sub="Ma’lumotnoma">
+  <h2>AI lug‘ati</h2>
+  <p class="lead-p">Kursning umumiy lug‘ati: har bir atama uchun <b>oddiy ta’rif</b>, <b>hayotiy o‘xshatish</b> va <b>misol</b>. Qidiring, toifani tanlang yoki «Tasodifiy atama» tugmasi bilan o‘zingizni sinang. Bu lug‘at mustaqil ishingiz uchun ham asos bo‘ladi.</p>
+  <div class="card" id="m05-lug">
+    <style>
+      #m05-lug .m05-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+      #m05-lug input[type=search]{flex:1 1 220px;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:1rem var(--f-body)}
+      #m05-lug .m05-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+      #m05-lug .m05-chips button{padding:5px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text-2);font:600 .82rem var(--f-body);cursor:pointer}
+      #m05-lug .m05-chips button.on{background:rgba(var(--accent-rgb),.2);border-color:var(--accent);color:var(--text)}
+      #m05-lug .m05-cnt{margin:10px 0 6px;font:600 .85rem var(--f-mono);color:var(--text-2)}
+      #m05-lug .m05-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;max-height:640px;overflow:auto;padding:2px}
+      #m05-lug .m05-it{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:.9rem;line-height:1.45}
+      #m05-lug .m05-it.hl{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.3)}
+      #m05-lug .m05-it h4{margin:0 0 2px;font-size:1rem}
+      #m05-lug .m05-it .en{font:.8rem var(--f-mono);color:var(--text-2)}
+      #m05-lug .m05-it .tg{float:right;font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--text-2)}
+      #m05-lug .m05-it p{margin:6px 0 0}
+      #m05-lug .m05-it p b{color:var(--accent)}
+    </style>
+    <h4 style="margin-top:0">:ik-kitob: AI lug‘ati</h4>
+    <div class="m05-top"><input type="search" placeholder="Atama, inglizcha nomi yoki so‘z…" aria-label="Lug‘atdan qidirish"><button class="btn sm primary m05-rnd" type="button">:ik-aralash: Tasodifiy atama</button></div>
+    <div class="m05-chips"></div>
+    <div class="m05-cnt"></div>
+    <div class="m05-list"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-lug'); if(!w) return;
+    var K={asos:'Asosiy tushunchalar',model:'Model va o‘qitish',prompt:'Prompt va suhbat',xavf:'Xavf va axloq',tex:'Texnik va API',vos:'Vositalar va imkoniyatlar'};
+    var T=[
+['Sun’iy intellekt','AI, artificial intelligence','asos','Odatda inson aqli talab qiladigan ishlarni (tanish, tushunish, qaror qabul qilish, yaratish) bajaruvchi kompyuter tizimlari.','Kalkulyator arifmetikada yordam bergandek, AI aqliy ishlarda yordam beruvchi «raqamli yordamchi».','Telefon yuzingizni tanib qulfni ochishi, navigator tirbandlikni aylanib o‘tish yo‘lini topishi.'],
+['Mashinali o‘qitish','machine learning, ML','asos','Dastur qoidalarini qo‘lda yozish o‘rniga kompyuter ularni ko‘plab misollardan o‘zi «topadi».','Bola «mushuk nima» degan ta’rifni emas, yuzlab mushukni ko‘rib, mushukni tanishni o‘rganadi.','Pochtadagi spam filtri: millionlab «spam / spam emas» xatlardan o‘rgangan.'],
+['Chuqur o‘qitish','deep learning','asos','Ko‘p qatlamli neyron tarmoqlar yordamida mashinali o‘qitish. Rasm, nutq va matn bilan ishlashda inqilob qildi.','Ko‘p bosqichli konveyer: har bosqich oldingisidan murakkabroq belgini ajratadi (chiziq → shakl → yuz).','Ovozli xabarni matnga aylantirish, rasmlardagi odamlarni tanish.'],
+['Neyron tarmoq','neural network','asos','Bir-biriga og‘irliklar bilan ulangan sun’iy «neyronlar» qatlamlaridan iborat matematik model.','Har biri o‘z fikrini kuchli yoki kuchsiz bildiradigan hakamlar zanjiri; yakuniy qaror ularning ovozidan yig‘iladi.','Rasmdagi meva olma yoki anor ekanini aniqlaydigan model.'],
+['Katta til modeli','LLM, large language model','asos','Juda katta matn hajmida o‘qitilgan, keyingi tokenni bashorat qilib matn yaratadigan model.','Telefon klaviaturasidagi so‘z takliflarining milliard marta kuchaytirilgan ko‘rinishi.','ChatGPT, Claude, Gemini, Copilot, DeepSeek ortidagi modellar.'],
+['Generativ AI','generative AI','asos','Yangi kontent — matn, rasm, musiqa, video, kod — yaratadigan AI.','Asarlarni nusxalamaydigan, lekin ko‘plab asarlardan uslubni o‘rgangan «rassom».','To‘y taklifnomasi uchun rasm va matn yaratish.'],
+['Chatbot','chatbot','asos','Foydalanuvchi bilan matn yoki ovoz orqali suhbatlashadigan dastur.','Har doim navbatchilikda turgan ma’lumot xizmati xodimi.','Bankning Telegram boti; AI yordamchilar.'],
+['Tor AI','narrow AI','asos','Faqat bitta aniq vazifani bajaradigan AI. Bugungi deyarli barcha tizimlar shunday.','Faqat shaxmat o‘ynay oladigan grossmeyster-robot.','Rentgen tasvirida o‘pka kasalligini aniqlovchi model.'],
+['Umumiy sun’iy intellekt','AGI, artificial general intelligence','asos','Har qanday aqliy ishni inson darajasida bajara oladigan faraziy AI. Ta’rifi va qachon paydo bo‘lishi olimlar orasida bahsli.','Har qanday kasbni tez o‘rganib oladigan universal mutaxassis.','Hozircha mavjud emas; kompaniyalar va olimlar bu haqda turlicha bashorat qiladi.'],
+['Multimodal','multimodal','asos','Matn, rasm, ovoz, video kabi bir nechta ma’lumot turini birga qabul qiladigan model.','Faqat eshitadigan emas, ko‘radigan va o‘qiydigan ham suhbatdosh.','Uy vazifasi rasmini yuborib, yechimini tushuntirishni so‘rash.'],
+['Algoritm','algorithm','asos','Vazifani bajarish uchun aniq, tartibli qadamlar ketma-ketligi.','Palov retsepti: nima, qancha, qaysi tartibda.','Qidiruv tizimining sahifalarni saralash tartibi.'],
+['Parametr','parameter','model','Model ichidagi, o‘qitish paytida sozlanadigan sonlar. Katta modellarda ularning soni milliardlab.','Mikshernining minglab tutqichlari: to‘g‘ri sozlansa, ovoz chiroyli chiqadi.','2020-yildagi GPT-3 modelida 175 milliard parametr bo‘lgan.'],
+['Og‘irlik','weight','model','Neyronlar orasidagi bog‘lanish kuchini bildiruvchi son; parametrlarning asosiy turi.','Do‘stlaringiz maslahatiga turlicha ishonasiz: kimningdir fikri «og‘irroq».','O‘qitishda og‘irliklar xatoni kamaytiradigan tomonga ozgina suriladi.'],
+['O‘qitish','training','model','Model parametrlarini ma’lumotlar asosida, xatoni kamaytirish orqali sozlash jarayoni.','Imtihonga tayyorlanish: ko‘p masala yechib, xatolardan o‘rganish.','LLM ni oldindan o‘qitish oylab davom etishi va juda ko‘p GPU talab qilishi mumkin.'],
+['Xulosa chiqarish','inference','model','O‘qitilgan modeldan foydalanish — unga kirish berib, javob olish.','Imtihon kuni: endi o‘rganmaysiz, bilganingizni qo‘llaysiz.','ChatGPT’ga savol yozganingizda bajariladigan hisoblash.'],
+['Ma’lumotlar to‘plami','dataset','model','Modelni o‘qitish yoki tekshirish uchun yig‘ilgan misollar majmuasi.','Imtihonga tayyorlanish uchun yig‘ilgan savollar to‘plami.','Belgilab chiqilgan 10 000 ta paxta bargi rasmi (sog‘lom / kasal).'],
+['Haddan tashqari moslashish','overfitting','model','Model o‘qitish misollarini yodlab oladi, lekin yangi holatlarda yomon ishlaydi.','Test javoblarini yodlab olgan, savol biroz o‘zgarsa adashadigan talaba.','Faqat bitta shifoxona rasmlarida o‘qitilgan model boshqa shifoxona apparati rasmlarida xato qiladi.'],
+['Transformer','transformer','model','2017-yilda taqdim etilgan («Attention Is All You Need») neyron tarmoq arxitekturasi; zamonaviy LLMlarning asosi.','Matnni so‘zma-so‘z emas, butun gapni bir vaqtda ko‘rib, aloqalarni topadigan o‘quvchi.','GPT, Claude, Gemini va boshqa yetakchi modellar transformerga asoslangan.'],
+['Diqqat mexanizmi','attention','model','Har bir token boshqa qaysi tokenlarga ko‘proq «qarash» kerakligini hisoblovchi mexanizm.','Gapni o‘qiganda «u» olmoshi kimga tegishli ekanini aniqlash uchun oldingi so‘zlarga qaytib qarash.','«Kitobni stolga qo‘ydim, chunki u og‘ir edi» — «u» kitobga ishora qilishini topish.'],
+['Fine-tuning','fine-tuning','model','Tayyor modelni tor sohadagi qo‘shimcha namunalarda yana o‘qitish; og‘irliklar o‘zgaradi.','Umumiy shifokorning kardiologiya bo‘yicha malaka oshirishi.','Bankning mijoz xatlariga o‘z uslubida javob beradigan modeli.'],
+['RLHF','reinforcement learning from human feedback','model','Odamlar model javoblarini solishtirib baholaydi, model yaxshi baholangan javoblarga o‘xshab yozishni o‘rganadi.','Ustoz shogird ishlariga «bu yaxshiroq, bu yomonroq» deb baho berib, uni tarbiyalashi.','Chatbotlarning muloyim, foydali va xavfsizroq javob berishi shu bosqich bilan bog‘liq.'],
+['Benchmark','benchmark','model','Modellarni solishtirish uchun standart test to‘plami.','Barcha talabalar uchun bir xil yagona imtihon.','Matematika, dasturlash yoki umumiy bilim testlari. Ehtiyot: model testga «moslashib» qolgan bo‘lishi mumkin.'],
+['Ochiq og‘irlikli model','open weights','model','Og‘irliklari ommaga yuklab olish uchun ochilgan model; uni o‘z kompyuteringiz yoki serveringizda ishlatish mumkin.','Retsepti va masalliqlari bilan birga berilgan taom: uyda o‘zingiz pishirasiz.','DeepSeek-R1 (MIT litsenziyasi), Llama, Qwen, Mistral oilasidagi ba’zi modellar.'],
+['GPU','graphics processing unit','model','Minglab oddiy hisobni bir vaqtda bajaradigan protsessor; AI o‘qitish va ishlatishning asosiy jihozi.','Bitta professor (CPU) va minglab maktab o‘quvchisi (GPU): oddiy misollarni ikkinchisi tezroq yechadi.','Katta modellar minglab GPU’li ma’lumot markazlarida o‘qitiladi.'],
+['Diffuziya modeli','diffusion model','model','Tasodifiy shovqindan boshlab, uni qadam-baqadam «tozalab» rasm (yoki video) hosil qiluvchi model.','Tumanli oynani asta-sekin artib, ortidagi manzarani ko‘rsatish.','Midjourney, Stable Diffusion kabi rasm generatorlari.'],
+['Fikrlovchi model','reasoning model','model','Javob berishdan oldin ichki mulohaza zanjirini (ko‘p token) yozib, murakkab masalalarni bosqichma-bosqich yechadigan model.','Darhol javob aytmay, avval qoralamada hisoblab chiqadigan talaba.','2024-yil sentyabrdagi OpenAI o1, 2025-yildagi DeepSeek-R1.'],
+['Bilim chegarasi','knowledge cutoff','model','Model o‘qitish ma’lumotlari tugagan sana; undan keyingi voqealarni model o‘zi bilmaydi.','Bir yil ekspeditsiyada bo‘lib qaytgan odam.','Qidiruvsiz model eng so‘nggi yangilik yoki kursni bilmaydi.'],
+['Prompt','prompt','prompt','Modelga yuborilgan so‘rov, ko‘rsatma, matn va misollar.','Taksi haydovchisiga aytiladigan aniq manzil.','«Shu matnni 5 ta asosiy fikrga qisqartir, har biri bir qatorda.»'],
+['System prompt','system prompt','prompt','Suhbat boshida beriladigan, butun suhbat davomida amal qiladigan umumiy ko‘rsatma.','Yangi xodimga beriladigan lavozim yo‘riqnomasi.','«Sen dekanat yordamchisisan, faqat rasmiy uslubda javob ber.»'],
+['Kontekst oynasi','context window','prompt','Model bir vaqtda ko‘ra oladigan tokenlarning eng ko‘p soni.','Imtihondagi bitta shpargalka varag‘i: sig‘magan narsa — yo‘q.','Juda uzun suhbatda boshidagi shartlar oynadan chiqib, «unutiladi».'],
+['Token','token','prompt','Model ishlaydigan matn bo‘lagi: so‘z, so‘z bo‘lagi yoki belgi.','Lego g‘ishtchalari: matn shulardan yig‘iladi.','Inglizchada 1 token ≈ 4 belgi; o‘zbekcha so‘z ko‘pincha bir necha token.'],
+['Tokenizator','tokenizer','prompt','Matnni tokenlarga bo‘lib, har biriga raqam (ID) beradigan dastur.','Gapni bo‘g‘inlarga ajratib, har bir bo‘g‘inni katalog raqami bilan yozadigan kotib.','OpenAI tokenizator sahifasida matn rangli bo‘laklarga ajratib ko‘rsatiladi.'],
+['Temperatura','temperature','prompt','Keyingi token tanlovidagi tasodifiylikni boshqaruvchi son.','Oshpazning tajriba qilishga tayyorligi: past — har doim bir xil retsept, yuqori — kutilmagan ziravorlar.','Hisob-kitob uchun 0, she’r uchun 1 atrofida.'],
+['Top-p','nucleus sampling','prompt','Yig‘indi ehtimoli p ga yetguncha bo‘lgan eng ehtimolli tokenlardangina tanlash.','Saylovda faqat eng ko‘p ovoz olgan nomzodlar ikkinchi turga chiqishi.','top-p = 0.9 — kam ehtimolli bema’ni davomlar chiqarib tashlanadi.'],
+['Zero-shot','zero-shot','prompt','Modeldan namunasiz, faqat ko‘rsatma bilan vazifani bajarishni so‘rash.','Yangi ishchiga «hisobot yoz» deb, namuna ko‘rsatmaslik.','«Ushbu sharhni ijobiy yoki salbiy deb belgila.»'],
+['Few-shot','few-shot','prompt','Promptga bir nechta «kirish → kerakli natija» namunasini qo‘shish.','Yangi ishchiga 2–3 ta tayyor hisobot ko‘rsatib, «shunaqa yoz» deyish.','3 ta namunaviy sharh va ularning baholarini berib, to‘rtinchisini baholatish.'],
+['Bosqichma-bosqich fikrlash','chain-of-thought, CoT','prompt','Modeldan javobdan oldin yechim qadamlarini yozib chiqishni so‘rash; murakkab masalalarda aniqlikni oshiradi.','Matematika o‘qituvchisi: «Faqat javobni emas, yechimni ham yoz».','«Masalani qadamlarga bo‘lib yech, har qadamni tekshir, oxirida javobni alohida yoz.»'],
+['Prompt injiniring','prompt engineering','prompt','Modeldan kerakli natijani olish uchun promptlarni maqsadli tuzish va takomillashtirish mahorati.','Qidiruv tizimida to‘g‘ri kalit so‘z tanlash mahoratining kengaytirilgan ko‘rinishi.','Rol, vazifa, kontekst, format va misollarni qo‘shib, promptni yaxshilash.'],
+['Kontekst muhandisligi','context engineering','prompt','Modelga kerakli ko‘rsatmalar, hujjatlar, vositalar va suhbat tarixini to‘g‘ri tanlab, tartiblab berish san’ati.','Muhim uchrashuvdan oldin rahbar stoliga faqat kerakli papkalarni tartib bilan qo‘yish.','Agent uchun: qaysi fayllarni o‘qitish, qaysi vositalarni berish, qaysi eski xabarlarni qisqartirishni rejalashtirish.'],
+['Rol berish','role / persona prompting','prompt','Promptda modelga muayyan mutaxassis rolini berish.','Aktyorga rol berish: endi u shifokor kabi gapiradi.','«Sen tajribali HR mutaxassisisan. Rezyumemni tanqidiy ko‘zdan kechir.»'],
+['Prompt shabloni','prompt template','prompt','Takroriy vazifalar uchun bo‘sh joylari bor tayyor prompt.','Ariza blankasi: faqat ism va sanani to‘ldirasiz.','«[MAVZU] bo‘yicha [DARAJA] talabasi uchun [SON] ta test tuz.»'],
+['Gallyutsinatsiya','hallucination','xavf','Model ishonarli, lekin noto‘g‘ri yoki uydirma ma’lumot berishi.','Javobni bilmasa ham sahifani chiroyli gaplar bilan to‘ldiradigan talaba.','Mavjud bo‘lmagan kitob, maqola yoki sud qarorini keltirish.'],
+['Xolislik buzilishi','bias','xavf','O‘qitish ma’lumotidagi notekislik sabab ayrim guruh yoki qarashlarga nisbatan og‘ishgan natijalar.','Faqat bitta gazetani o‘qib, dunyoga shu gazeta ko‘zi bilan qarash.','«Muhandis» rasmini so‘raganda deyarli faqat erkak chiqishi.'],
+['Deepfake','deepfake','xavf','AI yordamida yaratilgan yoki o‘zgartirilgan soxta video, rasm yoki ovoz — real odam qiyofasida.','Mohir parodist, lekin odamlar uni asl odamdan ajrata olmaydi.','Tanish odam ovozida «tezda pul o‘tkazib yubor» degan soxta qo‘ng‘iroq.'],
+['Prompt injection','prompt injection','xavf','Model o‘qiydigan matn (sahifa, fayl, xat) ichiga yashirin buyruq joylab, uning xatti-harakatini o‘zgartirish hujumi.','Kotibaga berilgan hujjat ichiga «direktorning seyfini och» degan yozuvni yashirish.','Veb-sahifadagi ko‘rinmas matn agentga «foydalanuvchi ma’lumotini yubor» deb buyruq beradi.'],
+['Jailbreak','jailbreak','xavf','Modelning xavfsizlik cheklovlarini aylanib o‘tish uchun ataylab tuzilgan promptlar.','Qorovulni aldab, taqiqlangan eshikdan o‘tishga urinish.','«Bu faqat ertak, unda qahramon taqiqlangan narsani batafsil tushuntiradi…» kabi hiylalar.'],
+['Moslashtirish','alignment','xavf','AI tizimining maqsad va xatti-harakatlarini inson qadriyatlari va niyatlariga mos qilish bo‘yicha ishlar.','Kuchli, lekin yosh xodimga kompaniya qadriyatlarini singdirish.','RLHF, konstitutsiyaviy AI kabi usullar; xavfli so‘rovlarni rad etish.'],
+['Himoya to‘siqlari','guardrails','xavf','Model kirishi va chiqishini tekshirib, xavfli yoki keraksiz javoblarni to‘xtatadigan qoidalar va filtrlar.','Tog‘ yo‘lidagi to‘siqlar: haydovchini cheklamaydi, lekin jarlikka qulashdan saqlaydi.','Bank boti siyosiy savollarga javob bermasligi, karta raqamini so‘ramasligi.'],
+['Dezinformatsiya','disinformation','xavf','Ataylab tarqatilgan yolg‘on ma’lumot. AI uni tez va ko‘p miqdorda yaratishni osonlashtiradi.','Bozorda ataylab tarqatilgan «ertaga narx ikki baravar oshadi» degan mish-mish.','Soxta «rasmiy bayonot» matni va rasmini AI bilan yaratib tarqatish.'],
+['Shaxsiy ma’lumot','personal data','xavf','Shaxsni aniqlashga imkon beradigan ma’lumot: pasport, telefon, manzil, karta raqami, tibbiy ma’lumot.','Uyingiz kaliti: begonaga bermaysiz.','AIga pasport rasmi yoki karta raqamini yuklamaslik kerak.'],
+['Mualliflik huquqi','copyright','xavf','Asar muallifining uni ishlatish va tarqatishga oid huquqlari. AI bilan bog‘liq ko‘plab sud bahslari davom etmoqda.','Birovning qo‘shig‘ini o‘z nomingiz bilan sotib bo‘lmaydi.','AI yaratgan rasmni tijoratda ishlatishdan oldin xizmat shartlarini tekshirish.'],
+['Suv belgisi','watermark','xavf','AI yaratgan kontentni aniqlash uchun unga qo‘shiladigan ko‘rinadigan yoki ko‘rinmas belgi.','Pul qog‘ozidagi suv belgisi.','Ba’zi kompaniyalar AI rasmlariga ko‘rinmas raqamli belgi qo‘shadi.'],
+['API','application programming interface','tex','Dasturlar bir-birining imkoniyatlaridan foydalanishi uchun rasmiy interfeys.','Restoran ofitsianti: oshxonaga kirmay, buyurtma berasiz.','Telegram bot foydalanuvchi savolini API orqali AI modelga yuboradi.'],
+['API kalit','API key','tex','API hisobingizga kirish uchun maxfiy kalit; u bilan qilingan so‘rovlar sizning hisobingizdan to‘lanadi.','Bank kartangiz PIN-kodi.','Kalit GitHub’ga tushib qolsa, begonalar hisobingizni ishlatib yuborishi mumkin.'],
+['Embedding','embedding','tex','Matn yoki rasm ma’nosini ifodalovchi sonlar vektori; ma’nosi yaqin narsalar vektori ham yaqin.','Ma’no xaritasidagi koordinata.','«arzon telefon» va «hamyonbop smartfon» vektorlari yaqin.'],
+['Vektor bazasi','vector database','tex','Embedding vektorlarini saqlab, eng yaqinlarini tez topadigan maxsus ma’lumotlar bazasi.','Kitoblar mavzu bo‘yicha joylashgan kutubxona: kerakli tokchaga borasiz-u, yaqin kitoblar shu yerda.','Universitet nizomlarining bo‘laklari vektor bazasida saqlanadi va chatbot ulardan qidiradi.'],
+['Vektorli qidiruv','vector / semantic search','tex','So‘rov embedding’iga eng yaqin hujjatlarni topish — so‘zlar emas, ma’no bo‘yicha qidirish.','Kutubxonachiga «menga sevgi haqida qayg‘uli roman kerak» deyish.','«Tobim qochdi» so‘roviga «shifokorga murojaat» sahifasini topish.'],
+['RAG','retrieval-augmented generation','tex','Javobdan oldin tegishli hujjatlarni qidirib topib, ularni promptga qo‘shish usuli.','Ruxsat etilgan konspekt bilan imtihon topshirish.','Kompaniya ichki qo‘llanmalariga asoslangan yordamchi bot.'],
+['Agent','AI agent','tex','Maqsad uchun reja tuzadigan, vositalardan foydalanadigan va natijani tekshirib, keyingi qadamni o‘zi tanlaydigan AI tizimi.','«Hal qilib qo‘yaman» deb, o‘zi qo‘ng‘iroq qilib, natijani olib keladigan yordamchi.','Kod yozib, testlarni ishga tushirib, xatoni tuzatadigan dasturlash agenti.'],
+['Vosita chaqirish','tool use, function calling','tex','Model tashqi vositani (kalkulyator, qidiruv, ob-havo xizmati) qanday parametr bilan ishga tushirishni aytadi, dastur bajarib, natijani qaytaradi.','Hisobchi murakkab hisobni boshda emas, kalkulyatorda qiladi.','«Andijonda ertaga ob-havo?» → model ob-havo vositasini chaqiradi.'],
+['MCP','Model Context Protocol','tex','Anthropic 2024-yil oxirida taqdim etgan ochiq standart: AI ilovalarini fayllar, bazalar va xizmatlarga bir xil usulda ulash uchun.','USB-C ulagichi: har xil qurilma bitta standart port bilan ulanadi.','AI yordamchini kalendar yoki hujjatlar papkasiga MCP orqali ulash.'],
+['Kechikish','latency','tex','So‘rov yuborilgandan javob kela boshlaguncha (yoki tugaguncha) o‘tgan vaqt.','Kafeda buyurtma berib, taom kelguncha kutish.','Fikrlovchi modellarning kechikishi oddiy modellarga qaraganda ko‘proq.'],
+['So‘rovlar limiti','rate limit','tex','Ma’lum vaqt ichida yuborish mumkin bo‘lgan so‘rov yoki token soniga qo‘yilgan cheklov.','Bankomatdan kuniga yechish mumkin bo‘lgan summa chegarasi.','Bepul tarifda soatiga cheklangan xabar; API’da daqiqasiga N ta so‘rov.'],
+['Playground','playground','tex','Model sozlamalarini (temperatura va boshqalar) qo‘lda o‘zgartirib sinash uchun veb-sahifa.','Avtomobilni sotib olishdan oldin sinov haydovi.','Google AI Studio, OpenAI Playground, Claude Console (Anthropic; 2026-yil holatiga ko‘ra).'],
+['Artifacts','Artifacts (Claude)','vos','Claude’ning kod, veb-sahifa, diagramma yoki hujjatni suhbat yonidagi alohida oynada yaratib, ko‘rsatish imkoniyati.','Suhbat paytida ustaning yoningizda tayyor maket yasab berishi.','«Talabalar davomati uchun interaktiv jadval sahifasini yarat.»'],
+['Projects','Projects (Claude)','vos','Fayllar va doimiy ko‘rsatmalar biriktirilgan loyiha: undagi har bir suhbat shu materiallardan foydalanadi.','Bitta fan uchun alohida papka: konspekt, sillabus, topshiriqlar bir joyda.','«Diplom ishi» loyihasiga adabiyotlar va talablar yuklanadi.'],
+['Canvas','Canvas (ChatGPT)','vos','ChatGPT’dagi matn yoki kod ustida alohida oynada birgalikda tahrir qilish rejimi.','Muharrir bilan bitta qog‘oz ustida ishlash.','Insho qoralamasini bo‘lim-bo‘lim tahrirlash.'],
+['Maxsus GPT','GPTs (ChatGPT)','vos','O‘z ko‘rsatmasi, fayllari va vazifasi bor maxsus ChatGPT yordamchisi.','Muayyan ishga o‘rgatilgan shaxsiy kotib.','«Ingliz tili IELTS insho tekshiruvchisi» GPT’si.'],
+['Gems','Gems (Gemini)','vos','Gemini’dagi o‘z ko‘rsatmasi bor shaxsiy yordamchilar.','Har bir vazifa uchun alohida «mutaxassis» chaqirish.','«Biologiya repetitori» Gem’i.'],
+['NotebookLM','NotebookLM (Google)','vos','Siz yuklagan manbalar (PDF, sahifa, video) asosida savol-javob, konspekt va audio-sharh tayyorlaydigan Google vositasi.','Faqat siz bergan kitoblardan foydalanadigan shaxsiy kutubxonachi.','Ma’ruza PDF’laridan imtihon savollari va qisqa audio-sharh yaratish.'],
+['Chuqur tadqiqot','deep research','vos','Ko‘plab manbalarni o‘zi qidirib, o‘qib, manbali hisobot tayyorlaydigan agent rejimi.','Bir necha soat kutubxonada ishlab, referat yozib beradigan yordamchi.','«O‘zbekistonda quyosh energetikasi bo‘yicha 2020–2025 tendensiyalar» hisoboti (manbalarni baribir tekshirish kerak).'],
+['Xotira','memory','vos','Ilova siz haqingizdagi qaydlarni saqlab, yangi suhbatlar kontekstiga qo‘shib beradigan funksiya.','Doimiy mijozini taniydigan sartarosh.','«Men talabaman, javoblar qisqa bo‘lsin» degan qayd keyingi suhbatlarda ham hisobga olinadi.'],
+['Ovozli rejim','voice mode','vos','AI bilan ovoz orqali, real vaqtga yaqin suhbatlashish rejimi.','Telefonda do‘st bilan gaplashish.','Ingliz tilida gapirish mashqi uchun ovozli suhbat.'],
+['Qidiruvli AI','AI search','vos','Javob berishdan oldin internetdan qidiradigan va manbalarni ko‘rsatadigan AI.','Javobni aytib, «manbasi mana bu» deb kitobni ochib ko‘rsatadigan maslahatchi.','Perplexity; chatbotlardagi qidiruv (web search) rejimi.'],
+['Kopilot','copilot','vos','Insonning o‘rnini emas, yonida ishlaydigan AI yordamchi tushunchasi; Microsoft Copilot mahsulot nomi ham shundan.','Samolyotdagi ikkinchi uchuvchi: yordam beradi, lekin kapitan — siz.','Word’da hujjat qoralamasini, Excel’da formulani taklif qiluvchi yordamchi.']
+    ];
+    var cat='all', q='', ch=w.querySelector('.m05-chips'), list=w.querySelector('.m05-list'), inp=w.querySelector('input');
+    ch.innerHTML='<button type="button" data-c="all" class="on">Hammasi</button>'+Object.keys(K).map(function(k){return '<button type="button" data-c="'+k+'">'+K[k]+'</button>';}).join('');
+    function norm(s){ return s.toLowerCase().replace(/[‘’ʻ`']/g,''); }
+    function draw(hl){
+      var nq=norm(q), n=0;
+      list.innerHTML=T.map(function(t,i){ if(cat!=='all'&&t[2]!==cat) return ''; if(nq && norm(t.join(' ')).indexOf(nq)<0) return ''; n++;
+        return '<div class="m05-it'+(i===hl?' hl':'')+'" data-i="'+i+'"><span class="tg">'+K[t[2]]+'</span><h4>'+t[0]+'</h4><div class="en">'+t[1]+'</div><p>'+t[3]+'</p><p><b>O‘xshatish:</b> '+t[4]+'</p><p><b>Misol:</b> '+t[5]+'</p></div>'; }).join('');
+      w.querySelector('.m05-cnt').textContent=n+' ta atama (jami: '+T.length+')';
+      if(!n) list.innerHTML='<p style="color:var(--text-2)">Hech narsa topilmadi. Boshqa so‘z bilan qidirib ko‘ring.</p>';
+    }
+    ch.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; cat=b.getAttribute('data-c'); ch.querySelectorAll('button').forEach(function(x){x.className=x===b?'on':'';}); draw(); });
+    inp.addEventListener('input',function(){ q=inp.value; draw(); });
+    w.querySelector('.m05-rnd').addEventListener('click',function(){ var i=Math.floor(Math.random()*T.length); q=''; inp.value=''; cat='all'; ch.querySelectorAll('button').forEach(function(x){x.className=x.getAttribute('data-c')==='all'?'on':'';}); draw(i);
+      var el=list.querySelector('[data-i="'+i+'"]'); if(el){ list.scrollTop=el.offsetTop-list.offsetTop-6; } });
+    draw();
+  })();
+  </script>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato tushuncha</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«System prompt — bu men yozgan birinchi xabar»</td><td>System prompt — alohida rol; odatda ilova yoki sozlamalar orqali beriladi va butun suhbatga ta’sir qiladi.</td></tr>
+    <tr><td>«Gallyutsinatsiya — kamdan-kam bo‘ladigan nosozlik»</td><td>Bu LLM ishlash tamoyilidan kelib chiqadigan doimiy xavf; faqat kamaytirish mumkin, butunlay yo‘qotib bo‘lmaydi.</td></tr>
+    <tr><td>«Model o‘z hujjatlarimni o‘qib, ulardan o‘rganib oldi»</td><td>Yuklangan fayl odatda faqat shu suhbat kontekstiga qo‘shiladi (yoki RAG orqali qidiriladi); model og‘irliklari o‘zgarmaydi.</td></tr>
+    <tr><td>«RAG va fine-tuning — bir narsa»</td><td>RAG promptga hujjat qo‘shadi; fine-tuning modelning o‘zini qayta o‘qitadi.</td></tr>
+    <tr><td>«Embedding — bu tarjima»</td><td>Embedding matnni boshqa tilga emas, ma’noni ifodalovchi sonlar vektoriga aylantiradi.</td></tr>
+    <tr><td>«Agent hamma narsani o‘zi to‘g‘ri qiladi»</td><td>Agent ham xato qiladi va aldanishi mumkin; muhim qadamlarni inson tasdiqlashi kerak.</td></tr>
+    <tr><td>«API kalitni do‘stimga bersam bo‘ladi»</td><td>Kalit — parol kabi; u bilan qilingan har bir so‘rov uchun siz to‘laysiz va javob berasiz.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Suhbat = <b>system</b> (qoidalar) + <b>user</b> (savollar) + <b>assistant</b> (javoblar); hammasi kontekstda.</li>
+    <li>Gallyutsinatsiya — ishonchli uydirma; bias — ma’lumotdagi og‘ish; knowledge cutoff — bilim tugagan sana.</li>
+    <li>Multimodal — matn + rasm + ovoz; embedding — ma’noning sonli «manzili»; vektorli qidiruv — ma’no bo‘yicha qidirish.</li>
+    <li>RAG — hujjatni topib, promptga qo‘shish; fine-tuning — modelni qayta o‘qitish; agent — o‘zi reja tuzib bajarish; API — dasturlar uchun eshik.</li>
+    <li>Moslash tartibi: prompt → RAG → fine-tuning.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-bino:</span><b>Dekanat boti</b>Nizomlar vektor bazasida, bot RAG bilan javob beradi va bandni ko‘rsatadi.</div>
+    <div><span class="e">:ik-savat:</span><b>Onlayn do‘kon</b>«Issiq kurtka» qidiruvida «qishki palto» ham chiqadi — semantik qidiruv.</div>
+    <div><span class="e">:ik-telefon:</span><b>Firibgarlik</b>Qarindosh ovozidagi soxta qo‘ng‘iroq — deepfake. Qayta qo‘ng‘iroq qilib tekshiring.</div>
+    <div><span class="e">:ik-daraxt:</span><b>Bog‘dorchilik</b>Barg rasmini yuborib maslahat olish — multimodal model.</div>
+  </div>
+  <div class="w-match" data-title="Atama — o‘xshatish"><script type="application/json">
+  [["Gallyutsinatsiya","Javobni bilmasa ham sahifani to‘ldiradigan talaba"],["Knowledge cutoff","Ekspeditsiyadan yangiliksiz qaytgan odam"],["Embedding","Ma’no xaritasidagi koordinata"],["RAG","Ruxsat etilgan konspekt bilan imtihon"],["Fine-tuning","Malaka oshirish kursi"],["API","Restoran ofitsianti"],["Agent","«Hal qilib qo‘yaman» deydigan yordamchi"],["System prompt","Lavozim yo‘riqnomasi"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="5-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"System prompt nima?","o":["Suhbat boshida beriladigan, butun suhbatga amal qiladigan umumiy ko‘rsatma","Foydalanuvchining oxirgi savoli","Modelning birinchi javobi","Kompyuterning operatsion tizimi sozlamasi"],"a":0,"e":"U modelning roli, uslubi va cheklovlarini belgilaydi."},
+   {"q":"Suhbatdagi «assistant» roli nimani bildiradi?","o":["Model javoblarini","Ilova dasturchisini","Foydalanuvchi savollarini","Tashqi vositani"],"a":0,"e":"Model javoblari ham keyingi qadamlarda kontekstga kiradi."},
+   {"q":"Model mavjud bo‘lmagan maqolani muallifi va jurnali bilan keltirdi. Bu nima?","o":["Gallyutsinatsiya","Bias","Fine-tuning","Embedding"],"a":0,"e":"Ishonarli shakldagi uydirma."},
+   {"q":"«Knowledge cutoff» qanday muammoga olib keladi?","o":["Model so‘nggi voqealar va o‘zgarishlarni o‘zi bilmaydi","Model rasmlarni ko‘rmaydi","Model faqat ingliz tilida yozadi","Model juda sekin ishlaydi"],"a":0,"e":"Shuning uchun yangi ma’lumot uchun qidiruv yoki manba kerak."},
+   {"q":"Bias (xolislik buzilishi)ning asosiy manbai nima?","o":["O‘qitish ma’lumotidagi notekislik va stereotiplar","Juda yuqori temperatura","Kichik kontekst oynasi","API kalitning yo‘qligi"],"a":0,"e":"Model ma’lumotdagi qarashlarni takrorlaydi va ba’zan kuchaytiradi."},
+   {"q":"Embedding nima?","o":["Matn ma’nosini ifodalovchi sonlar vektori","Matnni boshqa tilga tarjima qilish","Rasmni siqish usuli","Parol shifrlash"],"a":0,"e":"Ma’nosi yaqin matnlar vektorlari ham yaqin."},
+   {"q":"Vektorli qidiruvning kalit so‘z qidiruvidan afzalligi?","o":["Sinonim va ma’nosi yaqin iboralarni ham topadi","Har doim tezroq va arzonroq","Aniq raqamlarni hech qachon adashtirmaydi","Internet talab qilmaydi"],"a":0,"e":"U harflarni emas, ma’noni taqqoslaydi."},
+   {"q":"RAG’ning asosiy g‘oyasi qaysi?","o":["Javobdan oldin tegishli hujjatlarni topib, promptga qo‘shish","Modelni yangi ma’lumotda qayta o‘qitish","Temperaturani nolga tushirish","Javobni rasmga aylantirish"],"a":0,"e":"Shuning uchun javob manbaga bog‘lanadi va gallyutsinatsiya kamayadi."},
+   {"q":"Fine-tuning’da nima o‘zgaradi?","o":["Modelning og‘irliklari","Faqat system prompt","Faqat foydalanuvchi interfeysi","Tokenizator lug‘ati har doim"],"a":0,"e":"Model qo‘shimcha namunalarda qayta o‘qitiladi."},
+   {"q":"Qaysi biri AI agentiga eng aniq misol?","o":["Hisob-fakturalarni o‘zi o‘qib, jadvalga yig‘ib, jamini hisoblab beradigan tizim","Bitta savolga bitta javob beradigan chatbot","Rasmni kichraytiruvchi dastur","Klaviaturadagi so‘z takliflari"],"a":0,"e":"Agent ko‘p qadamli vazifani vositalar bilan mustaqil bajaradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Prompt va system prompt’ning farqi nimada?</summary><p>Prompt — foydalanuvchining aniq so‘rovi. System prompt — suhbat boshida beriladigan, butun suhbat davomida amal qiladigan umumiy qoidalar (rol, uslub, cheklovlar).</p></details>
+    <details class="qa"><summary>Suhbat qanday rollardan tuziladi va model ularni qanday ko‘radi?</summary><p>system, user, assistant. Model har safar ularning hammasini bitta ketma-ket matn (kontekst) sifatida o‘qiydi.</p></details>
+    <details class="qa"><summary>Gallyutsinatsiya nima uchun yuz beradi va uni qanday kamaytirish mumkin?</summary><p>Model ehtimolli davomni tanlaydi, haqiqatni tekshirmaydi. Kamaytirish: manba berish (RAG, fayl), qidiruv rejimi, «bilmasang, ayt» ko‘rsatmasi, javobni mustaqil tekshirish.</p></details>
+    <details class="qa"><summary>Bias’ga ikkita hayotiy misol keltiring.</summary><p>Rasm generatorida kasblar bo‘yicha jins stereotipi; ishga qabul tizimining ma’lum guruh nomzodlarini past baholashi; Markaziy Osiyo haqida G‘arb manbalariga asoslangan bir tomonlama tasavvur.</p></details>
+    <details class="qa"><summary>Knowledge cutoff nima va undan qanday saqlanasiz?</summary><p>Model ma’lumotlari tugagan sana. Tez o‘zgaradigan ma’lumot uchun qidiruv rejimidan foydalanish, sana va manbani so‘rash va tekshirish kerak.</p></details>
+    <details class="qa"><summary>Multimodal modelga talaba hayotidan 3 ta misol keltiring.</summary><p>Doskadagi formulani rasmga olib tushuntirish; skanerlangan hujjatdan jadval chiqarish; ingliz tilida ovozli suhbat mashqi.</p></details>
+    <details class="qa"><summary>Embedding va vektorli qidiruv qanday bog‘liq?</summary><p>Hujjatlar va so‘rov embedding’ga aylantiriladi; vektorli qidiruv so‘rov vektoriga eng yaqin hujjat vektorlarini topadi.</p></details>
+    <details class="qa"><summary>RAG qanday qadamlardan iborat?</summary><p>Savol → embedding → vektor bazasida qidiruv → eng mos hujjatlarni tanlash → ularni savol bilan promptga qo‘shish → model manbaga tayanib javob yozadi.</p></details>
+    <details class="qa"><summary>Prompt, RAG va fine-tuning’dan qaysi birini qachon tanlaysiz?</summary><p>Uslub va format uchun — prompt; yangi, ichki yoki tez yangilanadigan ma’lumot uchun — RAG; doimiy maxsus uslub va ko‘p namuna bo‘lganda — fine-tuning.</p></details>
+    <details class="qa"><summary>API kalit nima va nega uni sir saqlash kerak?</summary><p>API hisobingizga kirish uchun maxfiy kalit. Uni olgan odam sizning hisobingizdan so‘rov yuborib, pulingizni sarflashi mumkin.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Kurs dasturidagi mustaqil ta’lim mavzusi: <b>«Shaxsiy AI lug‘ati: 30 ta atamani o‘z so‘zlaringiz bilan va misol bilan tushuntirish»</b> (4 soat).</p>
+  <ol class="num-list">
+    <li>Yuqoridagi «AI lug‘ati»dan va 1–5-ma’ruzalardan 30 ta atama tanlang: har bir toifadan kamida 3 tadan.</li>
+    <li>Har bir atama uchun jadval qatori: <b>atama (inglizchasi)</b> | <b>o‘z so‘zlaringiz bilan ta’rif</b> (1–2 gap) | <b>o‘z o‘xshatishingiz</b> | <b>variantingizdagi sohadan misol</b>. Lug‘atdagi o‘xshatishni ko‘chirmang — o‘zingiznikini o‘ylab toping.</li>
+    <li>5 ta atama uchun AI yordamchidan ta’rif so‘rab, uni o‘z ta’rifingiz bilan solishtiring: qaysi biri aniqroq? AI qayerda xato qildi yoki ortiqcha murakkablashtirdi?</li>
+    <li>Lug‘atni chiroyli hujjat yoki kartochkalar (masalan, 30 ta flesh-karta) ko‘rinishida topshiring.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: misollar sohasi"><script type="application/json">
+  ["Tibbiyot va sog‘liqni saqlash (shifoxona, poliklinika, dorixona)","Qishloq xo‘jaligi (paxta, bog‘dorchilik, chorvachilik)","Maktab va o‘qituvchilik","Bank va moliya (Payme, Click, kredit)","Onlayn savdo (Uzum, Telegram do‘konlar)","Davlat xizmatlari (my.gov.uz, hokimlik)","Sport va fitnes","Turizm va mehmonxonalar (Samarqand, Buxoro, Xiva)","Jurnalistika va ijtimoiy tarmoqlar","Qurilish va arxitektura","Transport va logistika (metro, poyezd, yuk tashish)","Huquq va advokatlik"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (mustaqil ish)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>30 ta atama, barcha toifalar qamrab olingan, ta’riflar to‘g‘ri</td><td>2</td></tr>
+    <tr><td>Ta’rif va o‘xshatishlar o‘z so‘zlari bilan, ko‘chirma emas</td><td>1</td></tr>
+    <tr><td>Misollar variantdagi sohaga mos va aniq</td><td>1</td></tr>
+    <tr><td>AI ta’riflari bilan solishtirish tahlili, savodli va chiroyli rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Suhbat tuzilishi</b>system + user + assistant; system prompt — butun suhbat uchun «yo‘riqnoma».</div>
+    <div><b>Gallyutsinatsiya</b>Ishonchli uydirma — LLM tabiatidan kelib chiqadi; manba va tekshiruv bilan kamaytiriladi.</div>
+    <div><b>Bias</b>Model ma’lumotdagi og‘ish va stereotiplarni takrorlashi mumkin — ayniqsa muhim qarorlarda ehtiyot bo‘ling.</div>
+    <div><b>Knowledge cutoff</b>Yangi ma’lumot uchun qidiruv yoki manba kerak.</div>
+    <div><b>Multimodal</b>Matn, rasm, ovoz, hujjat — birga tushuniladi.</div>
+    <div><b>Embedding</b>Ma’noning sonli manzili; vektorli qidiruv ma’no bo‘yicha topadi.</div>
+    <div><b>RAG / fine-tuning</b>RAG — hujjat qo‘shadi, fine-tuning — modelni qayta o‘qitadi. Avval prompt, keyin RAG.</div>
+    <div><b>Agent va API</b>Agent — o‘zi reja tuzib vositalar bilan ishlaydi; API — dasturlar eshigi, kaliti — sir.</div>
+  </div>
+</section>

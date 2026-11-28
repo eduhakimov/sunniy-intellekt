@@ -1,0 +1,527 @@
+<!--meta
+{
+  "lead": "AI — eng sabrli repetitor: tunda ham uyg‘oq, bir mavzuni o‘n marta tushuntirishdan charchamaydi. Lekin u sizning o‘rningizga <b>o‘rganib bera olmaydi</b>. Bugun AIni to‘g‘ri ishlatadigan ish oqimlarini mashq qilasiz: ma’ruzadan konspekt, test va <b>kartochkalar</b> (shu sahifadagi kartochka trenajorida yodlaysiz), <b>Feynman usuli</b>, ingliz va rus tilida suhbat mashqi, ilmiy manbalarni topish va tekshirish. Eng muhimi — qayerda yordam tugab, <b>ko‘chirmachilik</b> boshlanishini 15 ta vaziyatda o‘zingiz ajratasiz.",
+  "goals": [
+    "AIni «javob beruvchi» emas, «repetitor» sifatida ishlatadigan promptlar (Sokratik usul, Feynman usuli) yoza olasiz",
+    "ma’ruza matnidan konspekt, test va «savol | javob» kartochkalari tayyorlay olasiz va ularni faol eslash usulida takrorlay olasiz",
+    "ingliz yoki rus tilida AI bilan rolli suhbat mashqini to‘g‘ri sozlay olasiz",
+    "AI bergan ilmiy manbalarni Google Scholar, DOI va kutubxona orqali tekshira olasiz va uydirma iqtibosni taniy olasiz",
+    "AIdan ruxsat etilgan, shartli va taqiqlangan foydalanishni farqlay olasiz",
+    "ishingizda AI yordamini to‘g‘ri e’lon qiladigan bayonot yoza olasiz"
+  ],
+  "z": "AI — repetitor, muallif — siz",
+  "pyto": "Bugungi asosiy qoida: <b>agar AI siz uchun o‘ylasa — siz o‘rganmaysiz</b>. Ish oqimlarining hammasi shunday tuzilgan: AI tushuntiradi, savol beradi, tekshiradi — eslash, yozish va xulosa qilish esa sizda qoladi. Shunda imtihonda AI yoningizda bo‘lmasa ham bilim siz bilan qoladi."
+}
+-->
+<div class="hook"><b class="q">AI bilan o‘qigan talaba kuchliroq bo‘ladimi yoki kuchsizroq?</b><p>Ikki guruhdosh bir xil vositadan foydalanadi. Birinchisi uy vazifasini AIga «yuklaydi»: savolni nusxalaydi, javobni nusxalaydi. Ikkinchisi AIga yozadi: <i>«Menga javobni aytma. Men yechib ko‘raman, sen xatoimni ko‘rsat va 3 ta o‘xshash misol ber»</i>. Semestr oxirida yozma imtihon — telefonlar yig‘ib olingan. Kim yaxshiroq yozishini taxmin qilish qiyin emas. Ta’lim tadqiqotchilari ham shunga o‘xshash xulosaga kelishmoqda: AI o‘rganishga yordam berishi ham, uni almashtirib, ko‘nikmani zaiflashtirishi ham mumkin — hammasi <b>qanday ishlatishingizga</b> bog‘liq. Bugun ikkinchi yo‘lni mashq qilamiz.</p></div>
+
+<style>
+.a10-pw{white-space:pre-wrap;word-break:break-word}
+.a10-chat{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);margin:14px 0}
+.a10-chat .u,.a10-chat .a{max-width:90%;padding:10px 14px;border-radius:16px;line-height:1.55;font-size:.95rem}
+.a10-chat .u{align-self:flex-end;background:rgba(var(--accent-rgb),.16);border:1px solid rgba(var(--accent-rgb),.38);border-bottom-right-radius:4px}
+.a10-chat .a{align-self:flex-start;background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.a10-chat .who{display:block;font:600 .7rem var(--f-mono);color:var(--text-2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.07em}
+.a10-chat .a p{margin:.3em 0}
+</style>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Faol eslash (active recall, retrieval practice)","d":"Ma’lumotni qayta o‘qish emas, xotiradan «chiqarib olish»: o‘zingizga savol berib, javobni eslash. Test va kartochkalar shunga asoslanadi."},
+   {"t":"Oraliqli takrorlash (spaced repetition)","d":"Materialni ortib boruvchi oraliqlarda takrorlash: 1 kun, 3 kun, 1 hafta… Unutishning oldini oladi."},
+   {"t":"Kartochka (flashcard)","d":"Bir tomonida savol, ikkinchisida javob. «Savol | javob» qatorlari ko‘rinishida AI bilan tez tayyorlanadi."},
+   {"t":"Feynman usuli","d":"Mavzuni hech narsa bilmaydigan odamga sodda tilda tushuntirish orqali o‘rganish. Tushuntira olmagan joyingiz — bilmagan joyingiz."},
+   {"t":"Sokratik repetitor","d":"Javobni aytmasdan, yo‘naltiruvchi savollar bilan sizni o‘zingiz yechimga olib boradigan AI sozlamasi."},
+   {"t":"Uydirma iqtibos (fabricated citation)","d":"AI ishonchli ko‘rinishda yozgan, lekin aslida mavjud bo‘lmagan kitob, maqola yoki DOI. Gallyutsinatsiyaning eng xavfli turlaridan biri."},
+   {"t":"DOI (Digital Object Identifier)","d":"Ilmiy maqolaning doimiy raqamli identifikatori, masalan 10.xxxx/… doi.org orqali ochilsa — maqola mavjud."},
+   {"t":"Akademik halollik (academic integrity)","d":"O‘qish va ilmiy ishda halollik: o‘z ishingizni o‘zingiz bajarish, manbalarni ko‘rsatish, AI yordamini e’lon qilish."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p class="lead-p">AI bilan o‘qish usullari yangi bo‘lsa-da, ular tayanadigan o‘rganish qonuniyatlari ancha eski va yaxshi o‘rganilgan.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-miya:</div><h4>Unutish egri chizig‘i</h4><p>Nemis psixologi Hermann Ebbinghaus 1885-yilda ko‘rsatgan: yangi ma’lumotning katta qismi bir necha kun ichida unutiladi, agar takrorlanmasa.</p></div>
+    <div class="feature"><div class="ic">:ik-takror:</div><h4>Faol eslash</h4><p>O‘zingizni sinash (test, kartochka) konspektni qayta o‘qishdan samaraliroq — bu psixologiyada «testlash effekti» deb ataladi.</p></div>
+    <div class="feature"><div class="ic">:ik-kalendar:</div><h4>Oraliqli takrorlash</h4><p>Bitta uzoq «tunda tayyorlanish»dan ko‘ra, bir necha kunga bo‘lingan qisqa takrorlashlar uzoqroq eslab qolinadi.</p></div>
+  </div>
+  <div class="table-wrap"><div class="cap">10.1-jadval. AI o‘qishga qayerda yordam beradi va qayerda zarar qiladi</div>
+  <table><thead><tr><th>Foydali (o‘rganishni kuchaytiradi)</th><th>Zararli (o‘rganishni almashtiradi)</th></tr></thead><tbody>
+    <tr><td>Tushunmagan joyni boshqacha so‘z va misol bilan tushuntirish</td><td>Topshiriqni to‘liq bajarib berish</td></tr>
+    <tr><td>Siz uchun test va kartochkalar tuzish</td><td>Testga javoblarni aytib berish</td></tr>
+    <tr><td>Sizning yechimingizdagi xatoni ko‘rsatish</td><td>Yechimni noldan yozib berish</td></tr>
+    <tr><td>Til mashqi uchun suhbatdosh bo‘lish</td><td>Insho yoki xatni o‘rningizga yozish</td></tr>
+    <tr><td>Manba qidirish yo‘nalishini ko‘rsatish</td><td>Tekshirilmagan «manbalar» ro‘yxatini berish</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Universitet qoidasi ustuvor</span><p>AIdan foydalanish qoidalari universitetga, fakultetga va hatto har bir o‘qituvchiga qarab farq qiladi. Bu darsdagi tasnif — umumiy yo‘l-yo‘riq. Shubha bo‘lsa — <b>o‘qituvchingizdan oldindan so‘rang</b>. 12-ma’ruzada akademik halollikni batafsil ko‘rasiz.</p></div>
+</section>
+
+<section class="sec" data-toc="O‘qish uchun AI" data-sub="10.1-mavzu">
+  <h2>O‘qish uchun AI</h2>
+  <p class="lead-p">Avval AIni to‘g‘ri «rol»ga qo‘yishni o‘rganamiz. Uchta asosiy rejim: <b>tushuntiruvchi</b> (mavzuni sodda tushuntiradi), <b>Sokratik repetitor</b> (savol beradi, javob aytmaydi) va <b>o‘quvchi</b> (siz unga o‘rgatasiz — Feynman usuli).</p>
+
+  <h3>Namunaviy topshiriq. Feynman usuli: AI — o‘quvchi, siz — o‘qituvchi</h3>
+  <p>Fizik Richard Feynman nomi bilan ataladigan usulning g‘oyasi oddiy: agar mavzuni 12 yoshli bolaga sodda tilda tushuntira olmasangiz — demak, uni o‘zingiz ham yaxshi tushunmagansiz. AI bu usul uchun ideal «o‘quvchi»: u qiziquvchan savollar beradi va tushuntirishingizdagi bo‘shliqlarni topadi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Mavzuni tanlang</div><p>Kecha ma’ruzada o‘tgan bitta tor mavzu: masalan, «Talab va taklif qonuni» yoki «Fotosintez».</p></li>
+    <li><div class="st-title">AIni o‘quvchi qilib sozlang</div><p>Pastdagi promptni yuboring. AIga javob bermaslik, faqat savol berish rolini aniq yozing.</p></li>
+    <li><div class="st-title">Tushuntiring — o‘z so‘zlaringiz bilan</div><p>Konspektga qaramang! 5–7 gapda tushuntiring. Qiynalgan joyingizni belgilab qo‘ying.</p></li>
+    <li><div class="st-title">Savollarga javob bering</div><p>AI «nega?», «misol keltiring», «bu qanday bog‘liq?» deb so‘raydi. Javob bera olmagan savol — bilimdagi bo‘shliq.</p></li>
+    <li><div class="st-title">Bo‘shliqni to‘ldiring va qaytadan</div><p>Darslik yoki konspektdan o‘sha joyni o‘qing, keyin yana tushuntiring. Oxirida AIdan tushuntirishingizni 10 ballik shkalada baholashni va 2 ta xatoni ko‘rsatishni so‘rang.</p></li>
+  </ol>
+  <pre class="code a10-pw"><span class="code-cap">Feynman usuli uchun prompt</span>Sen — 1-kurs talabasisan va «Talab va taklif qonuni» haqida hech narsa bilmaysan.
+Men senga bu mavzuni tushuntiraman. Qoidalar:
+1. O‘zing tushuntirma va to‘g‘ri javobni aytma.
+2. Har bir javobimdan keyin menga 1–2 ta qiziquvchan savol ber: «nega?», «misol keltira olasanmi?»,
+   «agar … bo‘lsa-chi?». Tushunmagan joyingni ochiq ayt.
+3. 5 ta savoldan keyin tushuntirishimni 10 ballik shkalada bahola va men adashgan yoki
+   chala qoldirgan 2 ta joyni ko‘rsat.
+Boshladim: …</pre>
+  <div class="a10-chat">
+    <div class="u"><span class="who">Siz</span>Talab — bu odamlar sotib olmoqchi bo‘lgan mahsulot miqdori. Narx oshsa, talab kamayadi, chunki odamlar pulini ayaydi.</div>
+    <div class="a"><span class="who">AI (o‘quvchi rolida)</span><p>Tushunarli! Lekin bir narsani tushunmadim: Navro‘z oldidan bozorda ko‘k (ko‘kat) qimmatlashadi, lekin odamlar baribir ko‘p sotib oladi. Bu qonunga zid emasmi? Va «talab» bilan «talab miqdori» bir xil narsami?</p></div>
+    <div class="u"><span class="who">Siz</span>Hmm… Bayramda odamlarning xohishi o‘zi ortadi…</div>
+    <div class="a"><span class="who">AI (o‘quvchi rolida)</span><p>Demak, narxdan tashqari yana nimalardir talabga ta’sir qiladimi? Ular qanday ataladi?</p></div>
+  </div>
+  <p>Ko‘rdingizmi: AI «talab» va «talab miqdori» farqini (egri chiziq bo‘ylab harakat va egri chiziqning siljishi) ochib berdi — buni siz konspektdan o‘qib, ertaga yana tushuntirasiz. Javobni AI aytmadi — <b>siz topasiz</b>.</p>
+
+  <h3>Sokratik repetitor</h3>
+  <p>Masala yechishda qiynalsangiz, AIdan yechimni emas, <b>yo‘lni</b> so‘rang. Bu sozlamani 7-ma’ruzada doimiy ko‘rsatma sifatida ko‘rgansiz; bitta suhbat uchun esa shunday yozing:</p>
+  <pre class="code a10-pw"><span class="code-cap">Sokratik repetitor</span>Men quyidagi masalani yechmoqchiman, lekin qiynalyapman. Yechimni aytma.
+Menga bitta yo‘naltiruvchi savol ber; javobimdan keyin keyingi qadamga ishora qil.
+Men xato qilsam, xatoni o‘zim topishim uchun maslahat ber. Faqat men «yechimni ko‘rsat»
+deb yozsam, to‘liq yechimni qadamma-qadam ko‘rsat.
+Masala: """…"""</pre>
+
+  <div class="table-wrap"><div class="cap">10.2-jadval. AI rejimlari va ular uchun kalit iboralar</div>
+  <table><thead><tr><th>Rejim</th><th>Qachon</th><th>Kalit ibora</th></tr></thead><tbody>
+    <tr><td>Tushuntiruvchi</td><td>Mavzuni umuman tushunmadingiz</td><td>«…ni 9-sinf o‘quvchisi tushunadigan qilib, 2 ta hayotiy misol bilan tushuntiring»</td></tr>
+    <tr><td>Sokratik repetitor</td><td>Masala yechyapsiz</td><td>«Yechimni aytma, yo‘naltiruvchi savol ber»</td></tr>
+    <tr><td>O‘quvchi (Feynman)</td><td>Mavzuni bildim deb o‘ylaysiz — tekshirish kerak</td><td>«Sen hech narsa bilmaydigan talabasan, men tushuntiraman, sen savol ber»</td></tr>
+    <tr><td>Imtihonchi</td><td>Imtihonga tayyorgarlik</td><td>«Menga bittadan savol ber, javobimni bahola, keyingisiga o‘t»</td></tr>
+    <tr><td>Tanqidchi</td><td>O‘zingiz yozgan matnni yaxshilash</td><td>«Qayta yozma. Faqat 5 ta zaif joyni ko‘rsat va sababini yoz»</td></tr>
+  </tbody></table></div>
+
+  <h3>Halollik chegarasi: ruxsat etilganmi yoki yo‘qmi?</h3>
+  <p>AIdan foydalanishni uch toifaga bo‘lish mumkin. <b>Ruxsat etilgan</b> — o‘rganishga yordam beradi va odatda hech kimga e’lon qilish shart emas (shaxsiy o‘qish). <b>Shartli</b> — topshiriladigan ishda ishlatilsa, o‘qituvchi ruxsat bergan bo‘lishi va siz uni <b>e’lon qilishingiz</b> kerak. <b>Taqiqlangan</b> — o‘zingiz bajarishingiz kerak bo‘lgan ishni AIga topshirish, aldash yoki ma’lumotni soxtalashtirish (ko‘chirmachilik).</p>
+
+  <div class="card" id="a10-sort">
+    <style>
+      #a10-sort .a10-sc{font-size:1.05rem;line-height:1.55;padding:14px 16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);min-height:70px}
+      #a10-sort .a10-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+      @media (max-width:600px){#a10-sort .a10-btns{grid-template-columns:1fr}}
+      #a10-sort .a10-btns button{padding:10px 8px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer}
+      #a10-sort .a10-btns button[data-c="R"]{border-color:var(--ok)}
+      #a10-sort .a10-btns button[data-c="S"]{border-color:var(--warn)}
+      #a10-sort .a10-btns button[data-c="T"]{border-color:var(--bad)}
+      #a10-sort .a10-btns button:disabled{opacity:.55;cursor:default}
+      #a10-sort .a10-fb{margin-top:12px;padding:10px 14px;border-radius:12px;display:none}
+      #a10-sort .a10-fb.ok{display:block;background:rgba(52,211,153,.1);border:1px solid var(--ok)}
+      #a10-sort .a10-fb.no{display:block;background:rgba(251,113,133,.08);border:1px solid var(--bad)}
+      #a10-sort .a10-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 .85rem var(--f-mono);color:var(--text-2);margin-bottom:8px}
+      #a10-sort .a10-prog{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-bottom:12px}
+      #a10-sort .a10-prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+      #a10-sort table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:10px}
+      #a10-sort td{border-bottom:1px solid var(--line);padding:6px 4px;vertical-align:top}
+    </style>
+    <h4 style="margin-top:0">:ik-tarozi: O‘yin: «Ruxsat etilganmi?» — 15 ta vaziyat</h4>
+    <div class="a10-top"><span id="a10-sn">1 / 15</span><span id="a10-ss">To‘g‘ri: 0</span></div>
+    <div class="a10-prog"><i id="a10-sp"></i></div>
+    <div class="a10-sc" id="a10-st"></div>
+    <div class="a10-btns">
+      <button type="button" data-c="R">:ik-ok: Ruxsat etilgan</button>
+      <button type="button" data-c="S">:ik-ogoh: Shartli (ruxsat + e’lon)</button>
+      <button type="button" data-c="T">:ik-taqiq: Taqiqlangan</button>
+    </div>
+    <div class="a10-fb" id="a10-sf"></div>
+    <div class="row" style="margin-top:10px"><button class="btn primary sm" type="button" id="a10-snx" hidden>Keyingi vaziyat →</button><button class="btn sm" type="button" id="a10-srs">↻ Qaytadan</button></div>
+    <div id="a10-sres"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a10-sort'); if(!w) return;
+    var D=[
+      ['Ma’ruza konspektingizdan AI yordamida o‘zingiz uchun test savollari tuzdirib, imtihonga tayyorlanish.','R','Bu — faol eslash uchun material tayyorlash. Siz o‘rganyapsiz, hech narsa topshirilmayapti.'],
+      ['Tushunmagan mavzuni AIdan sodda tilda va misollar bilan tushuntirib berishni so‘rash.','R','Repetitor bilan ishlash kabi. Faqat muhim faktlarni darslik bilan solishtiring.'],
+      ['Uy vazifasi inshosini to‘liq AIga yozdirib, o‘z nomingizdan topshirish.','T','Bu — ko‘chirmachilik: muallif siz emassiz, ish esa sizning bilimingizni baholash uchun berilgan.'],
+      ['O‘zingiz yozgan inshoni AIga imlo va tinish belgilari bo‘yicha tekshirtirib, xatolarni o‘zingiz tuzatish.','R','Ko‘p hollarda ruxsat etiladi (xuddi imlo tekshiruvchi dastur kabi). Lekin ba’zi o‘qituvchilar buni ham e’lon qilishni so‘raydi — topshiriq shartini o‘qing.'],
+      ['Onlayn test paytida savollarni AIga yuborib, javoblarni belgilash.','T','Nazorat paytida ruxsatsiz yordam — aldash. Natija sizning bilimingizni emas, AIni o‘lchaydi.'],
+      ['Kurs ishi uchun AI yordamida reja va qidiruv kalit so‘zlarini topib, matnni to‘liq o‘zingiz yozish.','S','Odatda ruxsat etiladi, lekin AI rejani shakllantirishga ta’sir qilgani uchun buni metodologiya yoki ilovada e’lon qiling va o‘qituvchi qoidasini tekshiring.'],
+      ['AI bergan adabiyotlar ro‘yxatini tekshirmasdan referatga qo‘shish.','T','AI ko‘pincha mavjud bo‘lmagan manbalarni «o‘ylab topadi». Uydirma manba ko‘rsatish — akademik qoidabuzarlik, bilmasdan bo‘lsa ham.'],
+      ['Inglizcha maqolani tushunish uchun AI tarjimasidan foydalanib, ishda esa o‘z so‘zlaringiz bilan yozib, asl maqolaga havola berish.','R','Tushunish uchun tarjima — yordam. Ishda asl manbaga havola bor va matn sizniki.'],
+      ['AI yozgan matnni «parafraz» dasturidan o‘tkazib, antiplagiat tizimidan yashirish.','T','Bu — ataylab aldash. So‘zlarni almashtirish muallifni o‘zgartirmaydi.'],
+      ['Laboratoriya ishidagi chiqmagan natijalarni AIga «mantiqiyroq» raqamlar bilan o‘ylab topdirish.','T','Ma’lumotni soxtalashtirish — ilmiy ishdagi eng og‘ir qoidabuzarliklardan biri.'],
+      ['Taqdimot uchun AI yaratgan rasmlardan foydalanib, slaydda «AI yordamida yaratilgan» deb belgilash.','S','O‘qituvchi rasm yaratishni cheklamagan bo‘lsa — mumkin, lekin belgilash shart.'],
+      ['Mavzuni Feynman usulida mustahkamlash uchun AIni «hech narsa bilmaydigan o‘quvchi» rolida ishlatish.','R','AI faqat savol beradi — o‘rganish to‘liq sizda.'],
+      ['O‘qituvchi «bu topshiriqda AI ishlatmang» degan, siz esa «faqat g‘oya uchun» ishlatib, aytmadingiz.','T','O‘qituvchining aniq taqiqi bor ekan — har qanday yashirin foydalanish qoidabuzarlik.'],
+      ['Diplom ishining tahlil qismidagi Excel formulalarini AIdan so‘rab, natijani qo‘lda tekshirish va metodologiyada qayd etish.','S','Texnik yordam sifatida ko‘pincha mumkin, lekin e’lon qilinishi va natijani tushunishingiz shart — himoyada so‘rashadi.'],
+      ['Ingliz tili og‘zaki imtihoniga tayyorlanish uchun AI bilan ovozli suhbat mashqi qilish.','R','Shaxsiy mashq — gapirish ko‘nikmasini siz rivojlantiryapsiz.']
+    ];
+    var N={R:'Ruxsat etilgan',S:'Shartli (ruxsat + e’lon)',T:'Taqiqlangan'};
+    var i=0, ok=0, log=[], order=[];
+    var st=document.getElementById('a10-st'), sf=document.getElementById('a10-sf'), nx=document.getElementById('a10-snx'), btns=w.querySelectorAll('.a10-btns button'), res=document.getElementById('a10-sres');
+    function start(){ order=D.map(function(d,k){return k;}).sort(function(){return Math.random()-.5;}); i=0; ok=0; log=[]; res.innerHTML=''; show(); }
+    function show(){ var d=D[order[i]]; st.textContent=d[0]; sf.className='a10-fb'; sf.innerHTML=''; nx.hidden=true; btns.forEach(function(b){ b.disabled=false; });
+      document.getElementById('a10-sn').textContent=(i+1)+' / '+D.length; document.getElementById('a10-ss').textContent='To‘g‘ri: '+ok; document.getElementById('a10-sp').style.width=(i/D.length*100)+'%'; }
+    btns.forEach(function(b){ b.addEventListener('click',function(){ var d=D[order[i]], c=b.getAttribute('data-c'), good=c===d[1]; if(good) ok++;
+      log.push([d[0],c,d[1]]); btns.forEach(function(x){ x.disabled=true; });
+      sf.className='a10-fb '+(good?'ok':'no'); sf.innerHTML=(good?'<b>:ik-ok: To‘g‘ri!</b> ':'<b>Aslida: '+N[d[1]]+'.</b> ')+d[2];
+      document.getElementById('a10-ss').textContent='To‘g‘ri: '+ok;
+      if(i<D.length-1){ nx.hidden=false; } else finish(); }); });
+    nx.addEventListener('click',function(){ i++; show(); });
+    function finish(){ document.getElementById('a10-sp').style.width='100%';
+      var lvl=ok>=13?'A’lo: halollik chegarasini yaxshi his qilasiz.':ok>=10?'Yaxshi, lekin xato qilgan vaziyatlaringizni qayta o‘qing.':'Chegara hali noaniq: jadvalni o‘qib, o‘yinni qaytadan o‘ynang.';
+      res.innerHTML='<p style="margin-top:14px"><b>Natija: '+ok+' / '+D.length+'.</b> '+lvl+'</p><div class="table-wrap" style="margin:0"><table><tbody>'+log.filter(function(x){return x[1]!==x[2];}).map(function(x){ return '<tr><td>'+x[0]+'</td><td style="white-space:nowrap">Siz: '+N[x[1]]+'<br><b>To‘g‘ri: '+N[x[2]]+'</b></td></tr>'; }).join('')+'</tbody></table></div>';
+      if(window.KG&&window.KG.setScore) window.KG.setScore('a10-sort',ok,D.length,'O‘yin: Ruxsat etilganmi?'); }
+    document.getElementById('a10-srs').addEventListener('click',start);
+    start();
+  })();
+  </script>
+
+  <h3>Sinov ishlari</h3>
+  <div class="w-trials" data-title="AI bilan o‘qish: bashorat qiling"><script type="application/json">
+  [{"t":"Javobni so‘rash va eslab qolish","task":"<p>Talaba 10 ta matematik masalaning javobini AIdan so‘rab, daftariga ko‘chirdi.</p>","predict":{"q":"Bir haftadan keyin o‘xshash masalani mustaqil yecha oladimi?","o":["Ha, albatta — yechimni ko‘rgan","Ehtimoli past: u yechish jarayonida qatnashmagan","Faqat AI bilan","Bunga hech narsa ta’sir qilmaydi"],"a":1},"result":"Ko‘pincha — yo‘q.","why":"O‘rganish — faol jarayon. Tayyor javobni ko‘rish «tushundim» degan yolg‘on tuyg‘u beradi, lekin eslash va qo‘llash mashq qilinmaydi.","more":"Sokratik repetitor yoki «avval o‘zim yechaman, keyin tekshir» usuli bilan bu muammo kamayadi."},
+   {"t":"AI tuzgan test","task":"<p>AI «Hujayra» mavzusida 10 ta test tuzdi. Talaba javoblar kalitini tekshirmasdan yodladi.</p>","predict":{"q":"Qanday xavf bor?","o":["Hech qanday — AI test tuzishda xato qilmaydi","Kalitda xato bo‘lsa, talaba noto‘g‘ri javobni yodlab oladi","Test juda oson bo‘ladi","Test ingliz tilida chiqadi"],"a":1},"result":"Kalitda ba’zan xato yoki ikki ma’noli savol bo‘ladi.","why":"AI tuzgan testni ham tekshirish kerak: shubhali savolni darslikdan qarang yoki AIdan «har bir javobni asoslang» deb so‘rang."},
+   {"t":"AIni o‘quvchi qilish","task":"<p>Talaba Feynman usulida AIga mavzuni tushuntirdi va AI 3 ta savol berdi; ikkitasiga javob bera olmadi.</p>","predict":{"q":"Bu natija nimani bildiradi?","o":["Usul ishlamadi","Talaba bilimidagi 2 ta aniq bo‘shliqni topdi — bu foydali natija","AI noto‘g‘ri savol berdi","Mavzuni tashlab ketish kerak"],"a":1},"result":"Bo‘shliqlar topildi — endi aynan ularni o‘qish kerak.","why":"Feynman usulining maqsadi — bilmagan joyni topish. Javob bera olmaslik — muvaffaqiyatsizlik emas, xarita."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Konspekt, test, kartochka" data-sub="10.2-mavzu">
+  <h2>Konspekt, test va kartochkalar tayyorlash</h2>
+  <p class="lead-p">Eng samarali zanjir: <b>manba</b> (ma’ruza yozuvi, darslik bobi) → <b>konspekt</b> → <b>test</b> (o‘zingizni sinash) → <b>kartochkalar</b> (oraliqli takrorlash). AI har bir bosqichni tezlashtiradi, lekin har birida siz tekshiruvchi bo‘lib qolasiz.</p>
+
+  <h3>Namunaviy topshiriq. Ma’ruzadan konspekt</h3>
+  <ol class="steps">
+    <li><div class="st-title">Manbani tayyorlang</div><p>Ma’ruza yozuvingiz, o‘qituvchi bergan slaydlar matni yoki darslik bobi. Ovozli yozuv bo‘lsa — avval matnga aylantiring (ko‘p AI ilovalari va telefonlar buni qila oladi; o‘zbek tilida xatolar bo‘lishi mumkin). Shaxsiy ma’lumotlarni olib tashlang.</p></li>
+    <li><div class="st-title">«Faqat manbadan» cheklovi bilan konspekt so‘rang</div><p>Asosiy xavf — AI manbada yo‘q narsani «qo‘shib» yuborishi. Shuning uchun cheklovni aniq yozing (pastdagi prompt).</p></li>
+    <li><div class="st-title">Konspektni manba bilan solishtiring</div><p>5 daqiqa: asosiy ta’riflar, raqamlar, formulalar manbadagi bilan bir xilmi? AI muhim joyni tashlab ketmadimi?</p></li>
+    <li><div class="st-title">O‘zingiz qo‘shing</div><p>Ma’ruzada o‘qituvchi alohida ta’kidlagan joylarni, o‘zingizning misollaringizni yozing. Konspekt shundagina «sizniki» bo‘ladi.</p></li>
+  </ol>
+  <pre class="code a10-pw"><span class="code-cap">konspekt prompti</span>Quyidagi """ ichidagi ma’ruza matnidan konspekt tuzing. Men iqtisodiyot fakultetining
+1-kurs talabasiman, konspekt oraliq nazoratga tayyorlanish uchun.
+Format: 1) 3 gaplik umumiy mazmun; 2) asosiy tushunchalar jadvali: atama | ta’rif | misol;
+3) 5 ta eng muhim fikr ro‘yxati; 4) ma’ruzada noaniq qolgan 2 ta savol.
+Cheklov: FAQAT berilgan matndan foydalaning, o‘zingizdan fakt qo‘shmang. Matnda bo‘lmagan,
+lekin muhim deb hisoblagan narsani alohida «Qo‘shimcha (manbada yo‘q)» bo‘limida yozing.
+"""[ma’ruza matni]"""</pre>
+  <div class="callout tip"><span class="ct"><span class="ai-logo" role="img" aria-label="NotebookLM"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M11.999 3.14C5.372 3.14 0 8.588 0 15.312v5.828h2.212v-.58c0-2.728 2.178-4.938 4.866-4.938 2.688 0 4.866 2.21 4.866 4.937v.581h2.212v-.58c0-3.967-3.17-7.18-7.078-7.18a6.966 6.966 0 00-4.086 1.318C4.2 12.262 6.687 10.59 9.56 10.59c4.057 0 7.347 3.338 7.347 7.453v3.097h2.212v-3.097c0-5.355-4.28-9.698-9.56-9.698a9.438 9.438 0 00-6.217 2.332C4.984 7.528 8.244 5.383 12 5.383c5.406 0 9.788 4.446 9.788 9.93v5.827H24v-5.828C23.999 8.588 18.627 3.14 11.999 3.14z"></path></svg></span> Manbaga asoslangan vositalar</span><p>Google’ning NotebookLM kabi vositalari javobni <b>siz yuklagan manbalar</b> asosida beradi va har bir fikr uchun manbadagi joyni ko‘rsatadi — konspekt va savollar uchun juda qulay. 7-amaliy mashg‘ulotda u bilan batafsil ishlagansiz. Imkoniyatlar va mavjudlik o‘zgarib turadi (2026-yil holatiga ko‘ra) — rasmiy saytda tekshiring.</p></div>
+
+  <h3>Test tuzdirish</h3>
+  <p>Konspekt tayyor bo‘lgach, o‘zingizni sinang. Eng foydali format — <b>javoblar alohida</b> berilgan test: avval yechasiz, keyin tekshirasiz.</p>
+  <pre class="code a10-pw"><span class="code-cap">test prompti</span>Yuqoridagi konspekt asosida 10 ta test tuzing: 4 tasi oson (ta’rifni eslash),
+4 tasi o‘rta (tushunish), 2 tasi qiyin (hayotiy vaziyatga qo‘llash). Har birida 4 variant,
+bittasi to‘g‘ri. To‘g‘ri javoblarni va har biriga 1 gaplik izohni eng OXIRIDA, «JAVOBLAR»
+sarlavhasi ostida bering — men avval o‘zim yechaman.</pre>
+  <p>Yana bir kuchli usul — <b>interaktiv imtihonchi</b>: «Menga bittadan savol bering. Javobimni baholang, xato bo‘lsa tushuntiring, keyin keyingisini bering. 10 ta savoldan keyin natijamni va eng zaif mavzuni ayting.»</p>
+
+  <h3>Kartochkalar: «savol | javob» formati</h3>
+  <p>Kartochkalar — faol eslash va oraliqli takrorlashning eng qulay vositasi. AIdan ularni maxsus formatda so‘rasangiz, natijani bevosita kartochka ilovasiga (yoki pastdagi trenajorga) joylay olasiz.</p>
+  <pre class="code a10-pw"><span class="code-cap">kartochka prompti</span>Yuqoridagi konspekt asosida 12 ta kartochka tuzing. Har bir kartochka — bitta qator,
+quyidagi formatda: savol | javob
+Savollar qisqa va aniq bo‘lsin, javob 15 so‘zdan oshmasin. Bitta kartochkada bitta fakt.
+Faqat kartochka qatorlarini yozing, boshqa matn qo‘shmang.</pre>
+
+  <h3>Kartochka trenajori</h3>
+  <p>AI bergan «savol | javob» qatorlarini quyidagi maydonga joylang (yoki namunani yuklang) va mashq qiling. Kartochkani bosing — javob ochiladi. «Bilaman» bosilsa, kartochka to‘plamdan chiqadi; «Yana ko‘raman» bosilsa — navbat oxiriga qaytadi. Barcha kartochkalarni «bilaman» qilmaguningizcha davra davom etadi.</p>
+  <div class="card" id="a10-fc">
+    <style>
+      #a10-fc textarea{width:100%;box-sizing:border-box;min-height:130px;padding:10px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:400 .88rem/1.5 var(--f-mono);resize:vertical}
+      #a10-fc .a10-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+      #a10-fc .a10-msg{font-size:.9rem;color:var(--text-2)}
+      #a10-fc .a10-card{perspective:1000px;margin:14px auto 6px;max-width:520px;height:210px;cursor:pointer;outline:none}
+      #a10-fc .a10-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+      #a10-fc .a10-card.on .a10-in{transform:rotateY(180deg)}
+      #a10-fc .a10-f,#a10-fc .a10-b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 22px;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:1.12rem;line-height:1.45;overflow:auto;word-break:break-word}
+      #a10-fc .a10-f{background:linear-gradient(135deg,rgba(var(--accent-rgb),.22),rgba(var(--accent-rgb),.06));border:1px solid rgba(var(--accent-rgb),.45)}
+      #a10-fc .a10-b{background:linear-gradient(135deg,rgba(52,211,153,.2),rgba(52,211,153,.05));border:1px solid var(--ok);transform:rotateY(180deg)}
+      #a10-fc .a10-f small,#a10-fc .a10-b small{display:block;margin-top:10px;font:600 .72rem var(--f-mono);color:var(--text-2);text-transform:uppercase;letter-spacing:.08em}
+      #a10-fc .a10-act{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+      #a10-fc .a10-stats{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font:600 .85rem var(--f-mono);color:var(--text-2);margin-top:10px}
+      #a10-fc .a10-stats b{color:var(--text)}
+      #a10-fc .a10-done{text-align:center;padding:16px;border-radius:14px;border:1px solid var(--ok);background:rgba(52,211,153,.08);margin-top:12px}
+      #a10-fc .a10-study[hidden]{display:none}
+    </style>
+    <h4 style="margin-top:0">:ik-kitob: Kartochka trenajori</h4>
+    <textarea id="a10-src" aria-label="Kartochka qatorlari" placeholder="Mitoxondriyaning vazifasi | Hujayra uchun energiya (ATF) ishlab chiqarish&#10;Fotosintez qayerda boradi? | Xloroplastlarda"></textarea>
+    <div class="a10-row">
+      <button class="btn primary sm" type="button" id="a10-make">Kartochkalar yaratish</button>
+      <button class="btn sm" type="button" id="a10-demo">Namuna to‘plam (AI atamalari)</button>
+      <label style="font-size:.9rem"><input type="checkbox" id="a10-rev"> Teskari rejim (javob → savol)</label>
+    </div>
+    <div class="a10-msg" id="a10-msg">Har qatorda bitta kartochka: savol | javob</div>
+    <div class="a10-study" id="a10-study" hidden>
+      <div class="a10-card" id="a10-card" tabindex="0" role="button" aria-label="Kartochkani aylantirish"><div class="a10-in"><div class="a10-f" id="a10-fr"></div><div class="a10-b" id="a10-bk"></div></div></div>
+      <div class="a10-act">
+        <button class="btn sm" type="button" id="a10-again">↻ Yana ko‘raman</button>
+        <button class="btn primary sm" type="button" id="a10-know">✓ Bilaman</button>
+      </div>
+      <div class="a10-stats"><span>Qoldi: <b id="a10-left">0</b></span><span>Birinchi urinishda: <b id="a10-first">0</b></span><span>Takrorlar: <b id="a10-rep">0</b></span></div>
+    </div>
+    <div id="a10-fin"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a10-fc'); if(!w) return;
+    var DEMO=['Token nima? | Model matnni bo‘ladigan eng kichik bo‘lak (so‘z yoki so‘z qismi)','Kontekst oynasi | Model bir vaqtda «ko‘ra oladigan» tokenlarning eng ko‘p miqdori','Gallyutsinatsiya | AI ishonchli ohangda aytgan, lekin noto‘g‘ri yoki uydirma ma’lumot','Temperatura | Javobning tasodifiylik darajasini boshqaruvchi sozlama','Few-shot | Promptga 2–5 ta namuna qo‘shib o‘rgatish usuli','Prompt injection | Matn ichiga yashirilgan, AIni boshqarishga uringan buyruq','RAG | Javob berishdan oldin tashqi hujjatlardan ma’lumot qidirib olish usuli','Fine-tuning | Tayyor modelni qo‘shimcha ma’lumotda qayta o‘qitish','Feynman usuli | Mavzuni sodda tilda boshqaga tushuntirib o‘rganish','DOI | Ilmiy maqolaning doimiy raqamli identifikatori'].join('\n');
+    var src=document.getElementById('a10-src'), msg=document.getElementById('a10-msg'), study=document.getElementById('a10-study'), card=document.getElementById('a10-card'), fin=document.getElementById('a10-fin');
+    var deck=[], queue=[], seen={}, first=0, rep=0, total=0;
+    try{ var s=localStorage.getItem('a10-flash-src'); if(s) src.value=s; }catch(e){}
+    function parse(t){ var ok=[], bad=0; t.split(/\r?\n/).forEach(function(line){ line=line.trim().replace(/^(?:[-*•]|\d+[.)])\s+/,''); if(!line) return;
+      var k=line.indexOf('|'); if(k<1||k>=line.length-1){ bad++; return; } var q=line.slice(0,k).trim(), a=line.slice(k+1).trim(); if(!q||!a){ bad++; return; } ok.push([q,a]); }); return {cards:ok,bad:bad}; }
+    function esc(s){ return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+    function make(){ var r=parse(src.value); try{ localStorage.setItem('a10-flash-src',src.value); }catch(e){}
+      if(!r.cards.length){ msg.innerHTML='<span style="color:var(--bad)">Kartochka topilmadi. Har qatorda «savol | javob» bo‘lishi kerak.</span>'; study.hidden=true; return; }
+      deck=r.cards; queue=deck.map(function(c,i){return i;}).sort(function(){return Math.random()-.5;}); seen={}; first=0; rep=0; total=deck.length; fin.innerHTML='';
+      msg.innerHTML=':ik-ok: '+deck.length+' ta kartochka yaratildi'+(r.bad?' · <span style="color:var(--warn)">'+r.bad+' ta qator formatga mos emas (| belgisi yo‘q) — o‘tkazib yuborildi</span>':'')+(deck.length<8?' · <span style="color:var(--warn)">Topshiriq uchun kamida 8 ta kartochka kerak.</span>':'');
+      study.hidden=false; show(); }
+    function show(){ if(!queue.length){ done(); return; } var c=deck[queue[0]], rv=document.getElementById('a10-rev').checked;
+      card.classList.remove('on');
+      setTimeout(function(){ document.getElementById('a10-fr').innerHTML=esc(rv?c[1]:c[0])+'<small>'+(rv?'javob':'savol')+' · bosing</small>'; document.getElementById('a10-bk').innerHTML=esc(rv?c[0]:c[1])+'<small>'+(rv?'savol':'javob')+'</small>'; },150);
+      document.getElementById('a10-left').textContent=queue.length; document.getElementById('a10-first').textContent=first; document.getElementById('a10-rep').textContent=rep; }
+    function flip(){ card.classList.toggle('on'); }
+    card.addEventListener('click',flip); card.addEventListener('keydown',function(e){ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); flip(); } });
+    document.getElementById('a10-know').addEventListener('click',function(){ if(!queue.length) return; var k=queue.shift(); if(!seen[k]) first++; seen[k]=1; show(); });
+    document.getElementById('a10-again').addEventListener('click',function(){ if(!queue.length) return; var k=queue.shift(); seen[k]=1; rep++; queue.push(k); show(); });
+    function done(){ study.hidden=true; var p=Math.round(first/total*100);
+      fin.innerHTML='<div class="a10-done"><b>:ik-tabrik: Davra tugadi!</b><br>'+total+' ta kartochkadan birinchi urinishda bilganingiz: <b>'+first+'</b> ('+p+'%), takrorlar: '+rep+'.<br><span style="color:var(--text-2)">Oraliqli takrorlash: shu to‘plamni ertaga, 3 kundan keyin va 1 haftadan keyin yana o‘ting.</span><div class="row" style="justify-content:center;margin-top:10px"><button class="btn sm" type="button">↻ Yana bir davra</button></div></div>';
+      fin.querySelector('button').addEventListener('click',make);
+      if(total>=8 && window.KG && window.KG.setScore) window.KG.setScore('a10-flash',first,total,'Kartochka trenajori (birinchi urinishda)'); }
+    document.getElementById('a10-make').addEventListener('click',make);
+    document.getElementById('a10-demo').addEventListener('click',function(){ src.value=DEMO; make(); });
+    document.getElementById('a10-rev').addEventListener('change',function(){ if(!study.hidden) show(); });
+  })();
+  </script>
+  <div class="callout info"><span class="ct">Keyingi qadam</span><p>Kartochkalarni doimiy saqlash va avtomatik oraliqli takrorlash uchun Anki, Quizlet kabi maxsus ilovalar bor; ko‘pchiligi «savol | javob» yoki shunga o‘xshash matnni import qila oladi (import formati ilovaga qarab farq qiladi). Bu trenajor esa matnni faqat sizning brauzeringizda eslab qoladi.</p></div>
+
+  <div class="w-order" data-title="O‘qish ish oqimini tartiblang" data-desc="Ma’ruzadan imtihongacha bo‘lgan to‘g‘ri ketma-ketlikni tuzing."><script type="application/json">
+  ["Ma’ruza matnini tayyorlash va shaxsiy ma’lumotlarni olib tashlash","«Faqat manbadan» cheklovi bilan konspekt so‘rash","Konspektni manba bilan solishtirib, o‘z misollarini qo‘shish","Javoblari oxirida berilgan test bilan o‘zini sinash","Xato qilingan mavzular bo‘yicha «savol | javob» kartochkalari tayyorlash","Kartochkalarni 1, 3 va 7 kundan keyin takrorlash"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Til va ilmiy ish" data-sub="10.3-mavzu">
+  <h2>Til o‘rganish va ilmiy ish</h2>
+  <p class="lead-p">Ikki sohada AI ayniqsa foydali — va ayniqsa ehtiyotkorlik talab qiladi. Til o‘rganishda u charchamaydigan suhbatdosh; ilmiy ishda esa u mavjud bo‘lmagan maqolalarni ham ishonch bilan «tavsiya» qilishi mumkin.</p>
+
+  <h3>1. Til o‘rganish: AI — suhbatdosh</h3>
+  <p>Til o‘rganishning eng qiyin qismi — gapirish amaliyoti: xato qilishdan uyalmaydigan, sabrli suhbatdosh topish qiyin. AI bu bo‘shliqni to‘ldiradi. Ko‘p ilovalarda ovozli rejim ham bor (2026-yil holatiga ko‘ra) — telefoningizda gapirib mashq qilishingiz mumkin.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-globus: Ingliz tili: rolli suhbat</h4><pre class="code a10-pw" style="margin:0">Let’s practise English. You are a waiter in a
+café in London, I am a customer. My level is B1.
+Rules: keep your replies short (1–2 sentences),
+ask me questions, and after each of my replies
+correct my mistakes in brackets [ ] with a short
+explanation in Uzbek. After 10 replies, give me
+3 tips to improve.</pre></div>
+    <div class="card"><h4 style="margin-top:0">:ik-globus: Rus tili: bozorda</h4><pre class="code a10-pw" style="margin:0">Давай потренируем русский. Ты — продавец фруктов
+на рынке в Андижане, я — покупатель. Мой уровень —
+A2. Говори простыми предложениями. После каждого
+моего ответа исправляй ошибки в скобках [ ] и
+объясняй по-узбекски. В конце дай 10 полезных слов
+из нашего диалога в формате «слово | перевод».</pre></div>
+  </div>
+  <div class="table-wrap"><div class="cap">10.3-jadval. Til o‘rganish uchun AI vazifalari</div>
+  <table><thead><tr><th>Maqsad</th><th>Prompt g‘oyasi</th><th>Ehtiyot bo‘ling</th></tr></thead><tbody>
+    <tr><td>Gapirish</td><td>Rolli suhbat (kafe, aeroport, intervyu), ovozli rejim</td><td>Talaffuz bahosi taxminiy; jonli suhbat o‘rnini to‘liq bosa olmaydi</td></tr>
+    <tr><td>Lug‘at</td><td>«15 ta so‘z, misol gap bilan, savol | javob formatida» → kartochka trenajori</td><td>Kam uchraydigan so‘zlar tarjimasini lug‘atda tekshiring</td></tr>
+    <tr><td>Yozish</td><td>«Inshomni qayta yozma — faqat 5 ta xatoni ko‘rsat va qoidasini tushuntir»</td><td>Imtihon inshosini AIga yozdirish — ko‘chirmachilik</td></tr>
+    <tr><td>Imtihon (IELTS, CEFR)</td><td>«Speaking Part 2 savolini ber, javobimni mezonlar bo‘yicha izohla»</td><td>AI bergan «ball» — rasmiy baho emas, faqat yo‘nalish</td></tr>
+    <tr><td>Grammatika</td><td>«Present Perfect’ni o‘zbek tilidagi misollar bilan solishtirib tushuntir, 5 ta mashq ber»</td><td>O‘zbek tilidagi izohlarda AI ba’zan grammatik xato qiladi</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">O‘zbek tili haqida</span><p>AI modellari ingliz tilida eng kuchli, o‘zbek tilida esa ko‘proq xato qiladi va ko‘proq token sarflaydi (4-ma’ruza). Shuning uchun ingliz tilini o‘rganishda AIning inglizcha gaplari odatda ishonchli, lekin o‘zbekcha tarjima va izohlarini tanqidiy o‘qing.</p></div>
+
+  <h3>2. Ilmiy ish: AI manba topadimi yoki o‘ylab topadimi?</h3>
+  <p>Ilmiy ishda eng xavfli gallyutsinatsiya — <b>uydirma iqtibos</b>. Oddiy chat rejimidagi AI ko‘pincha haqiqiyga juda o‘xshash manba «yaratadi»: tanish familiyali muallif, ishonarli sarlavha, mantiqiy yil, hatto DOI. 2023-yilda AQShda advokatlar sudga ChatGPT o‘ylab topgan, mavjud bo‘lmagan sud ishlariga havolalar taqdim etib, sud tomonidan jarimaga tortilgan — bu holat butun dunyoda ogohlantiruvchi misolga aylandi. Talaba uchun oqibat — referat yoki kurs ishining rad etilishi.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Xavfli yo‘l</h4><p style="margin:0">«Paxtachilikda suvni tejash bo‘yicha 10 ta ilmiy maqola ro‘yxatini bering» → ro‘yxatni to‘g‘ridan-to‘g‘ri kurs ishiga qo‘shish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Xavfsiz yo‘l</h4><p style="margin:0">«Bu mavzuda qaysi kalit so‘zlar (o‘zbek, rus, ingliz) bilan va qaysi turdagi bazalarda qidirishim kerak? Aniq maqola nomlarini o‘ylab topmang» → o‘zingiz qidirib, topganingizni o‘qing.</p></div>
+  </div>
+
+  <h3>Namunaviy topshiriq. Manbani tekshirish algoritmi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Sarlavhani qidiring</div><p>Maqola sarlavhasini qo‘shtirnoq ichida <b>Google Scholar</b>’da (scholar.google.com) qidiring. Topilmasa — qizil bayroq.</p></li>
+    <li><div class="st-title">DOI ni oching</div><p>DOI bo‘lsa, <code>https://doi.org/</code> dan keyin qo‘yib oching. Boshqa maqola ochilsa yoki umuman ochilmasa — uydirma bo‘lishi mumkin.</p></li>
+    <li><div class="st-title">Muallif, yil, jurnalni solishtiring</div><p>Topilgan maqolaning mualliflari, yili va jurnali AI aytgani bilan bir xilmi? AI ko‘pincha haqiqiy muallifga boshqa maqolani «yopishtiradi».</p></li>
+    <li><div class="st-title">Iqtibos aynan o‘sha joyda bormi?</div><p>AI «falon maqolada shunday deyilgan» desa — maqolani ochib, o‘sha fikrni toping. Topilmasa — iqtibos keltirmang.</p></li>
+    <li><div class="st-title">Kutubxona va mahalliy manbalar</div><p>Universitet kutubxonasining elektron katalogi, o‘zbek tilidagi darsliklar va dissertatsiyalar — AI ko‘pincha ularni bilmaydi, lekin ular haqiqiy.</p></li>
+  </ol>
+  <div class="callout tip"><span class="ct"><span class="ai-logo" role="img" aria-label="Perplexity"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#1FB8CD" fill-rule="evenodd" aria-hidden="true"><path d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></svg></span> Qidiruvli AI</span><p>Perplexity kabi qidiruvli AI vositalari va oddiy chatbotlarning internet qidiruvi rejimi javob yonida <b>haqiqiy havolalar</b> ko‘rsatadi — bu ancha xavfsizroq (9-amaliy mashg‘ulot). Lekin havola bor ekan, unda aynan shu fikr yozilgan degani emas: havolani ochib, o‘qing.</p></div>
+
+  <div class="w-tf" data-title="Uydirma manbaning belgilari"><script type="application/json">
+  [{"s":"AI bergan maqola sarlavhasi Google Scholar’da umuman topilmasa, bu jiddiy ogohlantiruvchi belgi.","a":true,"e":"Haqiqiy ilmiy maqolalarning aksariyati Scholar’da indekslangan. Topilmasa — uydirma ehtimoli yuqori."},
+   {"s":"Manbada DOI ko‘rsatilgan bo‘lsa, u albatta haqiqiy.","a":false,"e":"AI DOI ni ham o‘ylab topishi mumkin. doi.org orqali ochib, aynan o‘sha maqola chiqishini tekshiring."},
+   {"s":"Muallif haqiqiy olim bo‘lsa, AI aytgan maqola ham albatta mavjud.","a":false,"e":"AI ko‘pincha haqiqiy muallifga mavjud bo‘lmagan sarlavhani «yopishtiradi»."},
+   {"s":"Qidiruvli AI bergan havolani ochib, undagi fikrni o‘qib chiqish kerak.","a":true,"e":"Havola haqiqiy bo‘lsa ham, AI uning mazmunini noto‘g‘ri umumlashtirishi mumkin."},
+   {"s":"Kurs ishida AI bergan manbalarni tekshirmasdan qo‘shish — kichik texnik xato, halollikka aloqasi yo‘q.","a":false,"e":"Uydirma manba ko‘rsatish — akademik qoidabuzarlik; mas’uliyat muallif sifatida sizda."}]
+  </script></div>
+
+  <h3>3. AI yordamini e’lon qilish</h3>
+  <p>Topshiriladigan ishda AIdan (ruxsat doirasida) foydalangan bo‘lsangiz, buni yashirmang — <b>e’lon qiling</b>. Ko‘plab nufuzli ilmiy jurnallar 2023-yildan beri AIni muallif sifatida ko‘rsatishni taqiqlaydi va undan foydalanishni maqolada ochiq yozishni talab qiladi; ko‘plab universitetlar ham shunday qoidalar joriy qilmoqda. Yaxshi bayonot uch savolga javob beradi: <b>qaysi vosita</b>, <b>nima uchun</b> ishlatildi va <b>siz nimani tekshirdingiz</b>.</p>
+  <div class="card" id="a10-dc">
+    <style>
+      #a10-dc .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      @media (max-width:700px){#a10-dc .g{grid-template-columns:1fr}}
+      #a10-dc select,#a10-dc input[type=text]{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:inherit}
+      #a10-dc .cb label{display:block;margin:4px 0;font-size:.93rem}
+      #a10-dc .out{margin-top:12px;padding:14px;border-radius:12px;border:1px dashed var(--line-2);background:var(--surface);line-height:1.6;white-space:pre-wrap}
+      #a10-dc .lb{font:700 .8rem var(--f-mono);color:var(--accent);display:block;margin-bottom:4px}
+    </style>
+    <h4 style="margin-top:0">:ik-hujjat: AI yordami bayonoti generatori</h4>
+    <div class="g">
+      <div><span class="lb">Vosita</span><select id="a10-dt" aria-label="Vosita"><option>ChatGPT (OpenAI)</option><option>Claude (Anthropic)</option><option>Gemini (Google)</option><option>Microsoft Copilot</option><option>DeepSeek</option><option>NotebookLM (Google)</option><option>Perplexity</option></select>
+        <span class="lb" style="margin-top:10px">Ish nomi</span><input type="text" id="a10-dw" value="«Raqamli iqtisodiyot» fanidan referat" aria-label="Ish nomi">
+        <span class="lb" style="margin-top:10px">Qaysi oy (2026-yil)</span><input type="text" id="a10-dm" value="noyabr" aria-label="Oy"></div>
+      <div class="cb"><span class="lb">Nima uchun ishlatildi</span>
+        <label><input type="checkbox" value="mavzuni tushunish va tushunchalarni sodda tilda tushuntirish" checked> mavzuni tushunish</label>
+        <label><input type="checkbox" value="ish rejasini va qidiruv kalit so‘zlarini shakllantirish" checked> reja va kalit so‘zlar</label>
+        <label><input type="checkbox" value="men yozgan matndagi imlo va uslub xatolarini aniqlash"> imlo va uslub tekshiruvi</label>
+        <label><input type="checkbox" value="inglizcha manbalarni tushunish uchun tarjima"> tarjima (tushunish uchun)</label>
+        <label><input type="checkbox" value="Excel formulalari va hisob-kitoblarni tekshirish"> formula / hisob-kitob</label>
+        <label><input type="checkbox" value="taqdimot uchun rasm yaratish (slaydlarda belgilangan)"> rasm yaratish</label></div>
+    </div>
+    <div class="out" id="a10-do"></div>
+    <div class="row" style="margin-top:8px"><button class="btn primary sm" type="button" id="a10-dcp">Nusxalash</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a10-dc'); if(!w) return;
+    var out=document.getElementById('a10-do');
+    function upd(){ var uses=[].slice.call(w.querySelectorAll('input[type=checkbox]:checked')).map(function(c){return c.value;});
+      var t=document.getElementById('a10-dt').value, wk=document.getElementById('a10-dw').value.trim()||'[ish nomi]', m=document.getElementById('a10-dm').value.trim()||'[oy]';
+      out.textContent='AIdan foydalanish to‘g‘risida bayonot\n\n'+wk+'ni tayyorlashda '+t+' vositasidan (2026-yil '+m+') '+(uses.length?'quyidagi maqsadlarda foydalandim: '+uses.join('; ')+'.':'[maqsadlarni belgilang].')+'\nAI taklif qilgan barcha faktlar, raqamlar va manbalarni mustaqil tekshirdim; ishning asosiy matni, tahlili va xulosalari men tomonimdan yozilgan. AI bilan yozishmalar (promptlar) so‘ralganda taqdim etiladi.\n\n[F.I.Sh.], [GURUH], [SANA]'; }
+    w.querySelectorAll('input,select').forEach(function(x){ x.addEventListener('input',upd); x.addEventListener('change',upd); });
+    document.getElementById('a10-dcp').addEventListener('click',function(){ var t=out.textContent; function ok(){ if(window.KG) KG.toast('Bayonot nusxalandi'); }
+      function fb(){ var x=document.createElement('textarea'); x.value=t; document.body.appendChild(x); x.select(); try{document.execCommand('copy'); ok();}catch(e){} document.body.removeChild(x); }
+      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,fb); else fb(); });
+    upd();
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">AI matnini aniqlovchi dasturlar haqida</span><p>«Bu matnni AI yozganmi?» deb aniqlaydigan dasturlar xato qiladi: ba’zan inson yozgan matnni ham AI deb belgilaydi. Shuning uchun halollikning eng yaxshi isboti — <b>jarayoningiz</b>: qoralamalar, rejalar, AI bilan yozishmalar va ochiq bayonot.</p></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 8 ta topshiriq. 1–5-topshiriqlar shu sahifada avtomatik tekshiriladi, 6–8 — haqiqiy AI vositasi bilan bajarilib, skrinshot bilan topshiriladi.</p>
+  <ol class="num-list">
+    <li><b>«Ruxsat etilganmi?» o‘yini</b> (10.1-bo‘lim): 15 ta vaziyatdan kamida 12 tasini to‘g‘ri toping.</li>
+    <li><b>Ish oqimini tartiblash</b> (10.2-bo‘lim): konspektdan takrorlashgacha bo‘lgan 6 bosqich.</li>
+    <li><b>Kartochka trenajori:</b> o‘z faningiz bo‘yicha AIdan kamida 8 ta «savol | javob» kartochkasi oling, trenajorga joylang va to‘liq davrani yakunlang.</li>
+    <li><b>Uydirma manba belgilari</b> (10.3-bo‘lim): 5 ta fikr.</li>
+    <li><b>Vazifa va AI rejimini moslash</b> — pastdagi mashq.</li>
+  </ol>
+  <div class="w-match" data-title="5. Vazifa → mos AI rejimi yoki usul"><script type="application/json">
+  [["Mavzuni bildim deb o‘ylayman, lekin ishonchim yo‘q","Feynman usuli: AI — o‘quvchi"],
+   ["Integral misolini yecholmayapman, lekin javobni bilmoqchi emasman","Sokratik repetitor"],
+   ["Ertaga ingliz tilidan og‘zaki imtihon","Rolli suhbat (ovozli rejim)"],
+   ["90 daqiqalik ma’ruza yozuvidan qisqa material kerak","«Faqat manbadan» cheklovli konspekt"],
+   ["Kurs ishi uchun adabiyot qidiryapman","Kalit so‘zlar + Google Scholar + tekshirish"],
+   ["Imtihongacha 2 hafta, 60 ta atamani yodlash kerak","Kartochkalar + oraliqli takrorlash"]]
+  </script></div>
+
+  <h3>6–8. Haqiqiy vosita bilan topshiriqlar</h3>
+  <p><span class="ai-logo" role="img" aria-label="Claude"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D97757" fill-rule="evenodd" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span> Claude, <span class="ai-logo" role="img" aria-label="ChatGPT (OpenAI)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span> ChatGPT, <span class="ai-logo" role="img" aria-label="Google Gemini"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4285F4" fill-rule="evenodd" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span> Gemini, <span class="ai-logo" role="img" aria-label="Microsoft Copilot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0EA5E9" fill-rule="evenodd" aria-hidden="true"><path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"></path></svg></span> Copilot yoki <span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span> DeepSeek’dan istalganini ishlating. Interfeys va imkoniyatlar o‘zgarib turadi (2026-yil holatiga ko‘ra).</p>
+  <ul class="checklist">
+    <li data-pts="2"><b>6. Konspekt:</b> o‘tgan haftadagi bitta ma’ruzangiz matnidan «faqat manbadan» cheklovli konspekt oling; manba bilan solishtirib, AI qo‘shgan yoki tashlab ketgan 2 ta joyni yozing. <b>Natija — skrinshot</b> + 2 ta topilma.</li>
+    <li data-pts="2"><b>7. Feynman usuli:</b> AIni «o‘quvchi» rolida sozlab, bitta mavzuni tushuntiring (kamida 5 ta savol-javob). <b>Natija — skrinshot</b> + AI topgan bilim bo‘shlig‘i va uni qanday to‘ldirganingiz.</li>
+    <li data-pts="2"><b>8. Til mashqi:</b> ingliz yoki rus tilida kamida 10 replikali rolli suhbat o‘tkazing (xatolar qavsda tuzatilsin). <b>Natija — skrinshot</b> + eng ko‘p takrorlangan 3 ta xatoingiz.</li>
+    <li data-pts="1">Barcha skrinshot va topilmalarni Discord’dagi dars postiga yuboring.</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>AI konspektini manba bilan solishtirmaslik</td><td>Uydirma yoki tushib qolgan fakt imtihonda pand beradi</td><td>«Faqat manbadan» + 5 daqiqalik solishtirish</td></tr>
+    <tr><td>Javobni so‘rab, «tushundim» deb o‘ylash</td><td>Tanish tuyg‘u bor, ko‘nikma yo‘q</td><td>Avval o‘zingiz yeching, AI tekshirsin</td></tr>
+    <tr><td>Test javoblarini oldindan ko‘rish</td><td>Faol eslash ishlamaydi</td><td>Javoblar «JAVOBLAR» sarlavhasi ostida, oxirida</td></tr>
+    <tr><td>Kartochkaga uzun javob yozish</td><td>Takrorlash zerikarli, eslab qolish qiyin</td><td>Bitta kartochka — bitta fakt, 15 so‘zgacha</td></tr>
+    <tr><td>AI bergan manbalarni tekshirmaslik</td><td>Uydirma iqtibos — akademik qoidabuzarlik</td><td>Scholar, DOI, kutubxona; o‘qimagan manbani keltirmang</td></tr>
+    <tr><td>AI yordamini yashirish</td><td>Ruxsat etilgan foydalanish ham shubha uyg‘otadi</td><td>Qisqa bayonot: vosita, maqsad, nima tekshirildi</td></tr>
+    <tr><td>Ma’ruza yozuvini shaxsiy ma’lumotlari bilan yuklash</td><td>Boshqalarning ism-familiyasi, ovozi tarqaladi</td><td>Ism va shaxsiy ma’lumotlarni olib tashlang; o‘qituvchidan yozib olishga ruxsat so‘rang</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: bir fan bo‘yicha shaxsiy «AI o‘quv to‘plami»</h3>
+    <p>Bitta qiyin fanni tanlang va unga bir haftalik AI yordamidagi o‘quv tizimini quring. To‘plamda 5 ta element bo‘lishi kerak: <span class="xp">+60 XP</span></p>
+    <ol class="num-list">
+      <li><b>Konspekt</b> — bitta ma’ruza bo‘yicha, manba bilan solishtirilgan va o‘z misollaringiz qo‘shilgan.</li>
+      <li><b>Test</b> — 10 ta savol (4 oson, 4 o‘rta, 2 qiyin), siz yechgan va natijangiz bilan.</li>
+      <li><b>Kartochkalar</b> — kamida 15 ta «savol | javob», trenajorda kamida 2 marta (turli kunlarda) o‘tilgan; har davradagi «birinchi urinishda» natijasi.</li>
+      <li><b>Feynman sessiyasi</b> — AI topgan bilim bo‘shliqlari va ularni qanday yopganingiz.</li>
+      <li><b>AI yordami bayonoti</b> — generatorda tayyorlab, o‘zingiz tahrirlagan.</li>
+    </ol>
+    <ul class="checklist">
+      <li data-pts="2">Konspekt va test (yechimlaringiz bilan) tayyor.</li>
+      <li data-pts="2">15+ kartochka, 2 ta davra natijasi (1-kun va 3-kun) skrinshoti.</li>
+      <li data-pts="2">Feynman sessiyasi skrinshoti va 3 gaplik xulosa.</li>
+      <li data-pts="2">AI yordami bayonoti va 5 qatorli «Men bu hafta AI bilan nimani o‘rgandim» refleksiyasi.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Feynman usulida AIning roli qanday?","o":["Hech narsa bilmaydigan o‘quvchi: savol beradi, siz tushuntirasiz","Tayyor javob beruvchi","Imtihon yozib beruvchi","Faqat tarjimon"],"a":0,"e":"Tushuntira olmagan joyingiz — bilmagan joyingiz."},
+   {"q":"Konspekt so‘raganda eng muhim cheklov qaysi?","o":["«Faqat berilgan matndan foydalaning, o‘zingizdan fakt qo‘shmang»","«Iloji boricha uzun yozing»","«Ingliz tilida yozing»","«Hazil bilan yozing»"],"a":0,"e":"Manbada yo‘q narsani qo‘shib yuborish xavfini kamaytiradi."},
+   {"q":"Nega test javoblarini promptda «eng oxirida» so‘rash kerak?","o":["Avval o‘zingiz yechib, faol eslashni mashq qilish uchun","Token tejash uchun","AI shunday talab qiladi","Javoblar qisqaroq chiqadi"],"a":0,"e":"Javobni oldindan ko‘rish faol eslashni yo‘q qiladi."},
+   {"q":"AI bergan maqolaning DOI si bor. Keyingi qadam?","o":["doi.org orqali ochib, aynan o‘sha maqola ekanini tekshirish","Darhol adabiyotlar ro‘yxatiga qo‘shish","DOI ni o‘chirish","AIdan «haqiqiymi?» deb so‘rash va shunga ishonish"],"a":0,"e":"AI DOI ni ham uydirishi mumkin."},
+   {"q":"Qaysi holat ko‘chirmachilik hisoblanadi?","o":["AI yozgan inshoni o‘z nomingizdan topshirish","AIdan mavzuni tushuntirishni so‘rash","AI tuzgan test bilan o‘zini sinash","O‘z inshongizdagi imlo xatolarini AI bilan topish"],"a":0,"e":"Muallif siz emassiz — bu halollik qoidasini buzadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Faol eslash va oraliqli takrorlash nima? AI ularni qanday qo‘llab-quvvatlaydi?</summary><p>Faol eslash — ma’lumotni xotiradan chiqarib olish (test, kartochka); oraliqli takrorlash — ortib boruvchi oraliqlarda takrorlash. AI test va kartochkalarni tez tayyorlaydi, siz esa ularni muntazam ishlatasiz.</p></details>
+    <details class="qa"><summary>Feynman usuli qanday bajariladi va AI unda qanday rol o‘ynaydi?</summary><p>Mavzuni sodda tilda boshqaga tushuntirib, tushuntira olmagan joyni topib, o‘sha joyni qayta o‘rganish. AI — hech narsa bilmaydigan, savol beradigan o‘quvchi.</p></details>
+    <details class="qa"><summary>Sokratik repetitor uchun promptda qanday qoidalar bo‘lishi kerak?</summary><p>Yechimni aytmaslik, yo‘naltiruvchi savol berish, xatoni topish uchun ishora berish, faqat so‘ralganda to‘liq yechimni ko‘rsatish.</p></details>
+    <details class="qa"><summary>Ma’ruzadan konspekt olishning 4 bosqichini ayting.</summary><p>Manbani tayyorlash (shaxsiy ma’lumotsiz) → «faqat manbadan» cheklovli prompt → konspektni manba bilan solishtirish → o‘z misollari va o‘qituvchi urg‘ulari bilan to‘ldirish.</p></details>
+    <details class="qa"><summary>Kartochkalar uchun nega «savol | javob» formati qulay?</summary><p>Har qator — bitta kartochka; uni trenajor yoki kartochka ilovalariga to‘g‘ridan-to‘g‘ri joylash oson, format bir xil bo‘ladi.</p></details>
+    <details class="qa"><summary>AI bilan til o‘rganishda qanday cheklovlar bor?</summary><p>Talaffuz va «ball» bahosi taxminiy; o‘zbekcha izoh va tarjimalarda xato bo‘lishi mumkin; jonli suhbatni to‘liq almashtirmaydi; imtihon ishini yozdirish — ko‘chirmachilik.</p></details>
+    <details class="qa"><summary>Uydirma iqtibos nima va uni qanday aniqlash mumkin?</summary><p>AI o‘ylab topgan, mavjud bo‘lmagan manba. Sarlavhani Google Scholar’da qidirish, DOI ni doi.org orqali ochish, muallif-yil-jurnalni solishtirish, iqtibosni asl matnda topish.</p></details>
+    <details class="qa"><summary>AIdan foydalanishning ruxsat etilgan, shartli va taqiqlangan turlariga misol keltiring.</summary><p>Ruxsat: mavzuni tushuntirish, o‘z-o‘zini sinash. Shartli: kurs ishi rejasi, rasm yaratish — e’lon va ruxsat bilan. Taqiqlangan: inshoni AIga yozdirib topshirish, testda AIdan foydalanish, ma’lumotni soxtalashtirish.</p></details>
+    <details class="qa"><summary>AI yordami bayonotida qanday ma’lumotlar bo‘lishi kerak?</summary><p>Qaysi vosita (va qachon), nima maqsadda ishlatilgani, siz nimani mustaqil tekshirganingiz va ishning qaysi qismi sizniki ekanligi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Kurs dasturidagi mustaqil ta’lim mavzusi: <b>«AIdan foydalanishning shaxsiy qoidalari (10 ta) va AI yordamini e’lon qilish namunasini tayyorlash»</b> (4 soat). Bu mashg‘ulotda o‘qish uchun AI ish oqimlarini va halollik chegarasini mashq qildingiz — endi ularni o‘z qoidalaringizga aylantirasiz.</p>
+  <ol class="num-list">
+    <li>Variantingizdagi vaziyatni hisobga olib, AIdan o‘qishda foydalanishning <b>10 ta shaxsiy qoidasini</b> yozing: kamida 3 tasi «nima qilaman», 3 tasi «nima qilmayman», 2 tasi «qanday tekshiraman», 2 tasi «qanday e’lon qilaman» haqida bo‘lsin.</li>
+    <li>Har bir qoidaga 1 gaplik izoh va hayotiy misol qo‘shing (bugungi 15 ta vaziyatdan foydalanishingiz mumkin).</li>
+    <li>Variantingizdagi ish uchun <b>AI yordami bayonoti</b>ni tayyorlang (generatordan boshlab, o‘zingiz tahrirlang).</li>
+    <li>Qoidalaringizdan kamida 3 tasini bir hafta davomida amalda qo‘llang va qisqa kundalik yuriting: qaysi qoidaga amal qilish qiyin bo‘ldi?</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: vaziyat"><script type="application/json">
+  ["Siz kurs ishi yozyapsiz (iqtisodiyot): reja va manbalar bosqichi.","Siz ingliz tilidan IELTS’ga tayyorlanyapsiz: speaking va writing.","Siz tibbiyot yo‘nalishi talabasisiz: anatomiya atamalarini yodlash.","Siz pedagogika talabasisiz: amaliyot uchun dars ishlanmasi tayyorlaysiz.","Siz dasturlash o‘rganyapsiz: laboratoriya ishlarida kod yozish.","Siz tarix fakultetidasiz: seminarga ma’ruza (doklad) tayyorlaysiz.","Siz huquqshunoslik talabasisiz: qonun moddalarini tahlil qilish.","Siz agronomiya talabasisiz: dala amaliyoti hisoboti.","Siz jurnalistika talabasisiz: intervyu matnini tahrirlash va maqola yozish.","Siz matematika talabasisiz: nazorat ishiga tayyorgarlik.","Siz dizayn yo‘nalishidasiz: portfolio uchun loyiha va AI rasmlari.","Siz magistratura uchun ilmiy maqola tayyorlayapsiz: adabiyotlar sharhi."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (mustaqil ish)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>10 ta qoida talab qilingan toifalarda, aniq va amaliy (umumiy gaplarsiz)</td><td>2</td></tr>
+    <tr><td>Har qoidada izoh va hayotiy misol bor; halollik chegarasi to‘g‘ri ajratilgan</td><td>1</td></tr>
+    <tr><td>AI yordami bayonoti to‘liq: vosita, maqsad, nima tekshirilgan, kimning ishi</td><td>1</td></tr>
+    <tr><td>Bir haftalik amaliyot kundaligi va xulosa</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>AI — repetitor</b>Tushuntiradi, savol beradi, tekshiradi. O‘ylash va eslash — sizda.</div>
+    <div><b>Feynman va Sokrat</b>AIni o‘quvchi yoki savol beruvchi qilib, bilim bo‘shliqlarini toping.</div>
+    <div><b>Konspekt</b>«Faqat manbadan» + manba bilan solishtirish + o‘z misollaringiz.</div>
+    <div><b>Test va kartochka</b>Javoblar oxirida; «savol | javob»; 1–3–7 kunlik takrorlash.</div>
+    <div><b>Til</b>Rolli suhbat va xatolarni qavsda tuzatish; o‘zbekcha izohlarni tanqidiy o‘qing.</div>
+    <div><b>Ilmiy ish</b>AI — qidiruv yo‘nalishi uchun. Har manba: Scholar, DOI, asl matn.</div>
+    <div><b>Halollik</b>Ruxsat / shartli / taqiqlangan — shubha bo‘lsa, o‘qituvchidan so‘rang.</div>
+    <div><b>E’lon qiling</b>Vosita, maqsad, nima tekshirildi — qisqa bayonot.</div>
+  </div>
+</section>

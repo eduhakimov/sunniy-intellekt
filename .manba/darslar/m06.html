@@ -1,0 +1,547 @@
+<!--meta
+{
+  "lead": "Bir xil AI bir talabaga «zo‘r» javob beradi, ikkinchisiga — umumiy gaplar. Farq AIda emas, <b>so‘rovda</b>. Bu darsda yaxshi promptning 5 qismini — <b>rol, vazifa, kontekst, format, misollar</b> — va ularga qo‘shiladigan cheklov, ohang va auditoriyani o‘rganasiz, 12 ta soha bo‘yicha «yomon → yaxshi» juftlarini tahlil qilasiz va o‘z promptingizni «anatomiya» simulyatorida rangli qismlarga ajratib ko‘rasiz.",
+  "goals": [
+    "prompt injiniring nima ekanini va nega u har qanday kasb egasi uchun yangi savodxonlik ekanini tushuntira olasiz",
+    "yaxshi promptning 5 asosiy qismini (rol, vazifa, kontekst, format, misollar) va 3 qo‘shimcha qismini (cheklov, ohang, auditoriya) farqlay olasiz",
+    "promptni o‘qib, unda qaysi qism yetishmayotganini aniqlay olasiz",
+    "noaniq so‘zlarni («yaxshi», «zo‘r», «biror narsa») aniq talablar bilan almashtira olasiz",
+    "o‘z sohangizdagi yomon promptni bosqichma-bosqich yaxshi promptga aylantira olasiz",
+    "prompt sifati va javob sifati o‘rtasidagi bog‘liqlikni misollar bilan asoslay olasiz"
+  ],
+  "z": "Aniq so‘rasangiz — aniq olasiz",
+  "pyto": "Bugungi asosiy fikr: AI — juda bilimdon, lekin <b>sizni umuman tanimaydigan</b> yangi yordamchi. U siz kimligingizni, nima uchun so‘rayotganingizni va natija qanday ko‘rinishda kerakligini bilmaydi. Prompt — shu bo‘shliqlarni to‘ldiradigan qisqa yo‘riqnoma."
+}
+-->
+<div class="hook"><b class="q">Nega «Menga referat yozib ber» deb so‘ragan talaba hech narsa olmaydi?</b><p>Ikki talaba bir xil AI vositasini ochdi. Birinchisi yozdi: <i>«Paxta haqida yoz»</i>. Ikkinchisi yozdi: <i>«Men qishloq xo‘jaligi universitetining 1-kurs talabasiman. Seminar uchun Andijon viloyatida paxtachilikda suvni tejash usullari haqida 5 ta band, har biri 2–3 gapdan iborat konspekt tuzing. Har bir usulning afzalligi va kamchiligini yozing, oxirida 3 ta nazorat savoli bering»</i>. Birinchisi internetdagi umumiy ensiklopedik matnni oldi. Ikkinchisi — ertangi seminarga tayyor reja. AI bir xil, model bir xil. Farq — <b>so‘rovning sifati</b>. Bugun shu «sifat» qanday yasalishini o‘rganamiz.</p></div>
+
+<style>
+.m06-pw{white-space:pre-wrap;word-break:break-word}
+.m06-chat{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);margin:14px 0}
+.m06-chat .u,.m06-chat .a{max-width:90%;padding:10px 14px;border-radius:16px;line-height:1.55;font-size:.95rem}
+.m06-chat .u{align-self:flex-end;background:rgba(var(--accent-rgb),.16);border:1px solid rgba(var(--accent-rgb),.38);border-bottom-right-radius:4px}
+.m06-chat .a{align-self:flex-start;background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.m06-chat .who{display:block;font:600 .7rem var(--f-mono);color:var(--text-2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.07em}
+.m06-chat .a p{margin:.3em 0}
+.m06-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media (max-width:680px){.m06-pair{grid-template-columns:1fr}}
+.m06-bad,.m06-good{border-radius:14px;padding:12px 14px;border:1px solid}
+.m06-bad{border-color:var(--bad);background:rgba(251,113,133,.07)}
+.m06-good{border-color:var(--ok);background:rgba(52,211,153,.07)}
+.m06-bad h5,.m06-good h5{margin:0 0 6px;font:700 .78rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em}
+.m06-bad h5{color:var(--bad)} .m06-good h5{color:var(--ok)}
+.m06-bad p,.m06-good p{margin:0;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+.m06-why{margin:8px 0 18px;padding:8px 12px;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 10px 10px 0;font-size:.93rem}
+.m06-k{border-radius:5px;padding:1px 3px;border-bottom:2px solid;color:var(--text)}
+.m06-k.rol{background:rgba(167,139,250,.22);border-color:#A78BFA}
+.m06-k.vaz{background:rgba(244,114,182,.22);border-color:#F472B6}
+.m06-k.kon{background:rgba(96,165,250,.22);border-color:#60A5FA}
+.m06-k.frm{background:rgba(52,211,153,.22);border-color:#34D399}
+.m06-k.mis{background:rgba(251,191,36,.24);border-color:#FBBF24}
+.m06-k.che{background:rgba(251,113,133,.22);border-color:#FB7185}
+.m06-k.ohg{background:rgba(45,212,191,.22);border-color:#2DD4BF}
+.m06-k.aud{background:rgba(249,115,22,.22);border-color:#F97316}
+.m06-k.noa{background:transparent;border-bottom:2px wavy #9CA3AF;text-decoration:line-through;text-decoration-color:rgba(156,163,175,.8)}
+.m06-anat{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface);line-height:2;font-size:1rem}
+.m06-leg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.m06-leg span{font:600 .78rem var(--f-mono);padding:3px 9px;border-radius:999px}
+</style>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring. «Prompt» va «system prompt» atamalarini 5-ma’ruzada ko‘rgansiz — endi ularni amalda qo‘llaymiz.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Prompt (prompt)","d":"AIga yozilgan so‘rov yoki ko‘rsatma: savol, topshiriq, matn, misollar — model ko‘radigan hamma narsa."},
+   {"t":"Prompt injiniring (prompt engineering)","d":"AIdan kerakli natijani olish uchun so‘rovni ongli ravishda tuzish, sinash va yaxshilash ko‘nikmasi."},
+   {"t":"Rol (role, persona)","d":"AIga qaysi mutaxassis nuqtayi nazaridan javob berishini aytish: «Siz tajribali biologiya o‘qituvchisisiz»."},
+   {"t":"Vazifa (task, instruction)","d":"Aniq nima qilish kerakligi. Buyruq fe’li bilan ifodalanadi: «tuzing», «tushuntiring», «taqqoslang». Promptning yagona majburiy qismi."},
+   {"t":"Kontekst (context)","d":"Vazifa nima uchun kerak, siz kimsiz, vaziyat qanday — AI o‘zi bila olmaydigan fon ma’lumot."},
+   {"t":"Format (output format)","d":"Javob qanday ko‘rinishda bo‘lishi: jadval, ro‘yxat, 5 band, 100 so‘z, xat, kod, JSON."},
+   {"t":"Misollar (examples)","d":"Kerakli natijaning 1–3 ta namunasi. AI uslub va shaklni misoldan juda tez «ilib oladi»."},
+   {"t":"Cheklovlar (constraints)","d":"Nima qilmaslik yoki qaysi chegaradan chiqmaslik: «150 so‘zdan oshmasin», «faqat berilgan matndan foydalaning»."},
+   {"t":"Ohang va auditoriya (tone, audience)","d":"Kimga va qanday ruhda yoziladi: rasmiy / samimiy; 9-sinf o‘quvchilari / mutaxassislar."},
+   {"t":"GIGO (garbage in, garbage out)","d":"«Axlat kiritsang — axlat olasan». Informatikaning eski qoidasi: kiritilgan ma’lumot sifati natija sifatini belgilaydi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yangi savodxonlik" data-sub="6.1-mavzu">
+  <h2>Prompt injiniring nima va nega u yangi savodxonlik</h2>
+  <p class="lead-p">Bobolarimiz uchun savodxonlik — o‘qish va yozish edi. Ota-onalarimiz uchun — kompyuter va internetdan foydalanish, Google’da to‘g‘ri qidirish. Siz uchun yana bir qatlam qo‘shildi: <b>AI bilan aniq gaplasha olish</b>.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Prompt injiniring</strong> (prompt engineering) — sun’iy intellekt modelidan kerakli sifatdagi natijani olish uchun so‘rovni (promptni) ongli ravishda tuzish, sinab ko‘rish va bosqichma-bosqich yaxshilash ko‘nikmasi. Bu dasturlash emas: oddiy tilda, ammo <b>aniq fikrlab</b> yozish.</p></div>
+
+  <h3>AI — bilimdon, lekin sizni tanimaydigan yordamchi</h3>
+  <p>Tasavvur qiling: dekanatga juda aqlli yangi kotib keldi. U ko‘p kitob o‘qigan, tez yozadi, bir necha tilni biladi. Lekin u <b>sizni birinchi marta ko‘ryapti</b>: qaysi fakultetda o‘qishingizni, ertaga nima bo‘lishini, o‘qituvchingiz nimani talab qilishini bilmaydi. Unga «Ariza yozib bering» desangiz — u qandaydir umumiy ariza yozadi. «Dekan nomiga, 2-kurs talabasi sifatida, kasalligim sababli 3 kunlik dars qoldirishimni uzrli deb hisoblash so‘rab, rasmiy uslubda ariza yozing; ism va sanani [qavs] ichida qoldiring» desangiz — kerakli hujjatni olasiz.</p>
+  <p>Katta til modellari (4-ma’ruza) ham xuddi shunday: ular matnning <b>keyingi davomini</b> eng ehtimolli tarzda yozadi. So‘rov qanchalik umumiy bo‘lsa, «eng ehtimolli» javob ham shunchalik umumiy — o‘rtacha, hammaga mos, hech kimga aniq mos emas.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 680 230" role="img" aria-label="Prompt sifati va javob sifati bog‘liqligi">
+      <defs>
+        <linearGradient id="m06g1" x1="0" x2="1"><stop offset="0" stop-color="#FB7185" stop-opacity=".25"/><stop offset="1" stop-color="#FB7185" stop-opacity=".05"/></linearGradient>
+        <linearGradient id="m06g2" x1="0" x2="1"><stop offset="0" stop-color="#34D399" stop-opacity=".28"/><stop offset="1" stop-color="#34D399" stop-opacity=".05"/></linearGradient>
+        <marker id="m06ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#A78BFA"/></marker>
+      </defs>
+      <g font-family="Inter, sans-serif" font-size="14">
+        <rect x="10" y="20" width="200" height="80" rx="14" fill="url(#m06g1)" stroke="#FB7185"/>
+        <text x="110" y="52" text-anchor="middle" fill="#FB7185" font-weight="700">«Paxta haqida yoz»</text>
+        <text x="110" y="76" text-anchor="middle" style="fill:var(--text-2)" font-size="12">4 so‘z, kontekst yo‘q</text>
+        <rect x="240" y="40" width="200" height="140" rx="18" fill="none" stroke="#A78BFA" stroke-width="2"/>
+        <text x="340" y="100" text-anchor="middle" fill="#A78BFA" font-weight="700" font-size="16">Bir xil AI</text>
+        <text x="340" y="124" text-anchor="middle" style="fill:var(--text-2)" font-size="12">bir xil model, bir xil bilim</text>
+        <rect x="10" y="130" width="200" height="80" rx="14" fill="url(#m06g2)" stroke="#34D399"/>
+        <text x="110" y="162" text-anchor="middle" fill="#34D399" font-weight="700">Rol + vazifa + kontekst</text>
+        <text x="110" y="186" text-anchor="middle" style="fill:var(--text-2)" font-size="12">+ format + cheklov (60 so‘z)</text>
+        <path d="M212 60 L238 85" stroke="#A78BFA" stroke-width="2" marker-end="url(#m06ar)"/>
+        <path d="M212 170 L238 145" stroke="#A78BFA" stroke-width="2" marker-end="url(#m06ar)"/>
+        <path d="M442 85 L468 60" stroke="#A78BFA" stroke-width="2" marker-end="url(#m06ar)"/>
+        <path d="M442 145 L468 170" stroke="#A78BFA" stroke-width="2" marker-end="url(#m06ar)"/>
+        <rect x="470" y="20" width="200" height="80" rx="14" fill="url(#m06g1)" stroke="#FB7185"/>
+        <text x="570" y="52" text-anchor="middle" fill="#FB7185" font-weight="700">Umumiy matn</text>
+        <text x="570" y="76" text-anchor="middle" style="fill:var(--text-2)" font-size="12">ensiklopediyaga o‘xshash</text>
+        <rect x="470" y="130" width="200" height="80" rx="14" fill="url(#m06g2)" stroke="#34D399"/>
+        <text x="570" y="162" text-anchor="middle" fill="#34D399" font-weight="700">Kerakli natija</text>
+        <text x="570" y="186" text-anchor="middle" style="fill:var(--text-2)" font-size="12">seminarga tayyor konspekt</text>
+      </g>
+    </svg>
+    <figcaption><b>6.1-rasm.</b> GIGO qoidasi AI davrida: kirish (prompt) sifati chiqish (javob) sifatini belgilaydi</figcaption>
+  </figure>
+
+  <h3>Nega bu «yangi savodxonlik»?</h3>
+  <p>Chunki AI endi faqat dasturchilarning quroli emas. U Word, Gmail, Telegram, telefon klaviaturasi, qidiruv tizimi ichiga kirib bormoqda. Qaysi sohada ishlamang, ertami-kechmi AIga topshiriq berasiz. Quyidagi kartochkalarda turli kasb egalari AIdan qanday foydalanishi ko‘rsatilgan — 9-ma’ruzada har bir sohani alohida ko‘ramiz.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-talaba:</div><h4>Talaba</h4><p>Mavzuni sodda tushuntirish, test savollari bilan o‘zini sinash, matn rejasini tuzish, inglizcha maqolani tushunish.</p></div>
+    <div class="feature"><div class="ic">:ik-kitob:</div><h4>O‘qituvchi</h4><p>Dars rejasi, turli darajadagi topshiriqlar, test variantlari, ota-onalarga xat.</p></div>
+    <div class="feature"><div class="ic">:ik-rasm:</div><h4>Dizayner</h4><p>Logotip g‘oyalari, rang palitrasi, rasm generatsiyasi uchun tavsif, mijoz brifini tahlil qilish.</p></div>
+    <div class="feature"><div class="ic">:ik-yurak:</div><h4>Shifokor</h4><p>Bemorga tushunarli yo‘riqnoma, ilmiy maqola xulosasi, hujjatlarni tartiblash (tashxisni AI emas, shifokor qo‘yadi).</p></div>
+    <div class="feature"><div class="ic">:ik-daraxt:</div><h4>Fermer</h4><p>Ekin kasalligi belgilarini tushunish, sug‘orish jadvali, xarajatlar hisob-kitobi, agronomga savollar ro‘yxati.</p></div>
+    <div class="feature"><div class="ic">:ik-pul:</div><h4>Tadbirkor</h4><p>Uzum’dagi mahsulot tavsifi, Telegram kanal posti, mijoz shikoyatiga javob, oddiy biznes-reja.</p></div>
+  </div>
+  <p>Ularning hammasini birlashtiradigan narsa — AIga <b>aniq topshiriq berish</b>. Kim buni yaxshi qilsa, bir xil vositadan ko‘proq foyda oladi. Bu xuddi Google’da qidirishga o‘xshaydi: hammada bir xil qidiruv tizimi, lekin kimdir 10 soniyada topadi, kimdir 10 daqiqa ovora bo‘ladi.</p>
+
+  <div class="table-wrap"><div class="cap">6.1-jadval. Qidiruv tizimi va AI yordamchiga so‘rov berishning farqi</div>
+  <table><thead><tr><th>Jihat</th><th>Google qidiruvi</th><th>AI yordamchi (Claude, ChatGPT, Gemini…)</th></tr></thead><tbody>
+    <tr><td>So‘rov shakli</td><td>Kalit so‘zlar: «paxta suv tejash usullari»</td><td>To‘liq topshiriq: kim, nima, nima uchun, qanday ko‘rinishda</td></tr>
+    <tr><td>Natija</td><td>Havolalar ro‘yxati — o‘zingiz o‘qib, tanlaysiz</td><td>Tayyor matn, jadval, reja — lekin tekshirish kerak</td></tr>
+    <tr><td>Uzunlik</td><td>Qisqa so‘rov yaxshiroq ishlaydi</td><td>Ko‘pincha batafsilroq so‘rov yaxshiroq ishlaydi</td></tr>
+    <tr><td>Muloqot</td><td>Har bir qidiruv — alohida</td><td>Suhbat: javobni keyingi xabar bilan aniqlashtirish mumkin</td></tr>
+    <tr><td>Asosiy xavf</td><td>Reklama va past sifatli saytlar</td><td>Gallyutsinatsiya — ishonchli ohangdagi xato (5-ma’ruza)</td></tr>
+  </tbody></table></div>
+
+  <h3>Afsona va haqiqat</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Afsona</h4><p style="margin:0">«Prompt injiniring — maxsus sehrli so‘zlar to‘plami. «Sen dunyodagi eng aqlli AIsan» deb yozsang, javob yaxshi chiqadi.»</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Haqiqat</h4><p style="margin:0">Asosiy kuch — <b>aniqlik</b>: nima kerakligini, kim uchunligini va qanday ko‘rinishdaligini aytish. Zamonaviy modellar oddiy, tushunarli tilni yaxshi tushunadi; «sehrli iboralar»ning ta’siri tobora kamaymoqda.</p></div>
+  </div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>2023-yilda «prompt engineer» kasbi juda mashhur bo‘lib, ish e’lonlarida tez-tez uchragan. Modellar aqlliroq bo‘lgani sari alohida kasb sifatidagi ahamiyati kamaydi, lekin ko‘nikma sifatida u <b>har bir kasbning bir qismiga</b> aylandi — xuddi «Word’da ishlay olish» kabi. Shuning uchun uni sohangizdan qat’i nazar o‘rganasiz.</p></div>
+  <div class="callout tip"><span class="ct">Oltin qoida</span><p>Promptni yozib bo‘lgach, o‘zingizdan so‘rang: <b>«Agar buni AIga emas, aqlli, lekin meni tanimaydigan odamga bersam — u aynan men xohlagan narsani qila oladimi?»</b> Agar u qo‘shimcha savol bermasdan ishlay olmasa, promptda nimadir yetishmayapti.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 6.1-mavzu"><script type="application/json">
+  [{"s":"Prompt injiniring — faqat dasturchilarga kerak bo‘lgan ko‘nikma.","a":false,"e":"AI deyarli barcha sohalarga kirib bormoqda: o‘qituvchi, shifokor, fermer, tadbirkor ham AIga topshiriq beradi."},
+   {"s":"So‘rov qanchalik umumiy bo‘lsa, LLM javobi ham shunchalik umumiy bo‘lishga moyil.","a":true,"e":"Model eng ehtimolli davomni yozadi; kontekst bo‘lmasa, «o‘rtacha» javob chiqadi."},
+   {"s":"Yaxshi natija olish uchun asosan «sehrli iboralar» kerak.","a":false,"e":"Asosiy omil — aniqlik: vazifa, kontekst, format, auditoriya."},
+   {"s":"AI bilan suhbatda birinchi javobni keyingi xabar bilan aniqlashtirish mumkin.","a":true,"e":"Bu — iteratsiya, 7-ma’ruzada batafsil ko‘ramiz."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Prompt tuzilishi" data-sub="6.2-mavzu">
+  <h2>Yaxshi prompt tuzilishi: rol, vazifa, kontekst, format, misollar</h2>
+  <p class="lead-p">Yaxshi promptni 5 ta «g‘isht»dan quriladigan uy deb tasavvur qiling. Faqat bittasi majburiy — <b>vazifa</b>. Qolganlari vaziyatga qarab qo‘shiladi va har biri natijani sezilarli yaxshilaydi.</p>
+
+  <div class="table-wrap"><div class="cap">6.2-jadval. Promptning 5 asosiy qismi</div>
+  <table><thead><tr><th>Qism</th><th>Qaysi savolga javob beradi</th><th>Misol</th><th>Qachon kerak</th></tr></thead><tbody>
+    <tr><td><span class="m06-k rol">Rol</span></td><td>Kim sifatida javob bersin?</td><td>«Siz tajribali kimyo o‘qituvchisisiz»</td><td>Mutaxassis nuqtayi nazari, uslub muhim bo‘lsa</td></tr>
+    <tr><td><span class="m06-k vaz">Vazifa</span></td><td>Aniq nima qilsin?</td><td>«…mavzusini tushuntiring va 5 ta savol tuzing»</td><td><b>Har doim</b> (yagona majburiy qism)</td></tr>
+    <tr><td><span class="m06-k kon">Kontekst</span></td><td>Nima uchun, qanday vaziyatda?</td><td>«Ertaga oraliq nazorat, men bu mavzuni tushunmadim»</td><td>Deyarli har doim — natijani «sizga» moslaydi</td></tr>
+    <tr><td><span class="m06-k frm">Format</span></td><td>Javob qanday ko‘rinishda?</td><td>«Jadval: atama | ta’rif | misol; 150 so‘zgacha»</td><td>Natijani bevosita ishlatmoqchi bo‘lsangiz</td></tr>
+    <tr><td><span class="m06-k mis">Misollar</span></td><td>Natija nimaga o‘xshasin?</td><td>«Masalan: “Hujayra — tirik organizmning g‘ishti”»</td><td>Maxsus uslub, shakl yoki tasnif kerak bo‘lsa</td></tr>
+  </tbody></table></div>
+
+  <h3>Qo‘shimcha uch qism: cheklov, ohang, auditoriya</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0"><span class="m06-k che">Cheklovlar</span></h4><p style="margin:0">Chegaralar: «200 so‘zdan oshmasin», «faqat quyidagi matndan foydalaning», «inglizcha atamalarsiz», «taxmin qilmang — bilmasangiz, “bilmayman” deng».</p></div>
+    <div class="card"><h4 style="margin-top:0"><span class="m06-k ohg">Ohang</span></h4><p style="margin:0">Ruh va uslub: rasmiy, samimiy, ilmiy, hazilomuz, ilhomlantiruvchi. Dekanatga ariza va Instagram post ohangi butunlay boshqa.</p></div>
+    <div class="card"><h4 style="margin-top:0"><span class="m06-k aud">Auditoriya</span></h4><p style="margin:0">Kim o‘qiydi: «9-sinf o‘quvchilari uchun», «hech qachon dasturlash o‘rganmagan ota-onalar uchun», «agronom mutaxassislar uchun».</p></div>
+  </div>
+
+  <h3>Rangli anatomiya: bitta promptni qismlarga ajratamiz</h3>
+  <p>Pastdagi prompt biologiya fakulteti talabasi tomonidan yozilgan. Har bir rang — bitta qism. Qaysi gap qaysi vazifani bajarayotganiga e’tibor bering.</p>
+  <div class="m06-anat">
+    <span class="m06-k rol">Siz tajribali biologiya o‘qituvchisisiz.</span>
+    <span class="m06-k kon">Men biologiya fakultetining 1-kurs talabasiman, ertaga «Hujayra tuzilishi» bo‘yicha seminar bor va mitoxondriya bilan ribosomani adashtiryapman.</span>
+    <span class="m06-k vaz">Hujayraning 6 ta asosiy organoidini tushuntiring</span>
+    <span class="m06-k aud">maktabni endi bitirgan talaba tushunadigan qilib,</span>
+    <span class="m06-k frm">jadval ko‘rinishida: organoid | vazifasi | kundalik hayotdan o‘xshatish.</span>
+    <span class="m06-k mis">O‘xshatishga misol: «Mitoxondriya — hujayraning elektr stansiyasi».</span>
+    <span class="m06-k che">Har bir katak 15 so‘zdan oshmasin, lotincha atamalarni faqat qavsda bering.</span>
+    <span class="m06-k ohg">Ohang — do‘stona, lekin ilmiy aniq.</span>
+    <div class="m06-leg">
+      <span class="m06-k rol">Rol</span><span class="m06-k kon">Kontekst</span><span class="m06-k vaz">Vazifa</span><span class="m06-k aud">Auditoriya</span><span class="m06-k frm">Format</span><span class="m06-k mis">Misol</span><span class="m06-k che">Cheklov</span><span class="m06-k ohg">Ohang</span>
+    </div>
+  </div>
+  <p style="margin-top:12px">Diqqat qiling: prompt bor-yo‘g‘i 6 ta gapdan iborat. Yaxshi prompt <b>uzun</b> bo‘lishi shart emas — u <b>to‘liq</b> bo‘lishi kerak. Har bir gap o‘z ishini bajaradi, ortiqcha so‘z yo‘q.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 680 170" role="img" aria-label="Prompt qismlari ketma-ketligi">
+      <g font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+        <rect x="6" y="30" width="120" height="56" rx="12" fill="rgba(167,139,250,.22)" stroke="#A78BFA"/><text x="66" y="63" fill="#A78BFA">ROL</text>
+        <rect x="140" y="30" width="120" height="56" rx="12" fill="rgba(96,165,250,.22)" stroke="#60A5FA"/><text x="200" y="63" fill="#60A5FA">KONTEKST</text>
+        <rect x="274" y="22" width="132" height="72" rx="14" fill="rgba(244,114,182,.24)" stroke="#F472B6" stroke-width="2.5"/><text x="340" y="56" fill="#F472B6" font-size="15">VAZIFA</text><text x="340" y="76" fill="#F472B6" font-size="11" font-weight="600">majburiy</text>
+        <rect x="420" y="30" width="120" height="56" rx="12" fill="rgba(52,211,153,.22)" stroke="#34D399"/><text x="480" y="63" fill="#34D399">FORMAT</text>
+        <rect x="554" y="30" width="120" height="56" rx="12" fill="rgba(251,191,36,.24)" stroke="#FBBF24"/><text x="614" y="63" fill="#D97706">MISOLLAR</text>
+        <text x="66" y="112" style="fill:var(--text-2)" font-size="11" font-weight="600">kim sifatida?</text>
+        <text x="200" y="112" style="fill:var(--text-2)" font-size="11" font-weight="600">nima uchun?</text>
+        <text x="340" y="116" style="fill:var(--text-2)" font-size="11" font-weight="600">nima qilsin?</text>
+        <text x="480" y="112" style="fill:var(--text-2)" font-size="11" font-weight="600">qanday ko‘rinishda?</text>
+        <text x="614" y="112" style="fill:var(--text-2)" font-size="11" font-weight="600">nimaga o‘xshasin?</text>
+        <rect x="140" y="132" width="400" height="30" rx="10" fill="none" stroke="#9CA3AF" stroke-dasharray="5 4"/>
+        <text x="340" y="152" style="fill:var(--text-2)" font-size="12" font-weight="600">+ cheklovlar · ohang · auditoriya (istalgan joyda)</text>
+      </g>
+    </svg>
+    <figcaption><b>6.2-rasm.</b> Promptning tavsiya etilgan tartibi. Tartib qat’iy emas, lekin rol va kontekstni boshida berish AIga «vaziyatni» darhol tushunishga yordam beradi</figcaption>
+  </figure>
+
+  <h3>Har bir qism bo‘yicha amaliy maslahatlar</h3>
+  <ol class="num-list">
+    <li><b>Vazifani aniq buyruq fe’li bilan ifodalang.</b> «Tushuntiring», «tuzing», «taqqoslang», «qisqartiring», «xatolarni toping». «Fizika haqida…» — vazifa emas, mavzu. Inglizcha qo‘llanmalarda «fe’l bilan boshlang» (Explain…, Write…) deyiladi; o‘zbek tilida fe’l odatda gap oxirida keladi — muhimi, u aniq harakatni bildirsin.</li>
+    <li><b>Bitta promptda bitta asosiy vazifa.</b> «Referat yoz, taqdimot tayyorla, test tuz va ingliz tiliga tarjima qil» — juda ko‘p. Bosqichlarga bo‘ling (7-ma’ruzadagi prompt zanjirlari).</li>
+    <li><b>Kontekstda «nima uchun»ni ayting.</b> «Oraliq nazoratga tayyorlanyapman» va «kurs ishi yozyapman» — bir xil mavzuda butunlay boshqa javob talab qiladi.</li>
+    <li><b>Hajmni raqam bilan bering.</b> «Qisqa» har kim uchun boshqacha; «80–100 so‘z» yoki «5 band» — aniq.</li>
+    <li><b>Ma’lumotni ko‘rsatmadan ajrating.</b> Tahlil uchun matn bersangiz, uni belgilar bilan o‘rang: <code>"""…"""</code>, <code>###</code> yoki <code>&lt;matn&gt;…&lt;/matn&gt;</code>. Shunda AI ko‘rsatma qayerda tugab, ma’lumot qayerda boshlanishini adashtirmaydi.</li>
+    <li><b>«Nima qilmaslik»dan ko‘ra «nima qilish»ni ayting.</b> «Murakkab yozma» o‘rniga «9-sinf o‘quvchisi tushunadigan sodda gaplar bilan yozing».</li>
+    <li><b>AIga «bilmayman» deyishga ruxsat bering.</b> «Agar aniq bilmasangiz, taxmin qilmang — shuni ayting». Bu gallyutsinatsiyani kamaytiradi (lekin yo‘q qilmaydi).</li>
+  </ol>
+
+  <pre class="code m06-pw"><span class="code-cap">ma’lumotni ajratish namunasi</span>Quyidagi <span class="ts">"""</span> belgilari ichidagi talaba insholarini o‘qing va har biri uchun
+grammatik xatolar sonini hamda bitta asosiy maslahatni yozing. Javob — jadval: ism | xatolar | maslahat.
+
+<span class="ts">"""</span>
+1. Aziza: Men kelajakda shifokor bo‘lmoqchiman chunki odamlarga yordam bermoqchiman...
+2. Javohir: Andijon — mening sevimli shaxrim, u yerda ko‘p bog‘lar bor...
+<span class="ts">"""</span></pre>
+
+  <div class="callout warn"><span class="ct">Diqqat: rol — sehr emas</span><p>«Siz professorsiz» deb yozish AIni professor qilib qo‘ymaydi va bilmagan faktini bilib qoldirmaydi. Rol faqat <b>uslub, chuqurlik va nuqtayi nazarni</b> o‘zgartiradi. Tibbiy, huquqiy yoki moliyaviy savollarda «Siz shifokorsiz» deb yozilgan javob ham — shifokor maslahati <b>emas</b>.</p></div>
+
+  <h3>Simulyator: prompt anatomiyasi</h3>
+  <p>O‘z promptingizni yozing yoki namunalardan birini tanlang. Simulyator matndagi kalit so‘zlar va iboralar bo‘yicha qismlarni topib, ularni yuqoridagi ranglar bilan bo‘yaydi, yetishmayotgan qismlarni ko‘rsatadi va 0–100 ball beradi.</p>
+
+  <div class="card" id="m06-an">
+    <style>
+      #m06-an textarea{width:100%;box-sizing:border-box;min-height:130px;padding:12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:400 .95rem/1.55 var(--f-body);resize:vertical}
+      #m06-an .m06-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+      #m06-an .m06-out{margin-top:12px;padding:14px;border-radius:12px;border:1px dashed var(--line-2);background:var(--surface);line-height:2;white-space:pre-wrap;word-break:break-word;min-height:40px}
+      #m06-an .m06-parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:12px}
+      #m06-an .m06-parts div{font:600 .82rem var(--f-mono);padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2)}
+      #m06-an .m06-parts div.on{border-color:var(--ok)}
+      #m06-an .m06-parts div.off{opacity:.75;border-style:dashed}
+      #m06-an .m06-sc{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+      #m06-an .m06-num{font:700 2rem var(--f-mono);color:var(--accent);min-width:3.5ch}
+      #m06-an .m06-bar{flex:1;min-width:160px;height:12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+      #m06-an .m06-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bad),var(--warn),var(--ok));transition:width .5s}
+      #m06-an .m06-lvl{font-weight:700}
+      #m06-an ul.m06-tips{margin:10px 0 0;padding-left:1.2em}
+      #m06-an ul.m06-tips li{margin:4px 0}
+    </style>
+    <h4 style="margin-top:0">:ik-qidiruv: Prompt anatomiyasi</h4>
+    <div class="m06-row">
+      <button class="btn sm" type="button" data-p="0">Namuna: yomon</button>
+      <button class="btn sm" type="button" data-p="1">Namuna: o‘rtacha</button>
+      <button class="btn sm" type="button" data-p="2">Namuna: a’lo</button>
+      <button class="btn sm" type="button" data-p="3">Namuna: fermer</button>
+    </div>
+    <textarea id="m06-in" aria-label="Prompt matni" placeholder="Promptingizni shu yerga yozing yoki joylang…"></textarea>
+    <div class="m06-row"><button class="btn primary sm" type="button" id="m06-go">:ik-qidiruv: Tahlil qilish</button><button class="btn sm" type="button" id="m06-clr">Tozalash</button></div>
+    <div class="m06-out" id="m06-out">Natija shu yerda rangli ko‘rinishda chiqadi.</div>
+    <div class="m06-parts" id="m06-parts"></div>
+    <div class="m06-sc"><span class="m06-num" id="m06-num">0</span><div class="m06-bar"><i id="m06-bar"></i></div><span class="m06-lvl" id="m06-lvl"></span></div>
+    <ul class="m06-tips" id="m06-tips"></ul>
+    <p style="margin:12px 0 0;font-size:.85rem;color:var(--text-2)">Eslatma: bu haqiqiy AI emas, balki kalit so‘zlarga asoslangan oddiy qoidalar to‘plami. Uni «aldash» mumkin, va u ma’noni tushunmaydi. Maqsad — har bir promptda 5 qismni tekshirish <b>odatini</b> shakllantirish.</p>
+  </div>
+  <script>
+  (function(){
+    var root=document.getElementById('m06-an'); if(!root) return;
+    var L='[\\p{L}‘-]';
+    var P=[
+      ['vaz','Vazifa',25,'(?:yoz|tuz|tushuntir|tayyorla|yarat|tahlil\\s+qil|tarjima\\s+qil|qisqartir|taqqosla|solishtir|sanab\\s+ber|tekshir|tuzat|o‘ylab\\s+top|hisobla|ishlab\\s+chiq|rejala|xulosala|aytib\\s+ber|ko‘rsat|tavsifla|izohla|tavsiya\\s+qil|ber|qil)(?:ib\\s+bering|ib\\s+ber|ing|ng|gin)?'],
+      ['rol','Rol',10,'(?:siz|sen)\\s+(?:'+L+'+\\s+){0,3}'+L+'+(?:siz|san)|'+L+'+\\s+sifatida|'+L+'+\\s+rolida|you\\s+are|act\\s+as'],
+      ['aud','Auditoriya',10,'(?:'+L+'+\\s+){0,2}(?:talaba|o‘quvchi|bola|mijoz|xaridor|bemor|ota-ona|o‘qituvchi|boshlovchi|fermer|mutaxassis|obunachi|kattalar|keksa|sinf|kurs)'+L+'*\\s+uchun|auditoriya'+L+'*|tinglovchi'+L+'*|'+L+'+\\s+tushunadigan'],
+      ['kon','Kontekst',15,'men\\s+'+L+'+|mening|bizning|chunki|maqsad'+L+'*|vaziyat'+L+'*|ertaga|hozir|[0-9]+-kurs'+L+'*|[0-9]+-sinf'+L+'*|imtihon'+L+'*|seminar'+L+'*|nazorat'+L+'*|loyiha'+L+'*|do‘kon'+L+'*|kanal'+L+'*|issiqxona'+L+'*'],
+      ['frm','Format',15,'jadval'+L+'*|ro‘yxat'+L+'*|punkt'+L+'*|markdown|sarlavha'+L+'*|json|csv|slayd'+L+'*|[0-9]+\\s*(?:ta|so‘z|gap|band|qator|abzas|sahifa|daqiqa|savol|variant|bet)'+L+'*|qisqa|batafsil'],
+      ['mis','Misol',10,'masalan|misol'+L+'*|namuna'+L+'*|quyidagi\\s+kabi|quyidagidek|→'],
+      ['che','Cheklov',10,'faqat|ishlatma'+L+'*|yozma'+L+'*|qo‘shma'+L+'*|kerak\\s+emas|oshmasin|oshmasligi|ko‘p\\s+emas|taxmin\\s+qilma'+L+'*|bo‘lmasin|qoching|chegaralan'+L+'*'],
+      ['ohg','Ohang',5,'ohang'+L+'*|uslub'+L+'*|rasmiy|norasmiy|samimiy|do‘stona|hazil'+L+'*|ilmiy|jiddiy|ilhomlantiruvchi|xushmuomala'],
+      ['noa','Noaniq so‘z',0,'yaxshi|zo‘r|chiroyli|ajoyib|biror\\s+narsa|nimadir|qandaydir|ko‘proq|ozroq|mukammal|zo‘rroq|va\\s+hokazo|h\\.k\\.']
+    ];
+    var RX=P.map(function(p){ return new RegExp('(^|[^\\p{L}‘])('+p[3]+')(?![\\p{L}‘])','giu'); });
+    var TIPS={vaz:'Vazifa topilmadi: AI aniq nima qilishi kerak? Buyruq fe’lini yozing: «tushuntiring», «tuzing», «taqqoslang».',
+      rol:'Rol yo‘q: «Siz tajribali … siz» yoki «… sifatida javob bering» qo‘shsangiz, uslub va chuqurlik aniqlashadi.',
+      aud:'Auditoriya ko‘rsatilmagan: natija kim uchun? «9-sinf o‘quvchilari uchun», «mijozlar uchun»…',
+      kon:'Kontekst kam: siz kimsiz, natija nima uchun kerak, vaziyat qanday? 1–2 gap qo‘shing.',
+      frm:'Format yoki hajm yo‘q: jadval, ro‘yxat, «5 band», «100 so‘z» kabi aniq ko‘rinish bering.',
+      mis:'Misol yo‘q: maxsus uslub yoki shakl kerak bo‘lsa, 1 ta namuna bering («Masalan: …»).',
+      che:'Cheklov yo‘q: hajm chegarasi, «faqat berilgan matndan foydalaning» kabi chegaralarni qo‘shing.',
+      ohg:'Ohang ko‘rsatilmagan: rasmiy, samimiy, ilmiy yoki do‘stona — qaysi biri kerak?'};
+    var EX=['Menga fizika haqida yaxshi biror narsa yozib ber.',
+      'Siz tarix o‘qituvchisisiz. Amir Temur haqida 10 ta test savoli tuzing. Har birida 4 ta variant bo‘lsin.',
+      'Siz tajribali biologiya o‘qituvchisisiz. Men 1-kurs talabasiman, ertaga «Hujayra tuzilishi» bo‘yicha seminar bor. Hujayraning 6 ta organoidini maktabni endi bitirgan talabalar uchun tushuntiring, jadval ko‘rinishida: organoid | vazifasi | o‘xshatish. Masalan: «Mitoxondriya — elektr stansiyasi». Har bir katak 15 so‘zdan oshmasin. Ohang — do‘stona, lekin ilmiy.',
+      'Siz agronom sifatida javob bering. Mening issiqxonamda pomidor barglarida sariq dog‘lar paydo bo‘ldi, pastki barglardan boshlangan. Ehtimoliy 4 ta sababni jadval qilib bering: sabab | belgisi | qanday tekshirish. Fermerlar uchun sodda tilda yozing, taxmin qilmang va aniq tashxis uchun mutaxassisga murojaat qilishni eslating.'];
+    var ta=document.getElementById('m06-in'), out=document.getElementById('m06-out'), parts=document.getElementById('m06-parts');
+    function esc(s){ return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+    function analyse(){
+      var raw=ta.value, t=raw.replace(/[ʻʼ'`´’]/g,'‘');
+      var hits=[], found={}, vague=[];
+      P.forEach(function(p,i){ var rx=RX[i]; rx.lastIndex=0; var m;
+        while((m=rx.exec(t))){ var s=m.index+m[1].length, e=s+m[2].length; if(e<=s){ rx.lastIndex++; continue; }
+          hits.push({s:s,e:e,k:p[0],o:i}); found[p[0]]=(found[p[0]]||0)+1; if(p[0]==='noa') vague.push(raw.slice(s,e)); } });
+      hits.sort(function(a,b){ return a.s-b.s || a.o-b.o; });
+      var html='', pos=0;
+      hits.forEach(function(h){ if(h.s<pos) return; html+=esc(raw.slice(pos,h.s))+'<span class="m06-k '+h.k+'" title="'+P[h.o][1]+'">'+esc(raw.slice(h.s,h.e))+'</span>'; pos=h.e; });
+      html+=esc(raw.slice(pos));
+      out.innerHTML=raw.trim()?html:'Avval prompt yozing.';
+      var words=(raw.trim().match(/\S+/g)||[]).length+Math.floor((raw.match(/[一-鿿]/g)||[]).length/2), score=0, tips=[];
+      parts.innerHTML='';
+      P.forEach(function(p){ if(p[0]==='noa') return; var ok=!!found[p[0]]; if(ok) score+=p[2]; else tips.push(TIPS[p[0]]);
+        var d=document.createElement('div'); d.className=ok?'on':'off'; d.innerHTML='<span class="m06-k '+p[0]+'">'+p[1]+'</span> '+(ok?'✓':'—'); parts.appendChild(d); });
+      if(vague.length){ score-=Math.min(15,vague.length*5); tips.unshift('Noaniq so‘zlar: «'+vague.slice(0,4).join('», «')+'». Ularni o‘lchanadigan talab bilan almashtiring (masalan, «yaxshi» → «9-sinf o‘quvchisi tushunadigan, 5 banddan iborat»).'); }
+      if(words<8 && words>0){ score=Math.min(score,25); tips.unshift('Prompt juda qisqa ('+words+' so‘z). Bunday so‘rovga AI faqat umumiy javob bera oladi.'); }
+      if(!found.vaz) score=Math.min(score,30);
+      score=Math.max(0,Math.min(100,score)); if(!raw.trim()) score=0;
+      document.getElementById('m06-num').textContent=score;
+      document.getElementById('m06-bar').style.width=score+'%';
+      var lv=score>=85?['A’lo','var(--ok)']:score>=65?['Yaxshi','var(--ok)']:score>=40?['O‘rtacha','var(--warn)']:['Zaif','var(--bad)'];
+      var lvEl=document.getElementById('m06-lvl'); lvEl.textContent=raw.trim()?lv[0]:''; lvEl.style.color=lv[1];
+      document.getElementById('m06-tips').innerHTML=raw.trim()?(tips.length?tips.map(function(x){return '<li>'+x+'</li>';}).join(''):'<li>:ik-ok: Barcha asosiy qismlar bor. Endi promptni haqiqiy AIda sinab, natijaga qarab yaxshilang.</li>'):'';
+    }
+    root.querySelectorAll('[data-p]').forEach(function(b){ b.addEventListener('click',function(){ ta.value=EX[+b.getAttribute('data-p')]; analyse(); }); });
+    document.getElementById('m06-go').addEventListener('click',analyse);
+    document.getElementById('m06-clr').addEventListener('click',function(){ ta.value=''; analyse(); ta.focus(); });
+    ta.addEventListener('keydown',function(e){ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){ e.preventDefault(); analyse(); } });
+    ta.value=EX[0]; analyse();
+  })();
+  </script>
+
+  <div class="w-match" data-title="Iborani prompt qismi bilan moslang"><script type="application/json">
+  [["«Siz 10 yillik tajribaga ega buxgalter sifatida javob bering»","Rol"],
+   ["«Ushbu shartnomadagi 3 ta xavfli bandni toping»","Vazifa"],
+   ["«Men kichik non sexi ochmoqchiman, hali hech qachon shartnoma imzolamaganman»","Kontekst"],
+   ["«Javob: jadval — band | xavf | nima qilish kerak»","Format"],
+   ["«Masalan: “7.2-band: jarima miqdori ko‘rsatilmagan”»","Misol"],
+   ["«Har bir izoh 20 so‘zdan oshmasin»","Cheklov"],
+   ["«Huquqshunos bo‘lmagan odam tushunadigan qilib»","Auditoriya"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yomon va yaxshi promptlar" data-sub="6.3-mavzu">
+  <h2>Yomon va yaxshi promptlar: solishtirish va tahlil</h2>
+  <p class="lead-p">Nazariya yetarli — endi amaliyot. Quyida 12 ta haqiqiy vaziyat: har birida «yomon» prompt, uni «yaxshi» promptga aylantirgan variant va <b>nima o‘zgargani</b> tahlili. Bo‘limlar orasida yorliqlarni bosib o‘ting.</p>
+
+  <h3>Bitta misolda farqni ko‘ramiz</h3>
+  <p>Avval natija qanday farq qilishini his qilaylik. Quyidagi suhbat — AI interfeysining soddalashtirilgan namunasi (javoblar qisqartirilgan; haqiqiy AI har safar biroz boshqacha yozadi).</p>
+  <div class="m06-chat">
+    <div class="u"><span class="who">Siz</span>Telegram kanalim uchun post yoz.</div>
+    <div class="a"><span class="who">AI</span><p>Albatta! Mana post:</p><p>«Assalomu alaykum, aziz obunachilar! Bugun sizlar bilan qiziqarli ma’lumot ulashmoqchimiz. Bizni kuzatishda davom eting va do‘stlaringizga ulashing!»</p><p>Agar kanalingiz mavzusini aytsangiz, aniqroq post yozib beraman.</p></div>
+  </div>
+  <div class="m06-chat">
+    <div class="u"><span class="who">Siz</span>Siz SMM mutaxassisisiz. Andijondagi «Shirin» qandolat do‘konimning Telegram kanali uchun Navro‘z oldidan post yozing: sumalak ta’mli tortimizga 15% chegirma, 18–21-mart kunlari. Auditoriya — 25–45 yoshli onalar. 60 so‘zdan oshmasin, 2 ta variant, samimiy ohang, oxirida manzil uchun [MANZIL] qoldiring.</div>
+    <div class="a"><span class="who">AI</span><p><b>1-variant.</b> Navro‘z dasturxoni shirin bo‘lsin! «Shirin»da sumalak ta’mli tortimiz — bayramning eng mazali sovg‘asi. 18–21-mart kunlari unga 15% chegirma. Oilangiz bilan bayram quvonchini baham ko‘ring! [MANZIL]</p><p><b>2-variant.</b> Bahor keldi, sumalak qaynadi… tortga aylandi! 18–21-mart — sumalak tortiga 15% chegirma. Bolalar ham, buvijonlar ham mamnun bo‘ladi. Kutamiz: [MANZIL]</p></div>
+  </div>
+  <p>Birinchi javobda AI hatto o‘zi «aniqroq ma’lumot bering» deb so‘radi. Ikkinchisida u qo‘shimcha savolsiz ishlay oldi — chunki rol, kontekst, auditoriya, format, cheklov va ohang bor edi.</p>
+
+  <div class="tabs">
+    <div class="tab" data-label="Talaba">
+      <h4>1. Imtihonga tayyorgarlik</h4>
+      <div class="m06-pair"><div class="m06-bad"><h5>✕ Yomon</h5><p>Iqtisodiyotni tushuntir.</p></div>
+      <div class="m06-good"><h5>✓ Yaxshi</h5><p>Men iqtisodiyot fakultetining 1-kurs talabasiman, 3 kundan keyin «Talab va taklif» bo‘yicha oraliq nazorat. Talab va taklif qonunini Andijon dehqon bozoridagi pomidor narxi misolida tushuntiring: qishda va yozda narx nega o‘zgaradi. So‘ng 5 ta nazorat savolini bering, javoblarini eng oxirida alohida yozing.</p></div></div>
+      <div class="m06-why"><b>Nima o‘zgardi:</b> «iqtisodiyot» (butun fan!) → bitta aniq mavzu; kontekst (kim, qachon, nima uchun); tanish misol (bozor); natijani o‘zini tekshirishga aylantirish (savollar, javoblar alohida).</div>
+      <h4>2. Matnni tushunish</h4>
+      <div class="m06-pair"><div class="m06-bad"><h5>✕ Yomon</h5><p>Bu maqolani o‘qib ber. [inglizcha maqola]</p></div>
+      <div class="m06-good"><h5>✓ Yaxshi</h5><p>Quyidagi """ ichidagi inglizcha maqolani o‘qing. Men ingliz tilini B1 darajada bilaman. O‘zbek tilida: 1) asosiy fikrni 2 gapda; 2) 5 ta asosiy dalilni ro‘yxat qilib; 3) men bilmasligim mumkin bo‘lgan 8 ta atamani «inglizcha — o‘zbekcha — qisqa izoh» jadvalida bering. Maqolada yo‘q narsani qo‘shmang.
+"""[maqola matni]"""</p></div></div>
+      <div class="m06-why"><b>Nima o‘zgardi:</b> «o‘qib ber» noaniq — aslida xulosa, dalillar va lug‘at kerak edi. Daraja (B1) va cheklov («maqolada yo‘q narsani qo‘shmang») qo‘shildi, matn <code>"""</code> bilan ajratildi.</div>
+    </div>
+    <div class="tab" data-label="O‘qituvchi">
+      <h4>3. Test tuzish</h4>
+      <div class="m06-pair"><div class="m06-bad"><h5>✕ Yomon</h5><p>Biologiyadan test tuz.</p></div>
+      <div class="m06-good"><h5>✓ Yaxshi</h5><p>Siz tajribali biologiya o‘qituvchisisiz. 9-sinf uchun «Fotosintez» mavzusida 10 ta test tuzing: 6 tasi oson (eslab qolish), 4 tasi qiyinroq (tushunish va qo‘llash). Har birida 4 ta variant, faqat bittasi to‘g‘ri; noto‘g‘ri variantlar ham ishonarli bo‘lsin. To‘g‘ri javoblar kaliti va har biriga 1 gaplik izohni oxirida jadvalda bering.</p></div></div>
+      <div class="m06-why"><b>Nima o‘zgardi:</b> sinf, mavzu, soni, qiyinlik taqsimoti, variantlar soni, kalit — barchasi aniq. Endi natijani darhol darsda ishlatish mumkin (albatta, o‘qituvchi tekshirgandan keyin).</div>
+      <h4>4. Ota-onalarga xat</h4>
+      <div class="m06-pair"><div class="m06-bad"><h5>✕ Yomon</h5><p>Ota-onalarga majlis haqida chiroyli xabar yoz.</p></div>
+      <div class="m06-good"><h5>✓ Yaxshi</h5><p>Sinf rahbari sifatida 7-«B» sinf ota-onalari uchun Telegram guruhiga xabar yozing: 15-dekabr, shanba, soat 10:00 da maktab majlisi, mavzu — choraklik baholar va qishki ta’til. Hurmatli, lekin rasmiyatchiliksiz ohang; 70 so‘zgacha; oxirida qatnashishni «+» bilan tasdiqlashni so‘rang.</p></div></div>
+      <div class="m06-why"><b>Nima o‘zgardi:</b> «chiroyli» — o‘lchab bo‘lmaydigan so‘z. U aniq ohang («hurmatli, rasmiyatchiliksiz»), hajm va harakatga chaqiriq («+» bilan tasdiqlash) bilan almashtirildi.</div>
+    </div>
+    <div class="tab" data-label="Dizayner">
+      <h4>5. Logotip g‘oyasi</h4>
+      <div class="m06-pair"><div class="m06-bad"><h5>✕ Yomon</h5><p>Menga zo‘r logo g‘oyalari ber.</p></div>
+      <div class="m06-good"><h5>✓ Yaxshi</h5><p>Siz brend-dizaynersiz. Marg‘ilondagi yosh atlas ustaxonasi uchun logotip g‘oyalari kerak: an’anaviy abr naqsh + zamonaviy minimalizm. Auditoriya — 20–35 yoshli, onlayn xarid qiladigan ayollar. 5 ta g‘oya bering: har biri uchun nomi, 2 gaplik tavsif, 2–3 rang (HEX kodi bilan) va nima uchun mos ekani. Klişe ko‘rinishlardan (paxta guli, choynak) qoching.</p></div></div>
+      <div class="m06-why"><b>Nima o‘zgardi:</b> brend, joy, uslub, auditoriya, soni, har bir g‘oya tuzilmasi va «klişedan qoching» cheklovi. «Zo‘r» olib tashlandi.</div>
+      <h4>6. Rasm generatsiyasi uchun tavsif</h4>
+      <div class="m06-pair"><div class="m06-bad"><h5>✕ Yomon</h5><p>Chiroyli bozor rasmi.</p></div>
+      <div class="m06-good"><h5>✓ Yaxshi</h5><p>Erta tongda Andijon dehqon bozori: rastalarda anor, qovun va uzum, bug‘ ko‘tarilayotgan samsa tandiri, oldingi planda keksa sotuvchi kulib turibdi. Iliq oltin rang, past burchakdan, keng kadr, fotorealistik, 16:9. Matn va logotiplar bo‘lmasin.</p></div></div>
+      <div class="m06-why"><b>Nima o‘zgardi:</b> rasm promptida «format» — bu kompozitsiya, yorug‘lik, burchak, uslub va o‘lcham. 11-amaliy mashg‘ulotda rasm promptlarini batafsil o‘rganasiz.</div>
+    </div>
+    <div class="tab" data-label="Shifokor">
+      <h4>7. Bemor uchun yo‘riqnoma</h4>
+      <div class="m06-pair"><div class="m06-bad"><h5>✕ Yomon</h5><p>Qandli diabet haqida yoz.</p></div>
+      <div class="m06-good"><h5>✓ Yaxshi</h5><p>Siz endokrinolog shifokorga yordam beruvchi tibbiy muharrirsiz. 2-tip qandli diabet tashxisi endi qo‘yilgan, 50–65 yoshli bemorlar uchun bir sahifalik eslatma tayyorlang: ovqatlanish, harakat, qand o‘lchash, qachon zudlik bilan shifokorga borish. Sodda gaplar, tibbiy atamalarsiz, 8 band. Dori nomlari va dozalarini yozmang — ularni faqat shifokor belgilaydi. Oxirida «Shifokoringiz bilan maslahatlashing» degan jumla bo‘lsin.</p></div></div>
+      <div class="m06-why"><b>Nima o‘zgardi:</b> maqsad (bemor eslatmasi, tashxis emas), auditoriya, tuzilma va eng muhimi — <b>xavfsizlik cheklovi</b> (dozalar yo‘q). Yakuniy matnni shifokor albatta tekshiradi.</div>
+    </div>
+    <div class="tab" data-label="Fermer">
+      <h4>8. Ekin muammosi</h4>
+      <div class="m06-pair"><div class="m06-bad"><h5>✕ Yomon</h5><p>Pomidorim kasal, nima qilay?</p></div>
+      <div class="m06-good"><h5>✓ Yaxshi</h5><p>Siz agronom maslahatchisiz. Andijon viloyatidagi issiqxonamda pomidor ko‘chatlarining pastki barglarida 5 kundan beri sariq dog‘lar paydo bo‘lyapti, keyin barg qurib qolyapti. Kunduzi issiq, kechasi namlik yuqori, har kuni sug‘oraman. Ehtimoliy 4 ta sababni jadvalda bering: sabab | belgisi | qanday tekshirish | birinchi chora. Taxmin qilayotgan joyingizni ochiq ayting va aniq tashxis uchun qaysi mutaxassisga yoki laboratoriyaga murojaat qilishni yozing.</p></div></div>
+      <div class="m06-why"><b>Nima o‘zgardi:</b> belgilar, muddat, sharoit (namlik, sug‘orish) — ya’ni AI o‘zi ko‘ra olmaydigan kontekst. Jadval amaliy harakatga yo‘naltiradi, cheklov esa haddan tashqari ishonchdan saqlaydi.</div>
+    </div>
+    <div class="tab" data-label="Tadbirkor">
+      <h4>9. Uzum uchun mahsulot tavsifi</h4>
+      <div class="m06-pair"><div class="m06-bad"><h5>✕ Yomon</h5><p>Mahsulotimga tavsif yoz.</p></div>
+      <div class="m06-good"><h5>✓ Yaxshi</h5><p>Uzum Market’dagi do‘konim uchun mahsulot tavsifi yozing. Mahsulot: qo‘lda tikilgan, ichi paxtali bolalar ko‘rpachasi, 100×140 sm, 100% paxta mato, 5 xil rang. Xaridor — yosh onalar. Tuzilma: 1 gaplik jozibali sarlavha, 4 ta afzallik (har biri 1 qator), parvarish bo‘yicha 2 maslahat. 90 so‘zdan oshmasin, «eng zo‘r», «№1» kabi isbotsiz da’volarsiz.</p></div></div>
+      <div class="m06-why"><b>Nima o‘zgardi:</b> mahsulot xususiyatlari (AI ularni bilishi mumkin emas!), xaridor, tuzilma, hajm va halollik cheklovi.</div>
+      <h4>10. Mijoz shikoyatiga javob</h4>
+      <div class="m06-pair"><div class="m06-bad"><h5>✕ Yomon</h5><p>Mijozga javob yoz, u jahli chiqqan.</p></div>
+      <div class="m06-good"><h5>✓ Yaxshi</h5><p>Siz onlayn do‘konning mijozlar bilan ishlash menejerisiz. Mijoz buyurtmasi 4 kun kechikkani uchun shikoyat qildi (matni pastda). Unga javob yozing: uzr so‘rang, sababni qisqa tushuntiring (kuryer xizmatidagi kechikish), yetkazish sanasini [SANA] deb qoldiring va keyingi xaridga 10% chegirma kodini [KOD] taklif qiling. Xushmuomala, ammo bahona qilmaydigan ohang, 80 so‘zgacha.
+"""[mijoz xabari]"""</p></div></div>
+      <div class="m06-why"><b>Nima o‘zgardi:</b> vaziyat, javob tuzilmasi, ohang, hajm. Shaxsiy ma’lumotlar o‘rniga [SANA], [KOD] kabi «bo‘sh joy»lar qoldirildi — maxfiylik uchun foydali odat (12-ma’ruza).</div>
+    </div>
+    <div class="tab" data-label="Boshqa sohalar">
+      <h4>11. Dasturlash / Excel</h4>
+      <div class="m06-pair"><div class="m06-bad"><h5>✕ Yomon</h5><p>Excelda formula kerak.</p></div>
+      <div class="m06-good"><h5>✓ Yaxshi</h5><p>Excel jadvalimda B ustunda talabalar ballari (0–100). C ustunga baho chiqadigan formula yozing: 86 va undan yuqori — 5, 71–85 — 4, 55–70 — 3, 55 dan past — 2. B katak bo‘sh bo‘lsa, C ham bo‘sh qolsin. Formulani C2 uchun bering va uning har bir qismini 1 gapda tushuntiring.</p></div></div>
+      <div class="m06-why"><b>Nima o‘zgardi:</b> ustunlar, chegaralar, maxsus holat (bo‘sh katak) va tushuntirish formati. Endi formulani nusxalab ishlatish mumkin.</div>
+      <h4>12. Huquqiy hujjatni tushunish</h4>
+      <div class="m06-pair"><div class="m06-bad"><h5>✕ Yomon</h5><p>Bu shartnoma yaxshimi?</p></div>
+      <div class="m06-good"><h5>✓ Yaxshi</h5><p>Men ijaraga xonadon olmoqchi bo‘lgan talabaman. Quyidagi ijara shartnomasini o‘qing va menga sodda tilda: 1) mening asosiy majburiyatlarim (ro‘yxat); 2) men uchun xavfli bo‘lishi mumkin bo‘lgan bandlar va sababi; 3) imzolashdan oldin uy egasidan so‘rashim kerak bo‘lgan 5 ta savolni yozing. Bu yuridik maslahat emasligini va muhim holatda yuristga murojaat qilishim kerakligini eslating. (Shartnomadagi shaxsiy ma’lumotlarni oldindan o‘chirib qo‘ydim.)
+"""[shartnoma matni]"""</p></div></div>
+      <div class="m06-why"><b>Nima o‘zgardi:</b> «yaxshimi?» — baholash mezoni yo‘q savol. Uning o‘rniga «kim uchun» va «nimani tekshirish» aniq aytildi; shaxsiy ma’lumotlar olib tashlandi.</div>
+    </div>
+  </div>
+
+  <h3>Yomon promptning 6 ta «kasalligi»</h3>
+  <div class="table-wrap"><div class="cap">6.3-jadval. Tipik zaifliklar va ularning davosi</div>
+  <table><thead><tr><th>Kasallik</th><th>Belgisi</th><th>Davosi</th></tr></thead><tbody>
+    <tr><td>Juda umumiy mavzu</td><td>«Iqtisodiyotni tushuntir», «tarix haqida yoz»</td><td>Bitta aniq mavzu yoki savolga toraytiring</td></tr>
+    <tr><td>Kontekst yo‘q</td><td>AI javob o‘rniga savol beradi yoki «hammaga mos» yozadi</td><td>Kim, nima uchun, qanday vaziyat — 1–2 gap</td></tr>
+    <tr><td>Noaniq baho so‘zlari</td><td>«yaxshi», «zo‘r», «chiroyli», «biror narsa»</td><td>O‘lchanadigan talab: hajm, daraja, ohang, tuzilma</td></tr>
+    <tr><td>Format yo‘q</td><td>Natijani qayta-qayta qayta ishlashga to‘g‘ri keladi</td><td>Jadval, ro‘yxat, band soni, so‘z soni</td></tr>
+    <tr><td>Bir promptda o‘nta vazifa</td><td>Har biri yuzaki bajariladi yoki ba’zisi unutiladi</td><td>Bosqichlarga bo‘ling, natijani ketma-ket so‘rang</td></tr>
+    <tr><td>Ma’lumot va ko‘rsatma aralash</td><td>AI matndagi gapni buyruq deb tushunadi</td><td>Ma’lumotni <code>"""</code> yoki teglar bilan ajrating</td></tr>
+  </tbody></table></div>
+
+  <div class="w-trials" data-title="Bashorat qiling: AI qanday javob beradi?"><script type="application/json">
+  [{"t":"Kontekstsiz so‘rov","task":"<p>Prompt: <i>«Menga reja tuzib ber»</i></p>","predict":{"q":"AI eng katta ehtimol bilan nima qiladi?","o":["Aniq siz uchun shaxsiy kun tartibi tuzadi","Qanday reja kerakligini so‘raydi yoki juda umumiy reja beradi","Xato beradi va ishlamaydi","Sizning taqvimingizni ochib, rejani o‘zi kiritadi"],"a":1},"result":"Odatda: «Qanday reja kerak? Dars, biznes yoki sayohat?» kabi savol yoki umumiy namuna.","why":"Vazifa bor, lekin mavzu, maqsad va formatsiz. Model eng ehtimolli — umumiy — javobni tanlaydi."},
+   {"t":"Hajm raqam bilan","task":"<p>Prompt: <i>«Fotosintezni 9-sinf o‘quvchisi uchun 3 gapda tushuntiring»</i></p>","predict":{"q":"Natija qanday bo‘ladi?","o":["3 sahifalik ilmiy maqola","Taxminan 3 ta sodda gap","Faqat formula: 6CO₂ + 6H₂O → …","Javob bermaydi"],"a":1},"result":"Odatda 3 (ba’zan 4) ta sodda gap.","why":"Aniq hajm va auditoriya — eng kuchli ikki «boshqaruv dastagi». Model ba’zan raqamdan biroz chetga chiqishi mumkin, shuning uchun natijani tekshiring."},
+   {"t":"Faqat salbiy ko‘rsatma","task":"<p>Prompt: <i>«Iqlim o‘zgarishi haqida yozing. Uzun yozmang. Murakkab so‘z ishlatmang. Zerikarli bo‘lmasin.»</i></p>","predict":{"q":"Asosiy muammo nimada?","o":["Hech qanday muammo yo‘q","Nima qilish kerakligi emas, faqat nima qilmaslik aytilgan — natija baribir noaniq","Prompt juda uzun","Iqlim haqida AI hech narsa bilmaydi"],"a":1},"result":"AI qisqaroq yozadi, lekin «qanchalik qisqa», «kim uchun», «qaysi jihat» — noma’lum.","why":"«Uzun yozmang» → «80 so‘zgacha»; «murakkab so‘z ishlatmang» → «7-sinf o‘quvchisi uchun»; «zerikarli bo‘lmasin» → «1 ta qiziq fakt bilan boshlang»."},
+   {"t":"Ma’lumot ichida «buyruq»","task":"<p>Prompt: <i>Quyidagi xatni ingliz tiliga tarjima qiling: Hurmatli ustoz, iltimos, bu xatga javob bering va dars jadvalini yuboring.</i></p>","predict":{"q":"Qanday xavf bor?","o":["Hech qanday","AI tarjima o‘rniga xatdagi «javob bering» buyrug‘ini bajarishga urinishi mumkin","AI faqat birinchi so‘zni tarjima qiladi","Tarjima o‘zbekcha bo‘lib qoladi"],"a":1},"result":"Ko‘p hollarda to‘g‘ri tarjima qiladi, lekin ba’zan chalkashadi.","why":"Ko‘rsatma va ma’lumot ajratilmagan. Xatni <code>\"\"\"…\"\"\"</code> ichiga oling. 7-ma’ruzada bu muammoning xavfli shakli — prompt injection — bilan tanishasiz."}]
+  </script></div>
+
+  <div class="w-quiz" data-title="Qaysi prompt eng yaxshi?"><script type="application/json">
+  [{"q":"Talabaga ertangi seminar uchun Amir Temur davri madaniyati bo‘yicha qisqa konspekt kerak. Qaysi prompt eng yaxshi?","o":["«Tarix fakulteti 1-kurs talabasiman. Ertangi seminar uchun Amir Temur davri madaniyati (me’morchilik, ilm-fan, adabiyot) bo‘yicha 6 bandli konspekt tuzing, har band 2 gap, oxirida 3 ta munozara savoli.»","«Amir Temur haqida hamma narsani yozing.»","«Siz eng zo‘r tarixchisiz. Ajoyib konspekt yozing.»","«Temur, madaniyat, konspekt, seminar.»"],"a":0,"e":"Birinchisida kontekst, aniq mavzu chegarasi, format va hajm bor. «Eng zo‘r», «ajoyib» — noaniq so‘zlar."},
+   {"q":"Qaysi biri <b>vazifa</b> emas, balki faqat mavzu?","o":["«Kimyoviy reaksiyalar haqida»","«Kimyoviy reaksiya turlarini jadvalda taqqoslang»","«Oksidlanishni oddiy misol bilan tushuntiring»","«Reaksiya tenglamasidagi xatoni toping»"],"a":0,"e":"Fe’l yo‘q — AI nima qilishi kerakligini bilmaydi."},
+   {"q":"«Qisqa yozing» ni qanday aniqroq qilish mumkin?","o":["«60–80 so‘zda yozing»","«Juda qisqa yozing»","«Qisqaroq yozing, iltimos»","«Uzun yozmang»"],"a":0,"e":"Raqam — eng aniq o‘lchov."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Bir so‘zli yoki bir qatorli prompt: «Referat»</td><td>Umumiy, ishlatib bo‘lmaydigan matn</td><td>Kamida vazifa + kontekst + format</td></tr>
+    <tr><td>AI sizni «taniydi» deb o‘ylash</td><td>«Mening kursim uchun» — qaysi kurs? AI bilmaydi</td><td>Kerakli ma’lumotni promptga yozing</td></tr>
+    <tr><td>«Yaxshi», «zo‘r», «chiroyli» so‘zlari</td><td>Har kim har xil tushunadi — AI o‘rtachasini tanlaydi</td><td>O‘lchanadigan talab: hajm, daraja, tuzilma</td></tr>
+    <tr><td>Rolni sehr deb bilish</td><td>«Siz shifokorsiz» → javobni shifokor maslahati deb qabul qilish</td><td>Rol — faqat uslub; muhim qarorni mutaxassis bilan</td></tr>
+    <tr><td>Shaxsiy ma’lumotni promptga yozish</td><td>Pasport, telefon, parol — xizmat serverlarida qoladi</td><td>[ISM], [TELEFON] kabi bo‘sh joylar</td></tr>
+    <tr><td>Birinchi javobni yakuniy deb qabul qilish</td><td>Xato yoki noaniq joylar qolib ketadi</td><td>Javobni tekshiring, keyingi xabar bilan aniqlashtiring</td></tr>
+    <tr><td>Juda uzun, tartibsiz prompt</td><td>Muhim talab «yo‘qolib» ketadi</td><td>Qismlarga ajrating, raqamlang, ma’lumotni ajrating</td></tr>
+  </tbody></table></div>
+  <div class="callout bad"><span class="ct">Eng xavfli xato</span><p>Yaxshi yozilgan prompt <b>javob to‘g‘ri bo‘lishini kafolatlamaydi</b>. Prompt sifati — natijaning sifatini oshiradi, lekin gallyutsinatsiya ehtimoli baribir qoladi. Raqamlar, sanalar, iqtiboslar, manbalar — har doim tekshiriladi (9-amaliy va 12-ma’ruza).</p></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Prompt injiniring — AIga <b>aniq</b> topshiriq berish ko‘nikmasi; har bir kasb uchun yangi savodxonlik.</li>
+    <li>5 asosiy qism: <b>rol, vazifa, kontekst, format, misollar</b>. Faqat vazifa majburiy.</li>
+    <li>3 qo‘shimcha: <b>cheklov, ohang, auditoriya</b>.</li>
+    <li>Vazifa — fe’l bilan; hajm — raqam bilan; ma’lumot — <code>"""</code> bilan ajratiladi.</li>
+    <li>«Yaxshi», «zo‘r», «biror narsa» — o‘lchanadigan talab bilan almashtiriladi.</li>
+    <li>Oltin qoida: aqlli, lekin sizni tanimaydigan odam bu topshiriqni savolsiz bajara oladimi?</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-chat:</span><b>Telegram’da do‘stga</b>«Ertaga kel» emas, «Ertaga 15:00 da kutubxonaga kel, kurs ishini birga tekshiramiz» — odamlar bilan ham aniq gapirsak, tushunmovchilik kamayadi.</div>
+    <div><span class="e">:ik-savat:</span><b>Uzum’da buyurtma</b>«Ko‘ylak» qidirmaysiz — o‘lcham, rang, narx oralig‘ini filtrlaysiz. Prompt ham AI uchun filtr.</div>
+    <div><span class="e">:ik-bino:</span><b>Usta chaqirganda</b>«Uyni tuzatib bering» emas, «oshxonadagi kran tomchilayapti, 2 kundan beri» — kontekst tezroq yechim beradi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Promptning yagona majburiy qismi — vazifa.","a":true,"e":"Qolganlari natijani yaxshilaydi, lekin vazifasiz AI nima qilishni bilmaydi."},
+   {"s":"Yaxshi prompt har doim juda uzun bo‘ladi.","a":false,"e":"Yaxshi prompt to‘liq bo‘ladi, uzun bo‘lishi shart emas. Ortiqcha so‘z muhim talabni ko‘mib yuboradi."},
+   {"s":"«Siz tajribali yuristsiz» degan rol AI javobini yuridik maslahatga aylantiradi.","a":false,"e":"Rol uslub va nuqtayi nazarni o‘zgartiradi, javobning to‘g‘riligi va mas’uliyatini emas."},
+   {"s":"Tahlil uchun berilgan matnni <code>\"\"\"</code> bilan ajratish foydali.","a":true,"e":"Shunda AI ko‘rsatma va ma’lumot chegarasini aniq ko‘radi."},
+   {"s":"«Qisqa yozing» va «70 so‘zgacha yozing» bir xil darajada aniq.","a":false,"e":"Raqam — o‘lchanadigan talab, «qisqa» esa har kim uchun boshqacha."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="6-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Prompt injiniring nima?","o":["AIdan kerakli natijani olish uchun so‘rovni ongli tuzish, sinash va yaxshilash ko‘nikmasi","Neyron tarmoqni noldan o‘qitish","AI dasturining kodini yozish","Faqat ingliz tilida savol berish"],"a":0,"e":"Bu oddiy tilda, lekin aniq fikrlab yozish ko‘nikmasi."},
+   {"q":"Promptning qaysi qismi majburiy?","o":["Vazifa","Rol","Misollar","Ohang"],"a":0,"e":"Vazifasiz AI nima qilishni bilmaydi."},
+   {"q":"«Men 2-kurs talabasiman, ertaga oraliq nazorat» — bu qaysi qism?","o":["Kontekst","Format","Rol","Misol"],"a":0,"e":"Vaziyat va maqsad — kontekst."},
+   {"q":"«Javob: jadval — atama | ta’rif | misol» — bu qaysi qism?","o":["Format","Kontekst","Auditoriya","Ohang"],"a":0,"e":"Natijaning ko‘rinishi — format."},
+   {"q":"Quyidagilardan qaysi biri noaniq so‘z sifatida almashtirilishi kerak?","o":["«zo‘r»","«80 so‘zgacha»","«9-sinf uchun»","«jadval ko‘rinishida»"],"a":0,"e":"«Zo‘r» o‘lchab bo‘lmaydi."},
+   {"q":"Nega LLM noaniq so‘rovga umumiy javob beradi?","o":["Model eng ehtimolli davomni yozadi; kontekst bo‘lmasa, «o‘rtacha» javob eng ehtimolli","Model dangasa","Internet ulanmagan","Model faqat inglizcha tushunadi"],"a":0,"e":"Keyingi tokenni bashorat qilish mexanizmi (4-ma’ruza)."},
+   {"q":"Rol berishning asosiy ta’siri nima?","o":["Javob uslubi, chuqurligi va nuqtayi nazari o‘zgaradi","Model yangi faktlarni o‘rganadi","Javob 100% to‘g‘ri bo‘ladi","Gallyutsinatsiya butunlay yo‘qoladi"],"a":0,"e":"Rol sehr emas — bilim va aniqlikni kafolatlamaydi."},
+   {"q":"Tahlil uchun uzun matnni promptga qo‘shganda nima qilish tavsiya etiladi?","o":["Matnni <code>\"\"\"</code> yoki teglar bilan ajratish","Matnni promptning o‘rtasiga aralashtirib yozish","Matnni bir necha marta takrorlash","Matndagi barcha tinish belgilarni o‘chirish"],"a":0,"e":"Ko‘rsatma va ma’lumot chegarasi aniq bo‘ladi."},
+   {"q":"«Iqtisodiyot, sug‘urta, soliq va bank tizimini tushuntir, test tuz va prezentatsiya qil» promptining asosiy kamchiligi?","o":["Bitta promptda juda ko‘p vazifa","Rol yo‘q","Juda qisqa","Ohang ko‘rsatilgan"],"a":0,"e":"Bosqichlarga bo‘lish kerak (7-ma’ruza: prompt zanjirlari)."},
+   {"q":"Bemor uchun eslatma yozdirganda qaysi cheklov eng muhim?","o":["Dori nomlari va dozalarini yozmaslik, shifokor bilan maslahatlashishni eslatish","Faqat inglizcha yozish","Hazil ohangida yozish","Iloji boricha uzun yozish"],"a":0,"e":"Xavfsizlik cheklovi — tibbiy qarorlarni mutaxassis qabul qiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Prompt injiniring nima va nega uni «yangi savodxonlik» deyishadi?</summary><p>AIdan kerakli natijani olish uchun so‘rovni ongli tuzish, sinash va yaxshilash ko‘nikmasi. AI deyarli barcha kasb va dasturlarga kirib borayotgani uchun uni aniq boshqara olish — o‘qish-yozish va internetdan foydalanish kabi umumiy ko‘nikmaga aylanmoqda.</p></details>
+    <details class="qa"><summary>GIGO qoidasi AI bilan ishlashga qanday tatbiq etiladi?</summary><p>«Garbage in, garbage out»: noaniq, kontekstsiz prompt — umumiy, ishlatib bo‘lmaydigan javob beradi. Kirish sifati chiqish sifatini belgilaydi.</p></details>
+    <details class="qa"><summary>Yaxshi promptning 5 asosiy qismini sanab, har biriga misol keltiring.</summary><p>Rol («Siz kimyo o‘qituvchisisiz»), vazifa («…ni tushuntiring»), kontekst («ertaga nazorat»), format («jadval, 5 band»), misollar («Masalan: …»).</p></details>
+    <details class="qa"><summary>Cheklov, ohang va auditoriya nima uchun kerak?</summary><p>Cheklov — chegaralar (hajm, manba, taqiqlar); ohang — uslub (rasmiy, samimiy); auditoriya — natija kim uchun. Ular javobni aniq vaziyatga moslaydi.</p></details>
+    <details class="qa"><summary>Nega vazifani aniq buyruq fe’li bilan ifodalash tavsiya etiladi?</summary><p>Fe’l AIga aniq harakatni aytadi: «tushuntiring», «taqqoslang». Mavzu nomi («fizika haqida») esa nima qilish kerakligini aytmaydi.</p></details>
+    <details class="qa"><summary>Noaniq so‘zlarni qanday almashtirish mumkin? 3 ta misol.</summary><p>«Qisqa» → «60–80 so‘z»; «sodda» → «9-sinf o‘quvchisi tushunadigan»; «chiroyli» → «samimiy ohang, 2 ta savol bilan tugasin».</p></details>
+    <details class="qa"><summary>Rol berish AI javobini qanday o‘zgartiradi va nimani o‘zgartirmaydi?</summary><p>Uslub, chuqurlik, atamalar va nuqtayi nazarni o‘zgartiradi. Modelning bilimini, faktlar to‘g‘riligini va javob uchun mas’uliyatni o‘zgartirmaydi.</p></details>
+    <details class="qa"><summary>Ma’lumotni ko‘rsatmadan ajratish nima uchun muhim?</summary><p>AI matn ichidagi gapni buyruq deb tushunib qolmasligi va qayerda ma’lumot tugashini aniq bilishi uchun. Bu prompt injection xavfini ham kamaytiradi.</p></details>
+    <details class="qa"><summary>Yaxshi prompt javob to‘g‘ri bo‘lishini kafolatlaydimi?</summary><p>Yo‘q. U sifat ehtimolini oshiradi, lekin gallyutsinatsiya baribir mumkin. Faktlar, raqamlar va manbalar har doim tekshiriladi.</p></details>
+    <details class="qa"><summary>«Oltin qoida» nima?</summary><p>Promptni aqlli, lekin sizni tanimaydigan odamga bersangiz, u qo‘shimcha savolsiz aynan kerakli ishni qila oladimi? Agar yo‘q bo‘lsa, promptda nimadir yetishmaydi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Kurs dasturidagi mustaqil ta’lim mavzusi: <b>«O‘z o‘qishingiz uchun 10 ta yaxshi prompt yozish va har birining natijasini baholash»</b> (4 soat).</p>
+  <ol class="num-list">
+    <li>O‘z fanlaringizdan 10 ta haqiqiy vazifa tanlang (konspekt, mavzuni tushunish, test bilan o‘zini sinash, matn rejasi, tarjima, hisob-kitob…).</li>
+    <li>Har biri uchun avval «birinchi xayolga kelgan» promptni yozing, so‘ng uni 5 qism + cheklov/ohang/auditoriya bilan yaxshilang. Ikkalasini ham saqlang.</li>
+    <li>Har ikkala promptni bitta AI vositasida sinang va natijani 1–5 ball bilan baholang: to‘g‘rilik, moslik, format, foydalilik. Jadval tuzing: № | yomon prompt | yaxshi prompt | ball (yomon) | ball (yaxshi) | xulosa.</li>
+    <li>Prompt anatomiyasi simulyatorida har bir yaxshi promptni tekshirib, ballini ham jadvalga yozing. Simulyator bali va haqiqiy natija bahosi mos keldimi? Qisqa xulosa yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: 10 promptdan biri shu mavzuda bo‘lsin"><script type="application/json">
+  ["Matematika: hosila mavzusini tushunish uchun prompt — o‘zingiz yechgan misol bilan qadamma-qadam tekshirish.","Tarix: Qo‘qon xonligi bo‘yicha seminar uchun 6 bandli konspekt va 3 ta munozara savoli.","Ingliz tili: 20 ta yangi so‘zni misol gaplar bilan o‘rganish uchun jadval va mini-test.","Fizika: Nyuton qonunlarini kundalik hayot (avtobus, futbol) misollarida tushuntirish.","Biologiya: hujayra bo‘linishi (mitoz va meyoz) farqlari jadvali va 5 ta nazorat savoli.","Iqtisodiyot: inflyatsiya tushunchasini oilaviy byudjet misolida tushuntirish va o‘zini tekshirish testi.","Informatika: Excel’da VLOOKUP (VPR) funksiyasini o‘z jadvalingiz misolida o‘rganish.","Ona tili: insho rejasini tuzish va tayyor inshoda uslubiy xatolarni topish (AI yozmasin — faqat izohlasin).","Pedagogika: 15 daqiqalik dars bo‘lagi uchun interaktiv usullar ro‘yxati va ularning afzalliklari.","Kimyo: oksidlanish-qaytarilish reaksiyalarini tenglashtirishni qadamma-qadam o‘rganish.","Huquq: Konstitutsiyaning talabalarga oid moddalarini sodda tilda tushuntirish va 5 ta savol.","Qishloq xo‘jaligi: tomchilatib sug‘orish tizimining afzallik va kamchiliklarini taqqoslash jadvali."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (mustaqil ish)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>10 juft prompt (yomon → yaxshi) to‘liq, sohangizga mos</td><td>2</td></tr>
+    <tr><td>Har bir yaxshi promptda kamida vazifa, kontekst, format va auditoriya bor; noaniq so‘zlar yo‘q</td><td>1</td></tr>
+    <tr><td>Natijalar 4 mezon bo‘yicha halol baholangan, jadval to‘ldirilgan</td><td>1</td></tr>
+    <tr><td>Xulosa: qaysi qism natijaga eng ko‘p ta’sir qildi, simulyator bali va haqiqiy sifat solishtirilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Yangi savodxonlik</b>AI bilan aniq gaplasha olish — har bir kasb uchun asosiy ko‘nikma.</div>
+    <div><b>GIGO</b>Noaniq prompt → umumiy javob. Aniq prompt → foydali natija.</div>
+    <div><b>5 qism</b>Rol, vazifa, kontekst, format, misollar. Majburiysi — faqat vazifa.</div>
+    <div><b>+3 qism</b>Cheklov, ohang, auditoriya — natijani aniq vaziyatga moslaydi.</div>
+    <div><b>Aniqlik qoidalari</b>Vazifa — fe’l bilan, hajm — raqam bilan, ma’lumot — <code>"""</code> bilan.</div>
+    <div><b>Noaniq so‘zlar</b>«Yaxshi», «zo‘r», «biror narsa» → o‘lchanadigan talab.</div>
+    <div><b>Rol — sehr emas</b>Uslubni o‘zgartiradi, to‘g‘rilikni kafolatlamaydi.</div>
+    <div><b>Tekshirish shart</b>Eng yaxshi prompt ham gallyutsinatsiyadan to‘liq himoya qilmaydi.</div>
+  </div>
+</section>

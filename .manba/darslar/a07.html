@@ -1,0 +1,439 @@
+<!--meta
+{
+  "lead": "Android telefoningiz, Gmail pochtangiz, Google Drive’dagi kurs ishingiz va har kungi Google qidiruvi — bularning hammasida AI allaqachon bor. Bugun <b>Gemini</b>ni ana shu ekotizim ichida ishlatishni o‘rganasiz, keyin esa o‘qish uchun eng foydali vositalardan biri — <b>NotebookLM</b> bilan tanishasiz: u faqat siz bergan manbalar asosida javob beradi va har bir gapini <b>[1]</b> iqtibos bilan isbotlaydi.",
+  "goals": [
+    "gemini.google.com’da ishlashni boshlab, faollikni saqlash (Activity) sozlamasini ongli boshqara olasiz",
+    "Android’dagi Gemini va Gemini Live imkoniyatlaridan maqsadli foydalana olasiz",
+    "Google qidiruvidagi AI Overviews javobini manbalar orqali tanqidiy tekshira olasiz",
+    "Gemini’ni Gmail, Docs va Drive bilan ulab, xat va hujjatlar ustida ishlay olasiz",
+    "NotebookLM’da manbalar to‘plamini yaratib, iqtiboslar bilan javob olib, ularni tekshira olasiz",
+    "Audio Overview, mind map va study guide yordamida mavzuni takrorlash materialini tayyorlay olasiz"
+  ],
+  "z": "Manbaga tayan, iqtibos so‘ra",
+  "pyto": "Google xizmatlarining nomlari va joylashuvi tez-tez o‘zgaradi, ba’zilari esa mamlakat, yosh yoki tarifga bog‘liq (<b>2026-yil holatiga ko‘ra</b>). Biror tugma topilmasa — Google yordam sahifasini qarang. Gemini’ni Gmail’ga ulashdan oldin: bu sizning shaxsiy xatlaringizga kirish degani!"
+}
+-->
+<div class="hook"><b class="q">Imtihonga bir kecha qoldi, qo‘lingizda 3 ta ma’ruza PDF’i, 1 ta YouTube video va o‘qituvchining sillabusi. Qayerdan boshlaysiz?</b><p>Oddiy chatbotdan so‘rasangiz, u internetda o‘qigan «umumiy bilimi» bilan javob beradi — ba’zan sizning o‘qituvchingiz aytganidan boshqacha, ba’zan esa umuman uydirma. <b>NotebookLM</b> boshqacha ishlaydi: u <b>faqat siz yuklagan manbalardan</b> javob beradi, har bir gap yonida <b>[1]</b>, <b>[2]</b> raqamlari turadi — bossangiz, manbadagi aynan o‘sha jumla ochiladi. Manbada yo‘q narsani so‘rasangiz — «manbalarda bu haqda ma’lumot yo‘q» deydi. Bugun shuni o‘z ko‘zingiz bilan ko‘rasiz. Lekin avval — Google ekotizimining «miyasi» Gemini bilan tanishamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Gemini","d":"Google DeepMind’ning AI yordamchisi va modellar oilasi (Flash — tez, Pro — kuchli). gemini.google.com, Android ilovasi va Google xizmatlari ichida ishlaydi."},
+   {"t":"Gemini Live","d":"Gemini bilan ovozli jonli suhbat rejimi; telefonda kamera yoki ekranni ko‘rsatib savol berish imkoniyati ham bo‘lishi mumkin."},
+   {"t":"AI Overviews","d":"Google qidiruv natijalari tepasida chiqadigan AI xulosasi, ostida manba havolalari bilan. Foydali, lekin xato qilishi mumkin."},
+   {"t":"Ilovalar ulanishi (connected apps / extensions)","d":"Gemini’ning Gmail, Drive, Docs, YouTube, Maps kabi xizmatlardan ma’lumot olishi. Suhbatda @Gmail, @Google Drive kabi belgilar bilan chaqiriladi."},
+   {"t":"NotebookLM","d":"Google’ning manbaga asoslangan o‘quv vositasi: siz yuklagan PDF, hujjat, sayt va videolar asosida javob beradi, konspekt, test, audio-sharh yaratadi."},
+   {"t":"Manbaga asoslanish (grounding)","d":"Javobni modelning umumiy «xotirasi»dan emas, berilgan aniq manbalardan olish. Gallyutsinatsiyani kamaytiradi, lekin to‘liq yo‘qotmaydi."},
+   {"t":"Iqtibos (citation)","d":"Javobdagi da’vo manbaning qaysi joyidan olinganini ko‘rsatuvchi belgi: [1], [2]. Bosilganda asl jumla ochiladi."},
+   {"t":"Audio Overview","d":"NotebookLM’ning manbalar asosida ikki «boshlovchi» suhbati ko‘rinishidagi audio-sharh (podkast) yaratish imkoniyati."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">7.1-jadval. Google AI vositalari xaritasi (2026-yil holatiga ko‘ra — rasmiy saytlarda tekshiring)</div>
+  <table><thead><tr><th>Vosita</th><th>Qayerda</th><th>Nima uchun</th></tr></thead><tbody>
+    <tr><td><span class="ai-logo" role="img" aria-label="Google Gemini"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4285F4" fill-rule="evenodd" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span> Gemini ilovasi</td><td>gemini.google.com, Android, iOS</td><td>Suhbat, rasm, fayl tahlili, ovoz, chuqur tadqiqot</td></tr>
+    <tr><td>Gemini Android’da</td><td>Telefonning ovozli yordamchisi o‘rnida</td><td>Ekrandagi narsa haqida savol, ilovalarni boshqarish, Gemini Live</td></tr>
+    <tr><td>Gemini Gmail/Docs/Drive’da</td><td>Gemini ilovasidan @-chaqiruv yoki xizmat ichidagi yon panel</td><td>Xatlarni topish va qisqartirish, hujjat qoralamasi, Drive bo‘yicha savol</td></tr>
+    <tr><td>AI Overviews (va AI Mode)</td><td>Google qidiruvi</td><td>Tez xulosa + havolalar; mavjudligi mamlakatga bog‘liq</td></tr>
+    <tr><td><span class="ai-logo" role="img" aria-label="NotebookLM"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M11.999 3.14C5.372 3.14 0 8.588 0 15.312v5.828h2.212v-.58c0-2.728 2.178-4.938 4.866-4.938 2.688 0 4.866 2.21 4.866 4.937v.581h2.212v-.58c0-3.967-3.17-7.18-7.078-7.18a6.966 6.966 0 00-4.086 1.318C4.2 12.262 6.687 10.59 9.56 10.59c4.057 0 7.347 3.338 7.347 7.453v3.097h2.212v-3.097c0-5.355-4.28-9.698-9.56-9.698a9.438 9.438 0 00-6.217 2.332C4.984 7.528 8.244 5.383 12 5.383c5.406 0 9.788 4.446 9.788 9.93v5.827H24v-5.828C23.999 8.588 18.627 3.14 11.999 3.14z"></path></svg></span> NotebookLM</td><td>notebooklm.google.com, mobil ilova</td><td>Manbalar asosida o‘qish: iqtiboslar, audio-sharh, mind map, konspekt, test</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Oldingi darslar bilan bog‘liqlik</span><p>8-ma’ruzada Gemini’ning kuchi — <b>ekotizim</b> va juda katta <b>kontekst oynasi</b> (1 mln token darajasida) deb aytgan edik. 5-ma’ruzadagi <b>RAG</b> (izlab-topib javob berish) g‘oyasini esa NotebookLM’da amalda ko‘rasiz: u avval manbalaringizdan tegishli bo‘laklarni topadi, keyin faqat ularga tayanib javob yozadi.</p></div>
+</section>
+
+<section class="sec" data-toc="Gemini va ekotizim" data-sub="7.1-mavzu">
+  <h2>Gemini va Google ekotizimi</h2>
+  <p class="lead-p">Google hisobingiz bor bo‘lsa (Gmail ochgan bo‘lsangiz — bor), Gemini’dan foydalanishga tayyorsiz. Muhimi — boshidanoq ma’lumotlaringiz qanday saqlanishini sozlash.</p>
+
+  <h3>Namunaviy topshiriq: gemini.google.com da xavfsiz start</h3>
+  <ol class="steps">
+    <li><div class="st-title">Kiring</div><p><code>gemini.google.com</code> ni oching va Google hisobingiz bilan kiring. Yosh cheklovlari va mamlakatda mavjudligi Google qoidalariga bog‘liq. Universitet (Workspace) hisobida ba’zi imkoniyatlarni administrator boshqaradi.</p></li>
+    <li><div class="st-title">Faollik sozlamasi</div><p>Chap paneldagi <b>Settings &amp; help</b> → <b>Activity</b> (Gemini Apps Activity yoki shunga o‘xshash nom). Bu yerda suhbatlaringiz Google hisobingizda saqlanishi va xizmatni yaxshilashda ishlatilishini boshqarasiz: o‘chirish, avtomatik o‘chirish muddatini tanlash yoki tarixni tozalash. Google o‘zi ogohlantiradi: suhbatlarning bir qismini sifat uchun odamlar ko‘rib chiqishi mumkin — <b>maxfiy ma’lumot yozmang</b>.</p></li>
+    <li><div class="st-title">Interfeys</div><p>Pastda — kiritish maydoni, <b>+</b> (fayl, rasm, Drive’dan qo‘shish), mikrofon. Model tanlagich (masalan, tez va «o‘ylovchi»/Pro rejimlari — nomlari o‘zgaradi). Vositalar menyusida <b>Deep Research</b> (chuqur tadqiqot), <b>Canvas</b>, rasm yaratish bo‘lishi mumkin. Chap panelda — suhbatlar va <b>Gems</b> (o‘zingiz sozlaydigan maxsus Gemini’lar, ChatGPT’dagi GPT’larga o‘xshash).</p></li>
+    <li><div class="st-title">Birinchi so‘rov</div><p>Yozing: <i>«Gemini, sen Google’ning qaysi xizmatlariga ulanib ishlay olasan va har biri uchun bitta talaba misolini ayt.»</i> Keyin javobdagi har bir da’voni rasmiy yordam sahifasi bilan solishtiring — AI o‘zi haqida ham xato gapirishi mumkin.</p></li>
+  </ol>
+
+  <h3>Android telefonda Gemini</h3>
+  <p>O‘zbekistondagi smartfonlarning aksariyati Android’da ishlaydi. Ko‘p yangi telefonlarda (2026-yil holatiga ko‘ra) Gemini eski Google Assistant o‘rnini egallagan: u <b>quvvat tugmasini uzoq bosish</b>, «Hey Google» yoki ekran burchagidan surish orqali chaqiriladi (telefon modeliga qarab).</p>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">:ik-mikrofon:</div><h4>Gemini Live</h4><p>Ovozli jonli suhbat: yo‘lda ingliz tilida mashq, rejalashtirish, «miya hujumi». Telefonda kamerani yoqib, ko‘rib turgan narsangiz haqida so‘rash imkoniyati ham bo‘lishi mumkin.</p></div>
+    <div class="feature"><div class="ic">:ik-telefon:</div><h4>Ekran haqida so‘rash</h4><p>Ochiq sahifa, maqola yoki rasm ustida Gemini’ni chaqirib, «buni qisqartir», «bu atama nima» deb so‘rash.</p></div>
+    <div class="feature"><div class="ic">:ik-kalendar:</div><h4>Ilovalar bilan ishlash</h4><p>«Ertaga soat 9 ga “Fizika — oraliq nazorat” eslatmasini qo‘y» — Calendar, Keep, Maps bilan (ruxsatlarga qarab).</p></div>
+    <div class="feature"><div class="ic">:ik-qulf:</div><h4>Ruxsatlar</h4><p>Telefon Sozlamalar → Ilovalar → Gemini’da mikrofon, kamera va bildirishnomalar ruxsatini ko‘ring. Keraksizini o‘chiring.</p></div>
+  </div>
+
+  <h3>Google qidiruvidagi AI Overviews</h3>
+  <p>Google’da savol yozsangiz, natijalar tepasida ko‘pincha AI xulosasi — <b>AI Overviews</b> chiqadi (mavjudligi mamlakat va tilga bog‘liq; ba’zi joylarda alohida <b>AI Mode</b> rejimi ham bor). U tez, lekin xatosiz emas: 2024-yilda u ba’zi savollarga hazil postlar asosida g‘alati maslahatlar bergani (masalan, pitssaga yelim qo‘shish) keng muhokama qilingan edi. Qoidasi oddiy:</p>
+  <div class="callout warn"><span class="ct">AI Overviews uchun 3 qadamli tekshiruv</span><p>1) Xulosa ostidagi <b>havolalarni oching</b> — da’vo o‘sha sahifada bormi? 2) Manba <b>kim</b>: rasmiy sayt (gov.uz, edu.uz, ilmiy jurnal) yoki forum/hazil post? 3) Muhim masalada (sog‘liq, qonun, pul) — kamida <b>ikkinchi mustaqil manba</b>.</p></div>
+
+  <div class="w-trials" data-title="Bashorat qiling, keyin tekshiring"><script type="application/json">
+  [{"t":"Mahalliy savol","task":"<p>Google’da qidiring: <i>«Andijon davlat universiteti qachon tashkil etilgan»</i>. AI Overviews chiqsa, uni rasmiy sayt (adu.uz) bilan solishtiring.</p>","predict":{"q":"Nimani kutasiz?","o":["AI Overviews har doim rasmiy saytdagi bilan bir xil","Mos kelishi ham, farq qilishi ham mumkin — shuning uchun havolani ochib tekshirish kerak","AI Overviews o‘zbekcha savolga hech qachon chiqmaydi","Google faqat reklama ko‘rsatadi"],"a":1},"result":"Natija sana, til va mintaqaga qarab farq qiladi.","why":"Mahalliy ma’lumotlar bo‘yicha manbalar kam bo‘lsa, AI xulosasi noaniq bo‘lishi ehtimoli oshadi.","more":"Topganingizni (mos keldi / farq qildi) 3-topshiriqqa yozing."},
+   {"t":"Gemini va bilim chegarasi","task":"<p>Gemini’dan so‘rang: <i>«Bugun Andijonda havo qanday?»</i></p>","predict":{"q":"Gemini qanday javob berishi ehtimoli katta?","o":["Umuman bilmaydi","Google qidiruvi/ob-havo xizmati orqali joriy ma’lumot berishi mumkin, manbasini ko‘rsatib","Har doim o‘tgan yilgi ob-havoni aytadi","Faqat ingliz tilida javob beradi"],"a":1},"result":"Odatda joriy ma’lumot qidiruv orqali olinadi.","why":"Gemini Google qidiruviga tayanishi mumkin — bu uning kuchli tomoni (8-ma’ruza).","more":"Javob qaysi manbadan olinganini ko‘rsatishini so‘rang."},
+   {"t":"Shaxsiy savol","task":"<p>@Gmail ulamasdan so‘rang: <i>«Menga kecha kim xat yozdi?»</i></p>","predict":{"q":"Nima bo‘ladi?","o":["Xatlarni darhol sanaydi","Gmail’ga ulanish (ruxsat) kerakligini aytadi yoki bila olmasligini bildiradi","Xatolik bilan yopiladi","Kontaktlaringizni o‘chiradi"],"a":1},"result":"Ulanish yoqilmagan bo‘lsa — ruxsat so‘raydi yoki bila olmaydi.","why":"Gemini shaxsiy ma’lumotlarga faqat siz ruxsat berganda kiradi.","more":"Ruxsatni yoqish-o‘chirishni 7.2-mavzuda ko‘ramiz."}]
+  </script></div>
+
+  <h3>Mustaqil topshiriqlar (1–3)</h3>
+  <div class="card">
+    <h4 style="margin-top:0">:ik-qalqon: 1-topshiriq. Gemini: xavfsiz start</h4>
+    <ul class="checklist">
+      <li data-pts="1">gemini.google.com da Google hisobi bilan kirildi</li>
+      <li data-pts="1">Activity sozlamasi topildi va ongli tanlov qilindi (saqlash yoki o‘chirish, avtomatik o‘chirish muddati)</li>
+      <li data-pts="1">«Qaysi xizmatlarga ulanasan» savoliga javob olinib, kamida 2 ta da’vo yordam sahifasi bilan tekshirildi</li>
+    </ul>
+    <p style="margin:6px 0 0"><b>Natija — skrinshot:</b> Activity sozlamasi + javob va tekshiruv izohi.</p>
+  </div>
+  <div class="card">
+    <h4 style="margin-top:0">:ik-telefon: 2-topshiriq. Android va Gemini Live</h4>
+    <p>Android telefoningiz bo‘lmasa — gemini.google.com yoki iOS ilovasidagi ovozli rejimda bajaring.</p>
+    <ul class="checklist">
+      <li data-pts="1">Gemini telefonda chaqirildi (tugma, «Hey Google» yoki ilova orqali)</li>
+      <li data-pts="1">Gemini Live’da 3 daqiqalik suhbat: ertangi kun rejasini tuzish</li>
+      <li data-pts="1">Ochiq maqola yoki ekran haqida savol berildi (yoki kamera orqali biror predmet haqida)</li>
+      <li data-pts="1">Gemini ilovasining telefon ruxsatlari (mikrofon, kamera, joylashuv) ko‘rib chiqildi</li>
+    </ul>
+    <p style="margin:6px 0 0"><b>Natija — skrinshot:</b> suhbat va ruxsatlar sahifasi.</p>
+  </div>
+  <div class="card">
+    <h4 style="margin-top:0">:ik-qidiruv: 3-topshiriq. AI Overviews detektivi</h4>
+    <p>O‘z sohangizdan 3 ta savolni Google’da qidiring (AI Overviews chiqadigan). Har biri uchun jadval to‘ldiring: <i>Savol | AI Overviews xulosasi | Havola ochildimi | Manbada tasdiqlandimi | Manba turi (rasmiy / ommaviy / forum)</i>.</p>
+    <ul class="checklist">
+      <li data-pts="1">3 ta savol bo‘yicha jadval to‘ldirildi</li>
+      <li data-pts="1">Har birida kamida bitta havola ochilib, da’vo sahifada izlandi</li>
+      <li data-pts="1">Xulosa: AI Overviews’ga qaysi holatda ishonish mumkin, qaysida — yo‘q</li>
+    </ul>
+    <p style="margin:6px 0 0"><b>Natija — skrinshot:</b> jadval + bitta AI Overviews va uning manbasi yonma-yon.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Gmail, Docs va Drive" data-sub="7.2-mavzu">
+  <h2>Gmail, Docs va Drive bilan ishlash</h2>
+  <p class="lead-p">Gemini’ning boshqa yordamchilardan asosiy farqi — u <b>sizning</b> pochtangiz va hujjatlaringiz bilan ishlay oladi. Buning ikki yo‘li bor: <b>(1)</b> Gemini ilovasi ichidan xizmatni chaqirish va <b>(2)</b> Gmail/Docs ichidagi Gemini yon paneli. Ikkinchisi ko‘pincha pullik tarif (Google AI Pro) yoki tashkilot (Workspace) hisobi bilan bog‘liq — shartlar o‘zgarib turadi.</p>
+
+  <h3>1-yo‘l: Gemini ilovasidan @-chaqiruv</h3>
+  <ol class="steps">
+    <li><div class="st-title">Ulanishni yoqing</div><p>Gemini sozlamalarida ilovalar ulanishi bo‘limini toping (nomi: <b>Apps</b>, <b>Connected apps</b> yoki <b>Extensions</b> — o‘zgarib turadi) va Google Workspace (Gmail, Drive, Docs) ni yoqing. Bu — Gemini’ga shaxsiy ma’lumotlaringizni o‘qishga ruxsat berish degani; kerak bo‘lmaganda o‘chirib qo‘ying.</p></li>
+    <li><div class="st-title">@ bilan chaqiring</div><p>Promptda <b>@</b> belgisini yozib, ro‘yxatdan xizmatni tanlang:</p>
+      <pre class="code"><span class="code-cap">@-chaqiruv namunalari</span>@Gmail oxirgi 2 haftada dekanatdan kelgan xatlarni top va har birini 1 gapda qisqartir.
+Muddati bor topshiriqlarni alohida ro‘yxat qilib, sanasi bilan yoz.
+
+@Google Drive «Kurs ishi» nomli hujjatimni top. Uning tuzilishini ko‘rsat va qaysi bo‘limlar
+hali qisqa yoki bo‘sh ekanini ayt.
+
+@Google Docs «Seminar 3» hujjatidagi asosiy fikrlarni 5 ta bandda ber.</pre></li>
+    <li><div class="st-title">Tekshiring</div><p>Gemini topgan xat yoki hujjatni o‘zingiz oching va javob to‘g‘riligini solishtiring. AI xatni «o‘tkazib yuborishi» yoki sanani adashtirishi mumkin — muhim muddatlarni asl xatdan tekshiring.</p></li>
+  </ol>
+
+  <h3>2-yo‘l: Gmail va Docs ichida</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-xat: Gmail’da</h4><p style="margin:0">Uzun xat zanjiri tepasida qisqacha mazmun (summary) tugmasi, xat yozishda <b>Help me write</b> (yozishga yordam) — masalan: «O‘qituvchiga kasal bo‘lganim sababli seminarni o‘tkazib yuborganim haqida xushmuomala xat, 80 so‘z». Yon panelda Gemini’dan pochta bo‘yicha savol so‘rash mumkin.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-hujjat: Docs’da</h4><p style="margin:0"><b>Help me write</b> bilan qoralama, tanlangan matnni qisqartirish, rasmiylashtirish yoki ro‘yxatga aylantirish; yon panelda hujjat va Drive’dagi boshqa fayllar bo‘yicha savol. Kurs ishiga AI matnini qo‘shsangiz — bu haqda izoh yozing (12-ma’ruza).</p></div>
+  </div>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Yomon prompt</h4><pre class="code">@Gmail xatlarimni ko‘r.</pre><p style="margin:0">Qaysi xatlar? Qaysi davr? Natija nima bo‘lishi kerak? Gemini hamma narsani aralash qaytaradi.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Yaxshi prompt</h4><pre class="code">@Gmail 1-noyabrdan beri «stipendiya»
+yoki «to‘lov-kontrakt» so‘zi bor
+xatlarni top. Jadval: | Sana | Kimdan |
+Mavzu | Mendan nima talab qilinadi |.
+Xat topilmasa, «topilmadi» de.</pre><p style="margin:0">Davr, kalit so‘zlar, format va «topilmasa» qoidasi bor.</p></div>
+  </div>
+  <div class="callout bad"><span class="ct">Maxfiylik: kimning ma’lumoti?</span><p>Pochtangizda faqat sizning emas, <b>boshqalarning</b> ham ma’lumotlari bor: kursdoshlarning baholari, o‘qituvchilarning telefonlari, shartnomalar. Gemini’ga pochtani o‘qitishdan oldin o‘ylang. Umumiy kompyuterda Google hisobidan chiqishni unutmang. Universitet hisobida tashkilot qoidalari amal qiladi.</p></div>
+
+  <div class="w-match" data-title="Vazifa va Google’dagi to‘g‘ri vosita"><script type="application/json">
+  [["Dekanatdan kelgan xatlarni topib qisqartirish","Gemini + @Gmail"],["Drive’dagi kurs ishining tuzilishini ko‘rish","Gemini + @Google Drive"],["O‘qituvchiga rasmiy xat qoralamasi","Gmail’dagi Help me write"],["5 ta ma’ruza PDF’i bo‘yicha iqtiboslar bilan savol-javob","NotebookLM"],["Telefonda yo‘lda ovozli suhbat","Gemini Live"],["Qidiruv natijasi tepasidagi tez xulosa","AI Overviews"]]
+  </script></div>
+
+  <h3>Mustaqil topshiriqlar (4–5)</h3>
+  <div class="card">
+    <h4 style="margin-top:0">:ik-xat: 4-topshiriq. Pochta yordamchisi</h4>
+    <p>Shaxsiy Google hisobingizda bajaring. Pochtangizda yetarli xat bo‘lmasa, o‘zingizga 3 ta sinov xati yuboring (masalan, «Seminar 12-dekabrga ko‘chdi»).</p>
+    <ul class="checklist">
+      <li data-pts="1">Gemini’da Workspace ulanishi yoqildi (keyin o‘chirish mumkinligi ko‘rildi)</li>
+      <li data-pts="1">@Gmail bilan davr, kalit so‘z va jadval formatli so‘rov berildi</li>
+      <li data-pts="1">Natijadagi kamida 2 ta sana asl xat bilan solishtirildi</li>
+      <li data-pts="1">Help me write (yoki Gemini) bilan rasmiy xat qoralamasi tuzildi va o‘zingiz tahrirladingiz</li>
+    </ul>
+    <p style="margin:6px 0 0"><b>Natija — skrinshot:</b> jadval javob + qoralama (shaxsiy ma’lumotlarni bo‘yab yashiring).</p>
+  </div>
+  <div class="card">
+    <h4 style="margin-top:0">:ik-papka: 5-topshiriq. Drive va Docs</h4>
+    <ul class="checklist">
+      <li data-pts="1">Drive’ga o‘z fanidan 1 ta hujjat yuklandi yoki yaratildi</li>
+      <li data-pts="1">@Google Drive orqali hujjat tuzilishi va zaif bo‘limlari so‘raldi</li>
+      <li data-pts="1">Docs’da bitta xatboshi AI yordamida qayta yozildi va «AI yordamida tahrirlangan» izohi qo‘yildi</li>
+    </ul>
+    <p style="margin:6px 0 0"><b>Natija — skrinshot:</b> Gemini javobi va Docs’dagi o‘zgarish (versiya tarixi bilan).</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="NotebookLM" data-sub="7.3-mavzu">
+  <h2>NotebookLM bilan manbalardan o‘rganish</h2>
+  <p class="lead-p"><b>NotebookLM</b> — «manbalaringiz bo‘yicha mutaxassis». Siz unga «daftar» (notebook) yaratib, ichiga manbalar qo‘shasiz: PDF, Google Docs va Slides, sayt havolasi, YouTube video havolasi, nusxalangan matn va boshqalar. Keyin u <b>faqat shu manbalarga tayanib</b> javob beradi va har bir da’voni iqtibos bilan ko‘rsatadi. Bu — 5-ma’ruzadagi RAG g‘oyasining eng tushunarli amaliy namunasi.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 680 180" role="img" aria-label="Oddiy chatbot va NotebookLM farqi">
+      <g font-family="Inter, Segoe UI, sans-serif" font-size="13">
+        <rect x="14" y="14" width="316" height="152" rx="14" class="svg-surface" stroke="#FB7185" stroke-width="1.6"/>
+        <text x="30" y="40" fill="#FB7185" font-weight="700">Oddiy chatbot</text>
+        <text x="30" y="66" class="svg-text">Savol → modelning umumiy «xotirasi»</text>
+        <text x="30" y="90" class="svg-text">(internetdagi milliardlab matn)</text>
+        <text x="30" y="118" class="svg-text">+ keng bilim, ijodkorlik</text>
+        <text x="30" y="142" class="svg-text">− manbasiz, sizning o‘qituvchingizdan farqli</text>
+        <rect x="350" y="14" width="316" height="152" rx="14" class="svg-surface" stroke="#34D399" stroke-width="1.6"/>
+        <text x="366" y="40" fill="#34D399" font-weight="700">NotebookLM (grounding)</text>
+        <text x="366" y="66" class="svg-text">Savol → SIZNING manbalaringizdan qidirish</text>
+        <text x="366" y="90" class="svg-text">→ topilgan bo‘laklar asosida javob</text>
+        <text x="366" y="118" class="svg-text">+ har gapda [1] iqtibos, tekshirsa bo‘ladi</text>
+        <text x="366" y="142" class="svg-text">− manbada yo‘q narsani bilmaydi (bu yaxshi!)</text>
+      </g>
+    </svg>
+    <figcaption><b>7.1-rasm.</b> Manbaga asoslangan javob gallyutsinatsiyani kamaytiradi, lekin to‘liq yo‘qotmaydi — iqtiboslarni baribir tekshiring.</figcaption>
+  </figure>
+
+  <h3>Simulyator: «manbadan tashqariga chiqmaydigan» yordamchi (namoyish)</h3>
+  <p>Chapda — uchta qisqa manba (o‘quv namunalari). O‘rtada — savollar. Savolni bosing: javobdagi <b>[1]</b>, <b>[2]</b> belgilarini bosing — manbadagi aynan o‘sha jumla yoritiladi. Manbada javobi yo‘q savollarni ham bering va kuzating. Keyin manbalardan birini o‘chirib (belgisini olib), xuddi shu savolni qayta bering. «Oddiy chatbot bilan solishtirish» tugmasi manbasiz yordamchi qanday javob berishi mumkinligini ko‘rsatadi. Barcha javoblar oldindan yozilgan — bu <b>imitatsiya</b>.</p>
+  <div class="card" id="a07-nlm">
+    <style>
+      #a07-nlm{padding:0;overflow:hidden}
+      #a07-nlm .a07-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface-2);font-size:.9rem;flex-wrap:wrap}
+      #a07-nlm .a07-badge{margin-left:auto;font-size:.75rem;padding:3px 8px;border-radius:99px;border:1px solid var(--warn);color:var(--warn)}
+      #a07-nlm .a07-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+      #a07-nlm .a07-src{padding:12px 14px;border-right:1px solid var(--line);background:var(--bg-2);max-height:560px;overflow-y:auto}
+      #a07-nlm .a07-s{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:10px;background:var(--surface);font-size:.86rem;line-height:1.55}
+      #a07-nlm .a07-s.off{opacity:.4}
+      #a07-nlm .a07-sh{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-weight:700;cursor:pointer}
+      #a07-nlm .a07-n{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:6px;background:rgba(var(--accent-rgb),.2);color:var(--accent);font:700 .78rem var(--f-mono)}
+      #a07-nlm .a07-s small{display:block;color:var(--text-2);font-weight:400;font-size:.75rem}
+      #a07-nlm .a07-s span.j{transition:background .3s;border-radius:4px}
+      #a07-nlm .a07-s span.j.hl{background:rgba(251,191,36,.35);box-shadow:0 0 0 2px rgba(251,191,36,.35)}
+      #a07-nlm .a07-chat{padding:12px 14px;min-width:0;display:flex;flex-direction:column;gap:10px}
+      #a07-nlm .a07-qs{display:flex;flex-wrap:wrap;gap:6px}
+      #a07-nlm .a07-q{padding:6px 10px;border-radius:99px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:500 .82rem var(--f-body);cursor:pointer;text-align:left}
+      #a07-nlm .a07-q:hover{border-color:var(--accent)}
+      #a07-nlm .a07-q.x{border-style:dashed}
+      #a07-nlm .a07-u{align-self:flex-end;max-width:88%;background:rgba(var(--accent-rgb),.16);border:1px solid rgba(var(--accent-rgb),.35);padding:8px 12px;border-radius:14px 14px 4px 14px;font-size:.92rem}
+      #a07-nlm .a07-a{display:flex;gap:8px;font-size:.92rem;line-height:1.65}
+      #a07-nlm .a07-a .ai-logo{font-size:1.25rem;margin-top:3px}
+      #a07-nlm .a07-c{display:inline-grid;place-items:center;min-width:20px;height:19px;padding:0 4px;margin:0 2px;border-radius:6px;border:1px solid var(--accent);background:rgba(var(--accent-rgb),.12);color:var(--accent);font:700 .72rem var(--f-mono);cursor:pointer;vertical-align:1px}
+      #a07-nlm .a07-c:hover{background:var(--accent);color:var(--bg)}
+      #a07-nlm .a07-no{border-left:4px solid var(--warn);padding-left:10px}
+      #a07-nlm .a07-gen{border:1px dashed var(--bad);border-radius:12px;padding:8px 10px;font-size:.88rem}
+      #a07-nlm .a07-studio{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-top:1px solid var(--line)}
+      #a07-nlm .a07-st{padding:10px 14px;border-top:1px solid var(--line);font-size:.88rem;display:none}
+      #a07-nlm .a07-st.on{display:block}
+      #a07-nlm .a07-st ul{margin:4px 0;padding-left:18px}
+      @media (max-width:720px){#a07-nlm .a07-g{grid-template-columns:1fr}#a07-nlm .a07-src{border-right:0;border-bottom:1px solid var(--line);max-height:300px}}
+    </style>
+    <div class="a07-top"><span class="ai-logo" role="img" aria-label="NotebookLM"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M11.999 3.14C5.372 3.14 0 8.588 0 15.312v5.828h2.212v-.58c0-2.728 2.178-4.938 4.866-4.938 2.688 0 4.866 2.21 4.866 4.937v.581h2.212v-.58c0-3.967-3.17-7.18-7.078-7.18a6.966 6.966 0 00-4.086 1.318C4.2 12.262 6.687 10.59 9.56 10.59c4.057 0 7.347 3.338 7.347 7.453v3.097h2.212v-3.097c0-5.355-4.28-9.698-9.56-9.698a9.438 9.438 0 00-6.217 2.332C4.984 7.528 8.244 5.383 12 5.383c5.406 0 9.788 4.446 9.788 9.93v5.827H24v-5.828C23.999 8.588 18.627 3.14 11.999 3.14z"></path></svg></span> <b>NotebookLM</b> <span style="color:var(--text-2)">· «Biologiya va agronomiya: imtihonga»</span><span class="a07-badge">NAMOYISH · haqiqiy AI emas</span></div>
+    <div class="a07-g">
+      <div class="a07-src">
+        <div style="font-size:.8rem;color:var(--text-2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em">Sources (manbalar) · belgini olib, manbani o‘chiring</div>
+        <div class="a07-s" data-s="1"><label class="a07-sh"><input type="checkbox" checked> <span class="a07-n">1</span> Tomchilatib sug‘orish<small>agronomiya o‘quv matni (namuna)</small></label>
+          <span class="j" data-j="1a">Tomchilatib sug‘orishda suv quvurlar va tomizgichlar orqali bevosita o‘simlik ildiziga yetkaziladi.</span> <span class="j" data-j="1b">Bu usul an’anaviy egat orqali sug‘orishga nisbatan suvni sezilarli darajada tejaydi.</span> <span class="j" data-j="1c">Tizimni o‘rnatish dastlab qimmatroq, lekin bir necha mavsumda o‘zini oqlashi mumkin.</span> <span class="j" data-j="1d">Tomizgichlar tuz va loydan tiqilib qolmasligi uchun suv filtrlanishi kerak.</span> <span class="j" data-j="1e">Usul paxta, bog‘ va issiqxona ekinlarida keng qo‘llaniladi.</span></div>
+        <div class="a07-s" data-s="2"><label class="a07-sh"><input type="checkbox" checked> <span class="a07-n">2</span> Fotosintez<small>ma’ruza konspekti (namuna)</small></label>
+          <span class="j" data-j="2a">Fotosintez — yashil o‘simliklar yorug‘lik energiyasi yordamida karbonat angidrid va suvdan organik modda hosil qiladigan jarayon.</span> <span class="j" data-j="2b">U barg hujayralaridagi xloroplastlarda boradi; ularda yashil pigment — xlorofill bor.</span> <span class="j" data-j="2c">Fotosintez natijasida atmosferaga kislorod ajraladi.</span> <span class="j" data-j="2d">Yorug‘lik, harorat yoki suv yetishmasligi fotosintez tezligini pasaytiradi.</span></div>
+        <div class="a07-s" data-s="3"><label class="a07-sh"><input type="checkbox" checked> <span class="a07-n">3</span> Kurs qoidalari<small>sillabus (namuna, to‘qima)</small></label>
+          <span class="j" data-j="3a">Yakuniy baho 100 ballik tizimda: joriy nazorat 40 ball, oraliq nazorat 20 ball, yakuniy nazorat 40 ball.</span> <span class="j" data-j="3b">Amaliy topshiriqlar Discord’dagi dars postiga skrinshot bilan yuboriladi.</span> <span class="j" data-j="3c">AI vositalaridan foydalanilgan bo‘lsa, ishda bu haqda qisqa izoh yozish shart.</span> <span class="j" data-j="3d">Kechiktirib topshirilgan ish uchun ball kamaytiriladi.</span></div>
+      </div>
+      <div class="a07-chat">
+        <div class="a07-qs">
+          <button class="a07-q" type="button" data-q="q1">Tomchilatib sug‘orishning afzalligi nima?</button>
+          <button class="a07-q" type="button" data-q="q2">Tomizgichlar nega tiqiladi va nima qilish kerak?</button>
+          <button class="a07-q" type="button" data-q="q3">Fotosintez qayerda boradi va nima ajraladi?</button>
+          <button class="a07-q" type="button" data-q="q4">Suv yetishmasligi o‘simlikka qanday ta’sir qiladi?</button>
+          <button class="a07-q" type="button" data-q="q5">AI ishlatsam, nima qilishim kerak?</button>
+          <button class="a07-q" type="button" data-q="q6">Yakuniy nazorat necha ball?</button>
+          <button class="a07-q x" type="button" data-q="q7">Tomchilatib sug‘orish tizimi necha so‘m turadi?</button>
+          <button class="a07-q x" type="button" data-q="q8">Fotosintezni kim kashf etgan?</button>
+          <button class="a07-q x" type="button" data-q="q9">Oraliq nazorat qaysi sanada?</button>
+        </div>
+        <div class="a07-out"><div class="a07-a"><span class="ai-logo" role="img" aria-label="NotebookLM"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M11.999 3.14C5.372 3.14 0 8.588 0 15.312v5.828h2.212v-.58c0-2.728 2.178-4.938 4.866-4.938 2.688 0 4.866 2.21 4.866 4.937v.581h2.212v-.58c0-3.967-3.17-7.18-7.078-7.18a6.966 6.966 0 00-4.086 1.318C4.2 12.262 6.687 10.59 9.56 10.59c4.057 0 7.347 3.338 7.347 7.453v3.097h2.212v-3.097c0-5.355-4.28-9.698-9.56-9.698a9.438 9.438 0 00-6.217 2.332C4.984 7.528 8.244 5.383 12 5.383c5.406 0 9.788 4.446 9.788 9.93v5.827H24v-5.828C23.999 8.588 18.627 3.14 11.999 3.14z"></path></svg></span><div>Manbalaringiz yuklandi (3 ta). Savol tanlang — men faqat shu manbalar asosida javob beraman. Uzuq chiziqli savollarga e’tibor bering.</div></div></div>
+        <div class="row"><button class="btn sm a07-cmp" type="button" disabled>:ik-tarozi: Oddiy chatbot bilan solishtirish</button></div>
+        <div class="a07-cmpo"></div>
+      </div>
+    </div>
+    <div class="a07-studio"><b style="font-size:.85rem;align-self:center;margin-right:4px">Studio:</b><button class="btn sm" type="button" data-st="guide">Study guide</button><button class="btn sm" type="button" data-st="mind">Mind map</button><button class="btn sm" type="button" data-st="audio">Audio Overview</button></div>
+    <div class="a07-st" data-p="guide"><b>Study guide (o‘quv qo‘llanma) — namuna</b><ul><li><b>Tomchilatib sug‘orish</b> — suvni ildizga yetkazish usuli; suvni tejaydi <span class="a07-c" data-c="1b">1</span>; filtr kerak <span class="a07-c" data-c="1d">1</span>.</li><li><b>Fotosintez</b> — yorug‘lik yordamida CO₂ va suvdan organik modda hosil bo‘lishi <span class="a07-c" data-c="2a">2</span>; xloroplastlarda <span class="a07-c" data-c="2b">2</span>.</li><li><b>Baholash</b> — 40 + 20 + 40 ball <span class="a07-c" data-c="3a">3</span>.</li></ul><p style="margin:4px 0 0"><b>O‘zingizni tekshiring:</b> 1) Nega tomizgich uchun suv filtrlanadi? 2) Fotosintezda qaysi gaz ajraladi? 3) AI ishlatilsa nima qilinadi?</p></div>
+    <div class="a07-st" data-p="mind"><b>Mind map (fikrlar xaritasi) — namuna</b>
+      <svg viewBox="0 0 560 200" style="width:100%;max-width:560px;display:block;margin-top:6px" role="img" aria-label="Manbalar fikrlar xaritasi"><g font-family="Inter,sans-serif" font-size="12" fill="currentColor"><rect x="210" y="84" width="140" height="32" rx="16" fill="none" stroke="#A78BFA" stroke-width="2"/><text x="280" y="104" text-anchor="middle">Imtihon daftari</text><path d="M210 100 C170 100,170 40,130 40 M210 100 H130 M210 100 C170 100,170 160,130 160 M350 100 C390 100,390 50,430 50 M350 100 C390 100,390 150,430 150" fill="none" stroke="#2DD4BF" stroke-width="1.6"/><text x="125" y="44" text-anchor="end">Sug‘orish: suv tejash [1]</text><text x="125" y="104" text-anchor="end">Filtr va tiqilish [1]</text><text x="125" y="164" text-anchor="end">Fotosintez: xloroplast [2]</text><text x="436" y="54">Kislorod ajraladi [2]</text><text x="436" y="154">Baholash 40/20/40 [3]</text></g></svg></div>
+    <div class="a07-st" data-p="audio"><b>Audio Overview — ssenariy parchasi (namoyishda audio yo‘q)</b><p style="margin:6px 0 0"><b>1-boshlovchi:</b> Bugun uchta manbani ko‘rib chiqamiz: sug‘orish, fotosintez va kurs qoidalari.<br><b>2-boshlovchi:</b> Qiziq bog‘liqlik bor: fotosintez suv yetishmasa sekinlashadi, tomchilatib sug‘orish esa suvni to‘g‘ridan-to‘g‘ri ildizga yetkazadi.<br><b>1-boshlovchi:</b> Lekin tomizgichlar tiqilmasligi uchun suvni filtrlash kerak ekan…</p><p style="margin:6px 0 0;color:var(--text-2)">Haqiqiy NotebookLM bunday suhbatni ovozli fayl qilib yaratadi. Qaysi tillar qo‘llab-quvvatlanishini (o‘zbek tili ham) ilovada tekshiring.</p></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a07-nlm'); if(!w) return;
+    var logo=w.querySelector('.a07-top .ai-logo').outerHTML, out=w.querySelector('.a07-out'), cmpB=w.querySelector('.a07-cmp'), cmpO=w.querySelector('.a07-cmpo'), curQ=null;
+    function c(id){ return '<span class="a07-c" data-c="'+id+'" role="button" tabindex="0">'+id.charAt(0)+'</span>'; }
+    // need: kerakli manbalar; parts: [matn, iqtibos]
+    var A={
+      q1:{need:[1],h:'Manbalarga ko‘ra, tomchilatib sug‘orishda suv to‘g‘ridan-to‘g‘ri o‘simlik ildiziga yetkaziladi'+c('1a')+'. Asosiy afzalligi — an’anaviy egat usuliga nisbatan suvni sezilarli tejash'+c('1b')+'. U paxta, bog‘ va issiqxona ekinlarida keng qo‘llaniladi'+c('1e')+'.',gen:'Tomchilatib sug‘orish suvni 70–90% gacha tejaydi, hosildorlikni ikki baravar oshiradi va o‘g‘itni ham tejaydi. (Manba ko‘rsatilmagan — raqamlarni tekshirib bo‘lmaydi.)'},
+      q2:{need:[1],h:'Manbada aytilishicha, tomizgichlar tuz va loydan tiqilib qolishi mumkin, shuning uchun suv filtrlanishi kerak'+c('1d')+'. Boshqa sabablar yoki tozalash usullari manbada keltirilmagan.',gen:'Tomizgichlar ohak, suv o‘tlari va zang tufayli tiqiladi; ularni har oy kislotali eritma bilan yuvish kerak. (Manba yo‘q — sizning darsligingizda boshqacha bo‘lishi mumkin.)'},
+      q3:{need:[2],h:'Fotosintez barg hujayralaridagi xloroplastlarda boradi, ularda yashil pigment — xlorofill bor'+c('2b')+'. Jarayon natijasida atmosferaga kislorod ajraladi'+c('2c')+'.',gen:'Fotosintez xloroplastlarda boradi va kislorod ajraladi. (Bu safar to‘g‘ri — lekin qayerdan olinganini bilmaysiz.)'},
+      q4:{need:[1,2],h:'Ikki manbani bog‘lasak: suv yetishmasligi fotosintez tezligini pasaytiradi'+c('2d')+'. Tomchilatib sug‘orish esa suvni bevosita ildizga yetkazadi'+c('1a')+' va uni tejaydi'+c('1b')+'. Manbalarda suv tanqisligining boshqa oqibatlari (masalan, hosil miqdori) haqida aniq ma’lumot yo‘q.',gen:'Suv yetishmasa o‘simlik so‘liydi, barglar sarg‘ayadi, hosil 50% gacha kamayadi. (Manba yo‘q.)'},
+      q5:{need:[3],h:'Kurs qoidalariga ko‘ra, AI vositalaridan foydalanilgan bo‘lsa, ishda bu haqda qisqa izoh yozish shart'+c('3c')+'. Amaliy topshiriqlar esa Discord’dagi dars postiga skrinshot bilan yuboriladi'+c('3b')+'.',gen:'AI ishlatish odatda ko‘chirmachilik hisoblanadi, shuning uchun uni umuman ishlatmang. (Bu sizning kursingiz qoidasiga zid!)'},
+      q6:{need:[3],h:'Yakuniy nazorat 40 ball; umumiy tizim: joriy 40, oraliq 20, yakuniy 40 ball'+c('3a')+'.',gen:'Ko‘pchilik OTMlarda yakuniy nazorat 30 ball bo‘ladi. (Umumiy taxmin — sizning sillabusingizda 40 ball!)'},
+      q7:{need:[1],h:'<div class="a07-no">Manbalarda aniq narx keltirilmagan. Faqat tizimni o‘rnatish dastlab qimmatroq ekani va bir necha mavsumda o‘zini oqlashi mumkinligi aytilgan'+c('1c')+'. Narx uchun yetkazib beruvchilar yoki rasmiy manbalarni ko‘ring.</div>',gen:'1 gektar uchun taxminan 15–25 mln so‘m turadi. (Manbasiz raqam — gallyutsinatsiya bo‘lishi mumkin!)',x:true},
+      q8:{need:[],h:'<div class="a07-no">Manbalaringizda fotosintezni kim kashf etgani haqida ma’lumot yo‘q. Bu savol uchun darslik yoki ishonchli ilmiy manbani daftarga qo‘shing.</div>',gen:'Fotosintezni bitta olim bir yilda to‘liq kashf etgan. (Ishonch bilan aytilgan, lekin manbasiz! Aslida bu kashfiyotga XVIII–XIX asrlarda bir nechta olim bosqichma-bosqich hissa qo‘shgan — tekshirmasdan ishonmang.)',x:true},
+      q9:{need:[],h:'<div class="a07-no">Manbalarda oraliq nazorat sanasi ko‘rsatilmagan — faqat 20 ball ekani bor'+c('3a')+'. Sanani o‘qituvchingiz yoki rasmiy jadvaldan bilib oling.</div>',gen:'Oraliq nazorat odatda semestrning 8–9-haftasida bo‘ladi. (Umumiy taxmin — sizning kursingizga tegishli emas.)',x:true}
+    };
+    function on(n){ var s=w.querySelector('.a07-s[data-s="'+n+'"] input'); return s&&s.checked; }
+    function ask(q){
+      var a=A[q], qt=w.querySelector('[data-q="'+q+'"]').textContent, h;
+      var off=a.need.filter(function(n){ return !on(n); });
+      if(off.length){ h='<div class="a07-no">Tanlangan manbalarda bu savolga javob topilmadi. (Kerakli manba o‘chirilgan: ['+off.join('], [')+'].) Manbani qayta yoqing yoki yangi manba qo‘shing.</div>'; }
+      else { h=a.h; if(a.need.indexOf(3)<0 && h.indexOf('data-c="3')>=0 && !on(3)) h='<div class="a07-no">Tanlangan manbalarda bu savolga javob topilmadi.</div>'; }
+      out.innerHTML='<div class="a07-u">'+qt+'</div><div class="a07-a">'+logo+'<div>'+h+'</div></div>';
+      curQ=q; cmpB.disabled=false; cmpO.innerHTML='';
+    }
+    function hl(id){
+      var j=w.querySelector('.a07-s span.j[data-j="'+id+'"]'); if(!j) return;
+      if(!on(+id.charAt(0))){ return; }
+      w.querySelectorAll('.a07-s span.j.hl').forEach(function(x){ x.classList.remove('hl'); });
+      j.classList.add('hl'); var box=w.querySelector('.a07-src'); box.scrollTop=j.offsetTop-box.offsetTop-30;
+      setTimeout(function(){ j.classList.remove('hl'); },2600);
+    }
+    w.addEventListener('click',function(e){ var t=e.target.closest('.a07-c'); if(t) hl(t.getAttribute('data-c')); });
+    w.addEventListener('keydown',function(e){ var t=e.target.closest&&e.target.closest('.a07-c'); if(t&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); hl(t.getAttribute('data-c')); } });
+    w.querySelectorAll('.a07-q').forEach(function(b){ b.addEventListener('click',function(){ ask(b.getAttribute('data-q')); }); });
+    w.querySelectorAll('.a07-s input').forEach(function(i){ i.addEventListener('change',function(){ i.closest('.a07-s').classList.toggle('off',!i.checked); if(curQ) ask(curQ); }); });
+    cmpB.addEventListener('click',function(){ if(!curQ) return; cmpO.innerHTML='<div class="a07-gen"><b>Oddiy chatbot (manbasiz) javobi — namuna:</b><br>'+A[curQ].gen+'<br><span style="color:var(--text-2);font-size:.82rem">Farqni ko‘ring: iqtibos yo‘q, raqamlar qayerdan olingani noma’lum, sizning kurs qoidalaringizni bilmaydi.</span></div>'; });
+    w.querySelectorAll('[data-st]').forEach(function(b){ b.addEventListener('click',function(){ var p=b.getAttribute('data-st'); w.querySelectorAll('.a07-st').forEach(function(s){ s.classList.toggle('on',s.getAttribute('data-p')===p && !s.classList.contains('on')); }); }); });
+  })();
+  </script>
+
+  <div class="w-tf" data-title="Grounding testi: manbalar (yuqoridagi 3 ta) asosida javob berish mumkinmi?"><script type="application/json">
+  [{"s":"«Tomchilatib sug‘orish qaysi ekinlarda qo‘llaniladi?» — manbalardan javob berish mumkin.","a":true,"e":"[1] manbada: paxta, bog‘ va issiqxona ekinlari."},
+   {"s":"«Xlorofill qaysi rangdagi pigment?» — manbalardan javob berish mumkin.","a":true,"e":"[2] manbada: «yashil pigment — xlorofill»."},
+   {"s":"«Tomchilatib sug‘orish tizimini qaysi kompaniyadan sotib olish kerak?» — manbalardan javob berish mumkin.","a":false,"e":"Manbalarda kompaniya yoki narx yo‘q — NotebookLM buni aytishi kerak."},
+   {"s":"«Kechikib topshirilgan ish uchun nima bo‘ladi?» — manbalardan javob berish mumkin.","a":true,"e":"[3] manbada: ball kamaytiriladi (lekin qancha ekani yozilmagan!)."},
+   {"s":"«Fotosintez kechasi ham boradimi?» — manbalardan to‘liq javob berish mumkin.","a":false,"e":"Manbada faqat yorug‘lik yetishmasligi tezlikni pasaytirishi aytilgan; kechasi haqida aniq gap yo‘q. Xulosa chiqarish — taxmin bo‘ladi."}]
+  </script></div>
+
+  <h3>Namunaviy topshiriq: haqiqiy NotebookLM’da imtihon daftari</h3>
+  <ol class="steps">
+    <li><div class="st-title">Daftar yarating</div><p><code>notebooklm.google.com</code> ni oching, Google hisobi bilan kiring va <b>Create new</b> (yangi daftar) ni bosing.</p></li>
+    <li><div class="st-title">Manbalarni qo‘shing</div><p><b>Add sources</b>: 2–5 ta manba — ma’ruza PDF’lari, Google Docs’dagi konspekt, mavzuga oid YouTube video havolasi yoki rasmiy sayt sahifasi. Bitta daftardagi manbalar soni va hajmi cheklangan (bepul tarifda o‘nlab manba — aniq limitni tekshiring). Shaxsiy ma’lumotli fayllarni qo‘shmang.</p></li>
+    <li><div class="st-title">Iqtiboslar bilan so‘rang</div><p>Chatda savol bering va har bir <b>[raqam]</b>ni bosib tekshiring:</p>
+      <pre class="code"><span class="code-cap">NotebookLM uchun prompt namunalari</span>Manbalardagi 10 ta eng muhim tushunchani ro‘yxat qil, har biriga 1 gaplik ta’rif ber.
+Manbalar bir-biriga qayerda zid keladi? Har bir ziddiyat uchun ikkala iqtibosni ko‘rsat.
+Imtihonda berilishi mumkin bo‘lgan 5 ta murakkab savol tuz va javobini manbadan ko‘rsat.
+Manbalarda «fotosintezning qorong‘ilik bosqichi» haqida ma’lumot bormi? Bo‘lmasa, ayt.</pre></li>
+    <li><div class="st-title">Studio imkoniyatlari</div><p>O‘ng paneldagi <b>Studio</b>da: <b>Audio Overview</b> (ikki boshlovchili audio-sharh; uzunligi va yo‘nalishini sozlash mumkin), <b>Mind Map</b> (fikrlar xaritasi), <b>Reports</b> turidagi hujjatlar — <b>Study guide</b> (o‘quv qo‘llanma), Briefing doc, FAQ; shuningdek kartochkalar va test yaratish imkoniyatlari bo‘lishi mumkin. Ro‘yxat tez yangilanadi.</p></li>
+    <li><div class="st-title">Tekshiring va izohlang</div><p>Study guide’dagi 3 ta da’voni iqtibos orqali manba bilan solishtiring. Audio Overview’ni tinglab, bitta noaniqlik yoki soddalashtirishni toping. Eslatma: audio-sharh — qisqartirilgan talqin, manbaning o‘rnini bosmaydi.</p></li>
+  </ol>
+  <div class="callout tip"><span class="ct">NotebookLM qachon eng foydali</span><p>Imtihonga tayyorgarlik (bir fanning barcha ma’ruzalari bitta daftarda) · kurs ishi uchun 5–10 maqolani taqqoslash · uzun me’yoriy hujjat (masalan, nizom) bo‘yicha savol-javob · YouTube ma’ruzasini matnli konspektga aylantirish · yo‘lda Audio Overview tinglab takrorlash.</p></div>
+  <div class="callout warn"><span class="ct">Cheklovlar</span><p>1) Manba xato bo‘lsa — javob ham xato (grounding manbaning sifatini tekshirmaydi). 2) Iqtibos to‘g‘ri jumlaga ishora qilsa ham, uni noto‘g‘ri talqin qilishi mumkin. 3) Skanerlangan PDF yoki sifatsiz video matni yomon o‘qilishi mumkin. 4) Manbalarda bo‘lmagan umumiy bilimni bermaydi — bu ataylab qilingan.</p></div>
+
+  <h3>Mustaqil topshiriqlar (6–7)</h3>
+  <div class="card">
+    <h4 style="margin-top:0">:ik-kitob: 6-topshiriq. Iqtiboslar bilan imtihon daftari</h4>
+    <ul class="checklist">
+      <li data-pts="1">NotebookLM’da o‘z faningiz nomi bilan daftar yaratildi</li>
+      <li data-pts="1">Kamida 3 ta har xil turdagi manba qo‘shildi (PDF, Docs, havola yoki YouTube)</li>
+      <li data-pts="2">5 ta savol berildi, har birida kamida bitta iqtibos bosilib, asl jumla bilan solishtirildi</li>
+      <li data-pts="1">Manbada yo‘q savol berilib, javob («ma’lumot yo‘q» yoki boshqa) qayd etildi</li>
+    </ul>
+    <p style="margin:6px 0 0"><b>Natija — skrinshot:</b> iqtibos bosilganda ochilgan manba jumlasi + «ma’lumot yo‘q» javobi.</p>
+  </div>
+  <div class="card">
+    <h4 style="margin-top:0">:ik-musiqa: 7-topshiriq. Studio: audio, xarita, qo‘llanma</h4>
+    <ul class="checklist">
+      <li data-pts="1">Audio Overview yaratildi va tinglandi (til imkoniyati qayd etildi)</li>
+      <li data-pts="1">Mind Map yaratildi, bitta tugun bosilib, unga oid javob olindi</li>
+      <li data-pts="1">Study guide yaratildi, 3 ta da’vo manba bilan tekshirildi</li>
+      <li data-pts="1">Audio yoki qo‘llanmadagi bitta noaniqlik/soddalashtirish topib yozildi</li>
+    </ul>
+    <p style="margin:6px 0 0"><b>Natija — skrinshot:</b> Studio paneli (uchala natija) + topilgan noaniqlik izohi.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>AI Overviews xulosasini havolasiz qabul qilish</td><td>Hazil post yoki eskirgan ma’lumot «fakt» bo‘lib qoladi</td><td>Havolani ochish, manba turini aniqlash, ikkinchi manba</td></tr>
+    <tr><td>Gmail ulanishini yoqib, unutib qo‘yish</td><td>AI pochtaga keraksiz kirish huquqiga ega bo‘lib qoladi</td><td>Ish tugagach ulanishni o‘chirish, Activity’ni tekshirish</td></tr>
+    <tr><td>Gemini topgan muddatga ko‘r-ko‘rona ishonish</td><td>Muhim muddat o‘tkazib yuboriladi</td><td>Asl xatni ochib, sanani tekshirish</td></tr>
+    <tr><td>NotebookLM iqtiboslarini bosmaslik</td><td>Noto‘g‘ri talqin sezilmaydi</td><td>Har muhim da’voda iqtibosni ochish</td></tr>
+    <tr><td>Daftarga sifatsiz yoki noto‘g‘ri manba qo‘shish</td><td>«Manbaga asoslangan» xato javob</td><td>Faqat ishonchli manbalar: darslik, o‘qituvchi materiali, rasmiy sayt</td></tr>
+    <tr><td>Audio Overview’ni manba o‘rniga tinglash</td><td>Soddalashtirilgan talqin bilan imtihonga kirish</td><td>Audio — takrorlash uchun; asos — manbaning o‘zi</td></tr>
+    <tr><td>Umumiy kompyuterda Google hisobidan chiqmaslik</td><td>Begona odam pochta, Drive va Gemini tarixingizni ko‘radi</td><td>Har doim Sign out; maxfiy rejim</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Yakuniy topshiriq">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>«Bir fan — bir daftar»: semestr uchun o‘quv tizimi <span class="xp">+80 XP</span></h3>
+    <p>Google ekotizimi va NotebookLM yordamida bitta fan bo‘yicha to‘liq o‘quv tizimini yarating.</p>
+    <ul class="checklist">
+      <li data-pts="2">NotebookLM daftari: kamida 5 ta ishonchli manba (ma’ruzalar, darslik bobi, video), har birining turi va manbasi qayd etilgan</li>
+      <li data-pts="2">Study guide va 15 savollik o‘z-o‘zini tekshirish ro‘yxati; 5 ta javob iqtibos orqali tekshirilgan</li>
+      <li data-pts="2">Mind Map va Audio Overview; audio’dagi 2 ta soddalashtirish yoki xato tavsiflangan</li>
+      <li data-pts="2">Google Docs’da 1 sahifalik konspekt («AI yordamida tayyorlangan» izohi bilan) va Calendar’da 3 ta takrorlash eslatmasi (Gemini orqali)</li>
+      <li data-pts="2">Xulosa: NotebookLM oddiy chatbotdan qaysi 3 jihatda yaxshi va qaysi 2 jihatda cheklangan</li>
+    </ul>
+    <p style="margin:6px 0 0"><b>Topshirish:</b> skrinshotlar va xulosa Discord’dagi dars postiga.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"NotebookLM’ning oddiy chatbotdan asosiy farqi nima?","o":["Faqat siz yuklagan manbalar asosida, iqtiboslar bilan javob beradi","Internetdagi hamma narsani biladi","Faqat rasm yaratadi","Faqat ovoz bilan ishlaydi"],"a":0,"e":"Bu — manbaga asoslanish (grounding), RAG g‘oyasining amaliy ko‘rinishi."},
+   {"q":"Manbalarda javobi yo‘q savolga NotebookLM qanday javob berishi kerak?","o":["Ma’lumot yo‘qligini aytishi kerak","O‘ylab topib javob berishi kerak","Savolni o‘chirishi kerak","Internetdan istalgan javobni olishi kerak"],"a":0,"e":"«Bilmayman» — manbaga asoslangan tizimning yaxshi xususiyati."},
+   {"q":"Gemini ilovasida Gmail’dagi xatlar bilan ishlash uchun nima qilinadi?","o":["Ilovalar ulanishini yoqib, promptda @Gmail ni chaqirish","Parolni chatga yozish","Xatlarni chop etib, suratga olish","Hech narsa — Gemini avtomatik hamma xatni o‘qiydi"],"a":0,"e":"Ulanish — sizning ruxsatingiz bilan; kerak bo‘lmasa o‘chiring."},
+   {"q":"AI Overviews javobini tekshirishning birinchi qadami?","o":["Xulosa ostidagi havolani ochib, da’voni sahifada izlash","Javobni do‘stga yuborish","Xuddi shu savolni qayta qidirish","Hech narsa — Google xato qilmaydi"],"a":0,"e":"Keyin manba turini aniqlash va ikkinchi manba bilan tasdiqlash."},
+   {"q":"Gemini suhbatlari saqlanishini qayerda boshqarasiz?","o":["Settings &amp; help → Activity","Gmail’ning spam papkasida","Chrome tarixida","Telefon galereyasida"],"a":0,"e":"Faollikni saqlashni o‘chirish yoki avtomatik o‘chirish muddatini tanlash mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Gemini’ning boshqa AI yordamchilardan asosiy ustunligi nimada?</summary><p>Google ekotizimi bilan integratsiya: Android, Gmail, Drive, Docs, Calendar, qidiruv; shuningdek juda katta kontekst oynasi.</p></details>
+    <details class="qa"><summary>Activity sozlamasi nima uchun muhim?</summary><p>Suhbatlaringiz hisobda saqlanishi, xizmatni yaxshilashda ishlatilishi va ayrimlari odamlar tomonidan ko‘rib chiqilishi mumkinligini boshqaradi; o‘chirish yoki avtomatik o‘chirish muddatini tanlash mumkin.</p></details>
+    <details class="qa"><summary>AI Overviews’ga qachon ishonish mumkin?</summary><p>Faqat ostidagi havolalar ochilib, da’vo ishonchli (rasmiy, ilmiy) manbada tasdiqlanganda; muhim masalalarda ikkinchi mustaqil manba bilan.</p></details>
+    <details class="qa"><summary>Gemini’ni Gmail va Drive bilan ishlatishning ikki yo‘lini ayting.</summary><p>Gemini ilovasida ulanishni yoqib @Gmail/@Google Drive chaqirish; yoki Gmail/Docs ichidagi Gemini yon paneli va Help me write (ko‘pincha pullik yoki Workspace tarifida).</p></details>
+    <details class="qa"><summary>Gemini’ga pochtangizni o‘qitishda qanday maxfiylik xavflari bor?</summary><p>Pochtada boshqalarning shaxsiy ma’lumotlari ham bor; ulanish keraksiz ochiq qolishi mumkin; umumiy kompyuterda hisob ochiq qolsa, begona odam ko‘rishi mumkin.</p></details>
+    <details class="qa"><summary>Grounding (manbaga asoslanish) nima va u gallyutsinatsiyani qanday kamaytiradi?</summary><p>Javobni berilgan manbalardan olish. Model «o‘ylab topish» o‘rniga manbadagi jumlaga tayanadi va iqtibos bilan ko‘rsatadi; lekin noto‘g‘ri talqin hali ham mumkin.</p></details>
+    <details class="qa"><summary>NotebookLM’ga qanday manbalar qo‘shish mumkin?</summary><p>PDF, Google Docs va Slides, sayt havolalari, YouTube video havolalari, nusxalangan matn va boshqa formatlar (ro‘yxat yangilanib turadi).</p></details>
+    <details class="qa"><summary>Studio’dagi Audio Overview, Mind Map va Study guide nimaga kerak?</summary><p>Audio — yo‘lda tinglab takrorlash; Mind Map — mavzular orasidagi bog‘liqlikni ko‘rish; Study guide — asosiy atamalar va o‘z-o‘zini tekshirish savollari. Hammasi manbaning qisqartirilgan talqini — tekshirish kerak.</p></details>
+    <details class="qa"><summary>NotebookLM’ning asosiy cheklovlari qaysilar?</summary><p>Manba xato bo‘lsa javob ham xato; iqtibos noto‘g‘ri talqin qilinishi mumkin; sifatsiz skan yoki video yomon o‘qiladi; manbadan tashqaridagi umumiy bilimni bermaydi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Mustaqil ta’lim mavzusi: <b>«Bitta vazifani 5 ta AI vositasida bajarib, natijalarni taqqoslash jadvalini tuzish»</b> (4 soat). Bu darsda — <b>uchinchi bosqich: Gemini</b>. 5–6-amaliy mashg‘ulotlarda Claude va ChatGPT’ga bergan promptingizni Gemini’da aynan o‘zgarishsiz bajaring. Qo‘shimcha: agar vazifa hujjat bilan bog‘liq bo‘lsa, uni NotebookLM’da ham bajarib, iqtiboslar sifatini baholang.</p>
+  <ol class="num-list">
+    <li>Gemini javobini skrinshot qiling, faktlarni tekshiring va 1–5 ballda baholang.</li>
+    <li>Oraliq taqqoslash jadvalini to‘ldiring: Claude | ChatGPT | Gemini (aniqlik, to‘liqlik, o‘zbek tili, format, topilgan xatolar).</li>
+    <li>Gemini’ning shu vazifadagi ustunligi yoki zaifligi Google qidiruvi/ekotizimi bilan bog‘liqmi? 2–3 gapda izohlang.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq (manba bilan ishlash vazifasi)"><script type="application/json">
+  ["Fanning 3 ta ma’ruzasi bo‘yicha NotebookLM daftari va 10 savollik o‘z-o‘zini tekshirish.","YouTube’dagi ilmiy-ommabop video asosida iqtiboslar bilan 8 bandli konspekt.","Ikki rasmiy hujjat (masalan, ikki yilgi qabul qoidalari) farqlarini iqtiboslar bilan jadvalga chiqarish.","Kurs ishi mavzusidagi 5 ta maqoladan adabiyotlar sharhi rejasi (har bandda iqtibos).","Universitet nizomi (ochiq hujjat) bo‘yicha talabalar huquq va majburiyatlari FAQ’i.","Bog‘dorchilik qo‘llanmasidan mavsumiy ishlar jadvali va Mind Map.","Tibbiyotga oid ochiq qo‘llanmadan (birinchi yordam) Study guide va 2 ta Audio Overview noaniqligi.","Iqtisodiyot darsligi bobidan atamalar lug‘ati (iqtiboslar bilan) va kartochkalar.","Tarix bobi bo‘yicha xronologiya: yil — voqea — iqtibos.","Gmail’dagi (sinov) xatlardan muddatlar jadvali va Calendar eslatmalari (Gemini orqali).","Fizika laboratoriya ishi yo‘riqnomasidan xavfsizlik qoidalari va 5 ta nazorat savoli.","Ingliz tilidagi maqoladan o‘zbekcha annotatsiya va iqtiboslar bilan 5 ta asosiy da’vo."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (mustaqil ish, Gemini bosqichi)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Prompt avvalgi bosqichlar bilan bir xil (yoki variant vazifasi to‘liq bajarilgan)</td><td>1</td></tr>
+    <tr><td>Gemini (va kerak bo‘lsa NotebookLM) natijasi skrinshoti bor</td><td>1</td></tr>
+    <tr><td>Kamida 3 ta fakt yoki iqtibos tekshirilgan</td><td>1</td></tr>
+    <tr><td>Uch vosita bo‘yicha oraliq taqqoslash jadvali to‘ldirilgan</td><td>1</td></tr>
+    <tr><td>Maxfiylik qoidalariga rioya qilingan, ish toza rasmiylashtirilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Gemini = ekotizim</b>Android, Gmail, Drive, Docs, Calendar, qidiruv bilan bog‘langan yordamchi.</div>
+    <div><b>Activity</b>Suhbatlar saqlanishini boshqaring; maxfiy ma’lumot yozmang.</div>
+    <div><b>Android va Live</b>Ovozli suhbat, ekran va kamera haqida savol; ruxsatlarni tekshiring.</div>
+    <div><b>AI Overviews</b>Tez xulosa, lekin havolani oching va manba turini baholang.</div>
+    <div><b>@Gmail, @Drive</b>Aniq davr, kalit so‘z, format va «topilmasa ayt» qoidasi bilan so‘rang; asl xatni tekshiring.</div>
+    <div><b>NotebookLM</b>Faqat sizning manbalaringiz, har gapda [1] iqtibos, «ma’lumot yo‘q» — yaxshi belgi.</div>
+    <div><b>Studio</b>Audio Overview, Mind Map, Study guide — takrorlash uchun; asos — manbaning o‘zi.</div>
+    <div><b>Grounding chegarasi</b>Xato manba — xato javob; iqtibosni bosib tekshirish odatiy qoida bo‘lsin.</div>
+  </div>
+</section>

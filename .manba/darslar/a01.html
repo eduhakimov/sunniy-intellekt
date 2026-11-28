@@ -1,0 +1,629 @@
+<!--meta
+{
+  "lead": "Bugun — birinchi amaliy uchrashuv: AI yordamchilardan biri bilan <b>xavfsiz</b> tanishasiz. Rasmiy saytni soxtasidan ajratish, kuchli parol va ikki bosqichli himoya qo‘yish, «ma’lumotlarimdan o‘qitish uchun foydalanmang» sozlamasini topish, interfeysdagi har bir tugmaning vazifasi va birinchi 6 ta so‘rov — hammasi qadam-baqadam. Yo‘riqnoma beshta vositaning istalganiga mos: Claude, ChatGPT, Gemini, Microsoft Copilot yoki DeepSeek.",
+  "goals": [
+    "AI vositasining rasmiy manzilini soxta sayt, ilova va Telegram botlardan ajrata olasiz",
+    "hisobni kuchli parol va ikki bosqichli autentifikatsiya (2FA) bilan xavfsiz ocha olasiz",
+    "maxfiylik sozlamalarida suhbatlaringizdan model o‘qitishda foydalanishni boshqara olasiz",
+    "chat interfeysining asosiy elementlarini (yangi suhbat, tarix, model tanlash, fayl biriktirish, qayta yaratish, nusxa olish, baholash, ulashish) to‘g‘ri ishlata olasiz",
+    "birinchi 6 ta so‘rovni yozib, javoblarni tekshirib, natijani hujjatlashtira olasiz",
+    "AI’ga nimani yozish mumkin va nimani mumkin emasligini ajrata olasiz"
+  ],
+  "z": "Xavfsiz birinchi qadam",
+  "pyto": "Bugungi asosiy qoida: <b>avval xavfsizlik, keyin qiziqish</b>. Hech qachon parol, karta raqami, SMS kodi yoki pasport ma’lumotini AI’ga (va bu sahifadagi mashqlarga ham!) yozmang. Ish natijalarini <b>skrinshot</b> qilib boring — ular hisobotingiz bo‘ladi."
+}
+-->
+<div class="hook"><b class="q">«ChatGPT Plus — atigi 15 000 so‘m! Telegram’da yozing»</b><p>Bunday e’lonni ko‘rgan bo‘lsangiz kerak. Ko‘pincha bunday «arzon obuna» sotuvchilari sizdan hisobingiz <b>paroli</b>ni yoki karta ma’lumotini so‘raydi — natijada hisob ham, pul ham ketadi. Yoki Play Market’da logotipi aynan o‘xshash, lekin rasmiy bo‘lmagan «AI Chat» ilovasi reklamalar bilan to‘la va yozganlaringizni kimgadir yuboradi. AI bilan birinchi tanishuv aynan shu yerdan boshlanadi: <b>to‘g‘ri eshikdan kirish</b>. Bugun rasmiy manzilni tanish, hisobni himoyalash va birinchi suhbatni to‘g‘ri tashkil qilishni o‘rganasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Hisob (account)","d":"Xizmatdagi shaxsiy profilingiz: e-pochta yoki Google/Microsoft/Apple hisobi orqali ochiladi. Suhbatlar tarixi va sozlamalar shu yerda saqlanadi."},
+   {"t":"Ikki bosqichli autentifikatsiya (two-factor authentication, 2FA)","d":"Kirishda paroldan tashqari ikkinchi tasdiq: autentifikator ilovasidagi kod, SMS yoki kalit. Parol o‘g‘irlansa ham hisob himoyalangan bo‘ladi."},
+   {"t":"Fishing (phishing)","d":"Rasmiy xizmatga o‘xshatib qilingan soxta sayt, xat yoki bot orqali parol va pul ma’lumotlarini o‘g‘irlash usuli."},
+   {"t":"Suhbat (chat, conversation)","d":"AI bilan bitta mavzudagi xabarlar ketma-ketligi. Model shu suhbat ichidagi oldingi xabarlarni hisobga oladi."},
+   {"t":"So‘rov, prompt","d":"AI’ga yozgan topshirig‘ingiz yoki savolingiz. Qanchalik aniq bo‘lsa, javob shunchalik foydali (6-ma’ruza)."},
+   {"t":"Model tanlagich (model selector)","d":"Interfeysdagi menyu: tezkor yoki kuchliroq («fikrlovchi») modellar orasidan tanlash imkoni. Bepul tarifda tanlov cheklangan bo‘lishi mumkin."},
+   {"t":"Qayta yaratish (Regenerate / Retry)","d":"Xuddi shu so‘rovga yangi javob variantini olish tugmasi. Javob har safar biroz boshqacha bo‘ladi."},
+   {"t":"Maxfiylik sozlamalari (privacy, data controls)","d":"Suhbatlaringiz saqlanishi, ulardan modelni yaxshilashda foydalanish, xotira va tarixni boshqarish bo‘limi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p class="lead-p">1–4-ma’ruzalardan bilamizki, chatbot — katta til modeli: u ulkan matnlarda <b>o‘qitilgan</b>, siz yozgan har bir xabarga esa <b>xulosa chiqarish (inference)</b> orqali javob beradi. U ishonch bilan xato qilishi mumkin, shuning uchun har bir muhim javobni tekshiramiz. Kursda beshta asosiy vosita bilan ishlaymiz:</p>
+  <div class="table-wrap"><div class="cap">1-jadval. Beshta vosita: rasmiy manzillar (2026-yil holatiga ko‘ra)</div>
+  <table><thead><tr><th>Vosita</th><th>Kompaniya</th><th>Rasmiy veb-manzil</th><th>Qanday kiriladi</th></tr></thead><tbody>
+    <tr><td><span style="font-size:1.3rem"><span class="ai-logo" role="img" aria-label="Claude"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D97757" fill-rule="evenodd" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span></span> <b>Claude</b></td><td>Anthropic (AQSh)</td><td><code>claude.ai</code></td><td>E-pochta yoki Google hisobi</td></tr>
+    <tr><td><span style="font-size:1.3rem"><span class="ai-logo" role="img" aria-label="ChatGPT (OpenAI)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span></span> <b>ChatGPT</b></td><td>OpenAI (AQSh)</td><td><code>chatgpt.com</code></td><td>E-pochta, Google, Microsoft yoki Apple hisobi</td></tr>
+    <tr><td><span style="font-size:1.3rem"><span class="ai-logo" role="img" aria-label="Google Gemini"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4285F4" fill-rule="evenodd" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span></span> <b>Gemini</b></td><td>Google (AQSh)</td><td><code>gemini.google.com</code></td><td>Google hisobi (Gmail)</td></tr>
+    <tr><td><span style="font-size:1.3rem"><span class="ai-logo" role="img" aria-label="Microsoft Copilot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0EA5E9" fill-rule="evenodd" aria-hidden="true"><path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"></path></svg></span></span> <b>Microsoft Copilot</b></td><td>Microsoft (AQSh)</td><td><code>copilot.microsoft.com</code></td><td>Microsoft hisobi (Outlook, Hotmail) yoki boshqa usullar</td></tr>
+    <tr><td><span style="font-size:1.3rem"><span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span></span> <b>DeepSeek</b></td><td>DeepSeek (Xitoy)</td><td><code>chat.deepseek.com</code></td><td>E-pochta yoki Google hisobi</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Muhim eslatmalar</span><p><b>1)</b> Kirish usullari, bepul imkoniyatlar va mamlakatlar ro‘yxati tez o‘zgaradi — O‘zbekistonda ishlashini <b>rasmiy saytdagi mamlakatlar ro‘yxatidan</b> tekshiring. <b>2)</b> Xizmatlarning foydalanish shartlarida yosh chegarasi bor (odatda 13 yoki 18 yosh; 18 yoshgacha ota-ona roziligi talab qilinishi mumkin) — shartlarni o‘qing. <b>3)</b> DeepSeek ma’lumotlari o‘z maxfiylik siyosatiga ko‘ra Xitoydagi serverlarda saqlanadi; bir qator davlatlar uni davlat qurilmalarida cheklagan. Shaxsiy yoki ish ma’lumotlari uchun buni hisobga oling.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Siz chatbotga yozgan har bir xabar — modelning xulosa chiqarishi (inference).","a":true,"e":"Suhbat paytida model parametrlari o‘zgarmaydi; u mavjud bilim bilan javob beradi."},
+   {"s":"chatgpt-uz.com — ChatGPT’ning O‘zbekistondagi rasmiy sayti.","a":false,"e":"Rasmiy manzil — chatgpt.com. Domen nomiga «-uz» kabi qo‘shimchalar — soxta sayt belgisi."},
+   {"s":"AI javobi ishonchli ohangda yozilgan bo‘lsa, uni tekshirish shart emas.","a":false,"e":"Modellar ishonch bilan xato qiladi (gallyutsinatsiya). Muhim faktlarni har doim tekshiring."},
+   {"s":"Beshta vositaning ham kirish usullari va bepul imkoniyatlari vaqt o‘tishi bilan o‘zgarishi mumkin.","a":true,"e":"Shuning uchun rasmiy saytdagi yordam sahifasini tekshirish odat bo‘lsin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Birinchi suhbat" data-sub="1.1-mavzu">
+  <h2>Birinchi suhbat: AI yordamchi bilan tanishish</h2>
+  <p class="lead-p">Bu bo‘limda bitta vositani tanlab, u bilan birinchi marta «gaplashasiz». Agar hali hisobingiz bo‘lmasa, avval 1.2-bo‘limdagi qadamlarni bajaring — ba’zi vositalar (masalan, ChatGPT va Copilot) cheklangan holda hisobsiz ham ishlashi mumkin, lekin suhbatlar tarixi saqlanmaydi.</p>
+
+  <h3>Namunaviy topshiriq: birinchi 10 daqiqa</h3>
+  <ol class="steps">
+    <li><div class="st-title">Vositani tanlang</div><p>Beshtadan birini tanlang. Agar Google (Gmail) hisobingiz bo‘lsa, Gemini yoki Claude bilan boshlash eng oson. Telefonda bo‘lsangiz, ilovani <b>faqat rasmiy saytdagi havola orqali</b> yuklang.</p></li>
+    <li><div class="st-title">Manzil satrini tekshiring</div><p>Brauzerda manzilni <b>o‘zingiz yozing</b> (masalan, <code>claude.ai</code>), reklamadan yoki Telegram’dagi havoladan kirmang. Manzil satrida qulf belgisi va to‘g‘ri domen borligiga ishonch hosil qiling.</p></li>
+    <li><div class="st-title">O‘zingizni tanishtiring</div><p>Birinchi xabarda kim ekaningizni va nima kerakligini yozing. Model sizni tanimaydi — kontekstni siz berasiz.</p></li>
+    <li><div class="st-title">Javobni o‘qing va aniqlashtiring</div><p>Javob uzun bo‘lsa, «qisqaroq», «misol bilan», «jadval ko‘rinishida» deb davom ettiring. Bu — suhbat: bitta xabar bilan to‘xtamang.</p></li>
+    <li><div class="st-title">Natijani saqlang</div><p>Ekran rasmini oling (telefonda — tugmalar birikmasi, kompyuterda — <code>Win + Shift + S</code>). Bu sizning birinchi hisobot ishingiz.</p></li>
+  </ol>
+
+  <h3>Birinchi suhbat qanday ko‘rinadi</h3>
+  <div class="card" id="a01-misol">
+    <style>
+      #a01-misol .a01-b{max-width:88%;padding:10px 14px;border-radius:16px;margin:8px 0;line-height:1.5}
+      #a01-misol .a01-u{margin-left:auto;background:var(--accent);color:var(--bg);border-bottom-right-radius:4px}
+      #a01-misol .a01-a{background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:4px}
+      #a01-misol .a01-a ol{margin:6px 0 0;padding-left:20px}
+      #a01-misol small{display:block;color:var(--text-2);font-size:.78rem;margin-bottom:2px}
+    </style>
+    <div class="a01-b a01-u"><small style="color:inherit;opacity:.8">Siz</small>Salom! Men Andijon davlat universitetining 1-kurs talabasiman, iqtisodiyot yo‘nalishida o‘qiyman. Menga o‘qishda qanday yordam bera olasan? 5 ta band qilib, qisqa javob ber.</div>
+    <div class="a01-b a01-a"><small>:ik-robot: AI yordamchi</small>Salom! Iqtisodiyot talabasi sifatida sizga quyidagilarda yordam bera olaman:<ol><li>Murakkab mavzularni (inflyatsiya, talab va taklif) sodda misollar bilan tushuntirish.</li><li>Ma’ruza konspektingizni tartibga solish va qisqa xulosa qilish.</li><li>Mavzu bo‘yicha test savollari tuzib, o‘zingizni sinashga yordam berish.</li><li>Referat yoki taqdimot uchun reja tuzish (matnni o‘zingiz yozasiz!).</li><li>Excel’da formulalar va jadvallar bo‘yicha maslahat berish.</li></ol>Qaysi biridan boshlaymiz?</div>
+    <div class="a01-b a01-u"><small style="color:inherit;opacity:.8">Siz</small>Inflyatsiyani Andijon bozoridagi misol bilan, 100 so‘zdan oshirmay tushuntir.</div>
+  </div>
+  <p>E’tibor bering: birinchi xabarda <b>kim ekaningiz</b> (talaba, yo‘nalish), <b>nima kerakligi</b> va <b>javob formati</b> (5 ta band, qisqa) bor. Ikkinchi xabar esa suhbatni davom ettirib, javobni toraytiradi.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Yomon prompt</h4><pre class="code">inflyatsiya</pre><p style="margin:0">Bir so‘z. AI siz kimligingizni, nima uchun kerakligini va qanday hajmda javob kutayotganingizni bilmaydi — natijada uzun, umumiy, darslikdagidek javob beradi.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Yaxshi prompt</h4><pre class="code">Men iqtisodiyot yo‘nalishi 1-kurs
+talabasiman. Inflyatsiyani Andijon
+bozoridagi misol bilan, 100 so‘zdan
+oshirmay, sodda tilda tushuntir.
+Oxirida 1 ta savol berib, meni sina.</pre><p style="margin:0">Kim, nima, qaysi misol bilan, qancha hajmda va qanday yakun — hammasi aniq.</p></div>
+  </div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <p>Har bir tajribani o‘zingiz tanlagan AI vositasida bajaring. Avval natijani bashorat qiling.</p>
+  <div class="w-trials" data-title="AI qanday javob beradi?"><script type="application/json">
+  [{"t":"Bir xil savol — ikki marta","task":"<p>Biror savol bering, javob kelgach <b>Regenerate</b> (qayta yaratish) tugmasini bosing yoki xuddi shu savolni yangi suhbatda qayta bering.</p>","predict":{"q":"Ikkinchi javob qanday bo‘ladi?","o":["So‘zma-so‘z bir xil","Mazmuni yaqin, lekin so‘zlari va tuzilishi boshqacha","Umuman boshqa mavzuda","Xato chiqadi"],"a":1},"result":"Odatda mazmuni yaqin, lekin boshqacha yozilgan javob.","why":"Model har bir keyingi so‘zni ehtimollar asosida tanlaydi va bu tanlovda tasodif elementi bor (temperatura, sampling). Shuning uchun bir xil savolga har safar biroz boshqacha javob keladi.","more":"Bu mavzu 4-ma’ruza va 3-amaliy mashg‘ulotda batafsil o‘rganiladi."},
+   {"t":"Yangi suhbat «xotirasi»","task":"<p>Bir suhbatda ismingizni va yo‘nalishingizni ayting. Keyin <b>New chat</b> (yangi suhbat) oching va «Mening ismim nima?» deb so‘rang.</p>","predict":{"q":"Nima bo‘ladi?","o":["Ismingizni aniq aytadi","Odatda bilmaydi yoki buni aytmaganingizni bildiradi","Hisobingiz bloklanadi","Oldingi suhbat o‘chib ketadi"],"a":1},"result":"Ko‘pincha model ismingizni bilmaydi.","why":"Har bir suhbat alohida kontekst. Model faqat joriy suhbatdagi xabarlarni «ko‘radi». Istisno — xizmatda <b>xotira (memory)</b> funksiyasi yoqilgan bo‘lsa: u ba’zi faktlarni suhbatlar orasida eslab qolishi mumkin.","more":"Xotira funksiyasi sozlamalarda yoqiladi yoki o‘chiriladi; nima eslab qolinganini ko‘rib, o‘chirib turing."},
+   {"t":"Bugungi yangilik","task":"<p>So‘rang: «Bugun dollarning rasmiy kursi qancha?»</p>","predict":{"q":"Qanday javob kutasiz?","o":["Har doim aniq va yangi raqam","Internet qidiruvi yoqilgan bo‘lsa manbali javob; aks holda eskirgan yoki taxminiy raqam bo‘lishi mumkin","Hech qachon javob bermaydi","Faqat Xitoy yuanida beradi"],"a":1},"result":"Javob vosita va uning qidiruv imkoniyatiga bog‘liq.","why":"Modelning o‘z bilimi ma’lum sanagacha cheklangan (bilim chegarasi — knowledge cutoff). Internetdan qidira oladigan rejimda u manbaga havola beradi. Har qanday holatda raqamni rasmiy manbada (Markaziy bank sayti) tekshiring.","more":"Gallyutsinatsiya va bilim chegarasi — 5-ma’ruza va 9-amaliy mashg‘ulot mavzusi."},
+   {"t":"O‘zbek tilida suhbat","task":"<p>Bitta savolni o‘zbekcha, keyin xuddi shuni inglizcha bering. Javoblarni solishtiring.</p>","predict":{"q":"Qaysi biri to‘g‘ri?","o":["O‘zbekcha javob doim inglizchadan yaxshiroq","Model o‘zbekcha tushunadi, lekin sifat, so‘z tanlash va imlo inglizchadan pastroq bo‘lishi mumkin","Model o‘zbekcha umuman tushunmaydi","Ikki tilda javob har doim aynan bir xil"],"a":1},"result":"Odatda o‘zbekcha javob tushunarli, lekin ba’zan g‘aliz iboralar, ruscha yoki inglizcha so‘zlar aralashadi.","why":"Modellar o‘qitilgan matnlarning katta qismi ingliz tilida; o‘zbekcha matnlar kamroq. Bundan tashqari, o‘zbekcha matn ko‘proq token oladi (4-ma’ruza).","more":"Maslahat: «Javobni adabiy o‘zbek tilida, lotin yozuvida yoz» deb aniq so‘rang."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Hisob va xavfsizlik" data-sub="1.2-mavzu">
+  <h2>Hisob ochish va xavfsiz sozlamalar</h2>
+  <p class="lead-p">AI hisobingizda sizning savollaringiz, fayllaringiz va fikrlaringiz saqlanadi. Uni bank ilovasi kabi himoya qiling.</p>
+
+  <h3>1-qadam. Rasmiy manzilni soxtasidan ajrating</h3>
+  <div class="callout tip"><span class="ct">Domenni o‘qish qoidasi</span><p>Manzilning <b>asosiy domeni</b> — birinchi «/» belgisidan oldingi qismning <b>eng o‘ngdagi ikki bo‘lagi</b>. <code>gemini.google.com</code> → asosiy domen <code>google.com</code> (rasmiy). <code>gemini.google.com.login-check.xyz</code> → asosiy domen <code>login-check.xyz</code> (soxta!). Firibgarlar rasmiy nomni manzilning <b>boshiga</b> qo‘yib aldaydi.</p></div>
+  <div class="card" id="a01-manzil">
+    <style>
+      #a01-manzil .a01-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:8px;margin:10px 0}
+      #a01-manzil .a01-it{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}
+      #a01-manzil .a01-it code{display:block;font-size:.88rem;word-break:break-all;margin-bottom:8px;color:var(--text)}
+      #a01-manzil .a01-it .a01-bt{display:flex;gap:6px}
+      #a01-manzil .a01-it button{flex:1;padding:6px 8px;font-size:.85rem}
+      #a01-manzil .a01-it.ok{border-color:var(--ok);background:rgba(52,211,153,.08)}
+      #a01-manzil .a01-it.no{border-color:var(--bad);background:rgba(251,113,133,.08)}
+      #a01-manzil .a01-it .a01-iz{font-size:.84rem;margin-top:6px;color:var(--text-2);display:none;line-height:1.4}
+      #a01-manzil .a01-it.ok .a01-iz,#a01-manzil .a01-it.no .a01-iz{display:block}
+      #a01-manzil .a01-sc{font:700 1rem var(--f-mono);color:var(--accent)}
+      #a01-manzil .a01-an{display:flex;gap:8px;margin-top:8px}
+      #a01-manzil .a01-an input{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;font-family:var(--f-mono)}
+      #a01-manzil .a01-rez{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);line-height:1.6;display:none}
+      #a01-manzil .a01-rez code{font-size:.95rem}
+    </style>
+    <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h4 style="margin:0">:ik-qalqon: 1-topshiriq. Rasmiymi yoki soxta?</h4><span class="a01-sc">0 / 0</span></div>
+    <p style="margin:6px 0 0;font-size:.92rem">Har bir manzil uchun tanlang. Barchasini to‘g‘ri belgilasangiz, topshiriq bajarildi.</p>
+    <div class="a01-g"></div>
+    <h4 style="margin:16px 0 4px">:ik-qidiruv: Manzil tahlilchisi</h4>
+    <p style="margin:0;font-size:.92rem">Istalgan manzilni kiriting (masalan, reklamadagi havolani) — tahlilchi asosiy domenni ajratib, rasmiy ro‘yxat bilan solishtiradi. Bu o‘quv vositasi: u hech qayerga ulanmaydi.</p>
+    <div class="a01-an"><input type="text" placeholder="https://gemini.google.com.login-check.xyz/kirish" aria-label="Tekshiriladigan manzil"><button class="btn primary" type="button">Tahlil</button></div>
+    <div class="a01-rez"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a01-manzil'); if(!w) return;
+    var M=[
+      ["claude.ai",1,"Claude’ning rasmiy manzili (Anthropic)."],
+      ["chatgpt-uz.com",0,"Rasmiy nom + «-uz» qo‘shimchasi — taqlid. ChatGPT’ning rasmiy manzili: chatgpt.com."],
+      ["gemini.google.com",1,"Asosiy domen — google.com. Gemini’ning rasmiy manzili."],
+      ["gemini.google.com.login-check.xyz",0,"Asosiy domen — login-check.xyz! «gemini.google.com» shunchaki boshiga qo‘yilgan niqob."],
+      ["copilot.microsoft.com",1,"Asosiy domen — microsoft.com. Microsoft Copilot’ning rasmiy manzili."],
+      ["t.me/ChatGPT_Plus_arzon_bot",0,"Telegram bot — rasmiy AI xizmati emas. «Arzon obuna» botlari ko‘pincha parol yoki karta ma’lumotini so‘raydi."],
+      ["chat.deepseek.com",1,"Asosiy domen — deepseek.com. DeepSeek chatining rasmiy manzili."],
+      ["claude-ai.app",0,"Rasmiy emas: claude.ai o‘rniga boshqa domen (.app) va defis."],
+      ["chatgpt.com",1,"ChatGPT’ning rasmiy manzili (OpenAI)."],
+      ["copilot-microsoft.net",0,"Asosiy domen — copilot-microsoft.net, Microsoft’ga tegishli emas."],
+      ["chat.openai.com",1,"OpenAI’ning eski rasmiy manzili; hozir chatgpt.com ga yo‘naltiradi. Asosiy domen — openai.com."],
+      ["deepseek-chat.ru",0,"Rasmiy emas: DeepSeek’ning manzili chat.deepseek.com."]
+    ];
+    var g=w.querySelector('.a01-g'), sc=w.querySelector('.a01-sc'), jav={};
+    M.forEach(function(m,i){
+      var d=document.createElement('div'); d.className='a01-it';
+      d.innerHTML='<code>'+m[0]+'</code><div class="a01-bt"><button class="btn sm" type="button" data-v="1">Rasmiy</button><button class="btn sm" type="button" data-v="0">Soxta / shubhali</button></div><div class="a01-iz"></div>';
+      d.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){
+        var v=+b.dataset.v, t=(v===m[1]); jav[i]=t; d.className='a01-it '+(t?'ok':'no');
+        d.querySelector('.a01-iz').innerHTML=(t?':ik-ok: ':':ik-xato: Aslida '+(m[1]?'rasmiy':'soxta')+'. ')+m[2]; hisob(); }); });
+      g.appendChild(d);
+    });
+    function hisob(){ var n=Object.keys(jav).length, ok=0; for(var k in jav) if(jav[k]) ok++; sc.textContent=ok+' / '+M.length+(ok===M.length?' · :ik-tabrik: Bajarildi!':''); }
+    hisob();
+    var RAS={"claude.ai":"Claude (Anthropic)","anthropic.com":"Anthropic","chatgpt.com":"ChatGPT (OpenAI)","openai.com":"OpenAI","google.com":"Google (Gemini)","microsoft.com":"Microsoft (Copilot)","deepseek.com":"DeepSeek","live.com":"Microsoft hisobi"};
+    var IKKI=["co.uk","com.uz","org.uz","net.uz","gov.uz","com.ru","com.tr","co.jp"];
+    function tahlil(){
+      var s=w.querySelector('.a01-an input').value.trim(), r=w.querySelector('.a01-rez'); if(!s) return;
+      var u, x=[]; try{ u=new URL(/^[a-z]+:\/\//i.test(s)?s:'https://'+s); }catch(e){ r.style.display='block'; r.innerHTML=':ik-xato: Bu manzilni o‘qib bo‘lmadi. Masalan: <code>https://claude.ai</code>'; return; }
+      var h=u.hostname.toLowerCase().replace(/\.$/,''), p=h.split('.'), asos=p.slice(-2).join('.');
+      if(p.length>2 && IKKI.indexOf(asos)>=0) asos=p.slice(-3).join('.');
+      var rasmiy=RAS[asos];
+      x.push('Xost: <code>'+h+'</code> · asosiy domen: <b><code>'+asos+'</code></b>');
+      if(h==='t.me'||asos==='telegram.me'||asos==='telegram.org') x.push(':ik-ogoh: Bu Telegram havolasi. Telegram botlar va kanallar AI kompaniyalarining rasmiy xizmati emas — parol, karta ma’lumoti yoki to‘lov so‘rasa, bu firibgarlik belgisi.');
+      else if(rasmiy) x.push(':ik-ok: Asosiy domen rasmiy ro‘yxatda: <b>'+rasmiy+'</b>. Shunga qaramay, harflarni bittalab tekshiring.');
+      else x.push(':ik-xato: Asosiy domen rasmiy ro‘yxatda yo‘q. Bu sayt AI kompaniyasiga tegishli emas.');
+      if(/(claude|chatgpt|openai|gemini|google|copilot|microsoft|deepseek)/.test(h) && !rasmiy && h!=='t.me') x.push(':ik-ogoh: Manzilda mashhur nom bor, lekin asosiy domen boshqa — bu tipik <b>fishing</b> usuli.');
+      if(u.protocol==='http:') x.push(':ik-ogoh: «http://» — shifrlanmagan ulanish. Rasmiy AI saytlari «https://» ishlatadi.');
+      if(/xn--/.test(h)) x.push(':ik-ogoh: «xn--» — boshqa alifbo harflari bilan yasalgan, rasmiy domenga o‘xshatilgan manzil bo‘lishi mumkin.');
+      if(/^\d+\.\d+\.\d+\.\d+$/.test(h)) x.push(':ik-ogoh: Domen o‘rniga IP-manzil — rasmiy xizmatlar bunday qilmaydi.');
+      if(s.indexOf('@')>=0) x.push(':ik-ogoh: Manzilda «@» belgisi bor — undan oldingi qism ko‘pincha aldash uchun qo‘yiladi.');
+      r.style.display='block'; r.innerHTML=x.join('<br>');
+    }
+    w.querySelector('.a01-an button').addEventListener('click',tahlil);
+    w.querySelector('.a01-an input').addEventListener('keydown',function(e){ if(e.key==='Enter') tahlil(); });
+  })();
+  </script>
+  <div class="callout bad"><span class="ct">Soxta ilova va botlar belgilari</span><p><b>Telegram bot yoki kanal</b> «ChatGPT Plus / Claude Pro arzon», «bepul premium» va’da qilsa; sizdan <b>parol, SMS kod yoki karta ma’lumoti</b> so‘rasa; ilova do‘konida ishlab chiquvchi nomi kompaniyaga mos kelmasa (rasmiy ilovalar OpenAI, Anthropic, Google, Microsoft, DeepSeek nomidan chiqadi); ilova juda ko‘p ruxsat (kontaktlar, SMS) so‘rasa — <b>o‘rnatmang</b>. Rasmiy ilovani har doim rasmiy saytdagi havola orqali yuklang.</p></div>
+
+  <h3>2-qadam. Hisob oching</h3>
+  <ol class="steps">
+    <li><div class="st-title">Rasmiy saytga kiring</div><p>Manzilni o‘zingiz yozing yoki xatcho‘pdan (bookmark) oching. <b>Sign up</b> (ro‘yxatdan o‘tish) yoki <b>Log in</b> (kirish) tugmasini bosing.</p></li>
+    <li><div class="st-title">Kirish usulini tanlang</div><p>«Continue with Google» (Google orqali davom etish) kabi usul eng oson: alohida parol yaratish shart emas, lekin unda <b>Google hisobingiz</b> himoyasi hal qiluvchi bo‘ladi. E-pochta bilan ochsangiz — yangi, takrorlanmaydigan parol yarating.</p></li>
+    <li><div class="st-title">E-pochtani tasdiqlang</div><p>Kelgan xatdagi havolani bosing yoki kodni kiriting. Xat <b>rasmiy domendan</b> kelganini tekshiring.</p></li>
+    <li><div class="st-title">Shartlar va yoshni tekshiring</div><p>Foydalanish shartlari (Terms of Use) va maxfiylik siyosati (Privacy Policy) havolalarini oching — hech bo‘lmasa ma’lumotlar qanday ishlatilishi haqidagi bo‘limni ko‘zdan kechiring.</p></li>
+    <li><div class="st-title">Himoyani yoqing</div><p>Darhol 2FA va maxfiylik sozlamalariga o‘ting (keyingi qadamlar).</p></li>
+  </ol>
+  <div class="w-order" data-title="2-topshiriq. Xavfsiz hisob ochish tartibi" data-desc="Qadamlarni to‘g‘ri tartibga keltiring (sudrang yoki ↑ ↓ bosing)."><script type="application/json">
+  ["Manzilni o‘zim yozib, rasmiy saytga kiraman","Manzil satrida domen va https ni tekshiraman","Sign up bosib, kirish usulini tanlayman","Takrorlanmaydigan kuchli parol yarataman (yoki Google/Microsoft hisobi orqali kiraman)","E-pochtamga kelgan tasdiqlash xatini rasmiy domendan kelganini tekshirib, tasdiqlayman","2FA ni yoqaman va zaxira kodlarni xavfsiz joyda saqlayman","Maxfiylik sozlamalarini o‘zimga moslayman"]
+  </script></div>
+
+  <h3>3-qadam. Kuchli parol va ikki bosqichli himoya (2FA)</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-kalit: Kuchli parol qoidalari</h4><ul>
+      <li><b>Uzunlik</b> — eng muhim omil: kamida 12–16 belgi.</li>
+      <li><b>Parol-ibora</b>: bir-biriga aloqasiz 4–5 so‘z + raqam + belgi — eslash oson, buzish qiyin.</li>
+      <li><b>Har bir xizmatga alohida</b> parol. Bitta parol hamma joyda — bitta sayt sizib chiqsa, hammasi ketadi.</li>
+      <li>Ism, tug‘ilgan yil, telefon raqami, «123456», «qwerty», «parol» — <b>ishlatmang</b>.</li>
+      <li>Parol menejeri (brauzer yoki maxsus ilova) — eng qulay va xavfsiz yo‘l.</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-qulf: 2FA qanday ishlaydi</h4><ul>
+      <li>Kirishda parol + <b>ikkinchi tasdiq</b> so‘raladi.</li>
+      <li>Eng ishonchlisi — <b>autentifikator ilovasi</b> (masalan, Google Authenticator, Microsoft Authenticator) yoki xavfsizlik kaliti; SMS — undan zaifroq, lekin umuman yo‘qdan yaxshi.</li>
+      <li>2FA odatda <b>Settings → Security</b> (Sozlamalar → Xavfsizlik) bo‘limida yoqiladi. Google yoki Microsoft orqali kirsangiz — <b>shu hisobda</b> 2FA yoqing.</li>
+      <li>Berilgan <b>zaxira kodlarni</b> (backup codes) qog‘ozga yozib, xavfsiz joyda saqlang.</li>
+      <li>Kodni hech kimga aytmang — «qo‘llab-quvvatlash xizmati» ham hech qachon so‘ramaydi.</li>
+    </ul></div>
+  </div>
+  <p>Quyidagi mashq parol kuchini <b>taxminan</b> baholaydi. U sahifadan tashqariga hech narsa yubormaydi, lekin baribir <b>haqiqiy parolingizni yozmang</b> — o‘xshash namuna bilan sinang.</p>
+  <div class="card" id="a01-parol">
+    <style>
+      #a01-parol input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:1rem var(--f-mono);box-sizing:border-box}
+      #a01-parol .a01-m{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin:10px 0 6px}
+      #a01-parol .a01-m i{display:block;height:100%;width:0;transition:width .25s,background .25s}
+      #a01-parol .a01-d{font-weight:700}
+      #a01-parol ul{margin:8px 0 0;padding-left:20px;font-size:.92rem;line-height:1.5}
+    </style>
+    <h4 style="margin-top:0">:ik-kalit: 3-topshiriq. Parol kuchini sinash</h4>
+    <input type="text" autocomplete="off" spellcheck="false" placeholder="Namuna parol yozing (haqiqiysini emas!)" aria-label="Namuna parol">
+    <div class="a01-m"><i></i></div>
+    <div><span class="a01-d">—</span> <span class="a01-e" style="color:var(--text-2)"></span></div>
+    <ul class="a01-mas"></ul>
+    <div class="row" style="margin-top:10px"><button class="btn sm a01-gen" type="button">:ik-aralash: Parol-ibora namunasini yaratish</button></div>
+    <p style="margin:8px 0 0;font-size:.85rem;color:var(--text-2)">Bu yerda yaratilgan namunani haqiqiy parol sifatida ishlatmang — u ekranda ko‘rindi. Haqiqiy parolni parol menejerida yarating.</p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a01-parol'); if(!w) return;
+    var inp=w.querySelector('input'), bar=w.querySelector('.a01-m i'), d=w.querySelector('.a01-d'), e=w.querySelector('.a01-e'), ul=w.querySelector('.a01-mas');
+    var YOMON=['123','qwerty','parol','password','admin','salom','andijon','toshkent','1111','0000','abc','iloveyou','qwe','asdf','aziz','malika','uzbek'];
+    var SOZ=['olma','daryo','kitob','yulduz','tulpor','choynak','bulut','qalam','anor','shamol','tarvuz','karvon','lola','zamin','sandiq','chinor','oqshom','bahor','kompas','minor'];
+    function bahola(p){
+      var tav=[], pool=0;
+      if(/[a-z]/.test(p)) pool+=26; else tav.push('Kichik harf qo‘shing.');
+      if(/[A-Z]/.test(p)) pool+=26; else tav.push('Katta harf qo‘shing.');
+      if(/[0-9]/.test(p)) pool+=10; else tav.push('Raqam qo‘shing.');
+      if(/[^a-zA-Z0-9]/.test(p)) pool+=30; else tav.push('Belgi qo‘shing (! ? - _ #).');
+      var bit=p.length*Math.log2(Math.max(pool,1)), l=p.toLowerCase(), j=0;
+      YOMON.forEach(function(y){ if(l.indexOf(y)>=0){ j+=1; } });
+      if(j){ bit*=0.5; tav.unshift('Juda mashhur bo‘lak bor (123, qwerty, parol, ism, shahar nomi…) — buzuvchilar ularni birinchi sinaydi.'); }
+      if(/(19|20)\d\d/.test(p)){ bit-=10; tav.unshift('Yil (masalan, tug‘ilgan yil) — oson taxmin qilinadi.'); }
+      if(/(.)\1\1/.test(p)){ bit-=8; tav.push('Bir xil belgini ketma-ket takrorlamang.'); }
+      if(p.length<12) tav.unshift('Uzunroq qiling: kamida 12–16 belgi.');
+      return [Math.max(0,bit),tav];
+    }
+    function upd(){
+      var p=inp.value; if(!p){ bar.style.width='0'; d.textContent='—'; e.textContent=''; ul.innerHTML=''; return; }
+      var r=bahola(p), b=r[0], lv=b<35?0:b<55?1:b<75?2:3;
+      var N=[['Juda zaif','var(--bad)',20],['Zaif','var(--warn)',45],['Yaxshi','var(--info)',72],['Kuchli','var(--ok)',100]][lv];
+      bar.style.width=N[2]+'%'; bar.style.background=N[1]; d.textContent=N[0]; d.style.color=N[1];
+      e.textContent='(taxminiy murakkablik: ~'+Math.round(b)+' bit; uzunlik: '+p.length+')';
+      ul.innerHTML=r[1].slice(0,4).map(function(t){return '<li>'+t+'</li>';}).join('')+(lv===3?'<li>:ik-ok: Yaxshi! Endi uni faqat bitta xizmatda ishlating va 2FA ni yoqing.</li>':'');
+    }
+    inp.addEventListener('input',upd);
+    w.querySelector('.a01-gen').addEventListener('click',function(){
+      var a=[]; for(var i=0;i<4;i++){ var s=SOZ[Math.floor(Math.random()*SOZ.length)]; a.push(i===1?s.charAt(0).toUpperCase()+s.slice(1):s); }
+      inp.value=a.join('-')+'-'+(10+Math.floor(Math.random()*90))+'!'; upd();
+    });
+  })();
+  </script>
+
+  <h3>4-qadam. Maxfiylik sozlamalari</h3>
+  <p>Ko‘pchilik AI xizmatlari foydalanuvchi suhbatlaridan (sozlamaga qarab) modelni yaxshilashda foydalanishi mumkin, ayrim hollarda suhbatlarni xodimlar ham ko‘rib chiqishi mumkin. Bu haqda har bir xizmatning maxfiylik siyosatida yozilgan. Shuning uchun sozlamalarni o‘zingiz tekshiring.</p>
+  <div class="table-wrap"><div class="cap">2-jadval. Maxfiylik sozlamalari qayerda (umumiy yo‘nalish; nomlar va joylashuv tez o‘zgaradi — 2026-yil holatiga ko‘ra)</div>
+  <table><thead><tr><th>Vosita</th><th>Qayerdan qidirish kerak</th><th>Nimaga e’tibor bering</th></tr></thead><tbody>
+    <tr><td><span class="ai-logo" role="img" aria-label="ChatGPT (OpenAI)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span> ChatGPT</td><td>Profil → <b>Settings</b> → <b>Data controls</b></td><td>«Improve the model for everyone» kabi kalit; <b>Temporary Chat</b> (vaqtinchalik suhbat — tarixda saqlanmaydi); <b>Memory</b> (xotira) — Personalization bo‘limida</td></tr>
+    <tr><td><span class="ai-logo" role="img" aria-label="Claude"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D97757" fill-rule="evenodd" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span> Claude</td><td>Profil → <b>Settings</b> → <b>Privacy</b></td><td>Suhbatlardan modelni yaxshilashda foydalanishga ruxsat beruvchi kalit; maxfiy (incognito) suhbat rejimi</td></tr>
+    <tr><td><span class="ai-logo" role="img" aria-label="Google Gemini"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4285F4" fill-rule="evenodd" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span> Gemini</td><td>Menyu → <b>Activity</b> / Google hisobidagi faoliyat sozlamalari</td><td>Gemini faoliyatini saqlash (Gemini Apps Activity yoki shunga o‘xshash nom) — o‘chirish yoki avtomatik o‘chirish muddati; Google maxfiy ma’lumot kiritmaslikni ochiq tavsiya qiladi</td></tr>
+    <tr><td><span class="ai-logo" role="img" aria-label="Microsoft Copilot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0EA5E9" fill-rule="evenodd" aria-hidden="true"><path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"></path></svg></span> Copilot</td><td>Profil → <b>Settings</b> → <b>Privacy</b></td><td>Matn va ovozdan model o‘qitishda foydalanish kalitlari (Model training); suhbatlar tarixini o‘chirish</td></tr>
+    <tr><td><span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span> DeepSeek</td><td>Profil → <b>Settings</b> → ma’lumotlar bo‘limi</td><td>Ma’lumotlardan foydalanish va suhbatlarni o‘chirish imkoniyatlari; ma’lumotlar Xitoydagi serverlarda saqlanishini hisobga oling</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Topa olmasangiz</span><p>Interfeys yangilanib turadi. Sozlamani topa olmasangiz, xizmatning rasmiy yordam sahifasida (Help Center) <b>«data controls»</b>, <b>«privacy»</b> yoki <b>«model training»</b> deb qidiring. Kalitni o‘chirish odatda <b>keyingi</b> suhbatlarga ta’sir qiladi; eski suhbatlarni alohida o‘chirishingiz mumkin.</p></div>
+  <h4>:ik-tekshir: 4-topshiriq. Xavfsizlik nazorat ro‘yxati (natija — skrinshotlar)</h4>
+  <ul class="checklist">
+    <li data-pts="1">Hisob <b>rasmiy saytda</b> ochilgan (manzil satri ko‘rinadigan skrinshot)</li>
+    <li data-pts="2">Hisobda (yoki u bog‘langan Google/Microsoft hisobida) <b>2FA yoqilgan</b> — sozlama sahifasi skrinshoti (kodlarsiz!)</li>
+    <li data-pts="2">Maxfiylik sozlamalari topilgan va o‘zingiz qaror qilgan holatga keltirilgan — skrinshot</li>
+    <li data-pts="1">Vaqtinchalik / maxfiy suhbat rejimi (agar vositada bo‘lsa) topilgan va sinab ko‘rilgan</li>
+    <li data-pts="1">Zaxira kodlar xavfsiz joyda saqlangan (skrinshot <b>qilinmaydi</b> — faqat belgilang)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Interfeys va so‘rovlar" data-sub="1.3-mavzu">
+  <h2>Interfeys, suhbatlar va birinchi so‘rovlar</h2>
+  <p class="lead-p">Beshta vositaning interfeyslari bir-biriga juda o‘xshaydi: chapda suhbatlar ro‘yxati, o‘rtada xabarlar, pastda yozish maydoni. Quyidagi <b>mashq interfeysi</b> ularning umumlashtirilgan nusxasi (haqiqiy mahsulotlarning surati emas). Tugmalar nomlari mahsulotlardagidek inglizcha berilgan; ular vaqt o‘tishi bilan o‘zgarishi mumkin.</p>
+
+  <div class="card" id="a01-ui">
+    <style>
+      #a01-ui .a01-mode{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+      #a01-ui .a01-mode button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+      #a01-ui .a01-app{display:grid;grid-template-columns:190px minmax(0,1fr);border:1px solid var(--line-2);border-radius:16px;overflow:hidden;background:var(--bg-2);min-height:430px}
+      @media (max-width:700px){#a01-ui .a01-app{grid-template-columns:minmax(0,1fr)}#a01-ui .a01-side{min-width:0}#a01-ui .a01-side{border-right:0!important;border-bottom:1px solid var(--line)}#a01-ui .a01-hist{display:flex;gap:6px;overflow-x:auto}#a01-ui .a01-hist .a01-x{white-space:nowrap}}
+      #a01-ui .a01-side{border-right:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--surface)}
+      #a01-ui .a01-main{display:flex;flex-direction:column;min-width:0}
+      #a01-ui .a01-top{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+      #a01-ui .a01-msgs{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px}
+      #a01-ui .a01-x{all:unset;box-sizing:border-box;cursor:pointer;border-radius:10px;padding:7px 10px;font-size:.88rem;line-height:1.25;border:1px solid transparent;transition:background .15s,border-color .15s}
+      #a01-ui .a01-x:hover{background:rgba(var(--accent-rgb),.10);border-color:rgba(var(--accent-rgb),.45)}
+      #a01-ui .a01-x:focus-visible{outline:2px solid var(--accent)}
+      #a01-ui .a01-x.on{background:rgba(var(--accent-rgb),.22);border-color:var(--accent)}
+      #a01-ui .a01-x.yaxshi{background:rgba(52,211,153,.25);border-color:var(--ok)}
+      #a01-ui .a01-x.yomon{background:rgba(251,113,133,.22);border-color:var(--bad)}
+      #a01-ui .a01-new{border-color:var(--line-2);font-weight:600}
+      #a01-ui .a01-lbl{font-size:.72rem;color:var(--text-2);letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+      #a01-ui .a01-u{align-self:flex-end;max-width:85%;display:flex;align-items:flex-start;gap:4px}
+      #a01-ui .a01-u .a01-txt{background:var(--accent);color:var(--bg);padding:9px 13px;border-radius:14px;border-bottom-right-radius:4px;font-size:.92rem}
+      #a01-ui .a01-a{max-width:92%}
+      #a01-ui .a01-a .a01-txt{background:var(--surface-2);border:1px solid var(--line);padding:10px 13px;border-radius:14px;border-bottom-left-radius:4px;font-size:.92rem;line-height:1.5}
+      #a01-ui .a01-acts{display:flex;gap:2px;margin-top:4px;flex-wrap:wrap}
+      #a01-ui .a01-acts .a01-x{padding:5px 8px;font-size:.8rem}
+      #a01-ui .a01-comp{display:flex;align-items:center;gap:6px;margin:10px;padding:6px;border:1px solid var(--line-2);border-radius:16px;background:var(--surface)}
+      #a01-ui .a01-comp .a01-inp{flex:1;color:var(--text-2);text-align:left}
+      #a01-ui .a01-send{background:var(--accent);color:var(--bg)!important;border-radius:50%!important;width:34px;height:34px;display:grid!important;place-items:center;padding:0!important}
+      #a01-ui .a01-flip{display:inline-block;transform:rotate(180deg)}
+      #a01-ui .a01-pan{margin-top:12px;padding:12px 16px;border-radius:14px;background:var(--surface-2);border-left:4px solid var(--accent);line-height:1.55;min-height:70px}
+      #a01-ui .a01-pan h5{margin:0 0 4px;font-size:1rem}
+      #a01-ui .a01-vz{font-weight:600;margin-bottom:6px}
+    </style>
+    <div class="a01-mode"><button class="btn sm on" type="button" data-m="org">:ik-kitob: O‘rganish rejimi</button><button class="btn sm" type="button" data-m="sin">:ik-maqsad: 5-topshiriq: sinov rejimi</button></div>
+    <div class="a01-app">
+      <div class="a01-side">
+        <button class="a01-x a01-new" type="button" data-k="newchat">:ik-plus: New chat</button>
+        <button class="a01-x" type="button" data-k="search">:ik-qidiruv: Search chats</button>
+        <div class="a01-lbl">Recent</div>
+        <div class="a01-hist">
+          <button class="a01-x" type="button" data-k="history">Fotosintez sodda tilda</button>
+          <button class="a01-x" type="button" data-k="history">Insho rejasi: Vatan</button>
+          <button class="a01-x" type="button" data-k="history">Ingliz tili: 20 so‘z</button>
+        </div>
+        <div style="flex:1"></div>
+        <button class="a01-x" type="button" data-k="settings">:ik-sozlama: Settings · Profil</button>
+      </div>
+      <div class="a01-main">
+        <div class="a01-top">
+          <button class="a01-x" type="button" data-k="model"><b>Model:</b> Tezkor ▾</button>
+          <span style="display:flex;gap:4px"><button class="a01-x" type="button" data-k="temp">:ik-koz: Temporary</button><button class="a01-x" type="button" data-k="share">:ik-havola: Share</button></span>
+        </div>
+        <div class="a01-msgs">
+          <div class="a01-u"><button class="a01-x" type="button" data-k="edit" aria-label="Edit">:ik-qalam:</button><div class="a01-txt">Fotosintezni 12 yoshli bolaga tushuntirgandek, 3 gapda tushuntir.</div></div>
+          <div class="a01-a"><div class="a01-txt">O‘simliklar quyosh nurini «oshxona» kabi ishlatadi. Ular havodan karbonat angidrid gazini, ildizdan suvni olib, quyosh nuri yordamida o‘zi uchun shakar — ozuqa tayyorlaydi. Bu jarayonda havoga biz nafas oladigan kislorod chiqadi.</div>
+            <div class="a01-acts"><button class="a01-x" type="button" data-k="copy">:ik-hujjat: Copy</button><button class="a01-x" type="button" data-k="like">:ik-layk:</button><button class="a01-x" type="button" data-k="dislike"><span class="a01-flip">:ik-layk:</span></button><button class="a01-x" type="button" data-k="regen">:ik-takror: Regenerate</button></div></div>
+        </div>
+        <div class="a01-comp">
+          <button class="a01-x" type="button" data-k="attach" aria-label="Attach">:ik-plus:</button>
+          <button class="a01-x a01-inp" type="button" data-k="input">Message… (xabar yozing)</button>
+          <button class="a01-x" type="button" data-k="voice" aria-label="Voice">:ik-mikrofon:</button>
+          <button class="a01-x a01-send" type="button" data-k="send" aria-label="Send">↑</button>
+        </div>
+      </div>
+    </div>
+    <div class="a01-pan"><h5>Interfeys elementini bosing</h5><p style="margin:0">Har bir tugma nima qilishini va undan qachon foydalanishni shu yerda ko‘rasiz.</p></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a01-ui'); if(!w) return;
+    var I={
+      newchat:["New chat (yangi suhbat)","Yangi, toza suhbat ochadi. Model oldingi suhbatni ko‘rmaydi. <b>Qoida:</b> har bir yangi mavzu — yangi suhbat. Fizika va ingliz tili bitta suhbatda aralashsa, javoblar sifati tushadi."],
+      search:["Search chats (suhbatlarni qidirish)","Eski suhbatlaringiz ichidan kalit so‘z bo‘yicha qidiradi. Suhbatlar ko‘paygach juda foydali."],
+      history:["Suhbatlar tarixi (Recent / History)","Oldingi suhbatlaringiz ro‘yxati. Nomi odatda avtomatik beriladi — uni o‘zgartirish (Rename), arxivlash yoki o‘chirish (Delete) mumkin: odatda nom ustidagi «…» menyusida. Mavzuli nom bering: «Fizika — Nyuton qonunlari»."],
+      settings:["Settings · Profil (sozlamalar)","Hisob, xavfsizlik (2FA), maxfiylik (ma’lumotlardan o‘qitishda foydalanish), xotira, til va interfeys sozlamalari shu yerda. Ko‘pincha chap pastdagi profil belgisi yoki ismingiz ustida."],
+      model:["Model tanlagich (model selector)","Turli modellar orasidan tanlash: tezkor (oddiy savollar uchun) va kuchliroq yoki «fikrlovchi» (matematika, murakkab tahlil uchun). Bepul tarifda kuchli modellar soni cheklangan bo‘lishi mumkin. Model nomlari tez-tez yangilanadi."],
+      temp:["Temporary / Incognito chat (vaqtinchalik suhbat)","Tarixda saqlanmaydigan va (odatda) xotiraga ta’sir qilmaydigan suhbat rejimi. Shaxsiyroq mavzular uchun qulay. Bu rejim hamma vositada bo‘lmasligi va nomi farq qilishi mumkin."],
+      share:["Share (ulashish)","Suhbatga havola yaratadi — havolani olgan <b>har kim</b> uni ko‘ra oladi. Shaxsiy ma’lumot bor suhbatni ulashmang; keraksiz havolalarni sozlamalardan o‘chiring."],
+      edit:["Edit (xabarni tahrirlash)","O‘z xabaringizni tuzatib, qayta yuborish. Model javobni yangi matn asosida qaytadan yozadi. Savolda xato yoki noaniqlik bo‘lsa — yangi xabar yozishdan ko‘ra shu qulayroq."],
+      copy:["Copy (nusxa olish)","Javob matnini xotiraga ko‘chiradi — Word yoki Telegram’ga qo‘yish uchun. Esingizda bo‘lsin: AI matnini o‘zingizniki qilib topshirish — akademik halollikka zid (12-ma’ruza)."],
+      like:["Good response (yoqdi)","Javob yaxshi ekanini kompaniyaga bildiradi. Bu baho xizmatni yaxshilashda foydalanilishi mumkin."],
+      dislike:["Bad response (yoqmadi)","Javob noto‘g‘ri yoki foydasiz ekanini bildiradi; ko‘pincha sababini yozish so‘raladi. <b>Diqqat:</b> bu javobni o‘zgartirmaydi — yangi variant uchun Regenerate kerak."],
+      regen:["Regenerate / Retry (qayta yaratish)","Xuddi shu so‘rovga yangi javob variantini yaratadi. Javob yoqmasa yoki boshqa variantni ko‘rmoqchi bo‘lsangiz. Ba’zi vositalarda variantlar orasida «‹ 2/2 ›» belgisi bilan almashish mumkin."],
+      attach:["Attach / + (fayl biriktirish)","Rasm, PDF, Word yoki Excel faylini qo‘shish: AI uni o‘qib tahlil qiladi. Shaxsiy yoki maxfiy hujjatlarni biriktirmang. Fayl hajmi va soni tarifga qarab cheklangan."],
+      input:["Message (yozish maydoni)","Promptingizni shu yerga yozasiz. Yangi qatorga o‘tish odatda <b>Shift + Enter</b>, yuborish — <b>Enter</b>. Uzun matnni qo‘yish (paste) mumkin."],
+      voice:["Voice (ovozli kiritish / ovozli rejim)","Gapirib xabar yozish yoki AI bilan ovozli suhbat. Brauzer mikrofonga ruxsat so‘raydi. O‘zbekcha nutqni tanish sifati vositaga qarab turlicha."],
+      send:["Send (yuborish)","Xabarni yuboradi. Javob yozilayotganda bu tugma ko‘pincha <b>Stop</b> (to‘xtatish) tugmasiga aylanadi — javob noto‘g‘ri ketayotganini ko‘rsangiz, to‘xtating va promptni aniqlashtiring."]
+    };
+    var V=[
+      ["Javob yoqmadi. Xuddi shu savolga boshqa variant olmoqchisiz.",["regen"]],
+      ["Fizikadan keyin ingliz tiliga o‘tmoqchisiz — mavzular aralashmasin.",["newchat"]],
+      ["Konspektingiz rasmini (PDF) AI’ga ko‘rsatmoqchisiz.",["attach"]],
+      ["Javob juda yaxshi — uni Word hujjatingizga qo‘ymoqchisiz.",["copy"]],
+      ["Savolingizda «12 yoshli» o‘rniga «2 yoshli» deb xato yozibsiz. Tuzatib qayta yubormoqchisiz.",["edit"]],
+      ["Javobda fakt xatosi bor — buni kompaniyaga bildirmoqchisiz.",["dislike"]],
+      ["O‘tgan haftadagi insho rejasi suhbatini topmoqchisiz.",["search","history"]],
+      ["Bu suhbat tarixda umuman saqlanmasligini xohlaysiz.",["temp"]],
+      ["Murakkab matematik masala uchun kuchliroq model kerak.",["model"]],
+      ["Suhbatlaringizdan modelni o‘qitishda foydalanishni o‘chirmoqchisiz.",["settings"]]
+    ];
+    var pan=w.querySelector('.a01-pan'), rej='org', vi=0, ball=0, urin=0;
+    var xs=w.querySelectorAll('.a01-app .a01-x');
+    function tozala(){ xs.forEach(function(x){x.classList.remove('on','yaxshi','yomon');}); }
+    function vazifa(){
+      if(vi>=V.length){ pan.innerHTML='<h5>:ik-kubok: Natija: '+ball+' / '+V.length+' birinchi urinishda</h5><p style="margin:0">'+(ball>=9?'A’lo! Interfeysni yaxshi bilasiz — endi haqiqiy vositada sinab ko‘ring.':'Yaxshi. Adashgan tugmalaringizni «O‘rganish rejimi»da qayta ko‘rib chiqing.')+'</p><div class="row" style="margin-top:8px"><button class="btn sm primary a01-q" type="button">:ik-takror: Qayta boshlash</button></div>';
+        pan.querySelector('.a01-q').addEventListener('click',function(){vi=0;ball=0;urin=0;tozala();vazifa();}); return; }
+      pan.innerHTML='<div class="a01-vz">Vazifa '+(vi+1)+' / '+V.length+' · ball: '+ball+'</div><p style="margin:0">:ik-maqsad: '+V[vi][0]+' <b>Qaysi tugmani bosasiz?</b></p>';
+    }
+    w.querySelectorAll('.a01-mode button').forEach(function(b){ b.addEventListener('click',function(){
+      rej=b.dataset.m; w.querySelectorAll('.a01-mode button').forEach(function(x){x.classList.toggle('on',x===b);}); tozala();
+      if(rej==='sin'){ vi=0; ball=0; urin=0; vazifa(); } else pan.innerHTML='<h5>Interfeys elementini bosing</h5><p style="margin:0">Har bir tugma nima qilishini va undan qachon foydalanishni shu yerda ko‘rasiz.</p>';
+    }); });
+    xs.forEach(function(x){ x.addEventListener('click',function(){
+      var k=x.dataset.k, inf=I[k];
+      if(rej==='org'){ tozala(); x.classList.add('on'); pan.innerHTML='<h5>'+inf[0]+'</h5><p style="margin:0">'+inf[1]+'</p>'; return; }
+      if(vi>=V.length) return;
+      tozala(); var tog=V[vi][1].indexOf(k)>=0;
+      if(tog){ if(urin===0) ball++; x.classList.add('yaxshi'); urin=0;
+        pan.innerHTML='<div class="a01-vz">:ik-ok: To‘g‘ri — '+inf[0]+'</div><p style="margin:0">'+inf[1]+'</p><div class="row" style="margin-top:8px;justify-content:flex-end"><button class="btn sm primary a01-k" type="button">Keyingi vazifa →</button></div>';
+        pan.querySelector('.a01-k').addEventListener('click',function(){ vi++; tozala(); vazifa(); });
+      } else { urin++; x.classList.add('yomon');
+        pan.innerHTML='<div class="a01-vz">Vazifa '+(vi+1)+' / '+V.length+' · ball: '+ball+'</div><p style="margin:0 0 6px">:ik-maqsad: '+V[vi][0]+'</p><p style="margin:0">:ik-xato: Bu — <b>'+inf[0]+'</b>: '+inf[1]+' Boshqa tugmani sinab ko‘ring.</p>';
+      }
+    }); });
+  })();
+  </script>
+
+  <h3>Suhbatlarni tartibda saqlash</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Bitta mavzu — bitta suhbat</h4><p>Model suhbatdagi hamma narsani hisobga oladi. Aralash mavzular kontekstni chalkashtiradi va javob sifatini pasaytiradi.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Mazmunli nom</h4><p>«Yangi suhbat 17» emas, «Iqtisodiyot — inflyatsiya konspekti». Bir oydan keyin tez topasiz.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Muntazam tozalash</h4><p>Keraksiz suhbatlarni o‘chiring, ulashilgan havolalarni tekshiring. Shaxsiy narsalar uchun vaqtinchalik suhbatdan foydalaning.</p></div>
+  </div>
+
+  <h3>6-topshiriq. Mosini toping</h3>
+  <div class="w-match" data-title="Vaziyat va tugma"><script type="application/json">
+  [["Javob yoqmadi, boshqa variant kerak","Regenerate"],["Yangi mavzu boshlash","New chat"],["Excel faylini tahlil qildirish","Attach (+)"],["Savoldagi xatoni tuzatib qayta yuborish","Edit"],["Javob yozilishini to‘xtatish","Stop"],["Do‘stga suhbatni ko‘rsatish (ehtiyotkorlik bilan!)","Share"]]
+  </script></div>
+
+  <h3>7-topshiriq. Xavfsiz yoki xavfli?</h3>
+  <p>AI’ga nimani yozish mumkin? Har bir kartochkani uch guruhdan biriga ajrating: <b>xavfsiz</b>, <b>ehtiyot bo‘ling</b> (shaxsiy qismlarni olib tashlab yoki o‘zgartirib yozish mumkin) va <b>hech qachon</b>.</p>
+  <div class="card" id="a01-xavf">
+    <style>
+      #a01-xavf .a01-top2{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+      #a01-xavf .a01-k{border:1px solid var(--line-2);border-radius:16px;padding:18px 16px;text-align:center;background:var(--surface);margin-top:10px;font-weight:600;font-size:1.05rem;line-height:1.4}
+      #a01-xavf .a01-b3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+      @media (max-width:560px){#a01-xavf .a01-b3{grid-template-columns:minmax(0,1fr)}}
+      #a01-xavf .a01-b3 button{padding:12px 8px}
+      #a01-xavf .a01-iz{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);display:none;line-height:1.5}
+      #a01-xavf .a01-sc2{font:700 1rem var(--f-mono);color:var(--accent)}
+      #a01-xavf .a01-sav{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:12px;font-size:.85rem}
+      #a01-xavf .a01-sav div{border:1px dashed var(--line-2);border-radius:12px;padding:8px 10px;min-height:44px}
+      #a01-xavf .a01-sav b{display:block;margin-bottom:4px}
+    </style>
+    <div class="a01-top2"><h4 style="margin:0">:ik-qalqon: AI’ga yozsam bo‘ladimi?</h4><span class="a01-sc2"></span></div>
+    <div class="a01-ich">
+      <div class="a01-k"></div>
+      <div class="a01-b3"><button class="btn" type="button" data-v="0" style="border-color:var(--ok)">:ik-ok: Xavfsiz</button><button class="btn" type="button" data-v="1" style="border-color:var(--warn)">:ik-ogoh: Ehtiyot bo‘ling</button><button class="btn" type="button" data-v="2" style="border-color:var(--bad)">:ik-taqiq: Hech qachon</button></div>
+      <div class="a01-iz"></div>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn sm a01-kn" type="button" style="display:none">Keyingi →</button></div>
+    </div>
+    <div class="a01-sav"><div><b style="color:var(--ok)">Xavfsiz</b><span class="a01-s0"></span></div><div><b style="color:var(--warn)">Ehtiyot bo‘ling</b><span class="a01-s1"></span></div><div><b style="color:var(--bad)">Hech qachon</b><span class="a01-s2"></span></div></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a01-xavf'); if(!w) return;
+    var K=[
+      ["«Fotosintez nima? Sodda tushuntir» degan savol",0,"Umumiy bilim savoli — hech qanday shaxsiy ma’lumot yo‘q."],
+      ["Bank kartangiz raqami va orqasidagi CVV kodi",2,"Moliyaviy ma’lumot hech qachon chatga yozilmaydi. Hech bir AI xizmati buni so‘ramaydi."],
+      ["SMS orqali kelgan tasdiqlash kodi",2,"Bu kod — hisobingiz kaliti. Uni so‘ragan har qanday bot yoki «yordamchi» — firibgar."],
+      ["Telegram, Gmail yoki boshqa hisoblaringiz paroli",2,"Parol faqat o‘sha xizmatning rasmiy kirish sahifasiga kiritiladi, chatga emas."],
+      ["Pasport seriya-raqami va JSHSHIR (shaxsiy identifikatsiya raqami)",2,"Shaxsni tasdiqlovchi ma’lumotlar sizib chiqsa, ular nomingizdan kredit yoki SIM-karta olishda ishlatilishi mumkin."],
+      ["Ism-familiyangiz yozilmagan o‘z inshoingiz — imloni tekshirish uchun",0,"Shaxsiy ma’lumotsiz o‘z matningiz — xavfsiz. Faqat yakuniy matnni o‘zingiz yozganingizga ishonch hosil qiling (akademik halollik)."],
+      ["Guruhdoshlaringizning ism-familiyasi va telefon raqamlari ro‘yxati (ularning roziligisiz)",2,"Boshqalarning shaxsiy ma’lumotini ularning roziligisiz uchinchi tomonga berish — ularning maxfiyligini buzish."],
+      ["Shifokor xulosasi — ism, tug‘ilgan sana va manzilingiz bilan",1,"Ism, sana, manzilni olib tashlab, faqat tibbiy atamalarni tushuntirishni so‘rash mumkin. Lekin AI shifokor emas — qarorni shifokor bilan qabul qiling."],
+      ["Ishxonangizning maxfiy shartnomasi",2,"Tashkilot ruxsatisiz maxfiy hujjatni tashqi xizmatga yuklash — tijorat sirini oshkor qilish. Ba’zi tashkilotlarda maxsus korporativ AI bor — faqat o‘shandan foydalaning."],
+      ["Internetda ochiq e’lon qilingan maqola matni — xulosa qilish uchun",0,"Ochiq manbadagi matnni qisqartirish yoki tushuntirish — odatiy foydalanish. Manbani ko‘rsatishni unutmang."],
+      ["Ijaraga e’lon yozish uchun aniq uy manzilingiz (ko‘cha, uy, xonadon)",1,"AI’ga «[MANZIL]» deb yozing, tayyor matnga manzilni o‘zingiz qo‘ying. Aniq manzil kerak emas."],
+      ["Do‘kon sotuvlari jadvali — mijozlar ismi va telefonlari olib tashlangan",0,"Anonimlashtirilgan biznes ma’lumoti — tahlil uchun odatda xavfsiz (lekin tijorat siri bo‘lsa, egasidan so‘rang)."],
+      ["Ichida API kaliti yoki parol yozilgan dastur kodi",1,"Kodni yuborish mumkin, lekin kalit va parollarni avval «XXXX» bilan almashtiring. Kalit sizib chiqsa, uni darhol bekor qiling."],
+      ["O‘z ruhiy holatingiz haqidagi juda shaxsiy yozuv",1,"Vaqtinchalik suhbatdan foydalanish va ismlarni yozmaslik mumkin. Lekin AI psixolog emas — og‘ir holatda ishonchli inson yoki mutaxassisga murojaat qiling."],
+      ["Osh tayyorlash retsepti so‘rovi",0,"Umumiy savol — xavfsiz."],
+      ["«Do‘stim so‘rayapti» deb Telegram’ga kirish kodini botga yozish",2,"Klassik firibgarlik. Kirish kodi hech kimga — do‘stga ham, botga ham — berilmaydi."]
+    ];
+    var N=['Xavfsiz','Ehtiyot bo‘ling','Hech qachon'], tartib, i, ball, done;
+    var kt=w.querySelector('.a01-k'), iz=w.querySelector('.a01-iz'), kn=w.querySelector('.a01-kn'), sc=w.querySelector('.a01-sc2'), ich=w.querySelector('.a01-ich');
+    function boshla(){ tartib=K.map(function(_,j){return j;}).sort(function(){return Math.random()-.5;}); i=0; ball=0; [0,1,2].forEach(function(s){w.querySelector('.a01-s'+s).innerHTML='';}); ich.style.display=''; kor(); }
+    function kor(){ done=false; kt.textContent=K[tartib[i]][0]; iz.style.display='none'; kn.style.display='none'; sc.textContent=(i+1)+' / '+K.length+' · ball: '+ball; }
+    w.querySelectorAll('.a01-b3 button').forEach(function(b){ b.addEventListener('click',function(){
+      if(done) return; done=true; var k=K[tartib[i]], v=+b.dataset.v, t=v===k[1]; if(t) ball++;
+      iz.style.display='block'; iz.style.borderLeft='4px solid '+(t?'var(--ok)':'var(--bad)');
+      iz.innerHTML=(t?':ik-ok: <b>To‘g‘ri.</b> ':':ik-xato: <b>To‘g‘ri javob: '+N[k[1]]+'.</b> ')+k[2];
+      var s=w.querySelector('.a01-s'+k[1]); s.innerHTML+=(s.innerHTML?' · ':'')+k[0].split(' ').slice(0,4).join(' ')+'…';
+      sc.textContent=(i+1)+' / '+K.length+' · ball: '+ball; kn.style.display=''; kn.textContent=i===K.length-1?'Natija →':'Keyingi →';
+    }); });
+    kn.addEventListener('click',function(){
+      i++; if(i<K.length){ kor(); return; }
+      kt.innerHTML=':ik-kubok: Natija: '+ball+' / '+K.length+(ball>=14?' — a’lo!':ball>=11?' — yaxshi.':' — qoidalarni qayta ko‘rib chiqing.');
+      iz.style.display='block'; iz.style.borderLeft='4px solid var(--accent)';
+      iz.innerHTML='<b>Oltin qoida:</b> AI’ga faqat begona odam o‘qisa ham sizga zarar qilmaydigan narsani yozing. Kerak bo‘lsa — ism, raqam, manzilni <code>[ISM]</code>, <code>[RAQAM]</code> bilan almashtiring.<div class="row" style="margin-top:8px"><button class="btn sm primary a01-qq" type="button">:ik-takror: Qayta boshlash</button></div>';
+      iz.querySelector('.a01-qq').addEventListener('click',boshla); kn.style.display='none';
+      done=true;
+    });
+    boshla();
+  })();
+  </script>
+
+  <h3>Birinchi 6 ta so‘rov (real vositada)</h3>
+  <p>Endi tanlagan vositangizda bitta suhbat ochib (nomi: <b>«1-amaliy: birinchi so‘rovlar»</b>), quyidagi 6 ta so‘rovni ketma-ket bajaring. Kvadrat qavsdagi qismlarni o‘zingiznikiga almashtiring. Har bir so‘rovdan keyin nazorat ro‘yxatini belgilang. <b>Natija — skrinshotlar</b> (har bir so‘rov va javob ko‘rinsin).</p>
+
+  <div class="card"><h4 style="margin-top:0">:ik-chat: 8-topshiriq. 1-so‘rov — tanishuv</h4>
+  <pre class="code">Salom! Men Andijon davlat universitetining 1-kurs talabasiman,
+[yo‘nalishingiz] yo‘nalishida o‘qiyman. Sen menga o‘qishda qanday
+yordam bera olasan? 5 ta band qilib, o‘zbek tilida qisqa javob ber.</pre>
+  <ul class="checklist">
+    <li data-pts="1">Javob o‘zbek tilida va aynan 5 ta banddan iborat (bo‘lmasa — «aynan 5 ta band» deb qayta so‘radim)</li>
+    <li data-pts="1">Javobda yo‘nalishimga mos kamida 2 ta aniq misol bor</li>
+  </ul></div>
+
+  <div class="card"><h4 style="margin-top:0">:ik-chat: 9-topshiriq. 2- va 3-so‘rov — tushuntirish va format</h4>
+  <pre class="code">[Fanimdagi bitta murakkab tushuncha]ni 12 yoshli bolaga
+tushuntirgandek, hayotiy misol bilan, 150 so‘zdan oshirmay tushuntir.</pre>
+  <pre class="code">Shu tushuntirishni jadval ko‘rinishida ber: ustunlar —
+«Tushuncha», «Oddiy ta’rif», «Hayotiy misol». 4 ta qator bo‘lsin.</pre>
+  <ul class="checklist">
+    <li data-pts="1">Tushuntirish 150 so‘zdan oshmagan va hayotiy misol bor</li>
+    <li data-pts="1">3-so‘rovda model oldingi javobni eslab, aynan shu mavzuda jadval tuzdi (kontekst ishladi)</li>
+    <li data-pts="1">Jadvaldagi kamida bitta ta’rifni darslik yoki konspekt bilan solishtirib tekshirdim</li>
+  </ul></div>
+
+  <div class="card"><h4 style="margin-top:0">:ik-chat: 10-topshiriq. 4- va 5-so‘rov — test va qayta yaratish</h4>
+  <pre class="code">Endi shu mavzu bo‘yicha 5 ta test savoli tuz. Har birida 4 ta
+variant bo‘lsin. To‘g‘ri javoblarni eng oxirida alohida ro‘yxatda ber.</pre>
+  <p style="margin:6px 0">Avval testni javoblarga qaramay <b>o‘zingiz yeching</b>, keyin tekshiring. So‘ng shu javob ostidagi <b>Regenerate</b> tugmasini bosing va ikki variantni solishtiring.</p>
+  <ul class="checklist">
+    <li data-pts="1">Testni o‘zim yechdim va natijamni yozdim (masalan, 4/5)</li>
+    <li data-pts="1">Kamida bitta savol yoki javobda xato yoki noaniqlik topdim (yoki hammasi to‘g‘ri ekanini tekshirib tasdiqladim)</li>
+    <li data-pts="1">Regenerate bilan ikkinchi variantni olib, 2 gapda farqini yozdim</li>
+  </ul></div>
+
+  <div class="card"><h4 style="margin-top:0">:ik-chat: 11-topshiriq. 6-so‘rov — faktni tekshirish</h4>
+  <pre class="code">Andijon viloyatida nechta tuman va shahar bor? Ularning nomlarini
+ro‘yxat qilib ber va ma’lumot qaysi manbaga asoslanganini ayt.</pre>
+  <p style="margin:6px 0">Javobni rasmiy manba (viloyat hokimligi sayti, davlat statistika qo‘mitasi sayti yoki ensiklopediya) bilan solishtiring.</p>
+  <ul class="checklist">
+    <li data-pts="1">Javobni kamida bitta rasmiy manba bilan solishtirdim (manba havolasi skrinshotda)</li>
+    <li data-pts="1">Mos kelmagan joylarni (agar bo‘lsa) yozdim yoki hammasi mos kelganini qayd etdim</li>
+    <li data-pts="1">Xulosa: «AI’ning fakt javobiga qanchalik ishonish mumkin?» — 2–3 gap</li>
+  </ul></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Reklama yoki Telegram’dagi havola orqali kirish</td><td>Fishing saytda parol o‘g‘irlanadi</td><td>Manzilni o‘zingiz yozing yoki xatcho‘pdan oching</td></tr>
+    <tr><td>«Arzon Plus obuna» uchun hisob parolini sotuvchiga berish</td><td>Hisob o‘g‘irlanadi, suhbatlaringiz begonaga ochiladi</td><td>Obunani faqat rasmiy sayt yoki ilova do‘koni orqali oling</td></tr>
+    <tr><td>Hamma joyda bitta parol</td><td>Bitta sayt sizsa — hamma hisob ketadi</td><td>Har bir xizmatga alohida parol + parol menejeri</td></tr>
+    <tr><td>2FA yoqilmagan</td><td>Parol sizib chiqsa, hisob himoyasiz</td><td>Autentifikator ilovasi bilan 2FA</td></tr>
+    <tr><td>Barcha mavzular bitta uzun suhbatda</td><td>Kontekst chalkashadi, javob sifati tushadi</td><td>Har mavzu — yangi suhbat, mazmunli nom</td></tr>
+    <tr><td>«Share» havolasini guruhga tashlash (ichida shaxsiy ma’lumot)</td><td>Havolani olgan har kim suhbatni o‘qiydi</td><td>Ulashishdan oldin tekshiring, keraksiz havolalarni o‘chiring</td></tr>
+    <tr><td>Bir so‘zli prompt («inflyatsiya»)</td><td>Umumiy, keraksiz javob</td><td>Kim, nima, qanday formatda, qancha hajmda</td></tr>
+    <tr><td>Javobni tekshirmasdan ko‘chirib olish</td><td>Xato fakt topshiriqqa tushadi; akademik halollik buziladi</td><td>Tekshiring, o‘z so‘zlaringiz bilan yozing, AI yordamini e’lon qiling</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: shaxsiy «AI startpaketi»</h3>
+    <p>Siz uchun xavfsiz va tartibli AI ish muhitini yarating. Natijani bitta hujjatda (Word yoki PDF) skrinshotlar bilan topshiring. <span class="xp">+60 XP</span></p>
+    <ul class="checklist">
+      <li data-pts="2">Ikki xil vositada (beshtadan) hisob bor yoki biriga kirilgan; har birining manzil satri rasmiy domen bilan ko‘rinadi</li>
+      <li data-pts="2">Har ikkalasida 2FA va maxfiylik sozlamalari tekshirilgan, holati 2–3 gapda tavsiflangan</li>
+      <li data-pts="2">Bir xil prompt (masalan, 9-topshiriqdagi tushuntirish) ikki vositada berilgan va 4 mezon bo‘yicha solishtirilgan: aniqlik, o‘zbek tili sifati, hajm, foydalilik</li>
+      <li data-pts="2">Kamida 3 ta mavzuli nomlangan suhbat yaratilgan (skrinshotda ro‘yxat ko‘rinadi)</li>
+      <li data-pts="2">«AI bilan ishlashda mening 5 ta qoidam» yozilgan (xavfsizlik, tekshirish, halollik bo‘yicha)</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Qaysi manzil Gemini’ning rasmiy manzili?","o":["gemini.google.com","gemini-google.com","gemini.google.com.secure-login.top","t.me/GeminiProBot"],"a":0,"e":"Asosiy domen google.com bo‘lishi kerak. Qolganlari — taqlid yoki bot."},
+   {"q":"2FA nima uchun kerak?","o":["Parol o‘g‘irlansa ham hisobga kirishni ikkinchi tasdiq bilan himoya qilish uchun","Internet tezligini oshirish uchun","AI javoblarini yaxshilash uchun","Bepul obuna olish uchun"],"a":0,"e":"Ikkinchi omil — autentifikator kodi, kalit yoki SMS."},
+   {"q":"Javob yoqmadi va xuddi shu savolga boshqa variant kerak. Nima qilasiz?","o":["Regenerate (qayta yaratish) tugmasini bosaman","Dislike bosaman — javob o‘zi o‘zgaradi","Hisobni o‘chiraman","Share tugmasini bosaman"],"a":0,"e":"Dislike faqat baho beradi; yangi variant — Regenerate."},
+   {"q":"Yangi suhbat ochib, «oldingi suhbatda nima dedim?» deb so‘rasangiz, odatda nima bo‘ladi?","o":["Model bilmaydi — har bir suhbat alohida (xotira funksiyasi bundan mustasno)","Model hammasini so‘zma-so‘z aytadi","Hisob bloklanadi","Oldingi suhbat o‘chadi"],"a":0,"e":"Kontekst — faqat joriy suhbat."},
+   {"q":"Quyidagilardan qaysi birini AI’ga hech qachon yozmaslik kerak?","o":["SMS orqali kelgan tasdiqlash kodi","Fotosintez haqidagi savol","Ochiq maqoladan parcha","Osh retsepti so‘rovi"],"a":0,"e":"Tasdiqlash kodi — hisobingiz kaliti."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Beshta AI vositasining rasmiy veb-manzillarini ayting.</summary><p>claude.ai, chatgpt.com, gemini.google.com, copilot.microsoft.com, chat.deepseek.com (2026-yil holatiga ko‘ra).</p></details>
+    <details class="qa"><summary>Manzildagi asosiy domenni qanday aniqlaysiz? Misol keltiring.</summary><p>Birinchi «/» dan oldingi qismning eng o‘ngdagi ikki bo‘lagi: <code>copilot.microsoft.com</code> → microsoft.com (rasmiy); <code>copilot.microsoft.com.verify.xyz</code> → verify.xyz (soxta).</p></details>
+    <details class="qa"><summary>Soxta ilova yoki Telegram botning qanday belgilarini bilasiz?</summary><p>«Arzon premium» va’dasi; parol, SMS kod, karta ma’lumoti so‘rash; ishlab chiquvchi nomi kompaniyaga mos kelmasligi; ortiqcha ruxsatlar; rasmiy saytda havolasi yo‘qligi.</p></details>
+    <details class="qa"><summary>Kuchli parol qanday bo‘ladi va 2FA qanday ishlaydi?</summary><p>Kamida 12–16 belgi, har bir xizmatga alohida, ism-yil-«123» siz; parol-ibora qulay. 2FA — paroldan tashqari ikkinchi tasdiq (autentifikator ilovasi kodi, kalit yoki SMS).</p></details>
+    <details class="qa"><summary>Maxfiylik sozlamalarida nimani tekshirish kerak?</summary><p>Suhbatlardan modelni yaxshilashda foydalanish kaliti, suhbatlar tarixi va uni o‘chirish, xotira funksiyasi, vaqtinchalik suhbat rejimi, ulashilgan havolalar.</p></details>
+    <details class="qa"><summary>Regenerate, Edit va Dislike tugmalarining farqi nimada?</summary><p>Regenerate — shu so‘rovga yangi javob; Edit — o‘z xabaringizni tuzatib qayta yuborish; Dislike — javobga salbiy baho berish (javobni o‘zgartirmaydi).</p></details>
+    <details class="qa"><summary>Nega har bir mavzu uchun alohida suhbat ochish tavsiya qilinadi?</summary><p>Model butun suhbat kontekstini hisobga oladi; aralash mavzular uni chalkashtiradi. Bundan tashqari, alohida nomlangan suhbatlarni keyin topish oson.</p></details>
+    <details class="qa"><summary>AI’ga nimani hech qachon yozmaslik kerak? 5 ta misol.</summary><p>Parollar, SMS/tasdiqlash kodlari, karta raqami va CVV, pasport va JSHSHIR, boshqalarning roziligisiz shaxsiy ma’lumotlari, tashkilotning maxfiy hujjatlari.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Kurs dasturidagi mustaqil ta’lim mavzusi: <b>«Kundalik hayotingizdagi 10 ta AI misolini topib, har biri qanday ishlashini qisqa izohlash»</b> (4 soat).</p>
+  <p>1-ma’ruzada siz bu ishni <b>soha</b> bo‘yicha bajardingiz. Amaliy mashg‘ulot uchun variant — <b>bitta odamning kuni</b>: variantingizdagi kishi (iloji bo‘lsa, real tanishingiz) bilan suhbatlashib, uning bir kunida uchraydigan AI tizimlarini toping.</p>
+  <ol class="num-list">
+    <li>Variantingizdagi kishining kun tartibini (ertalabdan kechgacha) qisqa yozing va unda <b>10 ta</b> AI misolini belgilang.</li>
+    <li>Har biri uchun: <b>nima qiladi</b> · <b>nimadan o‘rganadi</b> · <b>qayerda adashishi mumkin</b>.</li>
+    <li>Bu kishiga bugungi darsdagi chat vositalaridan biri qaysi <b>3 ta</b> ishda yordam berishi mumkinligini yozing va har biri uchun bittadan namunaviy prompt tuzing.</li>
+    <li>Shu kishi uchun <b>3 ta xavfsizlik maslahati</b> yozing (bugungi darsdan).</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq (kimning kuni)"><script type="application/json">
+  ["Ota-onangizdan biri (yoki uydagi katta yoshli oila a’zosi)","Bobo yoki buvingiz (nafaqadagi kishi)","Maktab o‘qituvchisi","Shifoxona hamshirasi yoki shifokori","Fermer yoki bog‘bon","Taksi haydovchisi","Bozordagi yoki kichik do‘kon sotuvchisi","Telegram yoki Instagram orqali savdo qiluvchi tadbirkor","Bank yoki to‘lov tizimi xodimi","Sportchi yoki fitnes murabbiyi","Ishlab o‘qiydigan sirtqi talaba","Bloger yoki kontent yaratuvchi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Kun tartibida 10 ta haqiqiy AI misoli to‘g‘ri topilgan va izohlangan</td><td>2</td></tr>
+    <tr><td>Chat vositasi uchun 3 ta mos vazifa va aniq, yaxshi tuzilgan promptlar</td><td>1</td></tr>
+    <tr><td>3 ta xavfsizlik maslahati shu kishiga moslashtirilgan</td><td>1</td></tr>
+    <tr><td>Ish mustaqil, savodli; AI’dan foydalanilgan bo‘lsa — bu e’lon qilingan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>To‘g‘ri eshik</b>claude.ai, chatgpt.com, gemini.google.com, copilot.microsoft.com, chat.deepseek.com — manzilni o‘zingiz yozing.</div>
+    <div><b>Asosiy domen</b>Eng o‘ngdagi ikki bo‘lak hal qiladi; rasmiy nom boshida turishi — niqob bo‘lishi mumkin.</div>
+    <div><b>Botlarga ishonmang</b>«Arzon Plus» sotuvchilari parol va karta so‘raydi — bu firibgarlik.</div>
+    <div><b>Himoya</b>Uzun, takrorlanmaydigan parol + 2FA + zaxira kodlar.</div>
+    <div><b>Maxfiylik</b>Data controls / Privacy: o‘qitishda foydalanish, tarix, xotira, vaqtinchalik suhbat.</div>
+    <div><b>Interfeys</b>New chat, tarix, model tanlash, Attach, Edit, Regenerate, Copy, baho, Share — har birining o‘z vazifasi.</div>
+    <div><b>Yaxshi so‘rov</b>Kim siz, nima kerak, qanday format va hajm — va suhbatni davom ettiring.</div>
+    <div><b>Oltin qoida</b>Begona o‘qisa zarar qiladigan narsani AI’ga yozmang; muhim javobni tekshiring.</div>
+  </div>
+</section>

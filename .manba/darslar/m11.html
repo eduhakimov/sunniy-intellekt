@@ -1,0 +1,426 @@
+<!--meta
+{
+  "lead": "2023-yil mart oyida mingdan ortiq olim va tadbirkor ochiq xat imzolab, eng kuchli AI tizimlarini o‘qitishni kamida 6 oyga to‘xtatishni so‘radi. Hech narsa to‘xtamadi — aksincha, poyga tezlashdi. Nega? Bu darsda AI ni nega endi «o‘chirib qo‘yib» bo‘lmasligini (iqtisodiy va geosiyosiy poyga, ochiq modellar), dunyo uni qanday tartibga solishga urinayotganini (Yevropa Ittifoqi, AQSh, Xitoy, O‘zbekiston) va 2030-yilga borib qanday ko‘nikmalar kerak bo‘lishini ko‘rib chiqamiz.",
+  "goals": [
+    "AI rivojlanishini harakatlantirayotgan iqtisodiy va geosiyosiy omillarni (investitsiyalar, chiplar, AQSh–Xitoy raqobati) tushuntira olasiz",
+    "ochiq og‘irlikli modellar (Llama, Mistral, Qwen, DeepSeek) nima ekanini va nega ularni «qaytarib olish» mumkin emasligini izohlay olasiz",
+    "2023-yilgi «pauza» xati nima uchun natija bermaganini «mahbus dilemmasi» orqali tahlil qila olasiz",
+    "EU AI Act’ning xavf darajalarini bilib, AI qo‘llanishlarini taqiqlangan, yuqori, cheklangan va minimal xavfga ajrata olasiz",
+    "AQSh, Xitoy va O‘zbekistonning AI siyosatidagi asosiy farqlarni umumiy tarzda solishtira olasiz",
+    "kelajak kasblari va AI davrida kerak bo‘ladigan ko‘nikmalarni (AI savodxonligi, tanqidiy fikrlash, soha bilimi) o‘z rejangizga bog‘lay olasiz"
+  ],
+  "z": "To‘xtatib bo‘lmaydi — yo‘naltirish mumkin",
+  "pyto": "Dars oxiridagi <b>«2030-yil ssenariy simulyatori»</b> bashorat qilmaydi — u qarorlar qanday oqibatga olib kelishini his qilishga yordam beradi. Slayderlarni o‘zgartirib, esse uchun g‘oya to‘plang."
+}
+-->
+<div class="hook"><b class="q">Agar hamma xohlasa ham, AI ni to‘xtatish mumkinmi?</b><p>Tasavvur qiling: dunyoning barcha davlatlari bir kunda «yetar, AI ni to‘xtatamiz» deb kelishdi. Ertasi kuni nima bo‘ladi? Millionlab kompyuterlarda yuklab olingan ochiq modellar ishlashda davom etadi. Kelishuvni buzib, «jimgina» davom etgan davlat yoki kompaniya ulkan ustunlikka ega bo‘ladi. Har bir universitet, har bir talaba noutbukida kichik model ishga tushirishi mumkin. Bu darsda AI ni nega «o‘chirgich bilan o‘chirib» bo‘lmasligini va uning o‘rniga nima qilish mumkinligini ko‘ramiz: <b>to‘xtatib bo‘lmaydi, lekin yo‘naltirish mumkin</b>.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"AI poygasi (AI race)","d":"Kompaniyalar va davlatlarning eng kuchli AI ni birinchi bo‘lib yaratish uchun raqobati. Har biri «to‘xtasam, raqibim o‘zib ketadi» deb o‘ylaydi."},
+   {"t":"Hisoblash quvvati (compute)","d":"Modelni o‘qitish va ishlatish uchun kerak bo‘lgan kompyuter resurslari: maxsus chiplar (GPU va boshqalar), ma’lumot markazlari, elektr energiyasi."},
+   {"t":"Eksport nazorati (export controls)","d":"Davlatning muayyan texnologiyalarni (masalan, ilg‘or AI chiplarini) boshqa mamlakatlarga sotishni cheklashi."},
+   {"t":"Ochiq og‘irliklar (open weights)","d":"Model parametrlari (og‘irliklari) hamma uchun yuklab olishga ochiq. Uni o‘z kompyuteringizda ishlatish va moslashtirish mumkin."},
+   {"t":"Ochiq manba (open source)","d":"Dastur kodi ochiq va erkin litsenziyada. AI da «to‘liq ochiq» — og‘irliklar, kod va o‘qitish ma’lumotlari ham ochiq bo‘lishi; ko‘p modellar faqat og‘irliklarni ochadi."},
+   {"t":"Moratoriy («pauza»)","d":"Muayyan faoliyatni vaqtincha to‘xtatish. 2023-yilda kuchli AI o‘qitishga 6 oylik pauza taklif qilingan, lekin amalga oshmagan."},
+   {"t":"EU AI Act","d":"Yevropa Ittifoqining sun’iy intellekt to‘g‘risidagi qonuni: 2024-yil 1-avgustda kuchga kirgan, xavf darajasiga qarab talab qo‘yadi."},
+   {"t":"Xavfga asoslangan yondashuv (risk-based approach)","d":"Qonun barcha AI ga bir xil emas, xavf darajasiga qarab talab qo‘yadi: qanchalik xavfli bo‘lsa, shunchalik qattiq."},
+   {"t":"AI savodxonligi (AI literacy)","d":"AI qanday ishlashini, undan qachon va qanday foydalanishni, natijani qanday tekshirishni va xavflarini bilish ko‘nikmasi."},
+   {"t":"T-shaklidagi mutaxassis","d":"Bitta sohada chuqur bilimga (T ning tik chizig‘i) va ko‘plab sohalarda keng umumiy ko‘nikmalarga (gorizontal chiziq) ega mutaxassis."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Iqtisodiy poyga" data-sub="11.1-mavzu">
+  <h2>Iqtisodiy va geosiyosiy poyga</h2>
+  <p class="lead-p">AI bugun nafaqat texnologiya, balki <b>iqtisodiy kuch va milliy xavfsizlik</b> masalasi. Elektr energiyasi yoki internet kabi, u boshqa barcha sohalarga ta’sir qiladigan «umumiy maqsadli texnologiya»ga aylanmoqda. Bunday texnologiyadan voz kechgan mamlakat yoki kompaniya ortda qolishdan qo‘rqadi.</p>
+
+  <h3>:ik-pul: Pul oqimi</h3>
+  <p>Yirik texnologiya kompaniyalari ma’lumot markazlari, chiplar va elektr stansiyalariga <b>har yili yuzlab milliard dollar</b> sarflashni e’lon qilmoqda (2025–2026-yillar holatiga ko‘ra; aniq summalar har chorakda o‘zgaradi). AI chiplarini ishlab chiqaruvchi Nvidia dunyodagi eng qimmat kompaniyalar qatoriga chiqdi. <span class="ai-logo" role="img" aria-label="ChatGPT (OpenAI)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span> OpenAI, <span class="ai-logo" role="img" aria-label="Anthropic"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg></span> Anthropic, <span class="ai-logo" role="img" aria-label="Google Gemini"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4285F4" fill-rule="evenodd" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span> Google DeepMind, <span class="ai-logo" role="img" aria-label="Meta AI"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0866FF" fill-rule="evenodd" aria-hidden="true"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg></span> Meta, <span class="ai-logo" role="img" aria-label="Grok (xAI)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"></path></svg></span> xAI, <span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span> DeepSeek va boshqalar o‘rtasidagi raqobat har bir necha oyda yangi model chiqishiga olib kelmoqda. Bunday investitsiyalar ortida ulkan kutish turibdi: kim yetakchi bo‘lsa, kelajak bozorini egallaydi.</p>
+  <div class="callout note"><span class="ct">Muvozanat uchun</span><p>Ayrim iqtisodchilar bu investitsiyalar o‘zini oqlamasligi, «AI pufagi» yorilishi mumkinligi haqida ogohlantiradi — xuddi 2000-yildagi «dot-com» pufagidek. Lekin dot-com inqirozidan keyin ham internet yo‘qolmadi. AI uchun ham shunday bo‘lishi mumkin: ayrim kompaniyalar sinadi, texnologiya qoladi.</p></div>
+
+  <h3>:ik-globus: AQSh va Xitoy</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">AQSh</h4><ul>
+      <li>Eng yirik AI kompaniyalari va xususiy investitsiyalar markazi.</li>
+      <li>2022-yil oktyabridan boshlab Xitoyga ilg‘or AI chiplari va chip ishlab chiqarish uskunalarini eksport qilishni cheklay boshladi; cheklovlar keyinchalik bir necha marta o‘zgartirildi.</li>
+      <li>Davlat siyosati ma’muriyat almashishi bilan sezilarli o‘zgaradi.</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0">Xitoy</h4><ul>
+      <li>2017-yilda qabul qilingan davlat rejasida 2030-yilga borib AI bo‘yicha jahon yetakchisi bo‘lish maqsadi qo‘yilgan.</li>
+      <li>Chip cheklovlariga qaramay, <span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span> DeepSeek, <span class="ai-logo" role="img" aria-label="Qwen (Alibaba)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#615CED" fill-rule="evenodd" aria-hidden="true"><path d="M12.604 1.34c.393.69.784 1.382 1.174 2.075a.18.18 0 00.157.091h5.552c.174 0 .322.11.446.327l1.454 2.57c.19.337.24.478.024.837-.26.43-.513.864-.76 1.3l-.367.658c-.106.196-.223.28-.04.512l2.652 4.637c.172.301.111.494-.043.77-.437.785-.882 1.564-1.335 2.34-.159.272-.352.375-.68.37-.777-.016-1.552-.01-2.327.016a.099.099 0 00-.081.05 575.097 575.097 0 01-2.705 4.74c-.169.293-.38.363-.725.364-.997.003-2.002.004-3.017.002a.537.537 0 01-.465-.271l-1.335-2.323a.09.09 0 00-.083-.049H4.982c-.285.03-.553-.001-.805-.092l-1.603-2.77a.543.543 0 01-.002-.54l1.207-2.12a.198.198 0 000-.197 550.951 550.951 0 01-1.875-3.272l-.79-1.395c-.16-.31-.173-.496.095-.965.465-.813.927-1.625 1.387-2.436.132-.234.304-.334.584-.335a338.3 338.3 0 012.589-.001.124.124 0 00.107-.063l2.806-4.895a.488.488 0 01.422-.246c.524-.001 1.053 0 1.583-.006L11.704 1c.341-.003.724.032.9.34zm-3.432.403a.06.06 0 00-.052.03L6.254 6.788a.157.157 0 01-.135.078H3.253c-.056 0-.07.025-.041.074l5.81 10.156c.025.042.013.062-.034.063l-2.795.015a.218.218 0 00-.2.116l-1.32 2.31c-.044.078-.021.118.068.118l5.716.008c.046 0 .08.02.104.061l1.403 2.454c.046.081.092.082.139 0l5.006-8.76.783-1.382a.055.055 0 01.096 0l1.424 2.53a.122.122 0 00.107.062l2.763-.02a.04.04 0 00.035-.02.041.041 0 000-.04l-2.9-5.086a.108.108 0 010-.113l.293-.507 1.12-1.977c.024-.041.012-.062-.035-.062H9.2c-.059 0-.073-.026-.043-.077l1.434-2.505a.107.107 0 000-.114L9.225 1.774a.06.06 0 00-.053-.031zm6.29 8.02c.046 0 .058.02.034.06l-.832 1.465-2.613 4.585a.056.056 0 01-.05.029.058.058 0 01-.05-.029L8.498 9.841c-.02-.034-.01-.052.028-.054l.216-.012 6.722-.012z"></path></svg></span> Qwen (Alibaba) kabi kuchli va ko‘pincha ochiq modellar yaratdi.</li>
+      <li>2025-yil yanvarda DeepSeek-R1 chiqqanda Nvidia aksiyalari bir kunda taxminan 17% tushdi — bozor «arzonroq yo‘l bilan ham kuchli model yaratish mumkin» degan xulosaga keldi.</li>
+    </ul></div>
+  </div>
+
+  <h3>Nega hech kim birinchi bo‘lib to‘xtamaydi: «mahbus dilemmasi»</h3>
+  <p>O‘yin nazariyasida mashhur vaziyat bor: ikki tomon hamkorlik qilsa ikkalasi ham yutadi, lekin har biri «raqib aldasa-chi?» deb qo‘rqib, o‘z manfaatini tanlaydi — natijada ikkalasi ham yomonroq holatga tushadi. AI poygasi shunga o‘xshaydi:</p>
+  <div class="table-wrap"><div class="cap">11.1-jadval. AI poygasining soddalashtirilgan «dilemmasi» (A va B — ikki raqib mamlakat yoki kompaniya)</div>
+  <table><thead><tr><th></th><th>B sekinlashadi (xavfsizlikka e’tibor)</th><th>B tezlashadi</th></tr></thead><tbody>
+    <tr><th>A sekinlashadi</th><td>Ikkalasi ham xavfsizroq rivojlanadi — <b>umumiy yutuq</b></td><td>B o‘zib ketadi, A ortda qoladi — <b>A uchun eng yomon</b></td></tr>
+    <tr><th>A tezlashadi</th><td>A o‘zib ketadi — <b>B uchun eng yomon</b></td><td>Ikkalasi ham shoshiladi, xavf ortadi — <b>umumiy yutqizish</b></td></tr>
+  </tbody></table></div>
+  <p>Har bir tomon uchun alohida olganda «tezlashish» xavfsizroq tanlovdek ko‘rinadi — shuning uchun poyga davom etadi. Bu dilemmadan chiqishning yo‘li — <b>ishonchli kelishuvlar va tekshirish mexanizmlari</b> (xuddi yadro qurolini nazorat qilish shartnomalaridagidek). Bunday urinishlar bor: masalan, 2023-yil noyabrda Buyuk Britaniyada birinchi xalqaro AI xavfsizligi sammiti bo‘lib o‘tdi va o‘nlab davlatlar (jumladan AQSh va Xitoy) umumiy deklaratsiyani imzoladi. Ammo majburiy xalqaro shartnoma hozircha yo‘q (2026-yil holatiga ko‘ra).</p>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 11.1-mavzu"><script type="application/json">
+  [{"s":"AQSh 2022-yildan boshlab Xitoyga ilg‘or AI chiplarini eksport qilishni cheklay boshlagan.","a":true,"e":"Eksport nazorati — poyganing asosiy geosiyosiy vositalaridan biri."},
+   {"s":"«Mahbus dilemmasi»da har bir tomon alohida o‘ylab, umumiy uchun eng yaxshi variantni tanlaydi.","a":false,"e":"Aksincha: har biri o‘zi uchun xavfsizroq ko‘ringan variantni tanlaydi va natijada ikkalasi ham yomonroq holatga tushadi."},
+   {"s":"DeepSeek-R1 chiqqanda Nvidia aksiyalari bir kunda keskin tushgan.","a":true,"e":"2025-yil 27-yanvarda taxminan 17%."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ochiq modellar" data-sub="11.2-mavzu">
+  <h2>Ochiq modellar va texnologiyaning tarqalishi</h2>
+  <p class="lead-p">ChatGPT yoki Claude dan foydalanganda model kompaniya serverida ishlaydi — kompaniya uni istalgan payt o‘zgartirishi yoki o‘chirishi mumkin. <b>Ochiq og‘irlikli</b> modellar esa boshqacha: fayllar internetga chiqqandan keyin ular millionlab kompyuterlarga tarqaladi.</p>
+
+  <div class="table-wrap"><div class="cap">11.2-jadval. Mashhur ochiq og‘irlikli model oilalari (2026-yil holatiga ko‘ra)</div>
+  <table><thead><tr><th>Model oilasi</th><th>Kim yaratgan</th><th>Xususiyati</th></tr></thead><tbody>
+    <tr><td><span class="ai-logo" role="img" aria-label="Meta AI"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0866FF" fill-rule="evenodd" aria-hidden="true"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg></span> Llama</td><td>Meta (AQSh)</td><td>2023-yildan; ochiq modellar ekotizimini boshlab bergan oilalardan biri. Litsenziyasida ayrim cheklovlar bor.</td></tr>
+    <tr><td><span class="ai-logo" role="img" aria-label="Mistral AI"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#FA520F" fill-rule="evenodd" aria-hidden="true"><path clip-rule="evenodd" d="M3.428 3.4h3.429v3.428h3.429v3.429h-.002 3.431V6.828h3.427V3.4h3.43v13.714H24v3.429H13.714v-3.428h-3.428v-3.429h-3.43v3.428h3.43v3.429H0v-3.429h3.428V3.4zm10.286 13.715h3.428v-3.429h-3.427v3.429z"></path></svg></span> Mistral</td><td>Mistral AI (Fransiya)</td><td>Yevropaning yetakchi AI kompaniyasi; ochiq va yopiq modellari bor.</td></tr>
+    <tr><td><span class="ai-logo" role="img" aria-label="Qwen (Alibaba)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#615CED" fill-rule="evenodd" aria-hidden="true"><path d="M12.604 1.34c.393.69.784 1.382 1.174 2.075a.18.18 0 00.157.091h5.552c.174 0 .322.11.446.327l1.454 2.57c.19.337.24.478.024.837-.26.43-.513.864-.76 1.3l-.367.658c-.106.196-.223.28-.04.512l2.652 4.637c.172.301.111.494-.043.77-.437.785-.882 1.564-1.335 2.34-.159.272-.352.375-.68.37-.777-.016-1.552-.01-2.327.016a.099.099 0 00-.081.05 575.097 575.097 0 01-2.705 4.74c-.169.293-.38.363-.725.364-.997.003-2.002.004-3.017.002a.537.537 0 01-.465-.271l-1.335-2.323a.09.09 0 00-.083-.049H4.982c-.285.03-.553-.001-.805-.092l-1.603-2.77a.543.543 0 01-.002-.54l1.207-2.12a.198.198 0 000-.197 550.951 550.951 0 01-1.875-3.272l-.79-1.395c-.16-.31-.173-.496.095-.965.465-.813.927-1.625 1.387-2.436.132-.234.304-.334.584-.335a338.3 338.3 0 012.589-.001.124.124 0 00.107-.063l2.806-4.895a.488.488 0 01.422-.246c.524-.001 1.053 0 1.583-.006L11.704 1c.341-.003.724.032.9.34zm-3.432.403a.06.06 0 00-.052.03L6.254 6.788a.157.157 0 01-.135.078H3.253c-.056 0-.07.025-.041.074l5.81 10.156c.025.042.013.062-.034.063l-2.795.015a.218.218 0 00-.2.116l-1.32 2.31c-.044.078-.021.118.068.118l5.716.008c.046 0 .08.02.104.061l1.403 2.454c.046.081.092.082.139 0l5.006-8.76.783-1.382a.055.055 0 01.096 0l1.424 2.53a.122.122 0 00.107.062l2.763-.02a.04.04 0 00.035-.02.041.041 0 000-.04l-2.9-5.086a.108.108 0 010-.113l.293-.507 1.12-1.977c.024-.041.012-.062-.035-.062H9.2c-.059 0-.073-.026-.043-.077l1.434-2.505a.107.107 0 000-.114L9.225 1.774a.06.06 0 00-.053-.031zm6.29 8.02c.046 0 .058.02.034.06l-.832 1.465-2.613 4.585a.056.056 0 01-.05.029.058.058 0 01-.05-.029L8.498 9.841c-.02-.034-.01-.052.028-.054l.216-.012 6.722-.012z"></path></svg></span> Qwen</td><td>Alibaba (Xitoy)</td><td>Ko‘p tillarni qo‘llab-quvvatlaydi, ko‘plab o‘lchamdagi variantlari bor; tadqiqotchilar orasida juda mashhur.</td></tr>
+    <tr><td><span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span> DeepSeek</td><td>DeepSeek (Xitoy)</td><td>2025-yilda R1 fikrlovchi modeli MIT litsenziyasi bilan ochiq chiqdi va dunyoni hayratga soldi.</td></tr>
+    <tr><td>Boshqalar</td><td>Google, Microsoft va boshqa kompaniyalar, universitetlar</td><td>Kichik ochiq modellar (masalan, Google’ning Gemma oilasi) telefon va noutbukda ishlashga mo‘ljallangan.</td></tr>
+  </tbody></table></div>
+
+  <h3>Nega ochiq modelni «qaytarib olib» bo‘lmaydi</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 680 210" role="img" aria-label="Ochiq model qanday tarqaladi">
+      <g font-family="Inter, sans-serif" font-size="12" text-anchor="middle">
+        <rect x="270" y="10" width="140" height="46" rx="12" fill="rgba(167,139,250,.18)" stroke="#A78BFA" stroke-width="2"/>
+        <text x="340" y="30" font-weight="700" fill="#A78BFA">Model fayllari</text><text x="340" y="46" class="svg-muted" fill="currentColor">internetga chiqdi</text>
+        <g stroke="#A78BFA" stroke-width="1.5" fill="none" opacity=".8">
+          <path d="M300 56 L90 120"/><path d="M320 56 L250 120"/><path d="M360 56 L430 120"/><path d="M380 56 L590 120"/>
+          <path d="M90 156 L40 186"/><path d="M90 156 L140 186"/><path d="M250 156 L210 186"/><path d="M250 156 L290 186"/><path d="M430 156 L390 186"/><path d="M430 156 L470 186"/><path d="M590 156 L540 186"/><path d="M590 156 L640 186"/>
+        </g>
+        <g>
+          <rect x="30" y="120" width="120" height="36" rx="10" fill="rgba(45,212,191,.14)" stroke="#2DD4BF"/><text x="90" y="142" class="svg-text" fill="currentColor">Tadqiqotchilar</text>
+          <rect x="190" y="120" width="120" height="36" rx="10" fill="rgba(45,212,191,.14)" stroke="#2DD4BF"/><text x="250" y="142" class="svg-text" fill="currentColor">Startaplar</text>
+          <rect x="370" y="120" width="120" height="36" rx="10" fill="rgba(45,212,191,.14)" stroke="#2DD4BF"/><text x="430" y="142" class="svg-text" fill="currentColor">Model saytlari</text>
+          <rect x="530" y="120" width="120" height="36" rx="10" fill="rgba(45,212,191,.14)" stroke="#2DD4BF"/><text x="590" y="142" class="svg-text" fill="currentColor">Shaxsiy kompyuterlar</text>
+        </g>
+        <g fill="#FBBF24"><circle cx="40" cy="192" r="5"/><circle cx="140" cy="192" r="5"/><circle cx="210" cy="192" r="5"/><circle cx="290" cy="192" r="5"/><circle cx="390" cy="192" r="5"/><circle cx="470" cy="192" r="5"/><circle cx="540" cy="192" r="5"/><circle cx="640" cy="192" r="5"/></g>
+        <text x="340" y="206" font-size="11" class="svg-muted" fill="currentColor">har bir nusxa yana nusxalanadi va moslashtiriladi (fine-tuning)</text>
+      </g>
+    </svg>
+    <figcaption><b>11.1-rasm.</b> Ochiq og‘irliklar «tarqalish daraxti»: markaziy o‘chirgich yo‘q.</figcaption>
+  </figure>
+  <p>Bunga real misol bor: 2023-yil fevralda Meta o‘zining birinchi LLaMA modelini faqat tadqiqotchilarga, so‘rov asosida berdi. Taxminan bir hafta ichida model fayllari ommaviy forumlarda tarqalib ketdi. O‘sha paytdan beri ochiq modellar oqimi faqat kuchaydi. Fayl — bu raqamlar to‘plami; uni nusxalash, torrent orqali ulashish va o‘zgartirish mumkin. Hech bir sud yoki kompaniya millionlab nusxani o‘chira olmaydi.</p>
+
+  <div class="dodont">
+    <div class="do"><h4>Ochiq modellarning foydasi</h4><ul><li>Maxfiylik: model o‘z kompyuteringiz yoki tashkilotingiz serverida, ma’lumot tashqariga chiqmaydi</li><li>Arzonlik va mustaqillik: bitta kompaniyaga bog‘liqlik yo‘q</li><li>Ilm-fan: tadqiqotchilar model ichini o‘rganishi mumkin</li><li>Mahalliy tillar: o‘zbek tiliga moslashtirish (fine-tuning) imkoniyati — bunday loyihalar ustida ishlanmoqda</li></ul></div>
+    <div class="dont"><h4>Ochiq modellarning xavfi</h4><ul><li>Xavfsizlik cheklovlarini olib tashlab, zararli maqsadda ishlatish mumkin</li><li>Deepfake va spam yaratish arzonlashadi</li><li>Chiqarilgandan keyin xatoni «tuzatib», hamma nusxani yangilab bo‘lmaydi</li><li>Kim, qayerda ishlatayotganini nazorat qilib bo‘lmaydi</li></ul></div>
+  </div>
+  <div class="callout info"><span class="ct">Bahs</span><p>«Ochiq yoki yopiq?» — AI sohasidagi eng qizg‘in bahslardan biri. Ochiqlik tarafdorlari: «Kuchni bir necha kompaniya qo‘lida to‘plash xavfliroq, ochiqlik xavfsizlik tadqiqotini tezlashtiradi». Yopiqlik tarafdorlari: «Juda kuchli modellarni hammaga berish — qurolni hammaga tarqatishdek». Ko‘p mutaxassislar o‘rtacha yo‘lni taklif qiladi: kichik va o‘rta modellar ochiq, eng kuchlilari — ehtiyotkor sinovdan keyin.</p></div>
+
+  <h3>Nega 2023-yilgi «pauza» xati hech narsani to‘xtatmadi</h3>
+  <p>2023-yil martda Future of Life Institute tashkiloti ochiq xat e’lon qildi: eng kuchli tizimlardan (o‘sha paytdagi GPT-4) kuchliroq AI ni o‘qitishni <b>kamida 6 oyga</b> to‘xtatish taklif qilindi. Xatni minglab odam, jumladan taniqli olimlar va tadbirkorlar imzoladi. Natija:</p>
+  <ol class="steps">
+    <li><div class="st-title">Majburiy kuch yo‘q edi</div><p>Xat — iltimos, qonun emas. Hech bir kompaniya uni bajarishga majbur emasdi.</p></li>
+    <li><div class="st-title">Poyga mantiqi</div><p>«Mahbus dilemmasi»: birinchi bo‘lib to‘xtagan tomon yutqazadi. Hech kim tavakkal qilmadi. Hatto imzo chekkanlarning ayrimlari keyinroq o‘z AI kompaniyalarini rivojlantirdi.</p></li>
+    <li><div class="st-title">Tekshirib bo‘lmaydi</div><p>Kim qanday model o‘qitayotganini tashqaridan aniqlash qiyin; ochiq modellar esa allaqachon tarqalgan edi.</p></li>
+    <li><div class="st-title">Foydasi bo‘ldi</div><p>Xat AI xavfi mavzusini jamoatchilik muhokamasiga olib chiqdi va hukumatlarni tartibga solish haqida jiddiyroq o‘ylashga undadi.</p></li>
+  </ol>
+
+  <div class="w-order" data-title="Voqealarni xronologik tartiblang" data-desc="Eng ertasidan eng kechigacha joylashtiring."><script type="application/json">
+  ["2017: Xitoy 2030-yilgacha AI yetakchisi bo‘lish rejasini qabul qildi","2022-yil noyabr: ChatGPT chiqdi","2023-yil mart: kuchli AI o‘qitishga 6 oylik «pauza» xati","2023-yil noyabr: Buyuk Britaniyada birinchi xalqaro AI xavfsizligi sammiti","2024-yil avgust: EU AI Act kuchga kirdi","2025-yil yanvar: DeepSeek-R1 ochiq chiqdi"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tartibga solish" data-sub="11.3-mavzu">
+  <h2>Tartibga solish: Yevropa Ittifoqi, AQSh, Xitoy va O‘zbekiston</h2>
+  <p class="lead-p">AI ni to‘xtatib bo‘lmasa, uni <b>qoidalar bilan yo‘naltirish</b> mumkin — xuddi avtomobilni taqiqlamay, yo‘l harakati qoidalari, haydovchilik guvohnomasi va xavfsizlik kamari joriy qilingandek.</p>
+
+  <h3>:ik-bayroq: Yevropa Ittifoqi: EU AI Act</h3>
+  <p>Dunyodagi birinchi keng qamrovli AI qonuni. 2024-yil 1-avgustda kuchga kirgan va bosqichma-bosqich qo‘llaniladi: taqiqlar 2025-yil fevraldan, umumiy maqsadli modellar (GPT, Claude, Gemini kabi) uchun talablar 2025-yil avgustdan, asosiy qismi 2026-yil avgustdan. 2026-yil iyulida qabul qilingan «Digital Omnibus» o‘zgartirishlari bilan yuqori xavfli tizimlar talablari kechiktirildi: alohida yuqori xavfli tizimlar uchun 2027-yil 2-dekabrgacha, mahsulotlarga o‘rnatilganlari uchun 2028-yil 2-avgustgacha (2026-yil noyabr holatiga ko‘ra; rasmiy manbada tekshiring). Qonun Yevropa Ittifoqi bozorida AI xizmat ko‘rsatadigan <b>har qanday</b> kompaniyaga, shu jumladan xorijiy kompaniyalarga ham taalluqli.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 560 250" role="img" aria-label="EU AI Act xavf piramidasi">
+      <g font-family="Inter, sans-serif" text-anchor="middle">
+        <polygon points="280,10 340,70 220,70" fill="rgba(251,113,133,.35)" stroke="#FB7185" stroke-width="2"/>
+        <text x="280" y="58" font-size="12" font-weight="700" fill="#FB7185">Taqiqlangan</text>
+        <polygon points="220,74 340,74 400,134 160,134" fill="rgba(251,191,36,.28)" stroke="#FBBF24" stroke-width="2"/>
+        <text x="280" y="110" font-size="13" font-weight="700" fill="#FBBF24">Yuqori xavf</text>
+        <polygon points="160,138 400,138 460,192 100,192" fill="rgba(96,165,250,.25)" stroke="#60A5FA" stroke-width="2"/>
+        <text x="280" y="171" font-size="13" font-weight="700" fill="#60A5FA">Cheklangan xavf (shaffoflik)</text>
+        <polygon points="100,196 460,196 520,246 40,246" fill="rgba(52,211,153,.22)" stroke="#34D399" stroke-width="2"/>
+        <text x="280" y="226" font-size="13" font-weight="700" fill="#34D399">Minimal xavf</text>
+      </g>
+    </svg>
+    <figcaption><b>11.2-rasm.</b> EU AI Act xavf darajalari: yuqoriga chiqqan sari talablar qattiqlashadi, tizimlar soni esa kamayadi.</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">11.3-jadval. Xavf darajalari va talablar</div>
+  <table><thead><tr><th>Daraja</th><th>Misollar</th><th>Talab</th></tr></thead><tbody>
+    <tr><td><b>Taqiqlangan</b></td><td>Davlat tomonidan fuqarolarni ijtimoiy reytinglash; odamlarning zaifligidan foydalanib manipulyatsiya; ish joyi va ta’limda his-tuyg‘ularni aniqlash; jamoat joylarida real vaqtda masofaviy biometrik identifikatsiya (qat’iy istisnolar bilan)</td><td>Ishlatish mumkin emas</td></tr>
+    <tr><td><b>Yuqori xavf</b></td><td>Ishga olishda nomzodlarni saralash; kredit skoringi; ta’limda qabul va baholash; tibbiy asboblardagi AI; muhim infratuzilma; chegara nazorati, sud tizimi</td><td>Xavfni boshqarish, sifatli ma’lumot, hujjatlashtirish, inson nazorati, ro‘yxatdan o‘tkazish</td></tr>
+    <tr><td><b>Cheklangan xavf</b></td><td>Chatbotlar; deepfake va AI yaratgan kontent</td><td>Shaffoflik: foydalanuvchiga AI bilan gaplashayotganini aytish, AI kontentni belgilash</td></tr>
+    <tr><td><b>Minimal xavf</b></td><td>Spam filtri, videoo‘yinlardagi AI, tavsiya qiluvchi oddiy funksiyalar</td><td>Maxsus talab yo‘q (ixtiyoriy kodekslar)</td></tr>
+  </tbody></table></div>
+
+  <h3>Simulyator: «Regulyator bo‘lib ko‘ring»</h3>
+  <p>Siz Yevropa Ittifoqi AI idorasining yosh xodimisiz. 10 ta AI qo‘llanishini xavf darajasiga ajrating. (Soddalashtirilgan o‘quv mashqi: haqiqiy qonunda ko‘plab istisno va nozik shartlar bor.)</p>
+  <style>
+  #m11-cls .m11-it{padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
+  #m11-cls .m11-it p{margin:0 0 8px}
+  #m11-cls .m11-it .seg button{font-size:.8rem;padding:6px 9px}
+  #m11-cls .m11-it.ok{border-color:var(--ok)} #m11-cls .m11-it.no{border-color:var(--bad)}
+  #m11-cls .m11-ex{font-size:.88rem;color:var(--text-2);margin-top:8px;display:none}
+  #m11-cls .m11-ex.on{display:block}
+  #m11-cls .m11-res{margin-top:10px;font-weight:600}
+  </style>
+  <div class="widget" id="m11-cls">
+    <div class="w-head"><span class="w-badge">Tasniflagich</span><span class="w-title">EU AI Act: qaysi darajaga?</span><span class="w-score m11-sc"></span></div>
+    <p class="w-desc">Har bir holat uchun darajani tanlang, so‘ng «Tekshirish»ni bosing.</p>
+    <div class="m11-list"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" data-a="tek">Tekshirish</button><button type="button" class="btn" data-a="toz">Qaytadan</button></div>
+    <div class="m11-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m11-cls'); if(!w) return;
+    var L=["Taqiqlangan","Yuqori","Cheklangan","Minimal"];
+    var U=[
+     ["Shahar hokimiyati fuqarolarning xulq-atvori (to‘lovlar, ijtimoiy tarmoqdagi postlar) bo‘yicha «ishonch reytingi» tuzib, past reytinglilarga xizmatlarni cheklaydi.",0,"Davlat tomonidan ijtimoiy reytinglash (social scoring) — taqiqlangan amaliyot."],
+     ["Kompaniya ishga kelgan rezyumelarni AI bilan saralab, eng yaxshi 20 nomzodni suhbatga chaqiradi.",1,"Ishga olish va xodimlarni boshqarish — yuqori xavf: odamlarning hayotiy imkoniyatlariga ta’sir qiladi. Inson nazorati va bias tekshiruvi shart."],
+     ["Internet-do‘kon saytida «Savolingiz bormi?» chatboti mijozlarga javob beradi.",2,"Chatbot — cheklangan xavf: foydalanuvchiga AI bilan gaplashayotganini aniq aytish kerak."],
+     ["Elektron pochtadagi spam xatlarni avtomatik saralovchi filtr.",3,"Spam filtr — minimal xavf, maxsus talab yo‘q."],
+     ["Bank kredit so‘rovchilarning to‘lov qobiliyatini AI bilan baholaydi.",1,"Kredit skoringi — yuqori xavf: moliyaviy imkoniyatlarga ta’sir qiladi, kamsitish xavfi bor."],
+     ["Universitet imtihon vaqtida kamera orqali talabalarning yuz ifodasidan «xavotir» va «yolg‘on»ni aniqlovchi tizim o‘rnatmoqchi.",0,"Ta’lim muassasasi va ish joyida his-tuyg‘ularni aniqlash (tibbiy yoki xavfsizlik istisnolaridan tashqari) — taqiqlangan."],
+     ["Marketing agentligi AI bilan mashhur aktyorning ovozi va yuzini yaratib, reklama video tayyorlaydi.",2,"Deepfake kontent — kamida shaffoflik talabi: AI yaratganini belgilash shart. Shuningdek, shaxsning roziligi va boshqa qonunlar (shaxsiy huquqlar) ham qo‘llaniladi."],
+     ["Kompyuter o‘yinidagi raqib qahramonlar o‘yinchi harakatiga moslashadi.",3,"Videoo‘yinlardagi AI — minimal xavf."],
+     ["Shifoxonada rentgen tasvirlarida o‘pka kasalligini aniqlashga yordam beruvchi dastur.",1,"Tibbiy asbob tarkibidagi AI — yuqori xavf: qat’iy sifat, sinov va inson nazorati talablari."],
+     ["Bolalar o‘yinchog‘i ovozli yordamchi orqali bolalarni xavfli xatti-harakatlarga undaydi.",0,"Odamlarning (ayniqsa bolalarning) zaifligidan foydalanib, zarar yetkazadigan manipulyatsiya — taqiqlangan."]
+    ];
+    var list=w.querySelector('.m11-list'), res=w.querySelector('.m11-res'), sc=w.querySelector('.m11-sc'), sel={};
+    U.forEach(function(u,i){
+      var d=document.createElement('div'); d.className='m11-it';
+      d.innerHTML='<p><b>'+(i+1)+'.</b> '+u[0]+'</p><div class="seg">'+L.map(function(l,j){return '<button type="button" data-j="'+j+'">'+l+'</button>';}).join('')+'</div><div class="m11-ex"></div>';
+      d.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){sel[i]=+b.getAttribute('data-j'); d.querySelectorAll('.seg button').forEach(function(z){z.classList.toggle('on',z===b);});});});
+      list.appendChild(d);
+    });
+    w.querySelector('[data-a="tek"]').addEventListener('click',function(){
+      var n=0, t=0;
+      list.querySelectorAll('.m11-it').forEach(function(d,i){
+        var u=U[i], s=sel[i], ex=d.querySelector('.m11-ex'); d.classList.remove('ok','no');
+        if(s===undefined){ex.innerHTML=':ik-savol: Tanlanmadi. To‘g‘ri javob: <b>'+L[u[1]]+'</b>. '+u[2]; ex.classList.add('on'); return;}
+        t++; var ok=s===u[1]; if(ok) n++; d.classList.add(ok?'ok':'no');
+        ex.innerHTML=(ok?':ik-ok: To‘g‘ri. ':':ik-yoq: To‘g‘ri javob: <b>'+L[u[1]]+'</b>. ')+u[2]; ex.classList.add('on');
+      });
+      sc.textContent=n+' / '+U.length;
+      res.textContent=n===U.length?'Ajoyib! Siz xavfga asoslangan yondashuvni to‘liq tushundingiz.':(n>=7?'Yaxshi natija. Xato qilgan bandlaringizdagi izohni o‘qing.':'Jadvalni qayta ko‘rib chiqing va yana urinib ko‘ring.');
+    });
+    w.querySelector('[data-a="toz"]').addEventListener('click',function(){sel={}; res.textContent=''; sc.textContent=''; list.querySelectorAll('.m11-it').forEach(function(d){d.classList.remove('ok','no'); d.querySelector('.m11-ex').classList.remove('on'); d.querySelectorAll('.seg button').forEach(function(z){z.classList.remove('on');});});});
+  })();
+  </script>
+
+  <h3>AQSh, Xitoy va O‘zbekiston</h3>
+  <div class="table-wrap"><div class="cap">11.4-jadval. Yondashuvlarni solishtirish (umumiy tavsif, 2026-yil holatiga ko‘ra — siyosat tez o‘zgaradi)</div>
+  <table><thead><tr><th>Mamlakat</th><th>Asosiy yondashuv</th><th>Xususiyati</th></tr></thead><tbody>
+    <tr><td><b>Yevropa Ittifoqi</b></td><td>Yagona keng qamrovli qonun (AI Act), xavfga asoslangan</td><td>Inson huquqlari va iste’molchini himoya qilishga urg‘u; tanqidchilar innovatsiyani sekinlashtirishi mumkin deydi</td></tr>
+    <tr><td><b>AQSh</b></td><td>Federal darajada yagona qamrovli AI qonuni yo‘q; prezident farmonlari, soha idoralari qoidalari va shtat qonunlari</td><td>Innovatsiya va raqobatbardoshlikka urg‘u; siyosat ma’muriyat almashganda keskin o‘zgarishi mumkin (masalan, 2023-yilgi AI farmoni 2025-yilda bekor qilingan); ayrim shtatlar o‘z qonunlarini qabul qilmoqda</td></tr>
+    <tr><td><b>Xitoy</b></td><td>Aniq texnologiyalar bo‘yicha alohida qoidalar (tavsiya algoritmlari, deepfake, generativ AI)</td><td>Generativ AI xizmatlari ro‘yxatdan o‘tishi, kontent qoidalariga rioya qilishi, AI kontentni belgilashi talab qilinadi; davlat nazorati kuchli</td></tr>
+    <tr><td><b>O‘zbekiston</b></td><td>Strategik hujjatlar va davlat dasturlari orqali rivojlantirish</td><td>2024-yil oktyabrda Prezident qarori bilan «2030-yilgacha sun’iy intellekt texnologiyalarini rivojlantirish strategiyasi» tasdiqlangan; «Raqamli O‘zbekiston-2030» strategiyasi doirasida davlat xizmatlari, sog‘liqni saqlash, ta’lim va boshqa sohalarda AI joriy qilish, kadrlar tayyorlash ko‘zda tutilgan. Aniq hujjat matni va yangilanishlarini lex.uz va rasmiy manbalarda tekshiring</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Talaba sifatida siz uchun</span><p>Agar kelajakda AI xizmatini (masalan, Telegram bot yoki ilova) Yevropa mijozlariga taklif qilsangiz, EU AI Act sizga ham tegishli bo‘lishi mumkin. Shaxsga doir ma’lumotlarni qayta ishlashda esa O‘zbekistonning shaxsga doir ma’lumotlar to‘g‘risidagi qonunchiligi amal qiladi (12-ma’ruza). Qonunni bilish — kasbiy savodxonlikning bir qismi.</p></div>
+</section>
+
+<section class="sec" data-toc="Kelajak kasblari" data-sub="11.4-mavzu">
+  <h2>Kelajak kasblari va AI davrida kerak bo‘ladigan ko‘nikmalar</h2>
+  <p class="lead-p">2030-yilda siz ehtimol bugungi 1-kurs talabasi emas, balki 3–5 yillik tajribaga ega mutaxassis bo‘lasiz. O‘sha paytda qaysi ko‘nikmalar qadrlanadi? Aniq javobni hech kim bilmaydi, lekin tendensiyalar ko‘rinib turibdi.</p>
+
+  <h3>:ik-raketa: Yangi va o‘zgarayotgan kasblar</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-sozlama:</div><h4>AI joriy qilish mutaxassisi</h4><p>Tashkilot jarayonlarini tahlil qilib, AI vositalarini to‘g‘ri tanlaydi, sozlaydi va xodimlarni o‘qitadi.</p></div>
+    <div class="feature"><div class="ic">:ik-tarozi:</div><h4>AI auditori va etika mutaxassisi</h4><p>AI tizimlarini bias, xavfsizlik va qonunga muvofiqlik bo‘yicha tekshiradi (EU AI Act kabi qonunlar talabni oshiradi).</p></div>
+    <div class="feature"><div class="ic">:ik-baza:</div><h4>Ma’lumotlar bilan ishlovchi</h4><p>Ma’lumotlarni yig‘ish, tozalash, belgilash va sifatini nazorat qilish — har bir AI tizimining asosi.</p></div>
+    <div class="feature"><div class="ic">:ik-robot:</div><h4>AI agentlar operatori</h4><p>Bir nechta AI agent ishini rejalaydi, kuzatadi va natijalarini tekshiradi — «raqamli jamoa rahbari».</p></div>
+    <div class="feature"><div class="ic">:ik-chat:</div><h4>Prompt va kontent muhandisi</h4><p>Bugun «prompt injener» alohida kasb sifatida tilga olinadi, lekin ko‘pchilik mutaxassislar bu ko‘nikma <b>har bir kasbning</b> bir qismiga aylanadi deb hisoblaydi.</p></div>
+    <div class="feature"><div class="ic">:ik-yurak:</div><h4>«Inson» kasblari</h4><p>G‘amxo‘rlik, ta’lim, psixologiya, hunarmandchilik, sport — AI davrida insoniy muloqot qiymati oshishi kutiladi.</p></div>
+  </div>
+
+  <h3>:ik-miya: Asosiy ko‘nikmalar</h3>
+  <div class="table-wrap"><div class="cap">11.5-jadval. AI davri uchun ko‘nikmalar xaritasi</div>
+  <table><thead><tr><th>Ko‘nikma</th><th>Nima uchun muhim</th><th>Hozirdan qanday rivojlantirish</th></tr></thead><tbody>
+    <tr><td><b>AI savodxonligi</b></td><td>AI ni qachon, qanday ishlatish va qachon ishlatmaslikni bilish</td><td>Shu kurs; har hafta yangi vazifada AI ni sinab, natijani baholash</td></tr>
+    <tr><td><b>Tanqidiy fikrlash</b></td><td>AI ishonarli, lekin xato javob beradi — farqlay olish kerak</td><td>Har bir AI javobini tekshirish (12-ma’ruza), bahs va munozaralar</td></tr>
+    <tr><td><b>Chuqur soha bilimi</b></td><td>AI xatosini faqat sohani biladigan odam ko‘radi</td><td>Mutaxassislik fanlarini chuqur o‘qish — AI bu bilimning o‘rnini bosmaydi</td></tr>
+    <tr><td><b>Muloqot va hamkorlik</b></td><td>Odamlar bilan ishlash, muzokara, jamoa — avtomatlashtirish qiyin</td><td>Loyihalar, taqdimotlar, ko‘ngillilik</td></tr>
+    <tr><td><b>Moslashuvchanlik va o‘rganishni o‘rganish</b></td><td>Vositalar har yili o‘zgaradi</td><td>Yangi vositani o‘zingiz o‘rganish odati, onlayn kurslar</td></tr>
+    <tr><td><b>Etika va mas’uliyat</b></td><td>AI dan halol foydalanish — ishonch asosi</td><td>Akademik halollik qoidalari, AI yordamini e’lon qilish</td></tr>
+  </tbody></table></div>
+
+  <div class="w-match" data-title="Vaziyat va kerakli ko‘nikma"><script type="application/json">
+  [["AI ishonarli, lekin to‘qilgan statistika keltirdi","Tanqidiy fikrlash va tekshirish"],["Muhandis AI hisobidagi birlik xatosini darhol sezdi","Chuqur soha bilimi"],["Har yili yangi AI vositasi chiqadi","Moslashuvchanlik va o‘rganishni o‘rganish"],["Rahbar xodimlarga AI siyosatini tushuntiradi","Muloqot va hamkorlik"],["Talaba kurs ishida AI yordamini e’lon qildi","Etika va mas’uliyat"]]
+  </script></div>
+
+  <h3>Simulyator: «2030-yil ssenariy simulyatori»</h3>
+  <p>Uch slayder — uch siyosiy qaror. Ularni o‘zgartirib, 2030-yilga borib jamiyat (masalan, O‘zbekistonga o‘xshash rivojlanayotgan mamlakat) qanday ko‘rinishi mumkinligini o‘qing. Bu <b>bashorat emas</b> — qarorlar orasidagi bog‘liqlikni his qilish uchun soddalashtirilgan fikriy tajriba.</p>
+  <style>
+  #m11-sim .m11-sl{display:grid;gap:12px;margin-bottom:14px}
+  #m11-sim label{display:grid;gap:4px;font-size:.92rem}
+  #m11-sim label span{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  #m11-sim label small{color:var(--text-2)}
+  #m11-sim input[type=range]{width:100%;accent-color:var(--accent)}
+  #m11-sim .m11-ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+  #m11-sim .m11-ind div{padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+  #m11-sim .m11-ind b{display:block;color:var(--text);font-size:.92rem;margin-bottom:6px}
+  #m11-sim .m11-bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+  #m11-sim .m11-bar i{display:block;height:100%;border-radius:99px;transition:width .35s}
+  #m11-sim .m11-nar{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent)}
+  #m11-sim .m11-nar p{margin:0 0 8px}
+  #m11-sim .m11-nar p:last-child{margin:0}
+  #m11-sim .m11-pre{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  </style>
+  <div class="widget" id="m11-sim">
+    <div class="w-head"><span class="w-badge">Simulyator</span><span class="w-title">2030-yil ssenariy simulyatori</span></div>
+    <div class="m11-pre"><button type="button" class="btn" data-p="10,90,20">«Yovvoyi G‘arb»</button><button type="button" class="btn" data-p="90,15,40">«Temir qafas»</button><button type="button" class="btn" data-p="55,60,90">«Muvozanat»</button><button type="button" class="btn" data-p="30,30,10">«Loqaydlik»</button></div>
+    <div class="m11-sl">
+      <label><span><b>Tartibga solish qattiqligi</b><small data-o="r"></small></span><input type="range" min="0" max="100" value="50" data-k="r"></label>
+      <label><span><b>Ochiqlik (ochiq modellar, ma’lumot almashinuvi)</b><small data-o="o"></small></span><input type="range" min="0" max="100" value="50" data-k="o"></label>
+      <label><span><b>Ta’lim va AI savodxonligiga sarmoya</b><small data-o="e"></small></span><input type="range" min="0" max="100" value="50" data-k="e"></label>
+    </div>
+    <div class="m11-ind"></div>
+    <div class="m11-nar"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m11-sim'); if(!w) return;
+    var ins=w.querySelectorAll('input[type=range]'), ind=w.querySelector('.m11-ind'), nar=w.querySelector('.m11-nar');
+    function c(x){return Math.max(3,Math.min(97,Math.round(x)));}
+    function lvl(v){return v<34?'past':(v<67?'o‘rta':'yuqori');}
+    function txt(v){return v<20?'juda past':(v<40?'past':(v<60?'o‘rtacha':(v<80?'yuqori':'juda yuqori')));}
+    function draw(){
+      var r=+ins[0].value, o=+ins[1].value, e=+ins[2].value;
+      w.querySelector('[data-o="r"]').textContent=txt(r)+' ('+r+')';
+      w.querySelector('[data-o="o"]').textContent=txt(o)+' ('+o+')';
+      w.querySelector('[data-o="e"]').textContent=txt(e)+' ('+e+')';
+      var inn=c(35+0.45*o-0.45*Math.max(0,r-45)+0.25*e);
+      var xav=c(25+0.55*r-0.25*Math.max(0,o-50)+0.2*e-0.1*Math.max(0,50-r));
+      var ish=c(15+0.65*e+0.12*o-0.08*Math.max(0,r-70));
+      var ten=c(75-0.55*e-0.15*o+0.1*Math.max(0,50-r));
+      var erk=c(30+0.2*o+0.15*e+0.6*Math.min(r,55)-0.9*Math.max(0,r-65));
+      var I=[["Innovatsiya va startaplar",inn,"var(--accent-2)"],["Xavfsizlik (firibgarlik, deepfake nazorati)",xav,"var(--ok)"],["Ishchilarning moslashuvi",ish,"var(--accent)"],["Tengsizlik xavfi",ten,"var(--bad)"],["Shaxsiy erkinlik va maxfiylik",erk,"var(--info)"]];
+      ind.innerHTML=I.map(function(x){return '<div><b>'+x[0]+'</b><div class="m11-bar"><i style="width:'+x[1]+'%;background:'+x[2]+'"></i></div><small>'+lvl(x[1])+'</small></div>';}).join('');
+      var p=[];
+      if(r<30) p.push('<b>Qoidalar deyarli yo‘q.</b> Yangi AI xizmatlari har hafta chiqadi, startaplar tez o‘sadi. Lekin deepfake reklamalar va ovozli firibgarlik oddiy holga aylangan: banklar har bir yirik o‘tkazmani qo‘shimcha qo‘ng‘iroq bilan tasdiqlaydi, odamlar video dalillarga ishonmay qo‘ygan.');
+      else if(r<70) p.push('<b>Qoidalar o‘rtacha va xavfga asoslangan.</b> Ishga olish, kredit, tibbiyot kabi yuqori xavfli sohalarda AI tekshiruvdan o‘tadi, chatbotlar o‘zini AI deb tanishtiradi, AI kontent belgilanadi. Kichik kompaniyalar ba’zan hujjatbozlikdan nolishadi, lekin fuqarolar ishonchi saqlangan.');
+      else p.push('<b>Qoidalar juda qattiq.</b> Har bir AI xizmati uzoq ruxsat jarayonidan o‘tadi. Xavfsizlik yuqori, ammo ko‘p yangi xizmatlar mamlakatga kelmaydi yoki kech keladi; iqtidorli dasturchilarning bir qismi chet elga ketadi, ayrim foydalanuvchilar VPN orqali xorijiy xizmatlardan nazoratsiz foydalanadi.');
+      if(o>=60) p.push('<b>Ochiq modellar keng tarqalgan.</b> Universitetlar va mahalliy kompaniyalar o‘zbek tiliga moslashtirilgan modellarni o‘z serverlarida ishlatadi — ma’lumot mamlakat ichida qoladi, xarajat past. Ayni paytda xavfsizlik cheklovlari olib tashlangan modellar firibgarlar qo‘lida ham bor.');
+      else if(o<=30) p.push('<b>AI asosan bir nechta yirik xorijiy xizmat orqali keladi.</b> Sifat yuqori, lekin narx, mavjudlik va qoidalar boshqa mamlakatlardagi kompaniyalar qaroriga bog‘liq; mahalliy tillarga moslashish sekin.');
+      else p.push('<b>Ochiq va yopiq modellar aralash ishlatiladi:</b> oddiy vazifalar uchun mahalliy ochiq modellar, murakkab vazifalar uchun xorijiy xizmatlar.');
+      if(e>=65) p.push('<b>Ta’limga katta sarmoya kiritilgan.</b> Maktab va OTMlarda AI savodxonligi majburiy, o‘qituvchilar qayta tayyorlangan. Andijondagi bitiruvchi Dilnoza o‘z sohasini chuqur biladi va AI agentlar bilan ishlaydi; o‘zgargan kasblardagi odamlar qayta o‘qish dasturlari orqali yangi ishga o‘tgan.');
+      else if(e>=35) p.push('<b>Ta’lim qisman moslashgan.</b> Yirik shaharlarda AI ko‘nikmalari yaxshi, qishloq joylarida esa sezilarli orqada. AI dan foydalana oladiganlar va olmaydiganlar orasida yangi «raqamli tafovut» paydo bo‘lgan.');
+      else p.push('<b>Ta’limga e’tibor kam.</b> AI imkoniyatlaridan asosan kichik bir guruh foyda ko‘radi. Ko‘pchilik firibgarlikka osonroq uchraydi, takroriy ish qiladigan xodimlar ishsiz qolish xavfiga duch kelgan, tengsizlik o‘sgan.');
+      if(r>=40&&r<=75&&e>=60) p.push(':ik-info: <b>Kuzatish:</b> o‘rtacha qoidalar + kuchli ta’lim ko‘p ko‘rsatkichlarda muvozanat beradi. Lekin bu modeldagi soddalashtirilgan bog‘liqlik — real hayotda madaniyat, iqtisodiyot va xalqaro vaziyat ham katta rol o‘ynaydi.');
+      else if(e<35) p.push(':ik-info: <b>Kuzatish:</b> qanday qoida tanlanmasin, ta’lim past bo‘lsa, odamlarning moslashuvi va xavfsizligi zaif qoladi. Esseda shu bog‘liqlikni tahlil qilib ko‘ring.');
+      else p.push(':ik-info: <b>Kuzatish:</b> har bir slayder bir narsani yaxshilab, boshqasiga «narx» qo‘yadi. Mukammal variant yo‘q — siyosat — kelishuvlar san’ati.');
+      nar.innerHTML='<p>:ik-kalendar: <b>2030-yil, ssenariy:</b></p><p>'+p.join('</p><p>')+'</p>';
+    }
+    ins.forEach(function(i){i.addEventListener('input',draw);});
+    w.querySelectorAll('[data-p]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-p').split(','); ins.forEach(function(i,k){i.value=v[k];}); draw();});});
+    draw();
+  })();
+  </script>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato fikr</th><th>Nima uchun noto‘g‘ri</th><th>Aniqrog‘i</th></tr></thead><tbody>
+    <tr><td>«AI ni bitta qonun bilan to‘xtatish mumkin»</td><td>Poyga mantiqi, ochiq modellar va xalqaro raqobat</td><td>To‘xtatib bo‘lmaydi, lekin qoidalar bilan yo‘naltirish mumkin</td></tr>
+    <tr><td>«Ochiq model — har doim yaxshi» yoki «har doim xavfli»</td><td>Ikkala tomonning ham kuchli dalillari bor</td><td>Foyda va xavfni model kuchi va qo‘llanish bo‘yicha baholash</td></tr>
+    <tr><td>«EU AI Act faqat Yevropa kompaniyalariga tegishli»</td><td>Yevropa Ittifoqi bozorida xizmat ko‘rsatgan har qanday kompaniyaga taalluqli</td><td>Xorijiy mijozlar bilan ishlasangiz, ularning qonunlarini ham o‘rganing</td></tr>
+    <tr><td>«AQShda AI umuman tartibga solinmagan»</td><td>Federal yagona qonun yo‘q, lekin farmonlar, idora qoidalari va shtat qonunlari bor</td><td>Tizim parchalangan va tez o‘zgaradi</td></tr>
+    <tr><td>«Prompt injener — kelajakning yagona kasbi»</td><td>Prompt yozish ko‘nikmasi ko‘p kasblarning bir qismiga aylanmoqda</td><td>Soha bilimi + AI savodxonligi kombinatsiyasi muhim</td></tr>
+    <tr><td>Strategiya yoki qonun haqida raqam va sanalarni manbasiz yozish</td><td>Hujjatlar yangilanadi, AI esa eskirgan yoki to‘qilgan ma’lumot berishi mumkin</td><td>lex.uz va rasmiy saytlarda tekshirish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Poyga: ulkan investitsiyalar, chiplar, AQSh–Xitoy raqobati; «mahbus dilemmasi» — hech kim birinchi bo‘lib to‘xtamaydi.</li>
+    <li>Ochiq og‘irliklar (Llama, Mistral, Qwen, DeepSeek) internetga chiqqach, ularni qaytarib bo‘lmaydi.</li>
+    <li>2023-yilgi «pauza» xati majburiy emas edi va poyga mantiqini yengolmadi, lekin muhokamani boshlab berdi.</li>
+    <li>EU AI Act: taqiqlangan → yuqori → cheklangan → minimal xavf. AQSh — parchalangan, Xitoy — texnologiya bo‘yicha qoidalar, O‘zbekiston — 2030-yilgacha strategiya.</li>
+    <li>Kelajak ko‘nikmalari: AI savodxonligi, tanqidiy fikrlash, chuqur soha bilimi, muloqot, moslashuvchanlik, etika.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-noutbuk:</span><b>Talaba noutbuki</b>Kichik ochiq modelni internetsiz ishlatish mumkin — maxfiy ma’lumot qurilmadan chiqmaydi.</div>
+    <div><span class="e">:ik-sumka:</span><b>Yevropaga freelancer</b>Mijoz uchun chatbot yasasangiz, u o‘zini «AI» deb tanishtirishi kerak — bu shaffoflik talabi.</div>
+    <div><span class="e">:ik-talaba:</span><b>Rezyume</b>Ish beruvchilar «AI dan foydalana olasizmi?» deb so‘ray boshlagan — misollar bilan javob tayyorlang.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"2023-yilgi «pauza» xati kuchli AI modellarini o‘qitishni 6 oyga to‘xtatdi.","a":false,"e":"Xat majburiy emas edi; hech bir yirik kompaniya to‘xtamadi."},
+   {"s":"Ochiq og‘irlikli modelni chiqargan kompaniya uni keyinchalik barcha kompyuterlardan o‘chira olmaydi.","a":true,"e":"Fayllar nusxalanib tarqaladi; markaziy o‘chirgich yo‘q."},
+   {"s":"EU AI Act’ga ko‘ra chatbotlar foydalanuvchiga AI bilan gaplashayotganini bildirishi kerak.","a":true,"e":"Bu cheklangan xavf darajasidagi shaffoflik talabi."},
+   {"s":"Kredit skoringi EU AI Act bo‘yicha minimal xavfli tizim hisoblanadi.","a":false,"e":"Kredit skoringi odamlarning moliyaviy imkoniyatlariga ta’sir qiladi — yuqori xavf."},
+   {"s":"O‘zbekistonda 2024-yilda 2030-yilgacha AI ni rivojlantirish strategiyasi tasdiqlangan.","a":true,"e":"2024-yil oktyabrda Prezident qarori bilan; tafsilotlarni rasmiy manbada tekshiring."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="11-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"AI poygasini «mahbus dilemmasi» bilan tushuntirishning mohiyati nima?","o":["Har bir tomon raqibidan qo‘rqib tezlashadi, natijada umumiy xavf ortadi","Hamma tomon doim hamkorlik qiladi","Faqat bitta tomon AI yaratadi","Poyga tezda o‘z-o‘zidan to‘xtaydi"],"a":0,"e":"Birinchi bo‘lib to‘xtagan tomon yutqazishidan qo‘rqib, hech kim to‘xtamaydi."},
+   {"q":"AQSh Xitoyga qarshi AI sohasida qaysi asosiy chorani qo‘llagan?","o":["Ilg‘or AI chiplari va uskunalari eksportini cheklash","Internetni butunlay uzish","Barcha Xitoy ilovalarini sotib olish","Xitoy olimlariga Nobel berishni taqiqlash"],"a":0,"e":"2022-yil oktyabridan boshlab eksport nazorati joriy qilingan va o‘zgartirib borilgan."},
+   {"q":"Ochiq og‘irlikli (open weights) model nima?","o":["Parametrlari hamma uchun yuklab olishga ochiq model","Faqat bepul chat sayti","Parolsiz ishlaydigan veb-sayt","Faqat ochiq havoda ishlaydigan robot"],"a":0,"e":"Og‘irliklarni yuklab, o‘z kompyuteringizda ishlatish va moslashtirish mumkin."},
+   {"q":"Meta’ning birinchi LLaMA modeli bilan 2023-yilda nima bo‘ldi?","o":["Faqat tadqiqotchilarga berilgan bo‘lsa-da, tez orada fayllari internetda tarqalib ketdi","U hech qachon chiqarilmadi","U faqat Xitoyda ishladi","Sud qarori bilan barcha nusxalari o‘chirildi"],"a":0,"e":"Bu ochiq modelni «qaytarib olish» mumkin emasligining yaqqol misoli."},
+   {"q":"EU AI Act qachon kuchga kirgan?","o":["2024-yil 1-avgustda","2020-yil 1-yanvarda","2022-yil 30-noyabrda","Hali kuchga kirmagan"],"a":0,"e":"Qonun 2024-yil avgustda kuchga kirgan va bosqichma-bosqich qo‘llaniladi."},
+   {"q":"Davlat tomonidan fuqarolarni ijtimoiy reytinglash EU AI Act’da qaysi darajada?","o":["Taqiqlangan","Yuqori xavf","Cheklangan xavf","Minimal xavf"],"a":0,"e":"Social scoring — taqiqlangan amaliyotlar ro‘yxatida."},
+   {"q":"Ishga olishda rezyumelarni AI bilan saralash qaysi darajaga kiradi?","o":["Yuqori xavf","Minimal xavf","Taqiqlangan","Hech qaysi — qonun qo‘llanilmaydi"],"a":0,"e":"Ishga olish — odamlar hayotiga ta’sir qiluvchi yuqori xavfli soha."},
+   {"q":"Xitoyning generativ AI ga yondashuvining xususiyati qaysi?","o":["Xizmatlar ro‘yxatdan o‘tishi, kontent qoidalariga rioya qilishi va AI kontentni belgilashi talab qilinadi","Hech qanday qoida yo‘q","Generativ AI butunlay taqiqlangan","Faqat EU AI Act amal qiladi"],"a":0,"e":"Xitoy aniq texnologiyalar bo‘yicha alohida qoidalar qabul qilgan, davlat nazorati kuchli."},
+   {"q":"2030-yilga qadar eng muhim ko‘nikmalar to‘plamiga nima kiradi?","o":["AI savodxonligi, tanqidiy fikrlash va chuqur soha bilimi","Faqat tez yozish","Faqat bitta AI vositasining tugmalarini yodlash","AI dan umuman foydalanmaslik"],"a":0,"e":"Vositalar o‘zgaradi; tanqidiy fikrlash va soha bilimi bilan birga AI savodxonligi qiymatli bo‘lib qoladi."},
+   {"q":"Nega 2023-yilgi «pauza» xati foydasiz emas edi?","o":["U AI xavfi mavzusini jamoatchilik va hukumatlar kun tartibiga olib chiqdi","U AI rivojini butunlay to‘xtatdi","U xalqaro majburiy shartnomaga aylandi","U barcha ochiq modellarni o‘chirdi"],"a":0,"e":"Xat bevosita natija bermagan bo‘lsa-da, muhokama va tartibga solishga turtki bo‘ldi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Nima uchun AI «umumiy maqsadli texnologiya» deyiladi va bu poygaga qanday ta’sir qiladi?</summary><p>Elektr yoki internet kabi barcha sohalarga ta’sir qiladi; shuning uchun undan voz kechish iqtisodiy va harbiy ortda qolishni anglatadi — davlatlar va kompaniyalar to‘xtashni xohlamaydi.</p></details>
+    <details class="qa"><summary>AQSh va Xitoy AI raqobatining asosiy vositalari qaysilar?</summary><p>Ulkan investitsiyalar, chiplar va eksport nazorati, davlat strategiyalari (Xitoyning 2017-yilgi rejasi), kuchli va ochiq modellar yaratish.</p></details>
+    <details class="qa"><summary>«Mahbus dilemmasi» AI poygasini qanday tushuntiradi?</summary><p>Ikki tomon hamkorlik qilsa ikkalasi yutadi, lekin har biri raqibidan qo‘rqib tezlashishni tanlaydi va umumiy xavf ortadi. Chiqish — tekshiriladigan kelishuvlar.</p></details>
+    <details class="qa"><summary>Ochiq og‘irlikli modellarning 2 ta foydasi va 2 ta xavfini ayting.</summary><p>Foyda: maxfiylik (lokal ishlash), arzonlik va mustaqillik, mahalliy tillarga moslashtirish. Xavf: xavfsizlik cheklovlarini olib tashlash, deepfake/spam arzonlashuvi, qaytarib bo‘lmaslik.</p></details>
+    <details class="qa"><summary>2023-yilgi «pauza» xati nima taklif qilgan va nega amalga oshmagan?</summary><p>Eng kuchli AI larni o‘qitishni kamida 6 oyga to‘xtatish. Majburiy kuchi yo‘q edi, poyga mantiqi va tekshirib bo‘lmaslik sababli hech kim to‘xtamadi.</p></details>
+    <details class="qa"><summary>EU AI Act’ning 4 ta xavf darajasini misollar bilan tushuntiring.</summary><p>Taqiqlangan (ijtimoiy reyting, ta’limda his-tuyg‘u aniqlash); yuqori (ishga olish, kredit, tibbiy asboblar); cheklangan (chatbotlar, deepfake — shaffoflik); minimal (spam filtr, o‘yinlar).</p></details>
+    <details class="qa"><summary>AQSh va Yevropa Ittifoqining AI ni tartibga solishdagi farqi nimada?</summary><p>Yevropa Ittifoqida yagona keng qamrovli qonun bor; AQShda federal yagona qonun yo‘q — farmonlar, idora qoidalari va shtat qonunlari, siyosat ma’muriyatga qarab o‘zgaradi.</p></details>
+    <details class="qa"><summary>O‘zbekistonning AI sohasidagi asosiy strategik hujjatlari qaysilar?</summary><p>2024-yil oktyabrda tasdiqlangan «2030-yilgacha sun’iy intellekt texnologiyalarini rivojlantirish strategiyasi» va «Raqamli O‘zbekiston-2030» strategiyasi. Tafsilotlar rasmiy manbalarda tekshiriladi.</p></details>
+    <details class="qa"><summary>AI davrida qaysi ko‘nikmalar qimmatlashadi va nega?</summary><p>AI savodxonligi, tanqidiy fikrlash, chuqur soha bilimi, muloqot, moslashuvchanlik, etika — chunki vositalar o‘zgaradi, AI xato qiladi, inson muloqoti va mas’uliyatini avtomatlashtirish qiyin.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Kurs dasturidagi mustaqil ta’lim mavzusi: <b>«AI va mening kasbim: 2030-yil» mavzusida esse yozish</b> (4 soat).</p>
+  <ol class="num-list">
+    <li>Hajmi 2–3 sahifa (taxminan 800–1200 so‘z). Esseni <b>o‘zingiz</b> yozing; AI dan faqat g‘oya, reja yoki grammatika tekshiruvi uchun foydalansangiz — oxirida buni e’lon qiling (12-ma’ruzadagi namuna bo‘yicha).</li>
+    <li>Tuzilma: kirish (kasbingiz bugun) → 2030-yilda kasbingizdagi qaysi vazifalar o‘zgaradi (9- va 10-ma’ruzalar) → qaysi qonun yoki qoidalar ta’sir qilishi mumkin (11.3) → sizga qanday ko‘nikmalar kerak va ularni qanday rivojlantirasiz (11.4) → xulosa.</li>
+    <li>«2030-yil ssenariy simulyatori»dan kamida bitta ssenariyni tanlab, uning kasbingizga ta’sirini tahlil qiling.</li>
+    <li>Kamida 3 ta ishonchli manbaga (hisobot, rasmiy hujjat, ilmiy maqola) havola qiling. Raqamlarni manba va yil bilan bering.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq (esse urg‘usi)"><script type="application/json">
+  ["O‘qituvchi: AI repetitorlar davrida o‘qituvchining roli qanday o‘zgaradi?","Shifokor yoki hamshira: AI tashxis yordamchilari va javobgarlik.","Huquqshunos: AI hujjat tahlili va yuridik xizmatlar narxi.","Iqtisodchi yoki buxgalter: avtomatlashgan hisob va tahlilchi roli.","Dasturchi: AI agentlar kod yozadigan davrda dasturchining qiymati.","Dizayner yoki rassom: generativ AI va ijodiy mualliflik.","Jurnalist: deepfake davrida ishonch va faktlarni tekshirish.","Agronom yoki fermer: Farg‘ona vodiysida aniq dehqonchilik va suv tejash.","Tarjimon yoki filolog: mashina tarjimasi va o‘zbek tilining raqamli kelajagi.","Tadbirkor: kichik biznes uchun AI imkoniyatlari va xavflari.","Davlat xizmatchisi: AI va davlat xizmatlarida adolat va maxfiylik.","O‘zingiz tanlagan kasb (o‘qituvchi bilan kelishib): ssenariy simulyatoridagi «Muvozanat» va «Yovvoyi G‘arb» ssenariylarini solishtirish."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (esse)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Kasbdagi vazifalar o‘zgarishi aniq va asosli tahlil qilingan</td><td>2</td></tr>
+    <tr><td>Tartibga solish va ssenariy tahlili mavzuga bog‘langan</td><td>1</td></tr>
+    <tr><td>Shaxsiy ko‘nikmalar rejasi aniq va amaliy</td><td>1</td></tr>
+    <tr><td>Manbalar ishonchli, raqamlar yil bilan; AI yordami e’lon qilingan (agar bo‘lsa)</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Poyga</b>Investitsiyalar, chiplar va AQSh–Xitoy raqobati AI ni to‘xtovsiz oldinga suradi.</div>
+    <div><b>Mahbus dilemmasi</b>Hech kim birinchi bo‘lib to‘xtamaydi — chiqish yo‘li tekshiriladigan kelishuvlar.</div>
+    <div><b>Ochiq modellar</b>Llama, Mistral, Qwen, DeepSeek — fayllar tarqalgach qaytarib bo‘lmaydi.</div>
+    <div><b>«Pauza» xati</b>Majburiy emas edi, poygani to‘xtatmadi, lekin muhokamani boshladi.</div>
+    <div><b>EU AI Act</b>Taqiqlangan → yuqori → cheklangan → minimal; 2024-yil avgustdan kuchda.</div>
+    <div><b>Boshqa yondashuvlar</b>AQSh — parchalangan, Xitoy — texnologiyaga oid qoidalar, O‘zbekiston — 2030 strategiyasi.</div>
+    <div><b>Kelajak kasblari</b>AI joriy qilish, audit, ma’lumot, agent operatori; «inson» kasblari qadri oshadi.</div>
+    <div><b>Ko‘nikmalar</b>AI savodxonligi + tanqidiy fikrlash + chuqur soha bilimi + etika.</div>
+  </div>
+</section>

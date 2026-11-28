@@ -1,0 +1,444 @@
+<!--meta
+{
+  "lead": "Bugun siz til modelining «ruli»ni qo‘lga olasiz. Simulyatorda temperatura, top-p va top-k ni o‘zgartirib, bir xil so‘rovga 10 tadan javob yaratasiz: qachon javoblar bir xil, qachon rang-barang, qachon esa bema’ni bo‘lib qolishini o‘z ko‘zingiz bilan ko‘rasiz. Keyin ehtimollarni qo‘lda hisoblaysiz va har xil vazifa uchun to‘g‘ri sozlamani tanlashni o‘rganasiz.",
+  "goals": [
+    "temperatura, top-p va top-k ni o‘zgartirib, javoblarning xilma-xilligi va sifatiga ta’sirini tajribada ko‘rsata olasiz",
+    "ehtimollik taqsimotidan tokenni tasodifiy tanlash («rulet») qanday ishlashini tushuntira olasiz",
+    "top-k va top-p filtridan keyingi ehtimollarni va temperaturaning ta’sirini sodda hisob bilan topa olasiz",
+    "aniq (hisob, kod, fakt) va ijodiy (she’r, slogan, g‘oya) vazifalar uchun mos sozlamani asoslab tanlay olasiz",
+    "chat ilovalarida sozlama bo‘lmaganda «ijodkorlik»ni prompt so‘zlari bilan boshqara olasiz"
+  ],
+  "z": "Rulni qo‘lga oling",
+  "pyto": "Simulyatorda bitta qoida: <b>bir vaqtda faqat bitta slayderni</b> o‘zgartiring. Ikkalasini birdan o‘zgartirsangiz, qaysi biri ta’sir qilganini bilolmay qolasiz. Bu — har qanday ilmiy tajribaning oltin qoidasi."
+}
+-->
+<div class="hook"><b class="q">Nega bir xil savolga AI har safar boshqacha javob beradi?</b><p>Ikki kursdosh ChatGPT’dan bir xil so‘z bilan «Andijon haqida she’r yoz» deb so‘radi. Ikkalasi ham boshqa-boshqa she’r oldi. Keyin «2 + 2 necha?» deb so‘rashdi — javob ikkalasida ham bir xil. Demak, model ba’zan «ijodkor», ba’zan «aniq». Bu xulq sozlamalarga va ehtimollar taqsimotiga bog‘liq. Bugun shu sozlamalar bilan o‘zingiz o‘ynab ko‘rasiz — sindirib ham ko‘rasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Sampling (namuna olish)","d":"Keyingi tokenni ehtimollarga qarab tasodifiy tanlash. 30% ehtimolli token taxminan har 10 urinishdan 3 tasida chiqadi."},
+   {"t":"Temperatura (temperature)","d":"Taqsimotni keskinlashtiradi (T &lt; 1) yoki tekislaydi (T &gt; 1). T = 0 — har doim eng ehtimolli token."},
+   {"t":"Greedy (ochko‘z) tanlash","d":"Har qadamda faqat eng ehtimolli tokenni olish. T = 0 ga teng kuchli."},
+   {"t":"Top-k","d":"Faqat eng ehtimolli k ta token qoldiriladi, qolganlari tashlanadi; so‘ng ehtimollar qayta normallanadi."},
+   {"t":"Top-p (nucleus sampling)","d":"Eng ehtimolli tokenlar yig‘indisi p ga yetguncha olinadi, «dum» tashlanadi."},
+   {"t":"Normallash","d":"Filtrdan keyin qolgan ehtimollarni ularning yig‘indisiga bo‘lib, yana 100% ga keltirish."},
+   {"t":"Determinizm","d":"Bir xil kirishga har doim bir xil natija berish. Testlar, hisoblar va ma’lumot ajratishda muhim."},
+   {"t":"Playground","d":"Model sozlamalarini qo‘lda o‘zgartirib sinash mumkin bo‘lgan veb-sahifa (masalan, Google AI Studio)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">3.1-jadval. Uchta «rul» va ularning ta’siri</div>
+  <table><thead><tr><th>Sozlama</th><th>Kichik qiymat</th><th>Katta qiymat</th><th>Odatiy diapazon</th></tr></thead><tbody>
+    <tr><td>Temperatura</td><td>Barqaror, takroriy, «zerikarli»</td><td>Xilma-xil, kutilmagan, xatoga moyil</td><td>0 – 1 yoki 0 – 2 (xizmatga qarab)</td></tr>
+    <tr><td>Top-p</td><td>Faqat eng kuchli bir-ikki variant</td><td>Deyarli hamma variant ruxsat</td><td>0 – 1 (ko‘pincha 0.9–1)</td></tr>
+    <tr><td>Top-k</td><td>k = 1 — greedy</td><td>Ko‘p variant ruxsat</td><td>1 – yuzlab (ba’zi xizmatlarda yo‘q)</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bu sozlamalar qayerda bor?</span><p>Oddiy chat ilovalarida (ChatGPT, Claude, Gemini, Copilot, DeepSeek) temperatura odatda <b>ko‘rinmaydi</b> — uni ishlab chiquvchi tanlagan. Uni quyidagi joylarda o‘zgartirish mumkin (2026-yil holatiga ko‘ra; interfeys va mavjudlik o‘zgaradi, O‘zbekistonda ishlashini rasmiy saytdagi mamlakatlar ro‘yxatidan tekshiring):</p></div>
+  <div class="table-wrap"><div class="cap">3.2-jadval. Sozlamalar bilan tajriba qilish mumkin bo‘lgan joylar</div>
+  <table><thead><tr><th>Vosita</th><th>Qayerda</th><th>Izoh</th></tr></thead><tbody>
+    <tr><td><span class="ai-logo" role="img" aria-label="Google Gemini"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4285F4" fill-rule="evenodd" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span> Google AI Studio</td><td><code>aistudio.google.com</code>, o‘ng paneldagi «Temperature», «Top P» kabi sozlamalar</td><td>Google hisobi bilan kiriladi; dasturchilar uchun mo‘ljallangan</td></tr>
+    <tr><td><span class="ai-logo" role="img" aria-label="ChatGPT (OpenAI)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span> OpenAI Playground</td><td><code>platform.openai.com</code> → Playground</td><td>API hisobi kerak; to‘lov talab qilinishi mumkin</td></tr>
+    <tr><td><span class="ai-logo" role="img" aria-label="Anthropic"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg></span> Claude Console (Anthropic)</td><td><code>platform.claude.com</code> → Workbench</td><td>API hisobi kerak; Claude’da temperatura 0–1 oralig‘ida</td></tr>
+    <tr><td>API (dastur orqali)</td><td>So‘rovdagi <code>temperature</code>, <code>top_p</code> parametrlari</td><td>Dasturchilar uchun; ba’zi fikrlovchi modellarda bu sozlamalar cheklangan bo‘lishi mumkin</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Sampling tajribalari" data-sub="3.1-mavzu">
+  <h2>Temperatura va sampling tajribalari</h2>
+  <p class="lead-p">Simulyatorda to‘rtta so‘rov bor. Har biri uchun model ehtimollari qo‘lda tuzilgan (o‘quv maqsadida), lekin mexanizm haqiqiy: tokenlar sizning sozlamalaringiz bo‘yicha tasodifiy tanlanadi.</p>
+
+  <h3>Namunaviy tajriba: «2 + 2 =» ni sindirish</h3>
+  <ol class="steps">
+    <li><div class="st-title">So‘rovni tanlang</div><p>Simulyatorda «2 + 2 =» ni tanlang. Temperatura 1, top-p 1, top-k 10.</p></li>
+    <li><div class="st-title">10 ta javob yarating</div><p>«Generatsiya ×10» ni bosing. Ko‘pchilik javob — «4». Lekin kamdan-kam hollarda «5» yoki «22» chiqishi mumkin: bu kichik ehtimolli tokenlar.</p></li>
+    <li><div class="st-title">Temperaturani 2 ga oshiring</div><p>Yana 2–3 marta generatsiya qiling. Xato javoblar ancha ko‘payadi — taqsimot tekislandi.</p></li>
+    <li><div class="st-title">Endi T = 0</div><p>Hamma 10 ta javob bir xil va to‘g‘ri bo‘ladi. Aniq vazifalar uchun aynan shu kerak.</p></li>
+  </ol>
+
+  <div class="card" id="a03-sim">
+    <style>
+      #a03-sim select{padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:1rem var(--f-body);max-width:100%}
+      #a03-sim .a03-sl{display:grid;grid-template-columns:100px 1fr 54px;gap:10px;align-items:center;margin:6px 0}
+      #a03-sim input[type=range]{width:100%;accent-color:var(--accent)}
+      #a03-sim .a03-v{font:700 1rem var(--f-mono);color:var(--accent);text-align:right}
+      #a03-sim .a03-bar{display:grid;grid-template-columns:minmax(90px,120px) 1fr 62px;gap:8px;align-items:center;margin:4px 0;font-size:.88rem}
+      #a03-sim .a03-bar .tr{height:13px;border-radius:7px;background:var(--surface-2);overflow:hidden}
+      #a03-sim .a03-bar .tr i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .3s}
+      #a03-sim .a03-bar.bad .tr i{background:linear-gradient(90deg,#FF6B7A,#FFC145)}
+      #a03-sim .a03-bar.cut{opacity:.3}
+      #a03-sim .a03-bar .p{font:.82rem var(--f-mono);text-align:right}
+      #a03-sim ol.a03-out{margin:10px 0 0;padding-left:24px;font-size:.93rem}
+      #a03-sim ol.a03-out li.bad{color:var(--bad)}
+      #a03-sim ol.a03-out li.rep{opacity:.65}
+      #a03-sim .a03-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+      #a03-sim .a03-stats div{padding:8px;border-radius:10px;background:var(--surface-2);text-align:center}
+      #a03-sim .a03-stats b{display:block;font:700 1.25rem var(--f-mono);color:var(--accent)}
+      #a03-sim .a03-stats small{color:var(--text-2)}
+      #a03-sim .a03-ch{margin-top:12px;display:grid;gap:6px}
+      #a03-sim .a03-ch div{padding:8px 12px;border-radius:10px;border:1px dashed var(--line-2);font-size:.9rem}
+      #a03-sim .a03-ch div.ok{border-style:solid;border-color:var(--ok);background:rgba(61,220,151,.08)}
+      @media (max-width:520px){#a03-sim .a03-sl{grid-template-columns:70px 1fr 46px}}
+    </style>
+    <h4 style="margin-top:0">:ik-sozlama: Sampling simulyatori</h4>
+    <label style="display:block;margin-bottom:8px">So‘rov: <select class="a03-p">
+      <option value="0">«Andijon haqida she’r boshlanishi»</option>
+      <option value="1">«2 + 2 =»</option>
+      <option value="2">«Rasmiy xat boshlanishi»</option>
+      <option value="3">«Kafe uchun nom g‘oyasi»</option>
+    </select></label>
+    <div class="a03-sl"><span>Temperatura</span><input type="range" class="a03-t" min="0" max="2" step="0.05" value="1" aria-label="Temperatura"><span class="a03-v a03-tv">1.00</span></div>
+    <div class="a03-sl"><span>Top-p</span><input type="range" class="a03-tp" min="0.05" max="1" step="0.05" value="1" aria-label="Top-p"><span class="a03-v a03-pv">1.00</span></div>
+    <div class="a03-sl"><span>Top-k</span><input type="range" class="a03-k" min="1" max="10" step="1" value="10" aria-label="Top-k"><span class="a03-v a03-kv">10</span></div>
+    <div style="font-size:.85rem;color:var(--text-2);margin-top:6px">Birinchi tokenning ehtimollari (sozlamalardan keyin):</div>
+    <div class="a03-bars"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a03-gen" type="button">:ik-aralash: Generatsiya ×10</button><button class="btn sm a03-def" type="button">↺ Standart sozlamalar</button></div>
+    <ol class="a03-out"></ol>
+    <div class="a03-stats" style="display:none">
+      <div><b class="s1">0</b><small>turli javob / 10</small></div>
+      <div><b class="s2">0</b><small>eng ko‘p takrorlangan ulush</small></div>
+      <div><b class="s3">0</b><small>xato / bema’ni</small></div>
+    </div>
+    <h4 style="margin-bottom:4px">:ik-maqsad: Simulyator topshiriqlari (avtomatik tekshiriladi)</h4>
+    <div class="a03-ch">
+      <div data-c="c1">S1. «2 + 2 =»: 10 ta javobning <b>hammasi bir xil va to‘g‘ri</b> bo‘ladigan sozlamani toping.</div>
+      <div data-c="c2">S2. «Rasmiy xat boshlanishi»: <b>0 ta xato</b> (norasmiy murojaat yo‘q), lekin kamida <b>3 xil</b> javob.</div>
+      <div data-c="c3">S3. «Kafe uchun nom g‘oyasi»: kamida <b>7 xil</b> nom va <b>0 ta</b> bema’ni variant.</div>
+      <div data-c="c4">S4. «Sindirib ko‘ring»: istalgan so‘rovda 10 tadan kamida <b>4 ta</b> xato/bema’ni javob chiqaring.</div>
+    </div>
+    <div class="a03-chs" style="margin-top:8px;font:600 .85rem var(--f-mono);color:var(--text-2)"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a03-sim'); if(!w) return;
+    var P=[
+      {pre:'Andijon, ',o:[['bog‘laring',.30,0,[['gullarga burkangan…',.5],['ko‘klamda yashnagan…',.35],['meni chorlaydi doim…',.15]]],['ey',.18,0,[['ona shahrim, ko‘nglim…',.6],['qadimiy diyorim…',.4]]],['seni',.16,0,[['sog‘indim har tongda…',.55],['kuylayman qo‘shig‘imda…',.45]]],['tonglaring',.12,0,[['oltindek yog‘du sochar…',.6],['shabnamli, musaffo…',.4]]],['qadim',.10,0,[['Bobur yurti, aziz makon…',.7],['tarixing — mangu doston…',.3]]],['kechalaring',.07,0,[['yulduzlarga to‘la…',1]]],['muzqaymoq',.04,1,[['narxi necha pul?',1]]],['Excel',.03,1,[['jadvalini ochaman.',1]]]]},
+      {pre:'2 + 2 = ',o:[['4',.93,0,[['.',.7],['. Bu oddiy qo‘shish.',.3]]],['to‘rt',.04,0,[['.',1]]],['5',.015,1,[['.',1]]],['22',.01,1,[['(xato).',1]]],['baliq',.005,1,[['.',1]]]]},
+      {pre:'',o:[['Hurmatli',.62,0,[['dekan janoblari,',.55],['Aziz Karimovich,',.3],['hamkasblar,',.15]]],['Assalomu',.20,0,[['alaykum, hurmatli rahbar!',.7],['alaykum, muhtaram ustoz!',.3]]],['Muhtaram',.10,0,[['rektor janoblari,',.6],['komissiya a’zolari,',.4]]],['Salom,',.05,1,[['qalaysan, oka?',1]]],['Yo‘,',.03,1,[['nima gap?',1]]]]},
+      {pre:'Kafe nomi: «',o:[['Choyxona',.25,0,[['Navro‘z»',.4],['Bobur»',.35],['24/7»',.25]]],['Somsa',.15,0,[['Saroyi»',.6],['Uyi»',.4]]],['Qahva',.14,0,[['va Kitob»',.5],['Andijon»',.5]]],['Lagan',.10,0,[['Lounge»',1]]],['Dasturxon',.10,0,[['Plus»',1]]],['Non',.09,0,[['va Choy»',1]]],['Kosmik',.07,0,[['Palov»',1]]],['Bulut',.06,0,[['ustidagi Somsa»',1]]],['Xatolik',.04,1,[['404»',1]]]]}
+    ];
+    var sel=w.querySelector('.a03-p'), tS=w.querySelector('.a03-t'), pS=w.querySelector('.a03-tp'), kS=w.querySelector('.a03-k');
+    function apply(list){ // list: [[label,p,...]] -> array of probs after T, top-k, top-p
+      var T=+tS.value, P0=+pS.value, K=+kS.value, q;
+      if(T<0.01){ var mi=0; list.forEach(function(x,i){ if(x[1]>list[mi][1]) mi=i; }); q=list.map(function(x,i){return i===mi?1:0;}); }
+      else { var s=0; q=list.map(function(x){ var v=Math.pow(x[1],1/T); s+=v; return v; }); q=q.map(function(v){return v/s;}); }
+      var idx=q.map(function(v,i){return i;}).sort(function(a,b){return q[b]-q[a];}), keep={}, cum=0;
+      idx.forEach(function(i,r){ if(r<K && (cum<P0-1e-9||r===0)){ keep[i]=1; cum+=q[i]; } });
+      var s2=0; q.forEach(function(v,i){ if(keep[i]) s2+=v; });
+      return q.map(function(v,i){ return keep[i]?v/s2:0; });
+    }
+    function pick(pr){ var r=Math.random(), a=0; for(var i=0;i<pr.length;i++){ a+=pr[i]; if(r<a && pr[i]>0) return i; } for(var j=pr.length-1;j>=0;j--) if(pr[j]>0) return j; return 0; }
+    function bars(){
+      w.querySelector('.a03-tv').textContent=(+tS.value).toFixed(2); w.querySelector('.a03-pv').textContent=(+pS.value).toFixed(2); w.querySelector('.a03-kv').textContent=kS.value;
+      var p=P[+sel.value], pr=apply(p.o);
+      w.querySelector('.a03-bars').innerHTML=p.o.map(function(x,i){ return '<div class="a03-bar'+(pr[i]===0?' cut':'')+(x[2]?' bad':'')+'"><span>'+x[0]+'</span><span class="tr"><i style="width:'+(pr[i]*100).toFixed(1)+'%"></i></span><span class="p">'+(pr[i]===0?'kesildi':(pr[i]*100).toFixed(1)+'%')+'</span></div>'; }).join('');
+    }
+    var CH={}; try{ CH=JSON.parse(localStorage.getItem('si26:a03:ch')||'{}'); }catch(e){}
+    function showCh(){ var n=0; w.querySelectorAll('.a03-ch div').forEach(function(d){ var c=d.getAttribute('data-c'); if(CH[c]){ d.className='ok'; n++; if(d.innerHTML.indexOf('✓')<0) d.innerHTML='✓ '+d.innerHTML; } }); w.querySelector('.a03-chs').textContent='Bajarildi: '+n+' / 4'; }
+    function gen(){
+      var pi=+sel.value, p=P[pi], pr=apply(p.o), out=[], cnt={}, bad=0;
+      for(var k=0;k<10;k++){ var i=pick(pr), x=p.o[i], tails=x[3], tp=apply(tails), j=pick(tp), s=p.pre+x[0]+' '+tails[j][0];
+        if(x[0]==='4'||x[0]==='to‘rt') s=s.replace(' .','.').replace(' ,',',');
+        out.push([s,x[2]]); cnt[s]=(cnt[s]||0)+1; if(x[2]) bad++; }
+      var seen={};
+      w.querySelector('.a03-out').innerHTML=out.map(function(o){ var rep=seen[o[0]]; seen[o[0]]=1; return '<li class="'+(o[1]?'bad':'')+(rep?' rep':'')+'">'+o[0]+(o[1]?'  ✗':'')+'</li>'; }).join('');
+      var uniq=Object.keys(cnt).length, mx=0; for(var c in cnt) mx=Math.max(mx,cnt[c]);
+      var st=w.querySelector('.a03-stats'); st.style.display='grid';
+      w.querySelector('.s1').textContent=uniq; w.querySelector('.s2').textContent=(mx*10)+'%'; w.querySelector('.s3').textContent=bad;
+      var correct=out.every(function(o){ return o[0].indexOf('2 + 2 = 4')===0; });
+      if(pi===1 && uniq===1 && correct) CH.c1=1;
+      if(pi===2 && bad===0 && uniq>=3) CH.c2=1;
+      if(pi===3 && bad===0 && uniq>=7) CH.c3=1;
+      if(bad>=4) CH.c4=1;
+      try{ localStorage.setItem('si26:a03:ch',JSON.stringify(CH)); }catch(e){}
+      showCh();
+    }
+    [tS,pS,kS].forEach(function(e){ e.addEventListener('input',bars); }); sel.addEventListener('change',function(){ w.querySelector('.a03-out').innerHTML=''; w.querySelector('.a03-stats').style.display='none'; bars(); });
+    w.querySelector('.a03-gen').addEventListener('click',gen);
+    w.querySelector('.a03-def').addEventListener('click',function(){ tS.value=1; pS.value=1; kS.value=10; bars(); });
+    bars(); showCh();
+  })();
+  </script>
+
+  <div class="w-trials" data-title="Bashorat qiling, keyin simulyatorda tekshiring"><script type="application/json">
+  [{"t":"Top-k = 1","task":"<p>«Kafe uchun nom g‘oyasi» ni tanlang, temperaturani 1.5 ga, <b>top-k ni 1</b> ga qo‘ying va generatsiya qiling.</p>","predict":{"q":"Nechta xil nom chiqadi (birinchi so‘z bo‘yicha)?","o":["Faqat bitta birinchi so‘z — «Choyxona»","10 xil","Hammasi bema’ni","Simulyator ishlamaydi"],"a":0},"result":"Birinchi so‘z har doim «Choyxona», faqat davomi o‘zgaradi.","why":"Top-k = 1 — faqat eng ehtimolli token qoladi; temperatura qancha yuqori bo‘lmasin, tanlov yo‘q.","more":"Top-k = 1 amalda greedy tanlashga teng."},
+   {"t":"Top-p kichik","task":"<p>«Andijon haqida she’r» da T = 1.2, top-k = 10, <b>top-p = 0.5</b> qo‘ying.</p>","predict":{"q":"«muzqaymoq», «Excel» kabi bema’ni boshlanishlar chiqadimi?","o":["Yo‘q, ular kesiladi","Ha, ko‘proq chiqadi","Faqat ular chiqadi","Top-p ta’sir qilmaydi"],"a":0},"result":"Pastdagi ustunlar «kesildi» bo‘ladi, she’r boshlanishlari esa xilma-xil qoladi.","why":"Top-p faqat yig‘indisi 50% ga yetgan eng kuchli tokenlarni qoldiradi.","more":"Yuqori T + o‘rtacha top-p — ijodkorlik va xavfsizlik o‘rtasidagi mashhur kelishuv."},
+   {"t":"Rasmiy xat va yuqori temperatura","task":"<p>«Rasmiy xat boshlanishi», T = 1.8, top-p = 1, top-k = 10.</p>","predict":{"q":"Nima kutiladi?","o":["«Salom, qalaysan, oka?» kabi norasmiy boshlanishlar ham chiqadi","Faqat «Hurmatli dekan janoblari»","Xat umuman yozilmaydi","Faqat «Muhtaram»"],"a":0},"result":"Norasmiy murojaatlar ancha tez-tez uchraydi.","why":"Yuqori T kam ehtimolli (va bu holatda noo‘rin) tokenlarga ham imkon beradi.","more":"Rasmiy hujjatlar uchun past-o‘rta temperatura tanlanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ehtimol va tanlash" data-sub="3.2-mavzu">
+  <h2>Ehtimollar va keyingi tokenni tanlash</h2>
+  <p class="lead-p">Model «qur’ani» qanday tashlaydi? Tasavvur qiling: 0 dan 1 gacha bo‘lgan chiziq tokenlar ehtimoliga qarab bo‘laklarga bo‘lingan. Kompyuter tasodifiy son tanlaydi — u qaysi bo‘lakka tushsa, o‘sha token chiqadi.</p>
+
+  <div class="card" id="a03-rul">
+    <style>
+      #a03-rul .a03-strip{position:relative;display:flex;height:46px;border-radius:12px;overflow:hidden;border:1px solid var(--line-2);margin-top:28px}
+      #a03-rul .a03-strip div{display:flex;align-items:center;justify-content:center;font:600 .82rem var(--f-body);color:#0B0D14;overflow:hidden;white-space:nowrap}
+      #a03-rul .a03-needle{position:absolute;top:-26px;width:2px;height:74px;background:var(--text);transition:left .5s cubic-bezier(.2,.8,.2,1)}
+      #a03-rul .a03-needle span{position:absolute;top:-2px;left:6px;font:700 .8rem var(--f-mono);color:var(--text);white-space:nowrap}
+      #a03-rul .a03-wrap{position:relative}
+      #a03-rul .a03-tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px}
+      #a03-rul .a03-tally div{padding:8px;border-radius:10px;background:var(--surface-2);text-align:center;font-size:.85rem}
+      #a03-rul .a03-tally b{display:block;font:700 1.1rem var(--f-mono)}
+      #a03-rul .a03-msg{margin-top:10px;font-size:.93rem;min-height:1.4em}
+    </style>
+    <h4 style="margin-top:0">:ik-kubik: Token ruleti</h4>
+    <p style="margin:0;font-size:.92rem;color:var(--text-2)">Gap: «Kechqurun choyxonada …». Model ehtimollari: <b>osh</b> 50%, <b>choy</b> 30%, <b>somsa</b> 15%, <b>shashlik</b> 5%.</p>
+    <div class="a03-wrap"><div class="a03-strip"></div><div class="a03-needle" style="left:0"><span>r = ?</span></div></div>
+    <div class="row" style="margin-top:12px"><button class="btn sm primary a03-one" type="button">Bitta tanlash</button><button class="btn sm a03-100" type="button">100 marta tanlash</button><button class="btn sm a03-clr" type="button">↻ Tozalash</button></div>
+    <div class="a03-msg"></div>
+    <div class="a03-tally"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a03-rul'); if(!w) return;
+    var D=[['osh',.5,'#8B7CFF'],['choy',.3,'#5EE6D0'],['somsa',.15,'#FFC145'],['shashlik',.05,'#FF8A9A']], N=[0,0,0,0], tot=0;
+    w.querySelector('.a03-strip').innerHTML=D.map(function(d){ return '<div style="width:'+(d[1]*100)+'%;background:'+d[2]+'">'+(d[1]>=.1?d[0]:'')+'</div>'; }).join('');
+    function which(r){ var a=0; for(var i=0;i<D.length;i++){ a+=D[i][1]; if(r<a) return i; } return D.length-1; }
+    function tally(){ w.querySelector('.a03-tally').innerHTML=D.map(function(d,i){ return '<div>'+d[0]+'<b>'+N[i]+'</b>'+(tot?(N[i]/tot*100).toFixed(0)+'% (kutilgan '+(d[1]*100)+'%)':'')+'</div>'; }).join(''); }
+    function one(show){ var r=Math.random(), i=which(r); N[i]++; tot++;
+      if(show){ var nd=w.querySelector('.a03-needle'); nd.style.left=(r*100)+'%'; nd.querySelector('span').textContent='r = '+r.toFixed(3);
+        var lo=0; for(var k=0;k<i;k++) lo+=D[k][1];
+        w.querySelector('.a03-msg').innerHTML='Tasodifiy son <b>'+r.toFixed(3)+'</b> → u <b>'+lo.toFixed(2)+' – '+(lo+D[i][1]).toFixed(2)+'</b> oralig‘iga tushdi → tanlangan token: <b>«'+D[i][0]+'»</b>.'; } }
+    w.querySelector('.a03-one').addEventListener('click',function(){ one(true); tally(); });
+    w.querySelector('.a03-100').addEventListener('click',function(){ for(var k=0;k<100;k++) one(false); w.querySelector('.a03-msg').innerHTML='Jami '+tot+' ta tanlov. Urinishlar ko‘paygan sari ulushlar ehtimollarga yaqinlashadi (katta sonlar qonuni).'; tally(); });
+    w.querySelector('.a03-clr').addEventListener('click',function(){ N=[0,0,0,0]; tot=0; w.querySelector('.a03-msg').textContent=''; tally(); });
+    tally();
+  })();
+  </script>
+
+  <h3>Qo‘lda hisoblash: filtrlar va normallash</h3>
+  <p>Model keyingi token uchun quyidagi ehtimollarni berdi deylik (gap: «Bahorda Andijon ko‘chalari …»):</p>
+  <div class="table-wrap"><div class="cap">3.3-jadval. Boshlang‘ich taqsimot</div>
+  <table><thead><tr><th>Token</th><th>gullaydi</th><th>yashillanadi</th><th>chiroyli</th><th>odamlarga</th><th>o‘rik</th><th>boshqalar</th></tr></thead><tbody>
+    <tr><td>Ehtimol</td><td>0.40</td><td>0.22</td><td>0.14</td><td>0.08</td><td>0.06</td><td>0.10</td></tr>
+  </tbody></table></div>
+  <ol class="steps">
+    <li><div class="st-title">Top-k = 2</div><p>Faqat «gullaydi» (0.40) va «yashillanadi» (0.22) qoladi. Yig‘indi 0.62.</p></li>
+    <li><div class="st-title">Normallash</div><p>«gullaydi»: 0.40 / 0.62 ≈ 0.645 (64.5%), «yashillanadi»: 0.22 / 0.62 ≈ 0.355 (35.5%).</p></li>
+    <li><div class="st-title">Top-p = 0.7 bo‘lsa</div><p>Kamayish tartibida qo‘shamiz: 0.40 → 0.62 → 0.76. 0.7 ga birinchi marta 3-tokenda yetdik — demak 3 ta token qoladi.</p></li>
+    <li><div class="st-title">Temperatura</div><p>Soddalashtirilgan qoida: har bir ehtimol <code>p<sup>1/T</sup></code> darajaga ko‘tariladi va yana normallanadi. T = 0.5 da kvadratga (kuchlilar yanada kuchayadi), T = 2 da kvadrat ildizga (taqsimot tekislanadi) teng.</p></li>
+  </ol>
+
+  <div class="card a03-chk" data-id="h1" data-ans="52.6" data-tol="0.6">
+    <h4 style="margin-top:0">1-topshiriq <span class="xp">+10 XP</span></h4>
+    <p>3.3-jadvaldagi taqsimotda <b>top-k = 3</b> qo‘llansa, «gullaydi» tokenining yangi ehtimoli necha foiz bo‘ladi? (Bir xona aniqlikda.)</p>
+  </div>
+  <div class="card a03-chk" data-id="h2" data-ans="2" data-tol="0">
+    <h4 style="margin-top:0">2-topshiriq <span class="xp">+10 XP</span></h4>
+    <p>Xuddi shu taqsimotda <b>top-p = 0.6</b> bo‘lsa, nechta token qoladi?</p>
+  </div>
+  <div class="card a03-chk" data-id="h3" data-ans="66.7" data-tol="0.5">
+    <h4 style="margin-top:0">3-topshiriq <span class="xp">+15 XP</span></h4>
+    <p>Faqat ikkita token bor: A — 0.8, B — 0.2. <b>T = 2</b> bo‘lsa (ya’ni ehtimollardan kvadrat ildiz olib, normallansa), A ning yangi ehtimoli necha foiz? (Bir xona aniqlikda.)</p>
+  </div>
+  <div class="card a03-chk" data-id="h4" data-ans="94.1" data-tol="0.5">
+    <h4 style="margin-top:0">4-topshiriq <span class="xp">+15 XP</span></h4>
+    <p>O‘sha A — 0.8, B — 0.2 taqsimotida <b>T = 0.5</b> bo‘lsa (ehtimollar kvadratga ko‘tarilib, normallansa), A ning yangi ehtimoli necha foiz?</p>
+  </div>
+  <div class="w-quiz" data-title="5-topshiriq. Ruletni tushunish"><script type="application/json">
+  [{"q":"Ehtimollar: osh 0.5, choy 0.3, somsa 0.15, shashlik 0.05. Tasodifiy son r = 0.62 chiqdi. Qaysi token tanlanadi?","o":["choy","osh","somsa","shashlik"],"a":0,"e":"osh: 0–0.5, choy: 0.5–0.8. 0.62 choy oralig‘iga tushadi."},
+   {"q":"Xuddi shu taqsimotda r = 0.97 chiqsa-chi?","o":["shashlik","somsa","osh","choy"],"a":0,"e":"somsa 0.8–0.95, shashlik 0.95–1.0."},
+   {"q":"Temperatura 0 bo‘lsa, r qanday bo‘lishidan qat’i nazar qaysi token tanlanadi?","o":["osh","choy","tasodifiy","shashlik"],"a":0,"e":"T = 0 — greedy: har doim eng ehtimolli token."}]
+  </script></div>
+  <div class="row" style="margin:8px 0 0"><span class="chip a03-prog">:ik-tekshir: Avtomatik tekshirilgan: 0 / 4</span></div>
+</section>
+
+<section class="sec" data-toc="Ijodiy va aniq vazifalar" data-sub="3.3-mavzu">
+  <h2>Ijodiy va aniq vazifalar uchun sozlamalar</h2>
+  <p class="lead-p">Endi tajribadan qoidaga o‘tamiz: qaysi vazifaga qanday sozlama kerak va sozlama bo‘lmaganda (chat ilovasida) nima qilinadi.</p>
+
+  <div class="table-wrap"><div class="cap">3.4-jadval. Vazifa → sozlama (taxminiy tavsiya)</div>
+  <table><thead><tr><th>Vazifa turi</th><th>Temperatura</th><th>Top-p</th><th>Sabab</th></tr></thead><tbody>
+    <tr><td>Hisob-kitob, kod, ma’lumot ajratish (JSON, jadval), test javoblarini tekshirish</td><td>0 – 0.2</td><td>1 (yoki kichik)</td><td>Bitta to‘g‘ri javob; takrorlanuvchanlik kerak</td></tr>
+    <tr><td>Rasmiy xat, xulosa, tarjima</td><td>0.2 – 0.5</td><td>0.9 – 1</td><td>Tabiiy, lekin ma’noni saqlovchi matn</td></tr>
+    <tr><td>Suhbat, tushuntirish, maslahat</td><td>0.6 – 0.9</td><td>0.9 – 1</td><td>Jonli va xilma-xil, lekin mantiqli</td></tr>
+    <tr><td>She’r, slogan, nom, g‘oyalar to‘plash</td><td>0.9 – 1.2</td><td>0.9 – 0.95</td><td>Kutilmagan variantlar foydali; «dum» top-p bilan kesiladi</td></tr>
+  </tbody></table></div>
+
+  <div class="w-match" data-title="6-topshiriq. Vazifaga sozlama tanlang"><script type="application/json">
+  [["Hisob-fakturadan summa va sanani JSON qilib ajratish","T = 0"],["Dekanatga rasmiy ariza matni","T ≈ 0.3"],["Kursdoshlar bilan erkin suhbat boti","T ≈ 0.8"],["Kafe uchun 20 ta nom g‘oyasi","T ≈ 1.1, top-p 0.95"],["Bir xil test savoliga 100 talabaning javobini baholash","T = 0 (har safar bir xil baho)"]]
+  </script></div>
+
+  <h3>Chat ilovasida sozlama yo‘q bo‘lsa: so‘zlar bilan boshqaring</h3>
+  <p>ChatGPT <span class="ai-logo" role="img" aria-label="ChatGPT (OpenAI)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span>, Claude <span class="ai-logo" role="img" aria-label="Claude"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D97757" fill-rule="evenodd" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span>, Gemini <span class="ai-logo" role="img" aria-label="Google Gemini"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4285F4" fill-rule="evenodd" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span>, Copilot <span class="ai-logo" role="img" aria-label="Microsoft Copilot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0EA5E9" fill-rule="evenodd" aria-hidden="true"><path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"></path></svg></span> yoki DeepSeek <span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span> chat oynasida temperatura tugmasi yo‘q. Lekin promptdagi so‘zlar taqsimotni kuchli o‘zgartiradi: «faqat bitta» desangiz — model eng ehtimolli javobga yopishadi, «bir-biriga o‘xshamagan, g‘ayrioddiy» desangiz — kam uchraydigan variantlarni qidiradi.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Yomon prompt (ijod uchun)</h4><pre class="code">Kafemga nom o‘ylab ber.</pre><p style="margin:0">Natija: «Choyxona», «Navro‘z», «Lazzat» — eng ko‘p uchraydigan, zerikarli nomlar.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Yaxshi prompt (ijod uchun)</h4><pre class="code">Andijondagi talabalar kafesi uchun 15 ta
+nom taklif qil. Ular bir-biriga o‘xshamasin:
+5 tasi hazilomuz, 5 tasi o‘zbekcha so‘z
+o‘yini, 5 tasi qisqa va zamonaviy. Odatiy
+«Choyxona», «Lazzat» kabi nomlarni ishlatma.</pre><p style="margin:0">Xilma-xillik talab qilindi, «eng ehtimolli» variantlar taqiqlandi.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Yomon prompt (aniqlik uchun)</h4><pre class="code">Bu matndan sanalarni topib ber, qiziqarli
+qilib yoz.</pre><p style="margin:0">«Qiziqarli» so‘zi ijodga undaydi — format har safar boshqacha, ba’zan qo‘shimcha «bezak».</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Yaxshi prompt (aniqlik uchun)</h4><pre class="code">Matndagi barcha sanalarni top. Faqat
+ro‘yxat ber: har qatorda KK.OO.YYYY —
+voqea (5 so‘zgacha). Izoh yozma.
+Matnda sana bo‘lmasa, «yo‘q» deb yoz.</pre><p style="margin:0">Qat’iy format — har safar bir xil ko‘rinishdagi javob.</p></div>
+  </div>
+  <div class="callout tip"><span class="ct">Murakkab masalalar uchun hiyla: bir necha marta so‘rang</span><p>Sampling tufayli model murakkab masalada har safar boshqa yechim yo‘lini tanlashi mumkin. Bir xil masalani 3–5 marta (yoki yangi suhbatlarda) yechtirib, <b>eng ko‘p takrorlangan javobni</b> tanlash aniqlikni oshiradi. Ilmiy adabiyotda bu «self-consistency» (o‘z-o‘ziga muvofiqlik) deb ataladi. Javoblar bir-biriga zid bo‘lsa — bu model ishonchsiz ekanining belgisi: qo‘lda tekshiring.</p></div>
+
+  <div class="card">
+    <h4 style="margin-top:0">7-topshiriq. Haqiqiy vosita bilan tajriba (skrinshot) <span class="xp">+25 XP</span></h4>
+    <p>Imkoniyatingizga qarab A yoki B variantni bajaring.</p>
+    <ul class="checklist">
+      <li data-pts="5"><b>A (playground):</b> Google AI Studio (yoki boshqa playground)da «Andijon haqida 4 qatorli she’r yoz» promptini temperatura 0 da 3 marta ishga tushiring.</li>
+      <li data-pts="5">Xuddi shu promptni yuqori temperaturada (masalan, 1.5 yoki xizmatdagi eng yuqori qiymatga yaqin) 3 marta ishga tushiring.</li>
+      <li data-pts="5"><b>B (chat ilovasi):</b> agar playground ochilmasa — chat ilovasida bir promptni «faqat bitta, eng odatiy variant» va «5 ta bir-biriga o‘xshamagan g‘ayrioddiy variant» ko‘rinishida 3 martadan yuboring.</li>
+      <li data-pts="5">Natijalarni solishtiring: qaysi rejimda javoblar bir xil, qaysida xilma-xil, qaysida xato yoki g‘alati?</li>
+      <li data-pts="5"><b>Natija — skrinshot:</b> sozlamalar (yoki prompt) ko‘rinib turgan 2 ta skrinshot va 3–4 gaplik xulosa. Discord’dagi dars postiga yuboring.</li>
+    </ul>
+  </div>
+
+  <script>
+  (function(){ function init(){
+    var boxes=document.querySelectorAll('.a03-chk'); if(!boxes.length) return;
+    var H={h1:'Top-k = 3 → 0.40, 0.22, 0.14 qoladi. 0.40 ni ularning yig‘indisiga bo‘ling.',h2:'0.40 → 0.62. 0.6 ga qaysi tokenda birinchi marta yetdingiz?',h3:'√0.8 ≈ 0.894, √0.2 ≈ 0.447. A = 0.894 / (0.894 + 0.447).',h4:'0.8² = 0.64, 0.2² = 0.04. A = 0.64 / 0.68.',x1:'Kuchli tokenlarni kuchaytirish kerak — taqsimotni keskinlashtiring.'};
+    function key(id){ return 'si26:a03:'+id; }
+    function prog(){ var n=0; boxes.forEach(function(b){ if(b.classList.contains('a03-ok')) n++; }); var p=document.querySelector('.a03-prog'); if(p) p.innerHTML=':ik-tekshir: Avtomatik tekshirilgan: '+n+' / '+boxes.length; }
+    boxes.forEach(function(b){
+      var id=b.getAttribute('data-id'), row=document.createElement('div'), fb=document.createElement('div');
+      row.className='row'; row.style.marginTop='8px'; fb.style.cssText='margin-top:8px;font-size:.93rem';
+      row.innerHTML='<input type="text" inputmode="decimal" placeholder="Javob" aria-label="Javob" style="width:140px;padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:1rem var(--f-mono)"><button class="btn sm primary" type="button">Tekshirish</button><button class="btn sm" type="button">Maslahat</button>';
+      b.appendChild(row); b.appendChild(fb);
+      var inp=row.querySelector('input'), bt=row.querySelectorAll('button');
+      function check(silent){
+        var raw=(inp.value||'').replace(/\s|%/g,'').replace(',','.'), x=parseFloat(raw), a=+b.getAttribute('data-ans'), tol=+b.getAttribute('data-tol');
+        if(isNaN(x)){ if(!silent) fb.innerHTML='<span style="color:var(--warn)">Son kiriting.</span>'; return; }
+        if(Math.abs(x-a)<=tol+1e-9){ b.classList.add('a03-ok'); b.style.borderColor='var(--ok)'; fb.innerHTML='<span style="color:var(--ok)">:ik-ok: To‘g‘ri! Aniq javob: <b>'+a+'</b>.</span>'; try{ localStorage.setItem(key(id),raw); }catch(e){} }
+        else { b.style.borderColor='var(--bad)'; fb.innerHTML='<span style="color:var(--bad)">:ik-xato: Hozircha noto‘g‘ri.</span> '+(x>a?'Kattaroq chiqdi.':'Kichikroq chiqdi.')+' «Maslahat»ni bosing.'; }
+        prog();
+      }
+      bt[0].addEventListener('click',function(){ check(false); });
+      inp.addEventListener('keydown',function(e){ if(e.key==='Enter') check(false); });
+      bt[1].addEventListener('click',function(){ fb.innerHTML=':ik-info: '+(H[id]||''); });
+      var sv=null; try{ sv=localStorage.getItem(key(id)); }catch(e){} if(sv){ inp.value=sv; check(true); }
+    });
+    prog();
+  } if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init(); })();
+  </script>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Nima uchun xato</th><th>To‘g‘ri yo‘l</th></tr></thead><tbody>
+    <tr><td>«T = 0 — demak javob to‘g‘ri»</td><td>T = 0 faqat barqarorlik beradi; model xato «o‘ylasa», xato har safar takrorlanadi</td><td>Aniq vazifada ham natijani tekshiring</td></tr>
+    <tr><td>Ijodiy vazifada T = 0</td><td>Har safar bir xil, eng «o‘rtacha» variant</td><td>T ≈ 1 yoki promptda xilma-xillik talab qiling</td></tr>
+    <tr><td>Juda yuqori T va top-p = 1</td><td>Bema’ni tokenlar «dum»dan chiqadi</td><td>Yuqori T bilan top-p ni 0.9–0.95 qiling</td></tr>
+    <tr><td>Bir vaqtda hamma slayderni o‘zgartirish</td><td>Qaysi sozlama ta’sir qilganini bilib bo‘lmaydi</td><td>Bittalab o‘zgartiring, natijani yozib boring</td></tr>
+    <tr><td>Bitta javob bilan xulosa chiqarish</td><td>Sampling tasodifiy: bitta urinish — tasodif bo‘lishi mumkin</td><td>Kamida 5–10 ta javobni solishtiring</td></tr>
+    <tr><td>«Chatda temperatura yo‘q — demak boshqarib bo‘lmaydi»</td><td>Prompt so‘zlari taqsimotni kuchli o‘zgartiradi</td><td>«Faqat bitta» / «10 xil g‘ayrioddiy» kabi ko‘rsatmalar</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Sozlamalar kartasi» — 5 ta bot uchun</h3>
+    <p>Siz kichik IT-kompaniyada ishlaysiz. Mijozlar 5 ta AI bot buyurtma qildi. Har biri uchun temperaturani tanlang va «Tekshirish»ni bosing. Hammasi to‘g‘ri bo‘lsa — boss yengildi. <span class="xp">+50 XP</span></p>
+    <div class="card" id="a03-boss">
+      <style>
+        #a03-boss .a03-r{display:grid;grid-template-columns:1fr 140px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+        #a03-boss .a03-r:last-of-type{border-bottom:0}
+        #a03-boss select{padding:7px 9px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:.95rem var(--f-mono)}
+        #a03-boss .a03-r.ok{background:rgba(61,220,151,.07)}
+        #a03-boss .a03-r.no{background:rgba(255,107,122,.08)}
+        #a03-boss .a03-r small{display:block;color:var(--text-2);margin-top:3px}
+        @media (max-width:520px){#a03-boss .a03-r{grid-template-columns:1fr}}
+      </style>
+      <div class="a03-rows"></div>
+      <div class="row" style="margin-top:10px"><button class="btn sm primary a03-bc" type="button">:ik-tekshir: Tekshirish</button></div>
+      <div class="a03-bres" style="margin-top:8px"></div>
+    </div>
+    <script>
+    (function(){
+      var w=document.getElementById('a03-boss'); if(!w) return;
+      var R=[['Buxgalteriya boti: skanerlangan hisob-fakturadan summa, sana va INN ni jadvalga ajratadi',['0','0.2'],'Bitta to‘g‘ri javob; xilma-xillik zarar.'],
+        ['Dekanat boti: talabalar arizalariga rasmiy javob xati qoralamasini yozadi',['0.2','0.5'],'Rasmiy, barqaror, lekin tabiiy til.'],
+        ['Instagram boti: yangi kafe uchun har kuni 10 ta slogan taklif qiladi',['1.0','1.2'],'Ijod: kutilmagan variantlar kerak (top-p bilan «dum»ni kesib).'],
+        ['Repetitor bot: matematika masalasi yechimini qadam-baqadam tushuntiradi',['0','0.2'],'Hisobda xato bo‘lmasligi kerak.'],
+        ['Kompanyon bot: talabalar bilan erkin, jonli suhbat quradi',['0.5','0.8','1.0'],'Jonli, takrorlanmaydigan, lekin mantiqli suhbat.']];
+      var OPT=['—','0','0.2','0.5','0.8','1.0','1.2','1.8'];
+      w.querySelector('.a03-rows').innerHTML=R.map(function(r,i){ return '<div class="a03-r" data-i="'+i+'"><span>'+(i+1)+'. '+r[0]+'<small></small></span><select aria-label="Temperatura">'+OPT.map(function(o){return '<option>'+o+'</option>';}).join('')+'</select></div>'; }).join('');
+      w.querySelector('.a03-bc').addEventListener('click',function(){
+        var ok=0;
+        w.querySelectorAll('.a03-r').forEach(function(row){ var i=+row.getAttribute('data-i'), v=row.querySelector('select').value, good=R[i][1].indexOf(v)>=0;
+          if(good) ok++; row.className='a03-r '+(good?'ok':'no');
+          row.querySelector('small').innerHTML=good?'✓ '+R[i][2]:(v==='—'?'Tanlanmagan.':'✗ Qayta o‘ylang. Mos diapazon: '+R[i][1].join(' / ')); });
+        w.querySelector('.a03-bres').innerHTML=ok===R.length?'<b style="color:var(--ok)">:ik-kubok: Boss yengildi! 5 / 5.</b> Endi har bir tanlovingizni 1 gap bilan asoslab, Discord’ga yuboring.':'<b>'+ok+' / '+R.length+'</b> to‘g‘ri. Qizil qatorlarni qayta ko‘rib chiqing.';
+      });
+    })();
+    </script>
+    <p style="margin-top:12px"><b>Hisobot (Discord’ga):</b></p>
+    <ul class="checklist">
+      <li data-pts="10">5 ta bot uchun «sozlamalar kartasi»: temperatura, top-p va 1 gaplik asos.</li>
+      <li data-pts="10">Har bir bot uchun system prompt’ga qo‘shiladigan 1 jumlalik «uslub ko‘rsatmasi» (masalan, «Faqat JSON qaytar, izoh yozma»).</li>
+      <li data-pts="10"><b>Natija — skrinshot:</b> boss vidjetidagi 5 / 5 natija.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Top-k = 1 qaysi usulga teng?","o":["Greedy — har doim eng ehtimolli token","Yuqori temperatura","Top-p = 1","Tasodifiy tanlash"],"a":0,"e":"Faqat bitta token qoladi — tanlov yo‘q."},
+   {"q":"Ehtimollar 0.5 / 0.3 / 0.2. Top-k = 2 dan keyin birinchi tokenning ehtimoli?","o":["0.625","0.5","0.8","0.375"],"a":0,"e":"0.5 / (0.5 + 0.3) = 0.625."},
+   {"q":"Temperatura oshganda nima bo‘ladi?","o":["Taqsimot tekislanadi, kam ehtimolli tokenlar ko‘proq chiqadi","Taqsimot keskinlashadi","Model tezlashadi","Kontekst oynasi kattalashadi"],"a":0,"e":"p^(1/T): T katta → farqlar kichrayadi."},
+   {"q":"Chat ilovasida javobni barqaror va aniq qilish uchun nima qilasiz?","o":["Promptda qat’iy format va «faqat bitta javob» talab qilaman","Temperatura tugmasini qidiraman — u har doim bor","Bir nechta emoji qo‘shaman","Savolni uzunroq va noaniqroq yozaman"],"a":0,"e":"Chatda sozlama yo‘q — so‘zlar bilan boshqariladi."},
+   {"q":"Self-consistency usuli nimaga asoslanadi?","o":["Bir masalani bir necha marta yechtirib, eng ko‘p takrorlangan javobni tanlashga","Temperaturani doim 2 ga qo‘yishga","Top-k = 1 ga","Faqat bitta javob olishga"],"a":0,"e":"Sampling xilma-xilligidan foydalanib, ishonchliroq javob tanlanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Sampling nima va u nega bir xil savolga turli javoblar beradi?</summary><p>Keyingi token ehtimollar bo‘yicha tasodifiy tanlanadi; har safar boshqa tasodifiy son — boshqa token va boshqa davom.</p></details>
+    <details class="qa"><summary>Token «ruleti» qanday ishlaydi?</summary><p>0–1 oralig‘i ehtimollarga mos bo‘laklarga bo‘linadi; tasodifiy son qaysi bo‘lakka tushsa, o‘sha token tanlanadi.</p></details>
+    <details class="qa"><summary>Top-k va top-p ning farqi nimada?</summary><p>Top-k — aniq sondagi eng kuchli tokenlarni qoldiradi; top-p — yig‘indi ehtimoli p ga yetguncha tokenlarni qoldiradi (soni vaziyatga qarab o‘zgaradi).</p></details>
+    <details class="qa"><summary>Filtrdan keyin nega normallash kerak?</summary><p>Qolgan tokenlar ehtimoli yig‘indisi 1 dan kichik bo‘lib qoladi; ularni yig‘indiga bo‘lib, yana 100% ga keltiriladi.</p></details>
+    <details class="qa"><summary>Temperatura taqsimotni qanday o‘zgartiradi?</summary><p>Soddalashtirilgan ko‘rinishda ehtimollar p^(1/T) ga ko‘tarilib normallanadi: T &lt; 1 — keskinlashadi, T &gt; 1 — tekislanadi, T = 0 — greedy.</p></details>
+    <details class="qa"><summary>Qaysi vazifalar uchun past temperatura tanlanadi? Misollar.</summary><p>Hisob-kitob, kod, ma’lumot ajratish, test tekshirish, faktlar — bitta to‘g‘ri javob va takrorlanuvchanlik kerak bo‘lgan ishlar.</p></details>
+    <details class="qa"><summary>Temperaturani qayerda o‘zgartirish mumkin, qayerda mumkin emas?</summary><p>API va playground sahifalarida (masalan, Google AI Studio) — mumkin; oddiy chat ilovalarida odatda yo‘q (2026-yil holatiga ko‘ra).</p></details>
+    <details class="qa"><summary>Chat ilovasida «ijodkorlik»ni qanday boshqarasiz?</summary><p>Prompt so‘zlari bilan: xilma-xillik, variantlar soni va «odatiy variantlarni ishlatma» kabi talablar yoki aksincha qat’iy format va «faqat bitta javob».</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Kurs dasturidagi mustaqil ta’lim mavzusi: <b>«Few-shot va bosqichma-bosqich fikrlash usullari bilan 3 ta murakkab vazifani hal qilish»</b> (4 soat). Bugungi mavzu bilan bog‘lash uchun har bir vazifani <b>bir necha marta</b> yechtirib, javoblarning barqarorligini tekshirasiz.</p>
+  <ol class="num-list">
+    <li>Variantingizdagi 3 ta vazifani oling. Har biri uchun ikki xil prompt yozing: <b>oddiy</b> (faqat savol) va <b>kuchaytirilgan</b> (2–3 ta namuna — few-shot — va «qadam-baqadam yech, oxirida javobni alohida yoz» ko‘rsatmasi).</li>
+    <li>Har bir promptni AI yordamchida <b>3 martadan</b> (yangi suhbatlarda) ishga tushiring. Jadval: vazifa | prompt turi | 1-, 2-, 3-javob | javoblar bir xilmi | to‘g‘rimi.</li>
+    <li>Eng ko‘p takrorlangan javobni tanlang (self-consistency) va uni o‘zingiz tekshiring (kalkulyator, darslik, manba).</li>
+    <li>Xulosa (150–200 so‘z): few-shot va bosqichma-bosqich fikrlash barqarorlik va aniqlikka qanday ta’sir qildi? Sampling bunga qanday aloqador?</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: 3 ta vazifa"><script type="application/json">
+  ["1) Kredit: 12 mln so‘m, 24 oy, yillik 24% — oylik to‘lovni taxminan hisoblash; 2) matndan 10 ta sana ajratish (JSON); 3) mantiqiy jumboq: 3 do‘st va 3 kasb.","1) Stipendiya byudjeti: oylik xarajatlar jadvali; 2) sharhlarni ijobiy/salbiy/neytral deb tasniflash (6 ta sharh); 3) poyezd va avtobus vaqt masalasi.","1) Paxta hosildorligi: 3 ta dala bo‘yicha o‘rtacha va foiz o‘zgarish; 2) ariza matnini rasmiy uslubga o‘tkazish; 3) «kim yolg‘on gapiryapti» jumbog‘i.","1) Kafe tannarxi: 5 ta mahsulot narxidan foyda foizi; 2) 8 ta savolni mavzular bo‘yicha guruhlash; 3) soat millari orasidagi burchak masalasi.","1) Telefon tariflarini taqqoslash (3 tarif, 2 xil foydalanish); 2) manzillarni «ko‘cha, uy, shahar» ga ajratish; 3) yosh bo‘yicha mantiqiy masala.","1) Ta’mir smetasi: xona yuzasi va bo‘yoq miqdori; 2) xabarlarni «spam / spam emas» deb belgilash; 3) navbat masalasi (5 kishi, shartlar).","1) Foiz masalasi: chegirmadan keyin yana chegirma; 2) ingliz tilidagi 5 ta gapni o‘zbekchaga rasmiy tarjima; 3) ketma-ketlikning keyingi hadi.","1) Yo‘l masalasi: Andijon–Toshkent, tezlik va to‘xtash vaqtlari; 2) jadvaldan eng katta 3 qiymatni topib izohlash; 3) shaxmat taxtasidagi donalar jumbog‘i.","1) Kommunal to‘lov: elektr va gaz sarfidan oylik summa; 2) talabalar ro‘yxatini guruhlar bo‘yicha saralash; 3) «oq va qora shlyapa» mantiqiy masalasi.","1) Sport: yugurish tezligi va kaloriya; 2) rezyumedan ko‘nikmalarni ajratish; 3) daryodan o‘tish masalasi (bo‘ri, echki, karam).","1) Valyuta almashtirish (misol kurslar bilan) va komissiya; 2) yangilik matnidan 5W (kim, nima, qayerda, qachon, nega) ajratish; 3) kalendar masalasi (hafta kuni).","1) Bog‘ uchun ko‘chat soni va oraliq masofa; 2) 6 ta mahsulot sharhidan asosiy shikoyatlarni ajratish; 3) tarozida 9 ta tangadan soxtasini topish."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (mustaqil ish)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Har vazifa uchun oddiy va kuchaytirilgan (few-shot + qadam-baqadam) prompt to‘g‘ri tuzilgan</td><td>2</td></tr>
+    <tr><td>Har prompt 3 martadan ishga tushirilgan, natijalar jadvalda, to‘g‘riligi mustaqil tekshirilgan</td><td>1</td></tr>
+    <tr><td>Xulosada barqarorlik, aniqlik va sampling aloqasi asosli tushuntirilgan</td><td>1</td></tr>
+    <tr><td>Skrinshotlar, AI yordami e’loni, tartibli rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Rulet</b>Token ehtimollarga qarab tasodifiy tanlanadi — shuning uchun javoblar har xil.</div>
+    <div><b>Temperatura</b>Past — barqaror, yuqori — xilma-xil va xatoga moyil; T = 0 — greedy.</div>
+    <div><b>Top-k / top-p</b>«Dum»ni kesadi; filtrdan keyin ehtimollar qayta normallanadi.</div>
+    <div><b>Aniq vazifa</b>Hisob, kod, ma’lumot ajratish — T ≈ 0 va qat’iy format.</div>
+    <div><b>Ijodiy vazifa</b>She’r, slogan, g‘oya — T ≈ 1 va top-p ≈ 0.9–0.95.</div>
+    <div><b>Chatda — so‘z bilan</b>Sozlama yo‘q bo‘lsa, «faqat bitta» yoki «10 xil g‘ayrioddiy» kabi ko‘rsatmalar.</div>
+    <div><b>Bir necha urinish</b>Muhim masalada bir nechta javobni solishtiring (self-consistency).</div>
+    <div><b>T = 0 ≠ to‘g‘ri</b>Barqarorlik haqiqatni kafolatlamaydi — natijani tekshiring.</div>
+  </div>
+</section>

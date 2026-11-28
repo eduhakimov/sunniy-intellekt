@@ -1,0 +1,461 @@
+<!--meta
+{
+  "lead": "Ma’ruzada token nima ekanini bildingiz. Bugun — hisob-kitob kuni: matnlarni tokenlarga ajratamiz, o‘zbek, rus va ingliz tillarini solishtiramiz, 200 sahifalik hujjat modelga sig‘ish-sig‘masligini hisoblaymiz va fakultet uchun AI bot oyiga qancha turishini chiqaramiz. Barcha hisoblar avtomatik tekshiriladi.",
+  "goals": [
+    "o‘quv va haqiqiy tokenizatorda matnning token sonini aniqlab, «belgi/token» va «token/so‘z» nisbatlarini hisoblay olasiz",
+    "bir xil matnning o‘zbek (lotin va kirill), rus va ingliz tillaridagi token sonini solishtirib, farq sabablarini tushuntira olasiz",
+    "hujjat hajmini (sahifa → so‘z → token) baholab, u berilgan kontekst oynasiga sig‘ishini hisoblay olasiz",
+    "API orqali ishlaydigan AI xizmatining kunlik va oylik narxini misol narxlar asosida hisoblay olasiz",
+    "narxni kamaytirish yo‘llarini (qisqa prompt, RAG, chiqishni cheklash) raqamlar bilan asoslay olasiz"
+  ],
+  "z": "Har token pul turadi",
+  "pyto": "Bugun kalkulyator — eng yaxshi do‘stingiz. Har bir topshiriqda avval taxminan baholang («taxminan 100 ming chiqsa kerak»), keyin aniq hisoblang. Taxmin bilan natija juda farq qilsa — qayerdadir nol tushib qolgan."
+}
+-->
+<div class="hook"><b class="q">Fakultet boti oyiga 7 dollar turadimi yoki 700?</b><p>Dekanat talabalarning savollariga javob beradigan Telegram bot qilmoqchi. Dasturchi: «AI API arzon, 1 million token bir necha sent!» deydi. Bir oydan keyin hisob kelganda esa hamma hayron: summa kutilganidan yuz baravar katta. Sabab — har bir savolga butun 40 sahifalik nizom qo‘shib yuborilgan, matn esa o‘zbekcha bo‘lgani uchun ikki baravar ko‘p token olgan. Bugun shunday xatolarni <b>oldindan</b> hisoblashni o‘rganasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Token","d":"Model ishlaydigan matn bo‘lagi. Inglizchada ≈ 4 belgi ≈ 0.75 so‘z."},
+   {"t":"Belgi/token nisbati","d":"Matndagi belgilar sonini tokenlar soniga bo‘lish. Qancha katta bo‘lsa, til shu tokenizator uchun shuncha «arzon»."},
+   {"t":"Token/so‘z koeffitsienti","d":"Bir so‘zga o‘rtacha nechta token to‘g‘ri kelishi. Hajmni tez baholash uchun ishlatiladi (bu darsda: EN ≈ 1.3, RU ≈ 2.0, UZ ≈ 2.5 — o‘quv qiymatlari)."},
+   {"t":"Kirish tokenlari (input tokens)","d":"Modelga yuborilgan hamma narsa: system prompt, suhbat tarixi, hujjat, savol."},
+   {"t":"Chiqish tokenlari (output tokens)","d":"Model yozgan javob tokenlari. API’da odatda kirishdan qimmatroq."},
+   {"t":"Kontekst oynasi (context window)","d":"Bitta so‘rovda kirish + chiqish tokenlari sig‘adigan eng katta hajm."},
+   {"t":"1M token narxi","d":"API narxi odatda «1 million token uchun N dollar» ko‘rinishida beriladi; kirish va chiqish uchun alohida."},
+   {"t":"Javob zaxirasi","d":"Kontekst oynasida model javobi uchun bo‘sh qoldiriladigan joy. Hujjat oynani to‘liq egallasa, javobga joy qolmaydi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">2.1-jadval. Bugun kerak bo‘ladigan formulalar</div>
+  <table><thead><tr><th>Nima</th><th>Formula</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Hujjat hajmi (token)</td><td>sahifalar × so‘z/sahifa × token/so‘z</td><td>10 × 300 × 1.3 = 3 900 token (inglizcha)</td></tr>
+    <tr><td>Oynaga sig‘adimi?</td><td>system + hujjat + savol + javob zaxirasi ≤ oyna</td><td>500 + 3 900 + 100 + 2 000 = 6 500 ≤ 8 000 ✓</td></tr>
+    <tr><td>Bitta so‘rov narxi</td><td>kirish × narx<sub>kir</sub> / 1 000 000 + chiqish × narx<sub>chiq</sub> / 1 000 000</td><td>4 500 × 3 / 10⁶ + 500 × 15 / 10⁶ = 0.0135 + 0.0075 = 0.021 $</td></tr>
+    <tr><td>Oylik narx</td><td>bitta so‘rov narxi × kunlik so‘rovlar × kunlar</td><td>0.021 × 1 000 × 30 = 630 $</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat: narxlar — misol</span><p>Bu darsdagi barcha narxlar (<b>«misol narx»</b>) o‘quv hisob-kitobi uchun o‘ylab topilgan va hech bir kompaniyaning haqiqiy tarifi emas. Haqiqiy API narxlari modelga qarab 1 million token uchun bir necha sentdan o‘nlab dollargacha bo‘ladi va tez-tez o‘zgaradi (2026-yil holatiga ko‘ra) — har doim rasmiy narxlar sahifasida tekshiring.</p></div>
+  <div class="w-tf" data-title="Isinish"><script type="application/json">
+  [{"s":"API narxiga faqat model yozgan javob tokenlari kiradi.","a":false,"e":"Kirish tokenlari (system prompt, tarix, hujjat, savol) ham to‘lanadi — ko‘pincha ular asosiy xarajat bo‘ladi."},
+   {"s":"Uzun suhbatda har yangi savol bilan butun tarix qayta yuboriladi.","a":true,"e":"Model xotirasiz, shuning uchun tarix har safar kirish tokenlariga qo‘shiladi va narx o‘sib boradi."},
+   {"s":"Kontekst oynasi 128 000 token bo‘lsa, 128 000 tokenli hujjatni yuborib, javob ham olsa bo‘ladi.","a":false,"e":"Javob ham oynaga sig‘ishi kerak. Hujjat oynani to‘liq egallasa, javobga joy qolmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tokenlar bilan ishlash" data-sub="2.1-mavzu">
+  <h2>Tokenlar va kontekst oynasi bilan ishlash</h2>
+  <p class="lead-p">Avval asbob bilan tanishamiz: o‘quv tokenizatori uch tilni (lotin va kirill yozuvi bilan) ajrata oladi va natijani yonma-yon ko‘rsatadi.</p>
+
+  <h3>Namunaviy topshiriq: bir gapni to‘rt xil yozish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Matnni tanlang</div><p>Ma’nosi bir xil to‘rtta gap: inglizcha, ruscha, o‘zbekcha lotin va o‘zbekcha kirill. Pastdagi «Uch til» tugmasi ularni avtomatik qo‘yadi.</p></li>
+    <li><div class="st-title">Tokenlarni sanang</div><p>Har bir tilda token soni, belgi soni va «belgi/token» nisbatini yozib oling.</p></li>
+    <li><div class="st-title">Inglizchaga nisbatini hisoblang</div><p>Masalan: o‘zbekcha 19 token, inglizcha 12 token → 19 / 12 ≈ 1.58. Demak, o‘zbekcha matn taxminan 1.6 baravar «qimmatroq».</p></li>
+    <li><div class="st-title">Haqiqiy tokenizatorda tekshiring</div><p>Xuddi shu gaplarni <code>platform.openai.com/tokenizer</code> sahifasiga qo‘ying (manzil o‘zgargan bo‘lsa, «OpenAI tokenizer» deb qidiring). Sonlar boshqacha bo‘ladi, lekin tillar orasidagi <b>tendensiya</b> odatda saqlanadi.</p></li>
+  </ol>
+
+  <div class="card" id="a02-tok">
+    <style>
+      #a02-tok textarea{width:100%;min-height:86px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:1rem var(--f-body);resize:vertical;box-sizing:border-box}
+      #a02-tok .a02-lbl{display:inline-block;margin:0 0 8px;padding:4px 10px;border-radius:999px;background:rgba(255,193,69,.14);border:1px solid rgba(255,193,69,.45);font-size:.82rem}
+      #a02-tok .a02-chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);min-height:44px;font-family:var(--f-mono);font-size:.9rem}
+      #a02-tok .a02-chips span{padding:2px 4px;border-radius:5px;border:1px solid;white-space:pre;color:var(--text)}
+      #a02-tok .a02-chips span .sp{opacity:.45}
+      #a02-tok .a02-st{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+      #a02-tok .a02-st div{padding:8px;border-radius:10px;background:var(--surface-2);text-align:center}
+      #a02-tok .a02-st b{display:block;font:700 1.3rem var(--f-mono);color:var(--accent)}
+      #a02-tok .a02-st small{color:var(--text-2)}
+      #a02-tok .a02-cmp{margin-top:14px;display:none}
+      #a02-tok .a02-row{display:grid;grid-template-columns:minmax(80px,120px) 1fr 70px;gap:8px;align-items:center;margin:6px 0;font-size:.9rem}
+      #a02-tok .a02-row .tr{height:14px;border-radius:7px;background:var(--surface-2);overflow:hidden}
+      #a02-tok .a02-row .tr i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+      #a02-tok .a02-row .n{font-family:var(--f-mono);text-align:right}
+      #a02-tok .a02-row small{display:block;color:var(--text-2);font-size:.78rem}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: O‘quv tokenizatori (UZ · RU · EN)</h4>
+    <span class="a02-lbl">:ik-ogoh: o‘quv tokenizatori: haqiqiy modellar boshqa lug‘at ishlatadi</span>
+    <textarea aria-label="Tokenlarga bo‘linadigan matn">Andijon — O‘zbekistonning eng qadimiy shaharlaridan biri.</textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="btn sm a02-ex" type="button" data-t="Tomorrow I am going to the university to take an exam.">EN</button>
+      <button class="btn sm a02-ex" type="button" data-t="Завтра я иду в университет сдавать экзамен.">RU</button>
+      <button class="btn sm a02-ex" type="button" data-t="Ertaga imtihon topshirish uchun universitetga boraman.">UZ lotin</button>
+      <button class="btn sm a02-ex" type="button" data-t="Эртага имтиҳон топшириш учун университетга бораман.">UZ kirill</button>
+      <button class="btn sm primary a02-all" type="button">:ik-tarozi: Uch til (4 yozuv)</button>
+    </div>
+    <div class="a02-chips" aria-live="polite"></div>
+    <div class="a02-st">
+      <div><b class="a02-n">0</b><small>token</small></div>
+      <div><b class="a02-c">0</b><small>belgi</small></div>
+      <div><b class="a02-w">0</b><small>so‘z</small></div>
+      <div><b class="a02-r">0</b><small>belgi/token</small></div>
+      <div><b class="a02-tw">0</b><small>token/so‘z</small></div>
+    </div>
+    <div class="a02-cmp"></div>
+  </div>
+  <script>
+  (function(){
+    var WORDS={}, SUB={};
+    ('the a an of and to in is it you that was for on are with as at be this have from or one had by but not what all were we when your can said there use each which she do how their if will up other about out many then them these so some her would make like him into time has look two more write go see number no way could people my than first water been call who its now find long down day did get come made may part i am going university tomorrow take exam student students study learn language model models token tokens text word words new good great hello world today city book books school teacher money price buy help question answer friend weather hot cold very much thank thanks please morning evening night house home work job phone app chat computer data science class lesson test week month year know think want need love because why where yes best short small big large next last old young country capital beautiful flowers garden spring apricot peach bloom tree trees gardens our land one ancient cities oldest '+
+     'я ты он она мы вы они и в на с по не что это как а но да нет за к у о из от до для то все так же бы был была было завтра иду сегодня один из самых древних городов').split(' ').forEach(function(x){WORDS[x]=1;});
+    ('ing ed er est ly tion sion ment ness able ful less ous ive al ize ation ity ence ance un re dis pre pro con com ex inter over under learn teach work play read speak writ think know token iz '+
+     'lar ning dan da ga ni man siz miz gan yap moq lik chi ish uch un bu men biz bir ham bor kel ber qil yoz kit ob im ti hon top shir er ta uni vers ite tet aman ra ya iz ol va gul shaft oli zal ka ki eng '+
+     'ст ни ро ко то на по ра ен ов ер ал ин ом тор ть ся ого его ать ить ный ная ние ция уни вер си тет экз амен сда ва дент сту при про').split(' ').forEach(function(x){SUB[x]=1;});
+    var LET=/[A-Za-zÀ-ɏЀ-ӿ]/;
+    function tok(t){
+      var out=[], i=0, n=t.length;
+      while(i<n){
+        var c=t[i], sp='';
+        if(c===' ' && i+1<n && (LET.test(t[i+1])||/[0-9]/.test(t[i+1]))){ sp=' '; i++; c=t[i]; }
+        if(LET.test(c)){
+          var j=i; while(j<n && LET.test(t[j])) j++;
+          var word=t.slice(i,j), lw=word.toLowerCase();
+          if(WORDS[lw]) out.push(sp+word);
+          else { var p=0, first=true;
+            while(p<word.length){ var got=0;
+              for(var L=Math.min(8,word.length-p);L>=2;L--){ if(SUB[lw.substr(p,L)]){ got=L; break; } }
+              if(!got) got=(p+1<word.length)?2:1;
+              out.push((first?sp:'')+word.substr(p,got)); first=false; p+=got; } }
+          i=j;
+        } else if(/[0-9]/.test(c)){ var k=i; while(k<n && /[0-9]/.test(t[k]) && k-i<3) k++; out.push(sp+t.slice(i,k)); i=k; }
+        else if(c===' '){ var m=i; while(m<n && t[m]===' ') m++; out.push(t.slice(i,m)); i=m; }
+        else { out.push(t[i]); i++; }
+      }
+      return out;
+    }
+    function words(t){ return (t.match(/[^\s.,!?;:—–-]+/g)||[]).length; }
+    window.a02Tok=tok; window.a02Words=words;
+    var w=document.getElementById('a02-tok'); if(!w) return;
+    var ta=w.querySelector('textarea'), ch=w.querySelector('.a02-chips'), cmp=w.querySelector('.a02-cmp');
+    function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+    function run(){
+      var t=ta.value, T=tok(t), wn=words(t);
+      ch.innerHTML=T.map(function(x,k){ var h=(k*67)%360, lead=x.charAt(0)===' ';
+        return '<span style="background:hsla('+h+',75%,55%,.2);border-color:hsla('+h+',75%,55%,.55)">'+(lead?'<span class="sp">·</span>'+esc(x.slice(1)):esc(x).replace(/\n/g,'↵'))+'</span>'; }).join('');
+      w.querySelector('.a02-n').textContent=T.length; w.querySelector('.a02-c').textContent=t.length; w.querySelector('.a02-w').textContent=wn;
+      w.querySelector('.a02-r').textContent=T.length?(t.length/T.length).toFixed(2):'0';
+      w.querySelector('.a02-tw').textContent=wn?(T.length/wn).toFixed(2):'0';
+    }
+    ta.addEventListener('input',function(){ cmp.style.display='none'; run(); });
+    w.querySelectorAll('.a02-ex').forEach(function(b){ b.addEventListener('click',function(){ ta.value=b.getAttribute('data-t'); cmp.style.display='none'; run(); }); });
+    w.querySelector('.a02-all').addEventListener('click',function(){
+      var L=w.querySelectorAll('.a02-ex'), rows=[], base=0, mx=0;
+      L.forEach(function(b,i){ var t=b.getAttribute('data-t'), n=tok(t).length; if(i===0) base=n; mx=Math.max(mx,n); rows.push([b.textContent,t,n]); });
+      cmp.innerHTML='<b>:ik-grafik: Bir xil ma’no — to‘rt xil yozuv</b>'+rows.map(function(r){ return '<div class="a02-row"><span>'+r[0]+'<small>'+(r[2]/base).toFixed(2)+'× EN</small></span><span class="tr"><i style="width:'+(r[2]/mx*100)+'%"></i></span><span class="n">'+r[2]+' tok</span></div>'; }).join('')+'<p style="margin:6px 0 0;font-size:.88rem;color:var(--text-2)">Haqiqiy tokenizatorlarda farq boshqacha bo‘ladi (2026-yil holatiga ko‘ra o‘zbekcha uchun taxminan 1.5–3×), lekin odatda ingliz tili eng arzon.</p>';
+      cmp.style.display='block'; ta.value=rows[2][1]; run(); });
+    run();
+  })();
+  </script>
+
+  <div class="w-trials" data-title="Avval bashorat, keyin tokenizatorda tekshiruv"><script type="application/json">
+  [{"t":"Tutuq belgisi","task":"<p>Tokenizatorga ikki so‘zni alohida yozing: <code>ozbek</code> va <code>o‘zbek</code>.</p>","predict":{"q":"Qaysi biri ko‘proq token oladi?","o":["o‘zbek (tutuq belgisi bilan)","ozbek","ikkalasi teng","bilib bo‘lmaydi"],"a":0},"result":"<code>o‘zbek</code> ko‘proq token oladi: <code>o</code>, <code>‘</code>, <code>zbek</code> bo‘laklariga ajraladi.","why":"Tutuq belgisi alohida token bo‘lib, so‘zni ikkiga bo‘ladi.","more":"Shunga qaramay, to‘g‘ri imloni buzmang: «ozbek» deb yozish savodsizlik. Narx farqi juda kichik, savodxonlik esa muhim."},
+   {"t":"Raqamlar","task":"<p>Yozing: <code>2026</code>, keyin <code>2 026 000</code>.</p>","predict":{"q":"Uzun raqam qanday bo‘linadi?","o":["Uch xonali guruhlarga","Har bir raqam alohida","Har doim 1 token","Umuman tokenga aylanmaydi"],"a":0},"result":"O‘quv tokenizatorida raqamlar 3 xonali guruhlarga bo‘linadi: <code>202</code> + <code>6</code>.","why":"Ko‘p haqiqiy tokenizatorlar ham raqamlarni qisqa guruhlarga bo‘ladi — shuning uchun modellar katta sonlarni qo‘shishda xato qilishi mumkin.","more":"Aniq hisob-kitobni AIga emas, kalkulyator yoki jadvalga ishoning (yoki AIdan kod yozib hisoblashni so‘rang)."},
+   {"t":"Bo‘sh joylar","task":"<p>So‘zlar orasiga 5 ta bo‘sh joy qo‘yib yozing: <code>salom     dunyo</code>.</p>","predict":{"q":"Token soni oshadimi?","o":["Ha, ortiqcha bo‘sh joylar ham token","Yo‘q, bo‘sh joylar hisoblanmaydi","Kamayadi","Xato chiqadi"],"a":0},"result":"Ortiqcha bo‘sh joylar alohida token sifatida sanaladi.","why":"Tokenizator har bir belgini qayerdadir hisobga oladi.","more":"PDF’dan nusxalangan matndagi ortiqcha bo‘shliq va qator tashlashlarni tozalash token tejaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tokenlarga ajratish" data-sub="2.2-mavzu">
+  <h2>Matnni tokenlarga ajratish</h2>
+  <p class="lead-p">Mustaqil topshiriqlar. Javobni maydonga yozib, «Tekshirish»ni bosing. Natijalar shu brauzerda saqlanadi. Hisoblar uchun yuqoridagi tokenizatordan foydalaning.</p>
+
+  <div class="card a02-chk" data-id="t1" data-calc="t1" data-tol="1">
+    <h4 style="margin-top:0">1-topshiriq. Token sonini aniqlang <span class="xp">+10 XP</span></h4>
+    <p>O‘quv tokenizatoriga quyidagi gapni <b>aynan</b> ko‘chirib qo‘ying va token sonini yozing (±1 xato qabul qilinadi):</p>
+    <pre class="code">Andijon — O‘zbekistonning eng qadimiy shaharlaridan biri.</pre>
+  </div>
+
+  <div class="card a02-chk" data-id="t2" data-calc="t2" data-tol="0.06">
+    <h4 style="margin-top:0">2-topshiriq. Tillar nisbati <span class="xp">+10 XP</span></h4>
+    <p>«Uch til» tugmasi bilan to‘rtta yozuvni solishtiring. <b>O‘zbekcha (lotin) gap token soni inglizcha gapnikidan necha baravar ko‘p?</b> Javobni ikki xona aniqlikda yozing (masalan, 1.75).</p>
+  </div>
+
+  <div class="card a02-chk" data-id="t3" data-ans="800" data-tol="80">
+    <h4 style="margin-top:0">3-topshiriq. Tez baholash <span class="xp">+10 XP</span></h4>
+    <p>Ingliz tilida yozilgan 600 so‘zli insho taxminan nechta token bo‘ladi? «1 token ≈ 0.75 so‘z» qoidasidan foydalaning.</p>
+  </div>
+
+  <div class="w-quiz" data-title="4-topshiriq. Tokenlar bo‘yicha mulohaza"><script type="application/json">
+  [{"q":"Bir xil ma’noli quyidagi matnlardan qaysi biri odatda eng kam token oladi?","o":["Inglizcha","O‘zbekcha (lotin)","O‘zbekcha (kirill)","Ruscha"],"a":0,"e":"Tokenizator lug‘atlari asosan ingliz tilidagi matnlardan tuzilgani uchun."},
+   {"q":"«belgi/token» nisbati 4.0 bo‘lgan matn va 2.0 bo‘lgan matndan qaysi biri tokenizator uchun «arzonroq»?","o":["4.0 bo‘lgani","2.0 bo‘lgani","Teng","Nisbat narxga ta’sir qilmaydi"],"a":0,"e":"Har bir token ko‘proq belgini qamraydi — bir xil matn uchun kam token."},
+   {"q":"Talaba 30 sahifalik PDF’ni nusxalab chatga qo‘ydi, matnda har qatordan keyin ortiqcha qator tashlash va bo‘sh joylar bor. Nima qilish kerak?","o":["Matnni tozalab yuborish — ortiqcha belgilar ham token","Hech narsa — bo‘sh joylar bepul","PDF’ni rasmga aylantirib yuborish har doim arzonroq","Matnni katta harflarga o‘tkazish"],"a":0,"e":"Keraksiz belgilarni olib tashlash token va oynani tejaydi."},
+   {"q":"O‘zbekcha matn ko‘proq token olsa, nima qilish TO‘G‘RI emas?","o":["Imloni buzib, tutuq belgilarini olib tashlash","Faqat kerakli qismini yuborish","Javob uzunligini cheklash","Avval qisqa xulosa so‘rash"],"a":0,"e":"Savodxonlikni tejash evaziga buzish mumkin emas — farq kichik, zarar katta."}]
+  </script></div>
+
+  <div class="card">
+    <h4 style="margin-top:0">5-topshiriq. Haqiqiy tokenizator bilan ishlash (skrinshot) <span class="xp">+20 XP</span></h4>
+    <ul class="checklist">
+      <li data-pts="5">OpenAI tokenizator sahifasini oching (<span class="ai-logo" role="img" aria-label="ChatGPT (OpenAI)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span> <code>platform.openai.com/tokenizer</code>) va «Uch til» gaplarining to‘rttasini navbat bilan qo‘ying.</li>
+      <li data-pts="5">Har biri uchun token sonini jadvalga yozing: til | belgi | token | belgi/token.</li>
+      <li data-pts="5">O‘quv tokenizatori natijalari bilan solishtiring: tillar tartibi (eng arzon → eng qimmat) bir xilmi?</li>
+      <li data-pts="5"><b>Natija — skrinshot:</b> tokenizator sahifasidagi o‘zbekcha gap (rangli tokenlar ko‘rinib tursin) va jadvalingiz. Discord’dagi dars postiga yuboring.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Oyna va narx hisobi" data-sub="2.3-mavzu">
+  <h2>Kontekst oynasi va narxni hisoblash</h2>
+  <p class="lead-p">Endi tokenlarni pul va joyga aylantiramiz. Ikkita kalkulyator bilan avval tajriba qiling, keyin topshiriqlarni bajaring.</p>
+
+  <h3>Kalkulyator 1: «Kontekst oynasi to‘ldimi?»</h3>
+  <div class="card" id="a02-bud">
+    <style>
+      #a02-bud .a02-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+      #a02-bud label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--text-2)}
+      #a02-bud input,#a02-bud select{padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:1rem var(--f-mono);min-width:0}
+      #a02-bud .a02-bar{position:relative;height:26px;border-radius:13px;background:var(--surface-2);overflow:hidden;margin-top:14px;display:flex}
+      #a02-bud .a02-bar i{display:block;height:100%}
+      #a02-bud .a02-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--text-2);margin-top:6px}
+      #a02-bud .a02-leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle;background:var(--c)}
+      #a02-bud .a02-res{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-size:.95rem}
+    </style>
+    <h4 style="margin-top:0">:ik-hujjat: Hujjat → so‘z → token → oyna</h4>
+    <div class="a02-g">
+      <label>Sahifalar soni<input type="number" class="b-pg" value="40" min="0"></label>
+      <label>So‘z / sahifa<input type="number" class="b-wp" value="250" min="0"></label>
+      <label>Til (o‘quv koeffitsienti)<select class="b-lang"><option value="1.3">Inglizcha — 1.3 token/so‘z</option><option value="2">Ruscha — 2.0 token/so‘z</option><option value="2.5" selected>O‘zbekcha lotin — 2.5 token/so‘z</option><option value="2.7">O‘zbekcha kirill — 2.7 token/so‘z</option></select></label>
+      <label>Kontekst oynasi<select class="b-win"><option value="32000">32 000 token</option><option value="128000" selected>128 000 token</option><option value="200000">200 000 token</option><option value="1000000">1 000 000 token</option></select></label>
+      <label>System prompt + savol (token)<input type="number" class="b-sys" value="800" min="0"></label>
+      <label>Javob zaxirasi (token)<input type="number" class="b-out" value="4000" min="0"></label>
+    </div>
+    <div class="a02-bar"><i class="b1" style="background:#FFC145"></i><i class="b2" style="background:var(--accent)"></i><i class="b3" style="background:#3DDC97"></i></div>
+    <div class="a02-leg"><span style="--c:#FFC145">system + savol</span><span style="--c:var(--accent)">hujjat</span><span style="--c:#3DDC97">javob zaxirasi</span></div>
+    <div class="a02-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a02-bud'); if(!w) return;
+    function v(c){ return +w.querySelector(c).value||0; }
+    function f(n){ return Math.round(n).toLocaleString('ru-RU'); }
+    function run(){
+      var doc=v('.b-pg')*v('.b-wp')*v('.b-lang'), sys=v('.b-sys'), out=v('.b-out'), win=v('.b-win'), tot=doc+sys+out;
+      var sc=Math.max(tot,win);
+      w.querySelector('.b1').style.width=(sys/sc*100)+'%'; w.querySelector('.b2').style.width=(doc/sc*100)+'%'; w.querySelector('.b3').style.width=(out/sc*100)+'%';
+      var maxPg=Math.floor(Math.max(0,win-sys-out)/(v('.b-wp')*v('.b-lang')||1));
+      w.querySelector('.a02-res').innerHTML='Hujjat: <b>'+f(doc)+'</b> token · Jami kerak: <b>'+f(tot)+'</b> / '+f(win)+' token<br>'+
+        (tot<=win?'<span style="color:var(--ok)">:ik-ok: Sig‘adi. Bo‘sh joy: '+f(win-tot)+' token ('+Math.round((win-tot)/win*100)+'%).</span>':'<span style="color:var(--bad)">:ik-ogoh: Sig‘maydi! '+f(tot-win)+' token ortiqcha. Hujjatni qisqartiring, bo‘laklarga bo‘ling yoki RAG ishlating.</span>')+
+        '<br><small>Shu sozlamalarda oynaga ko‘pi bilan <b>'+f(maxPg)+'</b> sahifa sig‘adi.</small>';
+    }
+    w.querySelectorAll('input,select').forEach(function(e){ e.addEventListener('input',run); e.addEventListener('change',run); });
+    run();
+  })();
+  </script>
+
+  <h3>Kalkulyator 2: API narxi</h3>
+  <div class="card" id="a02-cost">
+    <style>
+      #a02-cost .a02-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+      #a02-cost label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--text-2)}
+      #a02-cost input{padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:1rem var(--f-mono);min-width:0}
+      #a02-cost .a02-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
+      #a02-cost .a02-out div{padding:10px;border-radius:12px;background:var(--surface-2);text-align:center}
+      #a02-cost .a02-out b{display:block;font:700 1.25rem var(--f-mono);color:var(--accent)}
+      #a02-cost .a02-out small{color:var(--text-2)}
+      #a02-cost .a02-tag{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(255,107,122,.14);border:1px solid rgba(255,107,122,.45);font-size:.8rem;margin-bottom:8px}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: API narxi kalkulyatori</h4>
+    <span class="a02-tag">:ik-ogoh: «Misol narx» — haqiqiy tarif emas. Haqiqiy narxni rasmiy saytda tekshiring.</span>
+    <div class="a02-g">
+      <label>Kirish tokenlari / so‘rov<input type="number" class="c-in" value="1200" min="0"></label>
+      <label>Chiqish tokenlari / so‘rov<input type="number" class="c-out" value="300" min="0"></label>
+      <label>So‘rovlar / kun<input type="number" class="c-n" value="500" min="0"></label>
+      <label>Kunlar<input type="number" class="c-d" value="30" min="0"></label>
+      <label>Misol narx: kirish, $ / 1M token<input type="number" class="c-pi" value="0.5" step="0.1" min="0"></label>
+      <label>Misol narx: chiqish, $ / 1M token<input type="number" class="c-po" value="1.5" step="0.1" min="0"></label>
+      <label>Dollar kursi, so‘m (o‘zingiz kiriting)<input type="number" class="c-k" value="12500" min="0"></label>
+    </div>
+    <div class="a02-out">
+      <div><b class="o1">0</b><small>$ / so‘rov</small></div>
+      <div><b class="o2">0</b><small>$ / kun</small></div>
+      <div><b class="o3">0</b><small>$ / davr</small></div>
+      <div><b class="o4">0</b><small>so‘m / davr</small></div>
+    </div>
+    <p class="o5" style="margin:10px 0 0;font-size:.9rem;color:var(--text-2)"></p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a02-cost'); if(!w) return;
+    function v(c){ return +w.querySelector(c).value||0; }
+    function run(){
+      var a=v('.c-in')*v('.c-pi')/1e6, b=v('.c-out')*v('.c-po')/1e6, one=a+b, day=one*v('.c-n'), all=day*v('.c-d');
+      w.querySelector('.o1').textContent=one.toFixed(5); w.querySelector('.o2').textContent=day.toFixed(2);
+      w.querySelector('.o3').textContent=all.toFixed(2); w.querySelector('.o4').textContent=Math.round(all*v('.c-k')).toLocaleString('ru-RU');
+      var sh=one>0?Math.round(a/one*100):0;
+      w.querySelector('.o5').innerHTML=':ik-info: Xarajatning <b>'+sh+'%</b> — kirish tokenlari, <b>'+(100-sh)+'%</b> — chiqish tokenlari. Jami tokenlar davr uchun: '+Math.round((v('.c-in')+v('.c-out'))*v('.c-n')*v('.c-d')/1e6*100)/100+' mln.';
+    }
+    w.querySelectorAll('input').forEach(function(e){ e.addEventListener('input',run); });
+    run();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Narxni kamaytirishning 5 yo‘li</span><p>1) System promptni qisqa va aniq yozing — u <b>har bir</b> so‘rovda to‘lanadi. 2) Butun hujjat o‘rniga faqat tegishli bo‘laklarni yuboring (RAG, 5-ma’ruza). 3) Javob uzunligini cheklang («5 jumladan oshmasin»). 4) Uzun suhbat tarixini vaqti-vaqti bilan xulosaga almashtiring. 5) Oddiy vazifalar uchun arzonroq, kichik modelni tanlang.</p></div>
+
+  <h3>Mustaqil topshiriqlar (davomi)</h3>
+  <div class="card a02-chk" data-id="t6" data-ans="125000" data-tol="0">
+    <h4 style="margin-top:0">6-topshiriq. Hujjat hajmi <span class="xp">+10 XP</span></h4>
+    <p>O‘zbekcha (lotin) 200 sahifalik hisobot, har sahifada o‘rtacha 250 so‘z. O‘quv koeffitsienti 2.5 token/so‘z. Hisobot necha token?</p>
+  </div>
+
+  <div class="w-quiz" data-title="7-topshiriq. Sig‘adimi?"><script type="application/json">
+  [{"q":"6-topshiriqdagi hisobotni kontekst oynasi 128 000 token bo‘lgan modelga yubormoqchisiz. System prompt va savol — 800 token, javob uchun 4 000 token zaxira kerak. Sig‘adimi?","o":["Yo‘q: 125 000 + 800 + 4 000 = 129 800 > 128 000","Ha: 125 000 < 128 000","Ha, javob oynaga kirmaydi","Bilib bo‘lmaydi"],"a":0,"e":"Hujjatning o‘zi sig‘adi, lekin javobga joy qolmaydi. Kalkulyator 1 bilan tekshiring."},
+   {"q":"Xuddi shu hisobot inglizcha bo‘lsa (1.3 token/so‘z), sig‘adimi?","o":["Ha: 65 000 + 800 + 4 000 = 69 800","Yo‘q","Faqat 1 mln oynada","Til ahamiyatsiz"],"a":0,"e":"200 × 250 × 1.3 = 65 000 token — bemalol sig‘adi. Til farqi amalda shunday seziladi."},
+   {"q":"O‘zbekcha hisobotni 128 000 oynali modelda tahlil qilishning eng to‘g‘ri yo‘li qaysi?","o":["Bo‘limlarga bo‘lib, har birini alohida tahlil qilish yoki kerakli bo‘limlarni yuborish","Imloni buzib qisqartirish","Javob zaxirasini 0 qilish","Hisobotni ikki marta yuborish"],"a":0,"e":"Bo‘laklash yoki RAG — standart yechim. Javobsiz qoldirish ma’nosiz."}]
+  </script></div>
+
+  <div class="card a02-chk" data-id="t8" data-ans="1587" data-tol="1">
+    <h4 style="margin-top:0">8-topshiriq. Million tokenli oyna <span class="xp">+15 XP</span></h4>
+    <p>Kontekst oynasi 1 000 000 token. Javob zaxirasi va system prompt uchun jami 8 000 token qoldiriladi. O‘zbekcha matn: 250 so‘z/sahifa, 2.5 token/so‘z. Oynaga <b>ko‘pi bilan nechta to‘liq sahifa</b> sig‘adi?</p>
+  </div>
+
+  <div class="card a02-chk" data-id="t9" data-ans="6" data-tol="0.01">
+    <h4 style="margin-top:0">9-topshiriq. Bitta katta so‘rov narxi <span class="xp">+10 XP</span></h4>
+    <p>Siz modelga 1 000 000 kirish tokeni yubordingiz va 200 000 chiqish tokeni oldingiz. Misol narx: kirish — 3 $ / 1M, chiqish — 15 $ / 1M. Jami necha dollar?</p>
+  </div>
+
+  <div class="card a02-chk" data-id="t10" data-ans="127.5" data-tol="0.5">
+    <h4 style="margin-top:0">10-topshiriq. Fakultet boti: oylik narx <span class="xp">+15 XP</span></h4>
+    <p>500 talaba kuniga o‘rtacha 10 tadan savol beradi. Har bir so‘rov: 800 kirish va 300 chiqish tokeni. Misol narx: kirish — 0.5 $ / 1M, chiqish — 1.5 $ / 1M. 30 kunlik narx necha dollar? (Kalkulyator 2 dan foydalanishingiz mumkin.)</p>
+  </div>
+  <div class="row" style="margin:8px 0 0"><span class="chip a02-prog">:ik-tekshir: Avtomatik tekshirilgan: 0 / 9</span></div>
+
+  <script>
+  (function(){ function init(){
+    var boxes=document.querySelectorAll('.a02-chk'); if(!boxes.length) return;
+    var tok=window.a02Tok||function(t){return t.split(' ');};
+    var CALC={
+      t1:function(){ return tok('Andijon — O‘zbekistonning eng qadimiy shaharlaridan biri.').length; },
+      t2:function(){ return Math.round(tok('Ertaga imtihon topshirish uchun universitetga boraman.').length/tok('Tomorrow I am going to the university to take an exam.').length*100)/100; }
+    };
+    function key(id){ return 'si26:a02:'+id; }
+    function get(id){ try{ return localStorage.getItem(key(id)); }catch(e){ return null; } }
+    function set(id,v){ try{ localStorage.setItem(key(id),v); }catch(e){} }
+    function prog(){ var n=0; boxes.forEach(function(b){ if(b.classList.contains('a02-ok')) n++; }); var p=document.querySelector('.a02-prog'); if(p) p.innerHTML=':ik-tekshir: Avtomatik tekshirilgan: '+n+' / '+boxes.length; }
+    boxes.forEach(function(b){
+      var id=b.getAttribute('data-id');
+      var row=document.createElement('div'); row.className='row'; row.style.marginTop='8px';
+      row.innerHTML='<input type="text" inputmode="decimal" placeholder="Javob" aria-label="Javob" style="width:150px;padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:1rem var(--f-mono)"><button class="btn sm primary" type="button">Tekshirish</button><button class="btn sm" type="button">Maslahat</button>';
+      var fb=document.createElement('div'); fb.style.cssText='margin-top:8px;font-size:.93rem';
+      b.appendChild(row); b.appendChild(fb);
+      var inp=row.querySelector('input'), bt=row.querySelectorAll('button');
+      function ans(){ var c=b.getAttribute('data-calc'); return c?CALC[c]():+b.getAttribute('data-ans'); }
+      function check(silent){
+        var raw=(inp.value||'').replace(/\s/g,'').replace(',','.').replace(/\$/g,''); var x=parseFloat(raw), a=ans(), tol=+b.getAttribute('data-tol');
+        if(isNaN(x)){ if(!silent) fb.innerHTML='<span style="color:var(--warn)">Son kiriting.</span>'; return; }
+        if(Math.abs(x-a)<=tol+1e-9){ b.classList.add('a02-ok'); b.style.borderColor='var(--ok)'; fb.innerHTML='<span style="color:var(--ok)">:ik-ok: To‘g‘ri! Aniq javob: <b>'+a+'</b>.</span>'; set(id,raw); }
+        else { b.style.borderColor='var(--bad)'; fb.innerHTML='<span style="color:var(--bad)">:ik-xato: Hozircha noto‘g‘ri.</span> '+(x>a?'Javobingiz kattaroq chiqdi.':'Javobingiz kichikroq chiqdi.')+' Hisobni qayta tekshiring.'; }
+        prog();
+      }
+      var H={t1:'Matnni tokenizatorga nusxalang: tire «—» va tutuq belgisi «‘» ham alohida token.',t2:'«Uch til» tugmasini bosing. UZ lotin token sonini EN token soniga bo‘ling.',t3:'Token ≈ so‘z / 0.75.',t6:'200 × 250 × 2.5',t8:'(1 000 000 − 8 000) / (250 × 2.5) va butun qismini oling.',t9:'1 000 000 × 3 / 1 000 000 + 200 000 × 15 / 1 000 000',t10:'Kirish: 500 × 10 × 800 × 30 token; chiqish: 500 × 10 × 300 × 30 token. Har birini mln ga aylantirib narxga ko‘paytiring.',b1:'Bitta so‘rov kirishi = 25 000 + 500 + 60 = 25 560 token. So‘rovlar: 2 000 × 30.',b2:'Bitta so‘rov kirishi = 2 000 + 500 + 60 = 2 560 token. Chiqish o‘zgarmaydi.'};
+      bt[0].addEventListener('click',function(){ check(false); });
+      inp.addEventListener('keydown',function(e){ if(e.key==='Enter') check(false); });
+      bt[1].addEventListener('click',function(){ fb.innerHTML=':ik-info: '+(H[id]||'Formulalar jadvaliga qarang.'); });
+      var sv=get(id); if(sv){ inp.value=sv; check(true); }
+    });
+    prog();
+  } if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init(); })();
+  </script>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘ri yo‘l</th></tr></thead><tbody>
+    <tr><td>So‘zlar sonini token soni deb olish</td><td>O‘zbekcha matn hajmi 2–3 baravar kam baholanadi</td><td>Token/so‘z koeffitsientini qo‘llang yoki tokenizatorda sanang</td></tr>
+    <tr><td>Javob tokenlarini hisobga olmaslik</td><td>Oyna «sig‘adi» deb o‘ylab, javob uzilib qoladi</td><td>Doimo javob zaxirasini qo‘shing</td></tr>
+    <tr><td>Narxni faqat chiqish tokenlari bo‘yicha hisoblash</td><td>Asosiy xarajat — kirish (tarix, hujjat) — unutiladi</td><td>Kirish va chiqishni alohida hisoblang</td></tr>
+    <tr><td>«1M token uchun» narxni «1 000 token uchun» deb o‘qish</td><td>Natija 1 000 marta xato</td><td>Har doim birlikni tekshiring: $ / 1M token</td></tr>
+    <tr><td>Uzun system promptni «bir marta yoziladi» deb o‘ylash</td><td>U har bir so‘rovda qayta to‘lanadi</td><td>Qisqa, aniq system prompt</td></tr>
+    <tr><td>Butun hujjatni har savolga qo‘shish</td><td>Oylik narx o‘nlab baravar oshadi</td><td>RAG: faqat tegishli bo‘laklar</td></tr>
+    <tr><td>Misol narxni haqiqiy deb ishlatish</td><td>Byudjet noto‘g‘ri tuziladi</td><td>Rasmiy narxlar sahifasini tekshiring (2026-yil holatiga ko‘ra narxlar tez o‘zgaradi)</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: dekanat boti — RAG bilan va RAGsiz</h3>
+    <p>Dekanat Telegram boti talabalar savollariga 40 sahifalik o‘zbekcha nizom asosida javob beradi. Ma’lumotlar (misol narxlar bilan):</p>
+    <ul>
+      <li>Nizom: 40 sahifa × 250 so‘z × 2.5 token/so‘z = <b>25 000 token</b>.</li>
+      <li>System prompt: 500 token; talaba savoli: 60 token; bot javobi: 250 token.</li>
+      <li>Kuniga 2 000 ta savol, 30 kun.</li>
+      <li>Misol narx: kirish — 0.5 $ / 1M token, chiqish — 1.5 $ / 1M token.</li>
+    </ul>
+    <p><b>A variant (RAGsiz):</b> har bir savolga butun nizom qo‘shib yuboriladi. <b>B variant (RAG):</b> har bir savolga nizomning faqat eng mos 2 000 tokenlik bo‘laklari qo‘shiladi. Har ikki variantning <b>oylik narxini dollarda</b> hisoblang. <span class="xp">+50 XP</span></p>
+    <div class="card a02-chk" data-id="b1" data-ans="789.3" data-tol="1">
+      <h4 style="margin-top:0">A variant: oylik narx ($)</h4>
+    </div>
+    <div class="card a02-chk" data-id="b2" data-ans="99.3" data-tol="1">
+      <h4 style="margin-top:0">B variant (RAG): oylik narx ($)</h4>
+    </div>
+    <p style="margin-top:12px"><b>Hisobot (Discord’ga):</b></p>
+    <ul class="checklist">
+      <li data-pts="10">Ikki variant hisob-kitobi qadam-baqadam (kirish va chiqish alohida) yozilgan.</li>
+      <li data-pts="10">Tejamkorlik necha foiz ekanini hisoblab, xulosa qildingiz.</li>
+      <li data-pts="10">RAG’ning narxdan tashqari yana 2 ta foydasi (aniqlik, manba ko‘rsatish…) va 1 ta kamchiligi yozilgan.</li>
+      <li data-pts="10"><b>Natija — skrinshot:</b> ikkala variant uchun Kalkulyator 2 dagi natija.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"20 sahifalik inglizcha matn (300 so‘z/sahifa, 1.3 token/so‘z) necha token?","o":["7 800","6 000","4 615","78 000"],"a":0,"e":"20 × 300 × 1.3 = 7 800."},
+   {"q":"Kontekst oynasini hisoblashda nimalar qo‘shiladi?","o":["System prompt + hujjat + savol + javob","Faqat hujjat","Faqat savol va javob","Faqat system prompt"],"a":0,"e":"Bitta so‘rovdagi hamma tokenlar oynaga sig‘ishi kerak."},
+   {"q":"Misol narx: kirish 2 $ / 1M. 250 000 kirish tokeni qancha turadi?","o":["0.5 $","5 $","500 $","0.05 $"],"a":0,"e":"250 000 × 2 / 1 000 000 = 0.5 $."},
+   {"q":"Botning oylik narxi kutilganidan juda katta chiqdi. Birinchi navbatda nimani tekshirasiz?","o":["Har so‘rovda qancha kirish tokeni ketayotganini (tarix, hujjat, system prompt)","Bot nomini","Talabalar sonini kamaytirishni","Temperaturani"],"a":0,"e":"Odatda «yashirin» kirish tokenlari asosiy xarajat bo‘ladi."},
+   {"q":"Nega RAG narxni kamaytiradi?","o":["Har savolga butun hujjat emas, faqat tegishli bo‘laklar yuboriladi","Model bepul ishlaydi","Javob tokenlari hisoblanmaydi","Kontekst oynasi kattalashadi"],"a":0,"e":"Kirish tokenlari keskin kamayadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>«Belgi/token» nisbati nimani ko‘rsatadi?</summary><p>Bitta token o‘rtacha nechta belgini qamrashini. Nisbat katta bo‘lsa, matn shu tokenizator uchun arzonroq.</p></details>
+    <details class="qa"><summary>Nega bir xil gap o‘zbek, rus va ingliz tillarida turlicha token oladi?</summary><p>Tokenizator lug‘ati asosan ko‘p uchragan (ko‘proq inglizcha) bo‘laklardan tuziladi; o‘zbekcha qo‘shimchalar, tutuq belgisi va kirill harflari ko‘proq bo‘laklarga ajraladi.</p></details>
+    <details class="qa"><summary>Hujjat necha token bo‘lishini tez qanday baholaysiz?</summary><p>sahifalar × so‘z/sahifa × token/so‘z koeffitsienti; aniq son uchun — tokenizatorda sanash.</p></details>
+    <details class="qa"><summary>Kontekst oynasiga sig‘ishni tekshirishda nimani unutmaslik kerak?</summary><p>System prompt, savol va javob zaxirasini — faqat hujjatning o‘zini emas.</p></details>
+    <details class="qa"><summary>API narxi qanday hisoblanadi?</summary><p>Kirish tokenlari × kirish narxi + chiqish tokenlari × chiqish narxi (narxlar odatda 1 mln token uchun beriladi), so‘ng so‘rovlar soniga ko‘paytiriladi.</p></details>
+    <details class="qa"><summary>Nega uzun suhbat tobora qimmatlashadi?</summary><p>Har yangi xabar bilan butun tarix qayta yuboriladi — kirish tokenlari o‘sib boradi.</p></details>
+    <details class="qa"><summary>AI xizmatining narxini kamaytirishning 3 ta yo‘lini ayting.</summary><p>Qisqa system prompt; RAG bilan faqat kerakli bo‘laklarni yuborish; javob uzunligini cheklash; tarixni xulosalash; kichikroq model tanlash.</p></details>
+    <details class="qa"><summary>Haqiqiy API narxlari haqida qaysi qoidaga amal qilasiz?</summary><p>Narxlar tez o‘zgaradi: rasmiy narxlar sahifasidan sanasi bilan olish, birlikni ($ / 1M token) tekshirish va kirish/chiqishni ajratish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Kurs dasturidagi mustaqil ta’lim mavzusi: <b>«Bir xil matnning o‘zbek, rus va ingliz tillaridagi token sonini solishtirib, xulosa yozish»</b> (4 soat). 4-ma’ruzada boshlagan ishingizni bugungi hisob-kitoblar bilan kengaytiring:</p>
+  <ol class="num-list">
+    <li>Variantingizdagi matnni (100–150 so‘z) o‘zbek (lotin va kirill), rus va ingliz tillarida tayyorlang.</li>
+    <li>Har birini haqiqiy tokenizatorda va o‘quv tokenizatorida sanang; jadval: belgi, so‘z, token, belgi/token, token/so‘z, EN ga nisbat.</li>
+    <li>Variantdagi «ssenariy» uchun oylik narxni misol narxlarda to‘rt til uchun alohida hisoblang (Kalkulyator 2).</li>
+    <li>Xulosa (150–200 so‘z): qaysi til qancha qimmat, nima sababdan, va o‘zbek tilidagi AI xizmatlari uchun bu nimani anglatadi.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: matn va ssenariy"><script type="application/json">
+  ["Matn: universitet kutubxonasi qoidalari. Ssenariy: kuniga 300 ta savolga javob beruvchi kutubxona boti.","Matn: Payme orqali to‘lov yo‘riqnomasi. Ssenariy: kuniga 5 000 ta mijoz savoli.","Matn: paxta yetishtirish bo‘yicha maslahat. Ssenariy: fermerlar uchun kuniga 800 ta savol.","Matn: shifoxonada navbatga yozilish tartibi. Ssenariy: kuniga 1 500 ta murojaat.","Matn: Uzum Market’da qaytarish (vozvrat) qoidalari. Ssenariy: kuniga 10 000 ta savol.","Matn: my.gov.uz’da ma’lumotnoma olish. Ssenariy: kuniga 3 000 ta savol.","Matn: yotoqxona tartibi. Ssenariy: kuniga 200 ta savol.","Matn: Andijon sayyohlik joylari. Ssenariy: sayyohlar uchun kuniga 600 ta savol.","Matn: imtihon nizomi. Ssenariy: sessiya davrida kuniga 4 000 ta savol.","Matn: ingliz tili kursiga yozilish e’loni. Ssenariy: kuniga 400 ta savol.","Matn: metro va avtobusda yo‘l haqi to‘lash. Ssenariy: kuniga 7 000 ta savol.","Matn: bog‘dorchilik: o‘rik daraxtini parvarishlash. Ssenariy: kuniga 900 ta savol."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (mustaqil ish)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>To‘rt yozuvdagi matnlar mazmunan bir xil, token hisoblari ikki tokenizatorda to‘g‘ri</td><td>2</td></tr>
+    <tr><td>Oylik narx hisobi to‘g‘ri, kirish/chiqish ajratilgan, «misol narx» deb belgilangan</td><td>1</td></tr>
+    <tr><td>Xulosa asosli: sabablar va amaliy oqibatlar</td><td>1</td></tr>
+    <tr><td>Jadval/diagramma tartibli, AI yordami e’lon qilingan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Sanash</b>Token sonini taxmin qilmang — tokenizatorda sanang yoki koeffitsient bilan baholang.</div>
+    <div><b>Til farqi</b>Odatda inglizcha eng arzon; o‘zbekcha (ayniqsa ‘ belgisi va kirill bilan) qimmatroq.</div>
+    <div><b>Hajm formulasi</b>sahifa × so‘z/sahifa × token/so‘z.</div>
+    <div><b>Oyna</b>system + hujjat + savol + javob ≤ kontekst oynasi.</div>
+    <div><b>Narx formulasi</b>kirish × narx + chiqish × narx (har biri $ / 1M), × so‘rovlar × kunlar.</div>
+    <div><b>Yashirin xarajat</b>System prompt va tarix har so‘rovda qayta to‘lanadi.</div>
+    <div><b>Tejash</b>RAG, qisqa prompt, javobni cheklash — narxni o‘nlab baravar kamaytirishi mumkin.</div>
+    <div><b>Halollik</b>Misol narx ≠ haqiqiy narx: rasmiy saytdan sanasi bilan oling.</div>
+  </div>
+</section>

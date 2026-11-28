@@ -1,0 +1,636 @@
+<!--meta
+{
+  "lead": "Bugun ikki xil «kuchli tomon» bilan ishlaysiz: <b>Microsoft Copilot</b> — Word, Excel va PowerPoint ichida yashaydigan yordamchi, <b>DeepSeek</b> — fikrlash jarayonini ochiq ko‘rsatadigan bepul model. Excel formulalarini Copilot uslubida yozasiz, «tez» va «fikrlovchi» modelni bir masalada bellashtirasiz va DeepSeek’ga nimani yozmaslik kerakligini aniq bilib olasiz.",
+  "goals": [
+    "Copilot’ni qayerdan topish (sayt, Windows, Edge, Microsoft 365) va qaysi imkoniyat obunaga bog‘liqligini ajrata olasiz",
+    "Word’da qoralama va qisqartirish, Excel’da formula va tahlil, PowerPoint’da taqdimot yaratish uchun aniq prompt yoza olasiz",
+    "AI taklif qilgan Excel formulasini o‘zingiz tekshira olasiz: diapazon, shart, natija",
+    "DeepSeek’ning DeepThink rejimi va fikrlash zanjiri (reasoning) qanday ishlashini tushuntira olasiz",
+    "ochiq model (open weights) nimaligini va uni o‘z kompyuteringizda ishga tushirish g‘oyasini bilasiz",
+    "DeepSeek va boshqa xizmatlarga qaysi ma’lumotni hech qachon yozmaslik kerakligini asoslab bera olasiz"
+  ],
+  "z": "Tez emas — to‘g‘ri",
+  "pyto": "Bugungi qoida: <b>oddiy savolga — tez rejim, murakkab masalaga — fikrlovchi rejim</b>. Va har doim: Excel formulasini AI yozsa ham, <b>diapazonni o‘zingiz tekshirasiz</b>."
+}
+-->
+<div class="hook"><b class="q">Daftar va ruchka birga 11 000 so‘m. Daftar ruchkadan 10 000 so‘m qimmat. Ruchka necha so‘m?</b><p>Ko‘pchilik bir soniyada «1 000 so‘m» deydi — va adashadi (tekshirib ko‘ring: 1 000 + 11 000 = 12 000). To‘g‘ri javob uchun bir daqiqa <b>o‘ylash</b> kerak. AI modellari ham shunday: «tez» rejim ko‘pincha birinchi kelgan javobni beradi, <b>fikrlovchi</b> (reasoning) rejim esa avval qoralamada yechib, keyin javob qaytaradi. Bugun buni DeepSeek’ning <b>DeepThink</b> rejimi misolida ko‘rasiz, Copilot bilan esa Word, Excel va PowerPoint’dagi kundalik ishlarni tezlashtirasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Microsoft Copilot","d":"Microsoft’ning AI yordamchisi. copilot.microsoft.com saytida, Windows ilovasida, Edge brauzerida va telefonda ishlaydi; Microsoft 365 ichida Word, Excel, PowerPoint va Outlook bilan birga ishlaydi."},
+   {"t":"Microsoft 365 Copilot","d":"Ofis dasturlari ichidagi Copilot. To‘liq imkoniyatlari obuna yoki tashkilot litsenziyasiga bog‘liq; shartlar tez o‘zgaradi (2026-yil holatiga ko‘ra)."},
+   {"t":"Qoralama (draft)","d":"AI tayyorlagan birinchi variant. U tayyor hujjat emas: uni inson o‘qiydi, tuzatadi va javobgarlikni o‘z zimmasiga oladi."},
+   {"t":"Formula va diapazon (range)","d":"Formula — Excel katakchasidagi hisob ifodasi: <code>=AVERAGE(B2:B7)</code>. Diapazon — katakchalar oralig‘i: <code>B2:B7</code>. AI xatolarining ko‘pi aynan diapazonda."},
+   {"t":"DeepSeek","d":"Xitoyning Xanchjou shahridagi kompaniya (2023-yilda asos solingan) va uning AI chat xizmati — chat.deepseek.com. Bepul, matematika va kodda kuchli; maxfiylik bo‘yicha jiddiy savollar bor."},
+   {"t":"Fikrlovchi model (reasoning model)","d":"Javob berishdan oldin ichki «qoralama fikrlash» qiladigan model. Sekinroq va ko‘proq token sarflaydi, lekin murakkab masalalarda aniqroq."},
+   {"t":"DeepThink","d":"DeepSeek interfeysidagi fikrlash rejimi tugmasi. Yoqilganda model fikrlash zanjirini (chain of thought) kulrang matn ko‘rinishida ko‘rsatadi."},
+   {"t":"Ochiq og‘irliklar (open weights)","d":"Modelning parametrlari (og‘irliklari) ochiq e’lon qilinadi: uni yuklab olib, o‘z kompyuteringizda Ollama yoki LM Studio kabi dasturlar bilan ishga tushirish mumkin."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>8-ma’ruzada beshta vositani taqqosladik. Bugun ulardan ikkitasi — eng «kundalik» va eng «g‘ayrioddiy»si bilan amaliy ishlaymiz.</p>
+  <div class="table-wrap"><div class="cap">8.1-jadval. Ikki vosita bir qarashda (2026-yil holatiga ko‘ra; rasmiy saytlarda tekshiring)</div>
+  <table><thead><tr><th>Mezon</th><th><span class="ai-logo" role="img" aria-label="Microsoft Copilot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0EA5E9" fill-rule="evenodd" aria-hidden="true"><path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"></path></svg></span> Microsoft Copilot</th><th><span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span> DeepSeek</th></tr></thead><tbody>
+    <tr><td>Kim yaratgan</td><td>Microsoft (AQSh); asosan OpenAI modellari asosida, boshqa modellardan ham foydalanadi</td><td>DeepSeek (Xitoy, Xanchjou); High-Flyer investitsiya fondi qo‘llab-quvvatlaydi</td></tr>
+    <tr><td>Qayerda ishlaydi</td><td>copilot.microsoft.com, Windows 11, Edge, mobil ilova, Word/Excel/PowerPoint/Outlook ichida</td><td>chat.deepseek.com, mobil ilova, API; ochiq modellarni o‘z kompyuteringizda ham ishga tushirish mumkin</td></tr>
+    <tr><td>Kuchli tomoni</td><td>Siz har kuni ishlatadigan ofis dasturlari ichida turadi; javobda ko‘pincha veb-manbalarga havola beradi</td><td>Bepul, matematika, mantiq va kodda kuchli; fikrlash jarayonini ochiq ko‘rsatadi; ochiq og‘irliklar</td></tr>
+    <tr><td>Zaif tomoni</td><td>Office ichidagi to‘liq imkoniyatlar obunaga bog‘liq; interfeys va nomlar tez-tez o‘zgaradi</td><td>Ma’lumotlar Xitoydagi serverlarda saqlanadi; siyosiy mavzularda senzura; serverlar band bo‘lib qolishi mumkin</td></tr>
+    <tr><td>Maxfiylik bo‘yicha qoida</td><td>Shaxsiy hisobda maxfiy ish hujjatlarini yuklamang; tashkilot hisobi alohida himoya shartlariga ega bo‘lishi mumkin</td><td>Shaxsiy, rasmiy va xizmat ma’lumotlarini <b>umuman yozmang</b></td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat: interfeys o‘zgaradi</span><p>Bu darsdagi tugma nomlari (<i>Draft with Copilot</i>, <i>DeepThink</i>, <i>Search</i> va boshqalar) 2026-yil holatiga ko‘ra berilgan. AI ilovalari bir necha oyda yangilanadi: tugma joyi yoki nomi o‘zgarsa — vahima qilmang, ma’nosi bo‘yicha qidiring yoki yordamchining o‘zidan «Bu imkoniyat qayerda?» deb so‘rang. O‘zbekistonda xizmat ishlashini rasmiy saytdagi mamlakatlar ro‘yxatidan tekshiring.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Bepul Copilot’dan foydalanish uchun Microsoft 365 obunasi majburiy.","a":false,"e":"copilot.microsoft.com va Copilot ilovasi bepul ishlaydi (Microsoft hisobi bilan). Obuna asosan Word, Excel, PowerPoint ichidagi to‘liq imkoniyatlar uchun kerak (2026-yil holatiga ko‘ra)."},
+   {"s":"Fikrlovchi model har doim tez modeldan yaxshiroq, shuning uchun uni har bir savolga yoqib qo‘yish kerak.","a":false,"e":"Oddiy savolda fikrlash faqat vaqt va token sarflaydi. U murakkab hisob, mantiq va rejalashtirish masalalarida foydali."},
+   {"s":"DeepSeek o‘z maxfiylik siyosatiga ko‘ra ma’lumotlarni Xitoydagi serverlarda saqlaydi.","a":true,"e":"Shuning uchun shaxsiy, rasmiy yoki xizmat ma’lumotlarini unga yozmaslik kerak."},
+   {"s":"AI yozgan Excel formulasini tekshirish shart emas — kompyuter hisoblashda adashmaydi.","a":false,"e":"Excel hisoblashda adashmaydi, lekin AI <b>noto‘g‘ri formulani</b> taklif qilishi mumkin: diapazon qisqa, shart teskari, katakcha boshqa."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Copilot va DeepSeek" data-sub="8.1-mavzu">
+  <h2>Microsoft Copilot va DeepSeek bilan ishlash</h2>
+  <p class="lead-p">Avval ikkala vositani ochamiz, xavfsiz sozlaymiz va bitta promptni ikkalasiga beramiz. Maqsad — «qaysi biri yaxshi?» emas, balki <b>«qaysi vazifaga qaysi biri mos?»</b> savoliga o‘z tajribangiz bilan javob topish.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0"><span style="font-size:1.6rem"><span class="ai-logo" role="img" aria-label="Microsoft Copilot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0EA5E9" fill-rule="evenodd" aria-hidden="true"><path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"></path></svg></span></span> Copilot qayerda?</h4>
+      <ul>
+        <li><b>Brauzerda:</b> copilot.microsoft.com — Microsoft hisobi bilan kiring (hisobsiz ham cheklangan rejimda ishlashi mumkin).</li>
+        <li><b>Windows 11:</b> Copilot ilovasi; ba’zi yangi noutbuklarda klaviaturada alohida Copilot tugmasi bor.</li>
+        <li><b>Edge brauzeri:</b> o‘ng yuqoridagi Copilot belgisi — ochiq sahifani qisqartirish yoki u haqida savol berish uchun.</li>
+        <li><b>Telefonda:</b> Android va iOS uchun Copilot ilovasi.</li>
+        <li><b>Microsoft 365 ichida:</b> Word, Excel, PowerPoint, Outlook lentasidagi <i>Copilot</i> tugmasi (obunaga bog‘liq).</li>
+      </ul></div>
+    <div class="card"><h4 style="margin-top:0"><span style="font-size:1.6rem"><span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span></span> DeepSeek qayerda?</h4>
+      <ul>
+        <li><b>Brauzerda:</b> chat.deepseek.com — email, telefon yoki Google hisobi orqali kirish.</li>
+        <li><b>Telefonda:</b> rasmiy DeepSeek ilovasi (faqat rasmiy do‘kondan, nomi o‘xshash soxta ilovalardan ehtiyot bo‘ling).</li>
+        <li><b>Tugmalar:</b> <i>DeepThink</i> — fikrlash rejimi; <i>Search</i> — internetdan qidirish; qisqich belgisi — fayl yuklash.</li>
+        <li><b>Narx:</b> chat bepul; dasturchilar uchun API pullik, lekin juda arzonligi bilan mashhur.</li>
+        <li><b>Ochiq modellar:</b> kompaniya ko‘p modellarini ochiq og‘irliklar bilan e’lon qiladi (8.3-bandda).</li>
+      </ul></div>
+  </div>
+
+  <h3>Namunaviy topshiriq: bitta prompt — ikki vosita</h3>
+  <ol class="steps">
+    <li><div class="st-title">Ikki varaq oching</div><p>Brauzerda ikkita yorliq: copilot.microsoft.com va chat.deepseek.com. Ikkalasiga ham kiring. Universitet bergan Microsoft hisobingiz bo‘lsa, Copilot’ga u bilan kirib ko‘ring — ta’lim hisoblarida qo‘shimcha himoya shartlari bo‘lishi mumkin (tekshiring).</p></li>
+    <li><div class="st-title">Xavfsiz sozlamalar</div><p>Copilot: profil belgisi → <i>Settings</i> → <i>Privacy</i> bo‘limida suhbatlaringizdan modelni o‘qitishga ruxsat beruvchi bandlarni (<i>Model training</i>) o‘chiring. DeepSeek: sozlamalardagi ma’lumotlarni boshqarish bo‘limini toping; agar «modelni yaxshilash» kabi band bo‘lsa — o‘chiring. Bunday band bo‘lmasa, yagona himoya — <b>maxfiy narsa yozmaslik</b>.</p></li>
+    <li><div class="st-title">Bir xil prompt yuboring</div><p>Quyidagi promptni ikkala oynaga aynan ko‘chiring. DeepSeek’da avval <i>DeepThink</i> o‘chiq holda yuboring.</p>
+    <pre class="code"><span class="code-cap">prompt</span>Andijon viloyatida o‘rik yetishtiradigan fermer uchun bahorgi sovuqdan
+himoyalanishning 5 ta usulini sanab ber. Har biriga 1 gaplik izoh yoz,
+oddiy tilda, o‘zbek tilida. Oxirida qaysi usul eng arzon ekanini ayt.</pre></li>
+    <li><div class="st-title">Javoblarni jadvalda solishtiring</div><p>Besh mezon: <b>aniqlik</b> (usullar haqiqatan ishlaydimi?), <b>o‘zbek tili sifati</b>, <b>format</b> (5 ta, har biri 1 gap — shartga rioya qildimi?), <b>manbalar</b> (havola berdimi?), <b>tezlik</b>. Har biriga 1–5 ball qo‘ying.</p></li>
+  </ol>
+
+  <div class="card" id="a08-mock">
+    <style>
+      #a08-mock .a08-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      @media (max-width:700px){#a08-mock .a08-two{grid-template-columns:1fr}}
+      #a08-mock .a08-win{border:1px solid var(--line);border-radius:14px;background:var(--surface-2);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+      #a08-mock .a08-hd{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;border-bottom:1px solid var(--line);padding-bottom:6px}
+      #a08-mock .a08-u{align-self:flex-end;max-width:92%;background:var(--accent);color:#fff;padding:8px 12px;border-radius:14px 14px 4px 14px;font-size:.88rem}
+      #a08-mock .a08-b{max-width:96%;background:var(--surface);border:1px solid var(--line);padding:8px 12px;border-radius:14px 14px 14px 4px;font-size:.88rem;line-height:1.5}
+      #a08-mock .a08-b ol{margin:4px 0 4px 18px;padding:0}
+      #a08-mock .a08-src{font-size:.75rem;color:var(--text-2)}
+      #a08-mock .a08-src span{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:1px 6px;margin:2px 2px 0 0}
+      #a08-mock .a08-th{font-size:.8rem;color:var(--text-2);border-left:3px solid var(--line);padding-left:8px}
+      #a08-mock .a08-tg{display:flex;gap:6px;flex-wrap:wrap}
+      #a08-mock .a08-tg span{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--text-2)}
+      #a08-mock .a08-tg span.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+    </style>
+    <h4 style="margin-top:0">:ik-chat: Taxminiy ko‘rinish (soddalashtirilgan maket, haqiqiy interfeys emas)</h4>
+    <div class="a08-two">
+      <div class="a08-win">
+        <div class="a08-hd"><span class="ai-logo" role="img" aria-label="Microsoft Copilot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0EA5E9" fill-rule="evenodd" aria-hidden="true"><path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"></path></svg></span> Copilot</div>
+        <div class="a08-u">Andijon viloyatida o‘rik yetishtiradigan fermer uchun bahorgi sovuqdan himoyalanishning 5 ta usulini sanab ber…</div>
+        <div class="a08-b">Mana fermerlar ko‘p qo‘llaydigan 5 ta usul:<ol>
+          <li><b>Ob-havoni kuzatish</b> — sovuq kutilgan kechadan oldin tayyorgarlik ko‘riladi.</li>
+          <li><b>Sug‘orish</b> — nam tuproq issiqlikni yaxshiroq saqlaydi.</li>
+          <li><b>Tutatish (dudlash)</b> — bog‘da tutun pardasi issiqlik chiqib ketishini kamaytiradi.</li>
+          <li><b>Yomg‘irlatib sug‘orish</b> — suv muzlayotganda issiqlik ajraladi va gul himoyalanadi.</li>
+          <li><b>Yopqich mato</b> — yosh daraxtlar ustiga maxsus mato yopiladi.</li></ol>
+          Eng arzoni odatda — sug‘orish va ob-havoni kuzatish.
+          <div class="a08-src">Manbalar: <span>1 agro-sayt</span><span>2 maqola</span></div></div>
+      </div>
+      <div class="a08-win">
+        <div class="a08-hd"><span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span> DeepSeek</div>
+        <div class="a08-tg"><span>DeepThink</span><span>Search</span></div>
+        <div class="a08-u">Andijon viloyatida o‘rik yetishtiradigan fermer uchun bahorgi sovuqdan himoyalanishning 5 ta usulini sanab ber…</div>
+        <div class="a08-b">1. <b>Kechki sug‘orish</b> — tuproq namligi sovuqni yumshatadi.<br>2. <b>Tutun hosil qilish</b> — bog‘ ustida «issiq parda».<br>3. <b>Yomg‘irlatish</b> — muzlash paytida issiqlik ajraladi.<br>4. <b>Kech gullaydigan navlar</b> — yangi ko‘chat ekishda tanlanadi.<br>5. <b>Ob-havo ogohlantirishlari</b> — telefon orqali kuzatish.<br>Eng arzoni: kechki sug‘orish.</div>
+      </div>
+    </div>
+    <p style="font-size:.85rem;color:var(--text-2);margin-bottom:0">E’tibor bering: ikki javob o‘xshash, lekin bir xil emas. Copilot manbalarga havola qo‘shgan, DeepSeek esa havolasiz yozgan (<i>Search</i> o‘chiq). Ikkalasida ham «eng arzon usul» — <b>fikr</b>, isbot emas: agronom yoki rasmiy agro-manba bilan tekshiring.</p>
+  </div>
+
+  <h3>Topshiriq 1. Qaysi vosita, qayerda?</h3>
+  <div class="w-quiz" data-title="Topshiriq 1: 4 ta savol"><script type="application/json">
+  [{"q":"Siz Edge brauzerida uzun maqolani o‘qiyapsiz va uni 5 gapda qisqartirmoqchisiz. Eng qulay yo‘l qaysi?","o":["Edge’dagi Copilot panelini ochib, «Shu sahifani 5 gapda qisqartir» deb yozish","Maqolani qo‘lda Word’ga ko‘chirib, Excel’da ochish","DeepSeek’ga maqola havolasini Search o‘chiq holda berish","Maqolani chop etib o‘qish"],"a":0,"e":"Edge yon panelidagi Copilot ochiq sahifa bilan bevosita ishlay oladi."},
+   {"q":"DeepSeek’da murakkab olimpiada masalasini yechmoqchisiz. Qaysi tugmani yoqasiz?","o":["DeepThink","Search","Fayl yuklash (qisqich)","Hech qaysi — tez rejim yetadi"],"a":0,"e":"DeepThink — fikrlash rejimi: model avval bosqichma-bosqich yechadi, keyin javob beradi."},
+   {"q":"Copilot’ning Word ichidagi «Draft with Copilot» imkoniyati ishlamayapti, bepul hisobdasiz. Eng ehtimolli sabab?","o":["Office ichidagi Copilot imkoniyatlari obuna yoki litsenziyaga bog‘liq","Internet juda tez","Word fayli juda qisqa","Copilot faqat ingliz tilida ishlaydi"],"a":0,"e":"Bepul Copilot sayt va ilovada ishlaydi; Word/Excel/PowerPoint ichidagi to‘liq imkoniyatlar obunaga bog‘liq (2026-yil holatiga ko‘ra, shartlar o‘zgarib turadi)."},
+   {"q":"Do‘stingiz «DeepSeek» nomli ilovani noma’lum saytdan .apk qilib yubordi. To‘g‘ri harakat?","o":["O‘rnatmang; faqat rasmiy ilovalar do‘konidan yoki chat.deepseek.com orqali foydalaning","O‘rnating, bepul-ku","O‘rnatib, keyin antivirus bilan tekshiring","Faqat parolingizni kiritmasangiz bo‘ldi"],"a":0,"e":"Mashhur AI ilovalari nomidan soxta ilovalar tarqatiladi — ular parol va ma’lumot o‘g‘irlashi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Word, Excel, PowerPoint" data-sub="8.2-mavzu">
+  <h2>Copilot bilan Word, Excel va PowerPoint</h2>
+  <p class="lead-p">Talabaning eng ko‘p vaqti ketadigan uch ish: ariza va referat yozish (Word), ballar va xarajatlar jadvali (Excel), seminar taqdimoti (PowerPoint). Copilot bularning har birida <b>qoralama</b> beradi — siz esa uni tekshirib, «o‘zingizniki» qilasiz.</p>
+  <div class="callout warn"><span class="ct">Obuna haqida halol gap</span><p>Word, Excel, PowerPoint <b>ichidagi</b> Copilot imkoniyatlari Microsoft 365 obunasi yoki tashkilot litsenziyasi bilan bog‘liq; qaysi tarifda nima borligi mamlakat va vaqtga qarab o‘zgaradi (2026-yil holatiga ko‘ra). Obunangiz bo‘lmasa ham bu bo‘limdagi barcha promptlarni <b>bepul Copilot chatida</b> ishlatib, natijani Office’ga ko‘chirishingiz mumkin. Universitet sizga Microsoft hisobi bergan bo‘lsa — undagi imkoniyatlarni tekshirib ko‘ring.</p></div>
+
+  <div class="tabs">
+    <div class="tab" data-label="Word">
+      <p><b>Qayerda:</b> yangi hujjatda <i>Draft with Copilot</i> (Copilot bilan qoralama) oynasi chiqadi; mavjud matnni belgilasangiz — <i>Rewrite</i> (qayta yozish) va boshqa takliflar; lentadagi <i>Copilot</i> tugmasi esa yon panelni ochadi: «Hujjatni qisqartir», «Asosiy fikrlarni ro‘yxat qil».</p>
+      <div class="grid c2">
+        <div class="card"><b style="color:var(--bad)">:ik-yoq: Yomon prompt</b><pre class="code">ariza yoz</pre><p style="font-size:.88rem">Kimga? Nima haqida? Qaysi uslubda? Copilot hammasini o‘zi «o‘ylab topadi» — natija umumiy va ishlatib bo‘lmaydigan bo‘ladi.</p></div>
+        <div class="card"><b style="color:var(--ok)">:ik-ok: Yaxshi prompt</b><pre class="code">Fakultet dekani nomiga rasmiy ariza qoralamasini yoz.
+Sabab: oilaviy sharoit tufayli 12–14-noyabr kunlari
+darslarga qatnasha olmayman, qoldirilgan mavzularni
+mustaqil o‘zlashtirib, topshirishga tayyorman.
+Uslub: rasmiy, qisqa (8–10 qator), o‘zbek tilida.
+F.I.Sh., guruh va sana o‘rniga [ ] qoldir.</pre></div>
+      </div>
+      <p><b>Qisqartirish (summarize):</b> «Bu 12 betlik referatning asosiy g‘oyalarini 5 ta band qilib yoz, har bir band 1 gap. Qaysi sahifadan olinganini qavsda ko‘rsat.» — oxirgi gap sizga AI to‘qib qo‘ymaganini tekshirish imkonini beradi.</p>
+      <div class="callout tip"><span class="ct">Maslahat</span><p>Shaxsiy ma’lumotlar (pasport, telefon, manzil) o‘rniga <b>[ ]</b> qavslar qoldiring va ularni oxirida o‘zingiz to‘ldiring. Bu ham xavfsiz, ham qoralamani qayta ishlatish qulay.</p></div>
+    </div>
+    <div class="tab" data-label="Excel">
+      <p><b>Qayerda:</b> lentadagi <i>Copilot</i> tugmasi yon panelni ochadi. Copilot ko‘pincha ma’lumot <b>jadval sifatida formatlangan</b> bo‘lsa (<i>Home → Format as Table</i>) va fayl OneDrive’da avtosaqlash bilan turganda yaxshiroq ishlaydi (talablar versiyaga qarab farq qiladi).</p>
+      <p><b>Nimalar so‘rash mumkin:</b> formula ustuni qo‘shish, saralash va filtrlash, shart bo‘yicha rang bilan ajratish, diagramma yasash, «bu ma’lumotda qanday qonuniyat bor?» (tahlil, <i>insights</i>), formulani tushuntirish.</p>
+      <div class="grid c2">
+        <div class="card"><b style="color:var(--bad)">:ik-yoq: Yomon prompt</b><pre class="code">jadvalni yaxshila</pre><p style="font-size:.88rem">«Yaxshilash» — formatmi, formulami, saralashmi? Copilot taxmin qiladi yoki aniqlashtiruvchi savol beradi.</p></div>
+        <div class="card"><b style="color:var(--ok)">:ik-ok: Yaxshi prompt</b><pre class="code">«Holat» degan yangi ustun qo‘sh: B ustunidagi ball
+55 dan past bo‘lsa «Qayta topshiradi», aks holda
+«O‘tdi» deb yozilsin. Formulani ham ko‘rsat.</pre></div>
+      </div>
+    </div>
+    <div class="tab" data-label="PowerPoint">
+      <p><b>Qayerda:</b> <i>Copilot</i> tugmasi → «Create a presentation about…» (mavzu bo‘yicha taqdimot yaratish) yoki Word faylidan taqdimot yaratish; mavjud taqdimotda — «Add a slide about…» (slayd qo‘shish), «Summarize this presentation» (qisqacha mazmun).</p>
+      <div class="grid c2">
+        <div class="card"><b style="color:var(--bad)">:ik-yoq: Yomon prompt</b><pre class="code">AI haqida prezentatsiya</pre><p style="font-size:.88rem">Kim uchun? Necha slayd? Qaysi jihatlar? Natija — 15 ta umumiy slayd, har birida «AI kelajakdir».</p></div>
+        <div class="card"><b style="color:var(--ok)">:ik-ok: Yaxshi prompt</b><pre class="code">1-kurs talabalari uchun 6 slaydli taqdimot yarat:
+«AI bilan o‘qish: 5 ta foydali odat».
+Har slaydda sarlavha + 3 ta qisqa band + ma’ruzachi
+uchun izoh (speaker notes). Oxirgi slayd — xavfsizlik
+qoidalari. Uslub: sodda, rasmlar kam.</pre></div>
+      </div>
+      <p>Copilot yaratgan taqdimotda <b>faktlar, raqamlar va rasmlarni</b> albatta tekshiring: rasm mavzuga mos kelmasligi, statistika esa eskirgan yoki uydirma bo‘lishi mumkin.</p>
+    </div>
+  </div>
+
+  <h3>Laboratoriya: Excel + Copilot maketi</h3>
+  <p>Quyida 6 talabaning ballari va davomati. So‘rov tugmalaridan birini bosing — maket Copilot qanday formula taklif qilishi va natija qayerga tushishini ko‘rsatadi. Oxirgi tugmadagi «noaniq» so‘rovga e’tibor bering.</p>
+  <div class="card" id="a08-xl">
+    <style>
+      #a08-xl .a08-fx{display:flex;gap:8px;align-items:center;font-family:var(--f-mono);font-size:.85rem;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--surface-2);overflow-x:auto;white-space:nowrap}
+      #a08-xl .a08-fx b{color:var(--accent)}
+      #a08-xl .a08-grid{overflow-x:auto;margin-top:8px}
+      #a08-xl table{border-collapse:collapse;min-width:420px;width:100%;font-size:.86rem}
+      #a08-xl th,#a08-xl td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+      #a08-xl th{background:var(--surface-2);color:var(--text-2);font-weight:600;text-align:center}
+      #a08-xl td.n{text-align:right;font-family:var(--f-mono)}
+      #a08-xl td.rn{background:var(--surface-2);color:var(--text-2);text-align:center;width:32px}
+      #a08-xl td.hit{outline:2px solid var(--accent);outline-offset:-2px;font-weight:700}
+      #a08-xl tr.red td:not(.rn){background:rgba(248,113,113,.18)}
+      #a08-xl .a08-btns{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+      #a08-xl .a08-btns button{font-size:.82rem}
+      #a08-xl .a08-say{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface-2);font-size:.9rem;line-height:1.55;min-height:48px}
+      #a08-xl .a08-say code{font-size:.85rem}
+    </style>
+    <div class="a08-btns">
+      <button class="btn sm" type="button" data-k="0">O‘rtacha ballni hisobla</button>
+      <button class="btn sm" type="button" data-k="1">86 va undan yuqori ball olganlar nechta?</button>
+      <button class="btn sm" type="button" data-k="2">«Holat» ustuni qo‘sh (55 chegarasi)</button>
+      <button class="btn sm" type="button" data-k="3">Davomati 75% dan past qatorlarni ajrat</button>
+      <button class="btn sm" type="button" data-k="4">Eng yuqori ball kimda?</button>
+      <button class="btn sm" type="button" data-k="5">Jadvalni yaxshila</button>
+      <button class="btn sm primary" type="button" data-k="r">:ik-takror: Tozalash</button>
+    </div>
+    <div class="a08-fx"><b>fx</b><span class="a08-f">—</span></div>
+    <div class="a08-grid"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody class="a08-tb"></tbody></table></div>
+    <div class="a08-say" style="margin-top:10px"><span class="ai-logo" role="img" aria-label="Microsoft Copilot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0EA5E9" fill-rule="evenodd" aria-hidden="true"><path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"></path></svg></span> So‘rovni tanlang…</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a08-xl'); if(!w) return;
+    var D=[["Aziza",92,96],["Bekzod",67,80],["Dilnoza",85,72],["Jasur",48,64],["Madina",76,90],["Sardor",88,85]];
+    var tb=w.querySelector('.a08-tb'), fx=w.querySelector('.a08-f'), say=w.querySelector('.a08-say');
+    var st={col:null,red:false,hit:null,b8:'',d1:'',dname:''};
+    function draw(){
+      var h='<tr><td class="rn">1</td><td><b>Talaba</b></td><td><b>Ball</b></td><td><b>Davomat, %</b></td><td><b>'+(st.col?'Holat':'')+'</b></td></tr>';
+      for(var i=0;i<D.length;i++){
+        var r=D[i], red=st.red&&r[2]<75, dv=st.col?(r[1]<55?'Qayta topshiradi':'O‘tdi'):'';
+        h+='<tr'+(red?' class="red"':'')+'><td class="rn">'+(i+2)+'</td><td>'+r[0]+'</td><td class="n">'+r[1]+'</td><td class="n">'+r[2]+'</td><td'+(st.col?' class="hit"':'')+'>'+dv+'</td></tr>';
+      }
+      h+='<tr><td class="rn">8</td><td></td><td class="n'+(st.hit==='B8'?' hit':'')+'">'+st.b8+'</td><td></td><td class="'+(st.hit==='D8'?'hit':'')+'">'+st.d1+'</td></tr>';
+      tb.innerHTML=h;
+    }
+    var R=[
+      function(){st.b8='76';st.hit='B8';fx.textContent='=AVERAGE(B2:B7)';say.innerHTML='B8 katakchasiga <code>=AVERAGE(B2:B7)</code> formulasini qo‘shdim. O‘rtacha ball — <b>76</b>.<br><span style="color:var(--text-2)">:ik-koz: Tekshiring: diapazon 2-qatordan 7-qatorgacha — barcha 6 talaba kirdimi? Ha: (92+67+85+48+76+88)/6 = 456/6 = 76.</span>';},
+      function(){st.b8='2';st.hit='B8';fx.textContent='=COUNTIF(B2:B7,">=86")';say.innerHTML='<code>=COUNTIF(B2:B7,"&gt;=86")</code> — natija <b>2</b> (Aziza 92, Sardor 88).<br><span style="color:var(--text-2)">:ik-koz: Shart qo‘shtirnoqda yoziladi. «86 va undan yuqori» — <code>&gt;=</code>, «86 dan yuqori» bo‘lsa — <code>&gt;</code>. Bitta belgi natijani o‘zgartiradi!</span>';},
+      function(){st.col=true;st.hit=null;fx.textContent='=IF(B2<55,"Qayta topshiradi","O‘tdi")';say.innerHTML='D ustuniga «Holat» qo‘shdim: <code>=IF(B2&lt;55,"Qayta topshiradi","O‘tdi")</code> va pastga to‘ldirdim. Faqat Jasur (48) — «Qayta topshiradi».<br><span style="color:var(--text-2)">:ik-koz: Chegarani tekshiring: 55 ball olgan talaba «O‘tdi» bo‘lishi kerak — shart <code>&lt;55</code>, demak to‘g‘ri.</span>';},
+      function(){st.red=true;st.hit=null;fx.textContent='Shartli formatlash: =$C2<75';say.innerHTML='Davomati 75% dan past qatorlarni qizil rang bilan ajratdim: <b>Dilnoza (72)</b> va <b>Jasur (64)</b>. Qoida: <code>=$C2&lt;75</code>.<br><span style="color:var(--text-2)">:ik-koz: <code>$C</code> — ustun qotirilgan, shuning uchun qoida har qatorda C ustunini tekshiradi.</span>';},
+      function(){st.d1='Aziza';st.hit='D8';fx.textContent='=INDEX(A2:A7,MATCH(MAX(B2:B7),B2:B7,0))';say.innerHTML='Eng yuqori ball — 92, u <b>Aziza</b>ga tegishli. Formula: <code>=INDEX(A2:A7,MATCH(MAX(B2:B7),B2:B7,0))</code>.<br><span style="color:var(--text-2)">:ik-koz: Agar ikki talabaning bali teng bo‘lsa, bu formula faqat birinchisini ko‘rsatadi — buni AI aytmasligi mumkin, siz bilishingiz kerak.</span>';},
+      function(){st.hit=null;fx.textContent='—';say.innerHTML='Jadvalni qanday yaxshilashni xohlaysiz? Masalan: <b>(1)</b> sarlavhalarni qalin qilish va jadval uslubini qo‘llash, <b>(2)</b> ballar bo‘yicha saralash, <b>(3)</b> o‘rtacha va maksimal qiymat qatorini qo‘shish, <b>(4)</b> diagramma yasash.<br><span style="color:var(--warn)">:ik-ogoh: Noaniq so‘rov — noaniq javob. Copilot aniqlashtiruvchi savol berdi; boshqa holatda esa o‘zi taxmin qilib, siz kutmagan o‘zgarishni kiritishi mumkin edi.</span>';}
+    ];
+    w.querySelectorAll('.a08-btns button').forEach(function(b){
+      b.addEventListener('click',function(){
+        var k=b.getAttribute('data-k');
+        if(k==='r'){st={col:null,red:false,hit:null,b8:'',d1:''};fx.textContent='—';say.innerHTML='So‘rovni tanlang…';draw();return;}
+        R[+k](); draw();
+      });
+    });
+    draw();
+  })();
+  </script>
+
+  <h3>Topshiriq 2. Formulani o‘zingiz yozing</h3>
+  <p>Endi Copilot rolini siz bajarasiz. Yuqoridagi jadval uchun formulani yozing (inglizcha nomlar: SUM, AVERAGE, MIN, MAX, COUNTIF, IF; ruscha Excel nomlari ham qabul qilinadi). Ajratgich sifatida vergul yoki nuqtali vergul ishlatishingiz mumkin.</p>
+  <div class="card" id="a08-fc">
+    <style>
+      #a08-fc .a08-row{display:grid;grid-template-columns:1fr minmax(180px,260px) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+      @media (max-width:640px){#a08-fc .a08-row{grid-template-columns:1fr}}
+      #a08-fc input{width:100%;font-family:var(--f-mono);font-size:.9rem;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text)}
+      #a08-fc .a08-m{grid-column:1/-1;font-size:.86rem;min-height:1px}
+      #a08-fc .a08-m.ok{color:var(--ok)} #a08-fc .a08-m.bad{color:var(--bad)}
+      #a08-fc .a08-sc{font-weight:700;margin-top:10px}
+    </style>
+    <div class="a08-list"></div>
+    <div class="a08-sc">Natija: 0 / 5</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a08-fc'); if(!w) return;
+    var T=[
+      {q:'B8: barcha ballar yig‘indisi',ok:['=SUM(B2:B7)'],val:'456'},
+      {q:'B9: eng past ball',ok:['=MIN(B2:B7)'],val:'48'},
+      {q:'B10: 55 dan past ball olganlar soni',ok:['=COUNTIF(B2:B7,"<55")'],val:'1'},
+      {q:'C8: o‘rtacha davomat',ok:['=AVERAGE(C2:C7)'],val:'81,17'},
+      {q:'E2: davomat (C2) 75 dan kichik bo‘lsa «Ogohlantirish», aks holda «Yaxshi»',ok:['=IF(C2<75,"OGOHLANTIRISH","YAXSHI")','=IF(C2>=75,"YAXSHI","OGOHLANTIRISH")','=IF(75>C2,"OGOHLANTIRISH","YAXSHI")'],val:'Yaxshi (Aziza: 96%)'}
+    ];
+    var RU={'СУММ':'SUM','СРЗНАЧ':'AVERAGE','МИН':'MIN','МАКС':'MAX','СЧЁТЕСЛИ':'COUNTIF','СЧЕТЕСЛИ':'COUNTIF','ЕСЛИ':'IF'};
+    function norm(s){
+      s=s.replace(/\s+/g,'').replace(/[“”«»„]/g,'"').replace(/;/g,',').toUpperCase();
+      for(var k in RU){ s=s.split(k+'(').join(RU[k]+'('); }
+      return s;
+    }
+    var L=w.querySelector('.a08-list'), done={};
+    T.forEach(function(t,i){
+      var d=document.createElement('div'); d.className='a08-row';
+      d.innerHTML='<div><b>'+(i+1)+'.</b> '+t.q+'</div><input type="text" placeholder="=..." aria-label="formula '+(i+1)+'"><button class="btn sm" type="button">Tekshirish</button><div class="a08-m"></div>';
+      L.appendChild(d);
+      var inp=d.querySelector('input'), m=d.querySelector('.a08-m');
+      function chk(){
+        var v=norm(inp.value);
+        if(!v){m.className='a08-m bad';m.textContent='Formulani yozing.';return;}
+        if(v.charAt(0)!=='='){m.className='a08-m bad';m.textContent='Excel formulasi «=» belgisi bilan boshlanadi.';return;}
+        if(t.ok.indexOf(v)>=0){m.className='a08-m ok';m.innerHTML=':ik-ok: To‘g‘ri! Katakchada chiqadigan qiymat: <b>'+t.val+'</b>';done[i]=1;}
+        else{
+          var h='Hali to‘g‘ri emas. ';
+          if(/B2:B6|C2:C6|B3:B7|C3:C7/.test(v)) h+='Diapazonni tekshiring: ma’lumot 2-qatordan 7-qatorgacha. ';
+          else if(/COUNTIF/.test(v)&&!/"/.test(v)) h+='COUNTIF shartini qo‘shtirnoqqa oling: "<55". ';
+          else if(/COUNTIF/.test(v)&&/"<=55"/.test(v)) h+='«55 dan past» — <55, 55 ning o‘zi kirmaydi. ';
+          else if(/^=IF/.test(v)&&/C2>75|C2<=75/.test(v)) h+='Chegarani tekshiring: «75 dan kichik» — C2<75. ';
+          else if(/^=IF/.test(v)) h+='Tuzilish: =IF(shart,"rost bo‘lsa","yolg‘on bo‘lsa"); matnlar qo‘shtirnoqda. ';
+          else if(/AVERAGE|SUM|MIN|MAX/.test(v)) h+='Funksiya nomi va ustunni tekshiring (ball — B, davomat — C). ';
+          m.className='a08-m bad'; m.textContent=h; delete done[i];
+        }
+        w.querySelector('.a08-sc').textContent='Natija: '+Object.keys(done).length+' / 5';
+      }
+      d.querySelector('button').addEventListener('click',chk);
+      inp.addEventListener('keydown',function(e){if(e.key==='Enter')chk();});
+    });
+  })();
+  </script>
+
+  <h3>Topshiriq 3. So‘rovni ilovaga moslang</h3>
+  <div class="w-match" data-title="Topshiriq 3: qaysi ilovada, qaysi imkoniyat?"><script type="application/json">
+  [["Dekanatga ariza qoralamasini yozish","Word — Draft with Copilot"],
+   ["Belgilangan uzun paragrafni soddaroq qilib qayta yozish","Word — Rewrite"],
+   ["Ballar jadvaliga «Holat» formula ustunini qo‘shish","Excel — Copilot yon paneli"],
+   ["Davomati past qatorlarni rang bilan ajratish","Excel — shartli formatlash"],
+   ["Referat faylidan 6 slaydli taqdimot yasash","PowerPoint — faylidan taqdimot yaratish"],
+   ["Tayyor taqdimotga «Xulosa» slaydini qo‘shish","PowerPoint — Add a slide"]]
+  </script></div>
+
+  <h3>Topshiriq 4. Taqdimot yaratish tartibi</h3>
+  <div class="w-order" data-title="Topshiriq 4: Copilot bilan taqdimot — to‘g‘ri tartib"><script type="application/json">
+  ["Mavzu, auditoriya va slaydlar sonini aniqlash",
+   "Aniq prompt yozish: mavzu, slaydlar soni, har slayd tuzilishi, uslub",
+   "Copilot yaratgan qoralamani ko‘rib chiqish",
+   "Faktlar, raqamlar va rasmlarni tekshirish, xatolarni tuzatish",
+   "O‘z misollaringiz va ma’ruzachi izohlarini qo‘shish",
+   "Oxirgi slaydda AI yordami haqida qisqa e’lon qilish"]
+  </script></div>
+
+  <h3>Topshiriq 5. Haqiqiy vositada: Word qoralama va qisqartirish</h3>
+  <p>Agar Word ichida Copilot bo‘lmasa — xuddi shu promptlarni bepul Copilot chatida bajaring va natijani Word’ga ko‘chiring. <b>Natija — skrinshot</b> (Discord’dagi dars postiga).</p>
+  <ul class="checklist">
+    <li data-pts="2">Yuqoridagi «Yaxshi prompt» asosida ariza qoralamasini oling; shaxsiy ma’lumotlar o‘rnida <b>[ ]</b> qolganini ko‘rsating</li>
+    <li data-pts="2">Qoralamada kamida 2 ta tuzatish kiriting (uslub yoki fakt) va ularni boshqa rang bilan belgilang</li>
+    <li data-pts="2">Istalgan 1–2 betlik matnni (masalan, o‘z referatingiz) «5 band, har biri 1 gap» qilib qisqartiring</li>
+    <li data-pts="2">Qisqartmadagi har bir bandni asl matn bilan solishtiring: hech narsa to‘qilmaganmi? Natija — skrinshot</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="DeepSeek va fikrlash" data-sub="8.3-mavzu">
+  <h2>DeepSeek va fikrlovchi modellar</h2>
+  <p class="lead-p">2025-yil yanvarda DeepSeek-R1 fikrlovchi modeli bepul va ochiq og‘irliklar bilan chiqdi va AI dunyosini larzaga keltirdi: 27-yanvar kuni Nvidia aksiyalari bir kunda taxminan 17% ga tushdi. Sabab — kuchli «fikrlovchi» modelni ancha arzonroq yaratish mumkinligi ko‘rindi. Fikrlovchi model nima va u qachon kerak?</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 640 230" role="img" aria-label="Tez model va fikrlovchi model sxemasi" style="max-width:100%;height:auto">
+      <defs><marker id="a08-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-family="Inter, sans-serif" font-size="13" fill="currentColor">
+        <text x="10" y="28" font-weight="700">Tez rejim</text>
+        <rect x="10" y="40" width="120" height="44" rx="10" fill="none" stroke="currentColor" opacity=".6"/><text x="70" y="67" text-anchor="middle">Savol</text>
+        <line x1="130" y1="62" x2="470" y2="62" stroke="currentColor" marker-end="url(#a08-ar)"/>
+        <text x="300" y="54" text-anchor="middle" opacity=".7">bir zumda, ~20 token</text>
+        <rect x="475" y="40" width="150" height="44" rx="10" fill="none" stroke="currentColor" opacity=".6"/><text x="550" y="67" text-anchor="middle">Javob</text>
+        <text x="10" y="128" font-weight="700">Fikrlovchi rejim (DeepThink)</text>
+        <rect x="10" y="140" width="120" height="44" rx="10" fill="none" stroke="currentColor" opacity=".6"/><text x="70" y="167" text-anchor="middle">Savol</text>
+        <line x1="130" y1="162" x2="170" y2="162" stroke="currentColor" marker-end="url(#a08-ar)"/>
+        <rect x="175" y="135" width="270" height="54" rx="10" fill="rgba(124,92,255,.15)" stroke="#7C5CFF" stroke-dasharray="5 4"/>
+        <text x="310" y="157" text-anchor="middle">Fikrlash: qoralama, tekshiruv,</text><text x="310" y="175" text-anchor="middle">xatoni topib tuzatish (yuzlab token)</text>
+        <line x1="445" y1="162" x2="470" y2="162" stroke="currentColor" marker-end="url(#a08-ar)"/>
+        <rect x="475" y="140" width="150" height="44" rx="10" fill="none" stroke="#39C27F" stroke-width="2"/><text x="550" y="167" text-anchor="middle">Javob</text>
+        <text x="310" y="215" text-anchor="middle" opacity=".7">sekinroq va qimmatroq, lekin murakkab masalada aniqroq</text>
+      </g>
+    </svg>
+    <figcaption>8.1-rasm. Fikrlovchi model javobdan oldin «qoralama» tokenlar yaratadi.</figcaption>
+  </figure>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-tez: Tez rejim qachon yetadi?</h4><ul><li>Tarjima, matnni qayta yozish, xat qoralamasi</li><li>Oddiy faktik savol (lekin tekshirish shart!)</li><li>G‘oyalar ro‘yxati, sarlavha variantlari</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-miya: Fikrlovchi rejim qachon kerak?</h4><ul><li>Ko‘p bosqichli hisob: foiz, kredit, budjet</li><li>Mantiqiy jumboq, olimpiada masalasi, «tuzoqli» savol</li><li>Kod xatosini qidirish, reja tuzish, variantlarni solishtirish</li></ul></div>
+  </div>
+  <p>Fikrlash rejimi endi faqat DeepSeek’da emas: ChatGPT, Claude, Gemini va Copilot’da ham shunga o‘xshash rejimlar bor (nomlari turlicha va o‘zgarib turadi). DeepSeek’ning o‘ziga xosligi — fikrlash matnini to‘liqroq ko‘rsatgani bilan mashhur bo‘ldi: javob ustida «N soniya fikrlandi» degan kulrang blok chiqadi, uni ochib, modelning qoralamasini o‘qish mumkin.</p>
+  <div class="callout info"><span class="ct">Muhim nuance</span><p>Ko‘rinib turgan fikrlash zanjiri — modelning «haqiqiy ichki jarayoni»ning to‘liq va aniq surati bo‘lmasligi mumkin. U foydali: qayerda adashganini ko‘rasiz. Lekin chiroyli fikrlash ham <b>noto‘g‘ri javobga</b> olib borishi mumkin — yakuniy natijani baribir tekshiring.</p></div>
+
+  <h3>Simulyator: tez model va fikrlovchi model bellashuvi</h3>
+  <p>Masalani tanlang, <b>avval o‘z javobingizni yozing</b>, so‘ng ikkala rejimga yuboring. Bu — maket: javoblar oldindan tayyorlangan, lekin ular haqiqiy modellarda tez-tez uchraydigan xatolarni aks ettiradi.</p>
+  <div class="card" id="a08-think">
+    <style>
+      #a08-think .a08-ps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #a08-think .a08-ps button{font-size:.8rem}
+      #a08-think .a08-ps button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+      #a08-think .a08-q{font-size:1rem;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+      #a08-think .a08-in{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+      #a08-think .a08-in input{flex:1 1 180px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-size:.95rem}
+      #a08-think .a08-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      @media (max-width:700px){#a08-think .a08-two{grid-template-columns:1fr}}
+      #a08-think .a08-pn{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface);min-height:120px}
+      #a08-think .a08-pn h5{margin:0 0 8px;font-size:.92rem;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+      #a08-think .a08-pn h5 small{font-weight:400;color:var(--text-2)}
+      #a08-think .a08-thk{border-left:3px solid #7C5CFF;padding:4px 0 4px 10px;margin:6px 0;color:var(--text-2);font-size:.86rem}
+      #a08-think .a08-thk summary{cursor:pointer;font-weight:600;color:var(--text-2)}
+      #a08-think .a08-thk ol{margin:6px 0 0 16px;padding:0}
+      #a08-think .a08-thk li{margin:3px 0;animation:a08f .35s ease}
+      @keyframes a08f{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+      #a08-think .a08-ans{font-weight:700;margin-top:6px}
+      #a08-think .a08-ans.ok{color:var(--ok)} #a08-think .a08-ans.bad{color:var(--bad)}
+      #a08-think .a08-v{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:.92rem;line-height:1.55;display:none}
+      #a08-think .a08-cnt{font-size:.85rem;color:var(--text-2);margin-top:6px}
+    </style>
+    <div class="a08-ps"></div>
+    <div class="a08-q"></div>
+    <div class="a08-in"><input type="text" placeholder="Sizning javobingiz (masalan: 500)" aria-label="Sizning javobingiz"><button class="btn sm primary a08-go" type="button">:ik-yuborish: Ikkala rejimga yuborish</button></div>
+    <div class="a08-two">
+      <div class="a08-pn a08-fast"><h5><span>:ik-tez: Tez rejim (DeepThink o‘chiq)</span><small class="a08-st"></small></h5><div class="a08-body" style="color:var(--text-2);font-size:.88rem">Javob shu yerda chiqadi.</div></div>
+      <div class="a08-pn a08-slow"><h5><span>:ik-miya: DeepThink yoqilgan</span><small class="a08-st"></small></h5><div class="a08-body" style="color:var(--text-2);font-size:.88rem">Fikrlash zanjiri shu yerda ko‘rinadi.</div></div>
+    </div>
+    <div class="a08-v"></div>
+    <div class="a08-cnt"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a08-think'); if(!w) return;
+    var P=[
+      {n:'Daftar va ruchka',q:'Daftar va ruchka birga 11 000 so‘m turadi. Daftar ruchkadan 10 000 so‘m qimmat. Ruchka necha so‘m?',acc:['500'],
+       fa:'Ruchka 1 000 so‘m turadi.',ft:'0,9 s',fk:18,ok:false,
+       st:['Ruchka narxini x deb belgilayman. U holda daftar x + 10 000.','Birga: x + (x + 10 000) = 11 000.','2x = 1 000, demak x = 500.','Tekshiruv: ruchka 500, daftar 10 500, jami 11 000 ✓. «1 000» javobi tekshiruvdan o‘tmaydi: 1 000 + 11 000 = 12 000.'],
+       sa:'Ruchka 500 so‘m turadi.',stt:'7 s',sk:310,
+       tr:'«11 000 − 10 000» — sezgi beradigan tez javob. Shart «10 000 ga <b>qimmat</b>» deydi, «10 000 turadi» emas. Fikrlovchi rejim tenglama tuzib, natijani tekshirdi.'},
+      {n:'5 ta dastgoh',q:'5 ta dastgoh 5 daqiqada 5 ta detal yasaydi. 100 ta dastgoh 100 ta detalni necha daqiqada yasaydi?',acc:['5'],
+       fa:'100 daqiqada.',ft:'0,8 s',fk:12,ok:false,
+       st:['5 dastgoh 5 daqiqada 5 detal → har bir dastgoh 5 daqiqada 1 detal yasaydi.','100 ta dastgoh bir vaqtda ishlaydi: har biri 5 daqiqada 1 tadan.','Demak, 5 daqiqada 100 ta detal tayyor.','Tekshiruv: tezlik dastgohlar soniga proporsional, vaqt o‘zgarmaydi ✓.'],
+       sa:'5 daqiqada.',stt:'6 s',sk:240,
+       tr:'«Hamma son 100 bo‘ldi — javob ham 100» degan andoza. Har bir dastgohning tezligini topish tuzoqni ochadi.'},
+      {n:'Stipendiya foizi',q:'Stipendiya avval 20% oshdi, keyin 20% kamaydi. Oxirida u boshlang‘ich miqdorga tengmi?',acc:['yo‘q','yoq','kam','4','kamaydi'],
+       fa:'Ha, +20% va −20% bir-birini yo‘qqa chiqaradi, stipendiya o‘zgarmaydi.',ft:'1,1 s',fk:22,ok:false,
+       st:['Misol uchun boshlang‘ich miqdor 1 000 000 so‘m deb olaman.','+20%: 1 000 000 × 1,2 = 1 200 000.','−20% endi 1 200 000 dan hisoblanadi: 1 200 000 × 0,8 = 960 000.','960 000 < 1 000 000: natija 4% kam. Umumiy: 1,2 × 0,8 = 0,96.'],
+       sa:'Yo‘q, oxirida 4% kam bo‘ladi (masalan, 1 000 000 → 960 000).',stt:'8 s',sk:280,
+       tr:'Foizlar har safar <b>yangi</b> summadan hisoblanadi. Bu tuzoq do‘kondagi chegirmalarda ham uchraydi.'},
+      {n:'Nilufar',q:'Ko‘ldagi nilufarlar har kuni 2 baravar ko‘payadi va 48 kunda ko‘lni to‘liq qoplaydi. Ko‘lning yarmini necha kunda qoplaydi?',acc:['47'],
+       fa:'24 kunda.',ft:'0,7 s',fk:10,ok:false,
+       st:['Har kuni maydon 2 baravar oshadi.','48-kuni ko‘l to‘liq qoplangan bo‘lsa, bir kun oldin u 2 baravar kichik — ya’ni yarmi edi.','Demak, yarmi — 47-kuni.','Tekshiruv: 47-kuni yarim, 48-kuni 2 × yarim = to‘liq ✓.'],
+       sa:'47-kuni.',stt:'6 s',sk:200,
+       tr:'Chiziqli fikrlash («yarmi — vaqtning yarmi») eksponensial o‘sishda ishlamaydi.'},
+      {n:'Harflarni sanash',q:'«strawberry» so‘zida nechta «r» harfi bor?',acc:['3'],
+       fa:'«strawberry» so‘zida 2 ta «r» harfi bor.',ft:'0,6 s',fk:14,ok:false,
+       st:['So‘zni harfma-harf yozaman: s, t, r, a, w, b, e, r, r, y.','«r» harflarini sanayman: 3-o‘rin (1), 8-o‘rin (2), 9-o‘rin (3).','Jami 3 ta.'],
+       sa:'3 ta.',stt:'5 s',sk:150,
+       tr:'Model matnni harflar emas, <b>tokenlar</b> bilan ko‘radi (4-ma’ruzani eslang). «straw» + «berry» kabi bo‘laklar ichidagi harflarni sanash unga qiyin; fikrlashda so‘zni harfma-harf yozib chiqqani yordam berdi.'},
+      {n:'Hafta kuni',q:'Bugun chorshanba. 100 kundan keyin haftaning qaysi kuni bo‘ladi?',acc:['juma'],
+       fa:'100 kundan keyin dushanba bo‘ladi.',ft:'0,8 s',fk:15,ok:false,
+       st:['Har 7 kunda hafta kuni takrorlanadi.','100 = 14 × 7 + 2, demak qoldiq 2.','Chorshanbadan 2 kun keyin: payshanba (1), juma (2).','Javob: juma.'],
+       sa:'Juma.',stt:'6 s',sk:190,
+       tr:'Qoldiqli bo‘lishni «ko‘z bilan» bajarib bo‘lmaydi — har bir qadam yozilsa, xato kamayadi.'},
+      {n:'Oddiy savol',q:'2 + 2 nechiga teng?',acc:['4'],
+       fa:'4.',ft:'0,4 s',fk:3,ok:true,
+       st:['Bu oddiy qo‘shish.','2 + 2 = 4.','Tekshirishga hojat yo‘q, lekin baribir: 4 − 2 = 2 ✓.'],
+       sa:'4.',stt:'4 s',sk:90,
+       tr:'Ikkala rejim ham to‘g‘ri. Lekin fikrlovchi rejim 10 baravar ko‘p vaqt va token sarfladi. <b>Xulosa:</b> oddiy savolga DeepThink kerak emas.'}
+    ];
+    var cur=0, timers=[], stat={you:0,fast:0,slow:0,n:0}, seen={};
+    var ps=w.querySelector('.a08-ps'), qd=w.querySelector('.a08-q'), inp=w.querySelector('.a08-in input'), vd=w.querySelector('.a08-v');
+    var fB=w.querySelector('.a08-fast .a08-body'), sB=w.querySelector('.a08-slow .a08-body'), fS=w.querySelector('.a08-fast .a08-st'), sS=w.querySelector('.a08-slow .a08-st');
+    function clr(){ timers.forEach(clearTimeout); timers=[]; }
+    function norm(s){ return (s||'').toLowerCase().replace(/[‘’'`ʻ]/g,'‘').replace(/\s+/g,' ').trim(); }
+    function hit(v,acc){ v=norm(v); if(!v) return false; for(var i=0;i<acc.length;i++){ var a=norm(acc[i]); if(/^\d+$/.test(a)){ var m=v.replace(/\s/g,'').match(/\d+/g); if(m&&m.indexOf(a)>=0&&m.length<=2) return true; } else if(v.indexOf(a)>=0) return true; } return false; }
+    P.forEach(function(p,i){ var b=document.createElement('button'); b.className='btn sm'; b.type='button'; b.textContent=(i+1)+'. '+p.n; b.addEventListener('click',function(){sel(i);}); ps.appendChild(b); });
+    function sel(i){ clr(); cur=i; var bs=ps.querySelectorAll('button'); for(var k=0;k<bs.length;k++) bs[k].className='btn sm'+(k===i?' on':'');
+      qd.textContent=P[i].q; inp.value=''; vd.style.display='none';
+      fB.innerHTML='<span style="color:var(--text-2);font-size:.88rem">Javob shu yerda chiqadi.</span>'; sB.innerHTML='<span style="color:var(--text-2);font-size:.88rem">Fikrlash zanjiri shu yerda ko‘rinadi.</span>'; fS.textContent=''; sS.textContent=''; }
+    function run(){
+      var p=P[cur]; clr();
+      if(!inp.value.trim()){ inp.focus(); inp.placeholder='Avval o‘z javobingizni yozing!'; return; }
+      fB.innerHTML='<span style="color:var(--text-2)">yozmoqda…</span>'; fS.textContent='';
+      timers.push(setTimeout(function(){ fB.innerHTML='<div>'+p.fa+'</div><div class="a08-ans '+(p.ok?'ok':'bad')+'">'+(p.ok?':ik-ok: To‘g‘ri':':ik-yoq: Noto‘g‘ri')+'</div>'; fS.textContent=p.ft+' · ~'+p.fk+' token'; },700));
+      sB.innerHTML='<details class="a08-thk" open><summary>Fikrlanmoqda…</summary><ol></ol></details><div class="a08-fin"></div>'; sS.textContent='';
+      var ol=sB.querySelector('ol'), sm=sB.querySelector('summary');
+      p.st.forEach(function(s,k){ timers.push(setTimeout(function(){ var li=document.createElement('li'); li.textContent=s; ol.appendChild(li); },900+k*900)); });
+      timers.push(setTimeout(function(){
+        sm.textContent=p.stt+' fikrlandi (bosib yopish/ochish mumkin)';
+        sB.querySelector('.a08-fin').innerHTML='<div>'+p.sa+'</div><div class="a08-ans ok">:ik-ok: To‘g‘ri</div>'; sS.textContent=p.stt+' · ~'+p.sk+' token';
+        var you=hit(inp.value,p.acc);
+        vd.style.display='block';
+        vd.innerHTML='<b>Sizning javobingiz:</b> «'+inp.value.replace(/</g,'&lt;')+'» — '+(you?'<span style="color:var(--ok)">:ik-ok: to‘g‘ri</span>':'<span style="color:var(--bad)">:ik-yoq: noto‘g‘ri yoki aniqlab bo‘lmadi</span>')+'<br><b>Tuzoq:</b> '+p.tr;
+        if(!seen[cur]){ seen[cur]=1; stat.n++; if(you)stat.you++; if(p.ok)stat.fast++; stat.slow++; }
+        w.querySelector('.a08-cnt').textContent='Hisob ('+stat.n+' / '+P.length+' masala): siz — '+stat.you+', tez rejim — '+stat.fast+', fikrlovchi rejim — '+stat.slow+'.';
+      },900+p.st.length*900+500));
+    }
+    w.querySelector('.a08-go').addEventListener('click',run);
+    inp.addEventListener('keydown',function(e){ if(e.key==='Enter') run(); });
+    sel(0);
+  })();
+  </script>
+
+  <h3>Sinov ishlari: qaysi rejim nima qiladi?</h3>
+  <div class="w-trials" data-title="Avval bashorat, keyin izoh"><script type="application/json">
+  [{"t":"Tarjima","task":"<p>Siz DeepSeek’da DeepThink’ni yoqib, 3 gaplik xatni inglizchaga tarjima qilishni so‘radingiz.</p>","predict":{"q":"Nima bo‘ladi?","o":["Tarjima o‘rtacha sifatda, lekin tez rejimdan bir necha baravar sekinroq chiqadi","Tarjima mutlaqo xatosiz bo‘ladi","Model tarjima qilishdan bosh tortadi","Javob tez rejimdan tezroq chiqadi"],"a":0},"result":"Tarjima tez rejimdagiga o‘xshash, lekin model avval «Foydalanuvchi tarjima so‘rayapti…» deb fikrlab vaqt sarflaydi.","why":"Oddiy til vazifasida fikrlash deyarli foyda bermaydi.","more":"Qoida: tarjima, qayta yozish, xat — tez rejim; hisob va mantiq — fikrlash rejimi."},
+   {"t":"Fikrlash ham adashadi","task":"<p>DeepThink 40 soniya fikrlab, chiroyli 12 qadamli yechim yozdi. 7-qadamda 15 × 12 = 170 deb hisoblagan.</p>","predict":{"q":"Yakuniy javob haqida nima deyish mumkin?","o":["Ehtimol noto‘g‘ri — xato keyingi qadamlarga o‘tadi","Albatta to‘g‘ri, chunki model uzoq o‘yladi","Xato javobga ta’sir qilmaydi","Model xatoni har doim o‘zi tuzatadi"],"a":0},"result":"15 × 12 = 180. Oraliq xato yakuniy natijani buzadi.","why":"Uzun fikrlash — kafolat emas. Zanjirning har qadami tekshirilishi mumkin, shuning uchun uni o‘qish foydali.","more":"Muhim hisoblarni kalkulyator yoki Excel bilan qayta tekshiring."},
+   {"t":"Search tugmasi","task":"<p>Siz DeepSeek’dan <i>Search</i> o‘chiq holda «Kechagi futbol o‘yini hisobi qanday?» deb so‘radingiz.</p>","predict":{"q":"Eng ehtimolli natija?","o":["Model bilmasligini aytadi yoki eskirgan / uydirma javob beradi","Aniq va yangi natijani aytadi","Model avtomatik internetga ulanadi","Xato kodi chiqadi"],"a":0},"result":"Qidiruvsiz model faqat o‘qitilgan ma’lumotni biladi — bilim chegarasidan (knowledge cutoff) keyingi voqealarni bilmaydi.","why":"Yangi voqealar uchun Search’ni yoqing va manbalarni tekshiring (9-amaliy mashg‘ulot).","more":"Bilim chegarasi 5-ma’ruzada o‘tilgan."}]
+  </script></div>
+
+  <h3>Ochiq model (open weights): AI’ni o‘z kompyuteringizda ishga tushirish</h3>
+  <p>ChatGPT, Claude va Gemini — asosan <b>yopiq</b> modellar (2026-yil holatiga ko‘ra): ularning asosiy modellari faqat kompaniya serverida ishlaydi (OpenAI va Google alohida ochiq og‘irlikli kichikroq modellar ham chiqargan), siz faqat chat yoki API orqali foydalanasiz. DeepSeek esa ko‘p modellarini <b>ochiq og‘irliklar</b> bilan e’lon qiladi (masalan, R1 MIT litsenziyasi bilan chiqqan): modelning «miyasi» — milliardlab parametrlar faylini yuklab olib, o‘z kompyuteringizda ishga tushirish mumkin. Meta (Llama), Alibaba (Qwen), Mistral ham shunday modellar chiqaradi.</p>
+  <div class="table-wrap"><div class="cap">8.2-jadval. Bulutdagi chat va lokal model</div>
+  <table><thead><tr><th>Mezon</th><th>Bulutda (chat.deepseek.com)</th><th>O‘z kompyuteringizda (lokal)</th></tr></thead><tbody>
+    <tr><td>Ma’lumot qayerga ketadi?</td><td>Kompaniya serverlariga (Xitoyda)</td><td>Hech qayerga — kompyuteringizda qoladi</td></tr>
+    <tr><td>Internet kerakmi?</td><td>Ha</td><td>Faqat modelni yuklab olish uchun</td></tr>
+    <tr><td>Sifat</td><td>Eng katta, eng kuchli model</td><td>Odatda kichik («distillangan») versiyalar — zaifroq</td></tr>
+    <tr><td>Tezlik</td><td>Server kuchli — tez</td><td>Kompyuterning operativ xotirasi va videokartasiga bog‘liq</td></tr>
+    <tr><td>Narx</td><td>Chat bepul</td><td>Bepul, lekin kuchli kompyuter kerak</td></tr>
+  </tbody></table></div>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-terminal: Ollama (buyruqlar orqali)</h4><p style="font-size:.9rem">ollama.com saytidan o‘rnatiladi. Terminalda bitta buyruq modelni yuklab, chatni boshlaydi:</p>
+      <pre class="term">ollama run deepseek-r1:7b
+&gt;&gt;&gt; Salom! 2 ta tenglamani yech…</pre>
+      <p style="font-size:.85rem;color:var(--text-2)">«7b» — 7 milliard parametrli kichik versiya. Kattaroq versiya kuchliroq, lekin ko‘proq xotira talab qiladi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-kompyuter: LM Studio (oynali dastur)</h4><p style="font-size:.9rem">lmstudio.ai saytidan o‘rnatiladi. Ichidagi qidiruvda modelni topasiz, <i>Download</i> tugmasini bosasiz va ChatGPT’ga o‘xshash oynada suhbatlashasiz — buyruq yozish shart emas.</p>
+      <p style="font-size:.85rem;color:var(--text-2)">Taxminiy mo‘ljal: kichik (7–8 mlrd parametrli) modellar uchun kamida 8–16 GB operativ xotira tavsiya etiladi; aniq talablar model sahifasida yoziladi.</p></div>
+  </div>
+  <div class="callout note"><span class="ct">Bu dars uchun</span><p>Lokal modelni o‘rnatish ixtiyoriy va vaqt talab qiladi (modellar bir necha gigabayt). Bugun g‘oyani tushunish yetarli: <b>ochiq og‘irliklar = model sizning qo‘lingizda</b>. Shu sababli ochiq modellar texnologiyaning tez tarqalishiga sabab bo‘lmoqda (11-ma’ruzada batafsil). Lokal modelda ham o‘qitish paytida singdirilgan cheklovlar va xatolar qoladi.</p></div>
+
+  <h3>Maxfiylik: DeepSeek’ga nimani yozmaslik kerak</h3>
+  <div class="callout bad"><span class="ct">Qat’iy qoida</span><p>DeepSeek o‘z maxfiylik siyosatiga ko‘ra foydalanuvchi ma’lumotlarini <b>Xitoydagi serverlarda</b> saqlaydi. Shu sababli bir qator davlatlar (masalan, Italiya, Janubiy Koreya, Avstraliya) uni davlat qurilmalarida cheklagan yoki vaqtincha bloklagan. Bundan tashqari, xizmat Xitoy uchun siyosiy sezgir mavzularda javob bermaydi yoki yozgan javobini o‘chirib yuboradi (senzura). Demak: <b>shaxsiy, rasmiy, xizmat va boshqalarning ma’lumotlari — DeepSeek’ga yozilmaydi.</b></p></div>
+  <div class="grid c2">
+    <div class="card"><b style="color:var(--bad)">:ik-taqiq: Yozmang</b><ul style="font-size:.92rem"><li>Pasport, ID-karta, JSHSHIR, bank karta raqami, parollar</li><li>Guruhdoshlar ro‘yxati, ballar, telefon raqamlari</li><li>Tibbiy tahlillar va tashxislar (o‘zingizniki ham)</li><li>Ish joyidagi shartnoma, buyruq, rasmiy xatlar</li><li>Davlat tashkilotining ichki hujjatlari</li></ul></div>
+    <div class="card"><b style="color:var(--ok)">:ik-ok: Bemalol</b><ul style="font-size:.92rem"><li>Matematika va mantiq masalalari</li><li>Dasturlash: maxfiy kalitsiz kod qismlari</li><li>Umumiy mavzulardagi tushuntirishlar</li><li>Anonimlashtirilgan misollar: «Talaba A, 72 ball»</li><li>Ochiq manbadagi matnlar tahlili</li></ul></div>
+  </div>
+
+  <h3>Topshiriq 6. Maxfiylik bo‘yicha to‘g‘ri / noto‘g‘ri</h3>
+  <div class="w-tf" data-title="Topshiriq 6: 6 ta vaziyat"><script type="application/json">
+  [{"s":"Guruh sardori 25 talabaning F.I.Sh. va telefon raqamlarini DeepSeek’ga berib, «alifbo bo‘yicha sarala» desa — bu maqbul.","a":false,"e":"Boshqalarning shaxsiy ma’lumotlari xorijiy serverga yuboriladi. Saralashni Excel’ning o‘zi bir tugma bilan qiladi."},
+   {"s":"Olimpiada masalasini DeepThink bilan yechib, yechim qadamlarini tekshirish — maqbul foydalanish.","a":true,"e":"Shaxsiy ma’lumot yo‘q; fikrlash zanjirini tekshirish esa o‘rganishga yordam beradi."},
+   {"s":"Lokal ishga tushirilgan ochiq model (masalan, Ollama orqali) suhbatni internetga yubormaydi.","a":true,"e":"Model kompyuteringizda ishlaydi; lekin dasturning o‘zi va sozlamalari ishonchli manbadan olinganiga ishonch hosil qiling."},
+   {"s":"Ishxonadagi shartnoma matnini «faqat tahlil uchun» DeepSeek’ga yuklash xavfsiz, chunki men uni hech kimga ko‘rsatmayman.","a":false,"e":"Matn xizmat serverlariga yuboriladi va siz uni nazorat qilolmaysiz. Rasmiy hujjatlar uchun tashkilot ruxsat bergan vositalardan foydalaning."},
+   {"s":"Siyosiy tarix haqida DeepSeek javobi to‘satdan o‘chib ketsa, bu senzura belgisi bo‘lishi mumkin.","a":true,"e":"DeepSeek Xitoy qonunlariga muvofiq ba’zi mavzularda javob bermaydi yoki javobni olib tashlaydi."},
+   {"s":"Agar ma’lumot «faqat ism va baho» bo‘lsa, uni har qanday AI’ga yozish mumkin.","a":false,"e":"Ism + baho — shaxsiy ma’lumot. Anonimlashtiring: «Talaba A — 72»."}]
+  </script></div>
+
+  <h3>Topshiriq 7. Haqiqiy vositada: DeepThink tajribasi</h3>
+  <p>chat.deepseek.com’da (yoki fikrlash rejimi bor boshqa vositada — Copilot, ChatGPT, Claude, Gemini) quyidagilarni bajaring. <b>Natija — skrinshot</b> va qisqa jadval.</p>
+  <ul class="checklist">
+    <li data-pts="2">Simulyatordagi 3 ta masalani (1, 3, 4) avval <i>DeepThink</i> o‘chiq, keyin yoqilgan holda yuboring; javob to‘g‘riligi va vaqtni jadvalga yozing</li>
+    <li data-pts="2">Fikrlash blokini oching va modelning o‘zini tekshirgan yoki xatosini tuzatgan joyini toping — o‘sha qatorni skrinshotda belgilang</li>
+    <li data-pts="2">O‘zingiz «tuzoqli» masala o‘ylab toping (foiz, sana, mantiq) va qaysi rejim adashganini yozing</li>
+    <li data-pts="2">Xulosa (3–4 gap): qaysi turdagi savolda fikrlash rejimi o‘zini oqladi, qaysisida — yo‘q</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Copilot taklif qilgan formulani tekshirmasdan qabul qilish</td><td>Diapazon bir qator qisqa — oxirgi talaba hisobga olinmaydi</td><td>Diapazonni ko‘z bilan va bitta qatorni qo‘lda hisoblab tekshiring</td></tr>
+    <tr><td>«Jadvalni yaxshila», «taqdimot qil» kabi noaniq so‘rov</td><td>Umumiy, ishlatib bo‘lmaydigan natija yoki kutilmagan o‘zgarishlar</td><td>Nima, qaysi ustun, qanday shart, qaysi formatda — aniq yozing</td></tr>
+    <tr><td>Copilot yaratgan taqdimotni o‘qimasdan topshirish</td><td>Uydirma statistika, mavzuga mos bo‘lmagan rasm, sizniki bo‘lmagan uslub</td><td>Har slaydni tekshiring, o‘z misolingizni qo‘shing, AI yordamini e’lon qiling</td></tr>
+    <tr><td>Har bir savolga DeepThink yoqish</td><td>Vaqt va limit behuda sarflanadi, javob ortiqcha uzun</td><td>Fikrlash — hisob, mantiq, reja uchun; tarjima va xat uchun — tez rejim</td></tr>
+    <tr><td>Fikrlash zanjiri uzun bo‘lsa, javobni albatta to‘g‘ri deb hisoblash</td><td>Oraliq xato yakuniy natijani buzadi</td><td>Zanjirdagi asosiy hisoblarni o‘zingiz tekshiring</td></tr>
+    <tr><td>DeepSeek’ga shaxsiy yoki rasmiy hujjatlarni yuklash</td><td>Ma’lumot xorijiy serverlarda saqlanadi, nazoratingizdan chiqadi</td><td>Anonimlashtiring yoki umuman yozmang; maxfiy ish uchun tashkilot ruxsat bergan vosita</td></tr>
+    <tr><td>Soxta «DeepSeek» yoki «Copilot» ilovasini o‘rnatish</td><td>Parol va ma’lumotlar o‘g‘irlanishi</td><td>Faqat rasmiy sayt va rasmiy ilovalar do‘konidan</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Talaba budjeti» — ikki yordamchi, bitta loyiha</h3>
+    <p>Vazifa: 1-kurs talabalari uchun <b>«Stipendiyani qanday rejalash kerak?»</b> mavzusida 5 slaydli mini-taqdimot tayyorlang. Copilot — taqdimot va jadval uchun, DeepSeek DeepThink (yoki boshqa fikrlash rejimi) — hisob-kitobni tekshirish uchun. Barcha raqamlar <b>shartli</b> (o‘zingiz o‘ylab topgan), hech qanday shaxsiy ma’lumot yo‘q. <span class="xp">+60 XP</span></p>
+    <ul class="checklist">
+      <li data-pts="2">Excel’da (yoki Google Sheets’da) shartli oylik budjet: daromad va 6 ta xarajat turi; Copilot yordamida jami, foiz ulushi va «qoldiq» formulalari — formulalar ko‘rinib turgan skrinshot</li>
+      <li data-pts="2">Fikrlash rejimida tekshiruv: «Har oy 15% tejasam, 10 oyda qancha yig‘aman?» — modelning fikrlash zanjiri va sizning qo‘lda tekshiruvingiz</li>
+      <li data-pts="2">Copilot bilan 5 slaydli taqdimot (aniq prompt bilan): har slaydni tekshirib, kamida 3 ta tuzatish kiriting</li>
+      <li data-pts="2">Oxirgi slayd: qaysi qismni AI qildi, qaysini siz — qisqa e’lon</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Copilot — sayt, Windows, Edge, telefon; Office ichidagi to‘liq imkoniyatlar — obunaga bog‘liq.</li>
+    <li>Word: qoralama, qayta yozish, qisqartirish. Excel: formula, saralash, ajratish, tahlil. PowerPoint: mavzu yoki fayldan taqdimot.</li>
+    <li>AI formulasini tekshiring: diapazon, shart belgisi (&lt; yoki &lt;=), natija.</li>
+    <li>DeepThink — murakkab hisob va mantiq uchun; oddiy savolga kerak emas.</li>
+    <li>Ochiq og‘irliklar — modelni o‘z kompyuteringizda ishga tushirish imkoni (Ollama, LM Studio).</li>
+    <li>DeepSeek’ga shaxsiy, rasmiy va xizmat ma’lumotlari yozilmaydi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-kalkulyator:</span><b>Buxgalteriya</b>Excel’dagi Copilot formulani tez yozadi, lekin hisobot uchun javobgar — buxgalter. Bitta noto‘g‘ri diapazon soliq hisobini buzadi.</div>
+    <div><span class="e">:ik-talaba:</span><b>Seminar</b>PowerPoint’dagi Copilot 6 slaydni bir daqiqada yasaydi — siz esa qolgan vaqtni faktlarni tekshirish va o‘z misolingizga sarflaysiz.</div>
+    <div><span class="e">:ik-miya:</span><b>Olimpiada</b>Fikrlovchi model yechim zanjirini ko‘rsatadi: uni «javob kaliti» emas, «tekshiriladigan qoralama» sifatida o‘qing.</div>
+  </div>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Copilot B ustunidagi 6 ta ball uchun <code>=AVERAGE(B2:B6)</code> taklif qildi (ma’lumot 2–7-qatorlarda). Nima qilasiz?","o":["Diapazonni B2:B7 ga tuzatasiz","Qabul qilasiz — AI hisobda adashmaydi","Formulani SUM ga almashtirasiz","Jadvalni o‘chirasiz"],"a":0,"e":"Diapazon oxirgi qatorni qamramagan — o‘rtacha noto‘g‘ri chiqadi."},
+   {"q":"Qaysi vazifada fikrlash (DeepThink) rejimi eng ko‘p foyda beradi?","o":["Kredit bo‘yicha ko‘p bosqichli foiz hisob-kitobi","Salomlashish xabarini tarjima qilish","Sarlavha uchun 5 ta variant","Matnni qalin harf bilan yozish"],"a":0,"e":"Ko‘p bosqichli hisob — fikrlovchi modelning kuchli tomoni."},
+   {"q":"«Ochiq og‘irliklar» (open weights) nimani anglatadi?","o":["Model parametrlari ochiq: uni yuklab olib o‘zingizda ishga tushirish mumkin","Model har doim bepul va reklamasiz","Modelni o‘qitgan barcha ma’lumotlar ochiq","Model faqat ochiq internet sahifalarini o‘qiydi"],"a":0,"e":"Og‘irliklar ochiq bo‘lishi o‘qitish ma’lumotlari ham ochiq degani emas."},
+   {"q":"Nega DeepSeek’ga guruhdoshlaringiz ro‘yxatini yozmaslik kerak?","o":["Ma’lumotlar xorijiy (Xitoydagi) serverlarda saqlanadi va bu boshqalarning shaxsiy ma’lumoti","DeepSeek ro‘yxatlarni sarlay olmaydi","Ro‘yxat juda uzun","DeepSeek faqat ingliz tilini tushunadi"],"a":0,"e":"Boshqalarning shaxsiy ma’lumotlari ularning roziligisiz uchinchi tomonga berilmaydi."},
+   {"q":"PowerPoint uchun eng yaxshi prompt qaysi?","o":["«1-kurs talabalari uchun 6 slayd: AI bilan o‘qish odatlari; har slaydda sarlavha + 3 band + ma’ruzachi izohi»","«AI haqida prezentatsiya»","«Chiroyli slaydlar qil»","«Taqdimot kerak, tez»"],"a":0,"e":"Auditoriya, hajm, tuzilish va mavzu aniq ko‘rsatilgan."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Microsoft Copilot’dan qaysi joylarda foydalanish mumkin?</summary><p>copilot.microsoft.com saytida, Windows 11 ilovasida, Edge brauzerining yon panelida, Android/iOS ilovasida va Microsoft 365 dasturlari (Word, Excel, PowerPoint, Outlook) ichida. Office ichidagi to‘liq imkoniyatlar obuna yoki litsenziyaga bog‘liq.</p></details>
+    <details class="qa"><summary>Word’da Copilot bilan qanday uch xil ish qilish mumkin?</summary><p>Yangi hujjat qoralamasini yaratish (<i>Draft with Copilot</i>), belgilangan matnni qayta yozish (<i>Rewrite</i>), hujjatni qisqartirish yoki asosiy fikrlarini ro‘yxat qilish.</p></details>
+    <details class="qa"><summary>Excel’da AI taklif qilgan formulani qanday tekshirasiz?</summary><p>Diapazon barcha kerakli qatorlarni qamraganini, shart belgisi (&lt;, &lt;=, &gt;=) masala shartiga mosligini tekshiraman va bitta qatorni qo‘lda hisoblab, natijani solishtiraman.</p></details>
+    <details class="qa"><summary>Copilot ko‘pincha Excel jadvali qanday holatda bo‘lsa yaxshiroq ishlaydi?</summary><p>Ma’lumot jadval sifatida formatlanganda (<i>Format as Table</i>), sarlavhalar aniq bo‘lsa va fayl bulutda (OneDrive) avtosaqlash bilan turganda. Aniq talablar versiyaga qarab farq qiladi.</p></details>
+    <details class="qa"><summary>Fikrlovchi model tez modeldan nimasi bilan farq qiladi?</summary><p>Javob berishdan oldin ichki «qoralama» tokenlar yaratib, masalani bosqichma-bosqich yechadi va o‘zini tekshiradi. Natijada sekinroq va qimmatroq, lekin murakkab hisob va mantiqda aniqroq.</p></details>
+    <details class="qa"><summary>DeepThink qachon kerak emas?</summary><p>Tarjima, matnni qayta yozish, xat qoralamasi, oddiy faktik savol kabi vazifalarda — fikrlash bu yerda deyarli foyda bermaydi, faqat vaqt va limitni sarflaydi.</p></details>
+    <details class="qa"><summary>Ochiq og‘irlikli model nima va uning foydasi nimada?</summary><p>Parametrlari ochiq e’lon qilingan model. Uni yuklab olib (Ollama, LM Studio) o‘z kompyuterida ishga tushirish mumkin: ma’lumot tashqariga chiqmaydi, internet kerak emas. Kamchiligi — kichik versiyalar zaifroq, kuchli kompyuter talab etiladi.</p></details>
+    <details class="qa"><summary>DeepSeek’dan foydalanishda qanday maxfiylik xavflari bor?</summary><p>Maxfiylik siyosatiga ko‘ra ma’lumotlar Xitoydagi serverlarda saqlanadi; ba’zi davlatlar uni davlat qurilmalarida cheklagan; siyosiy mavzularda senzura bor. Shuning uchun shaxsiy, rasmiy va xizmat ma’lumotlari yozilmaydi.</p></details>
+    <details class="qa"><summary>Ko‘rinib turgan fikrlash zanjiriga to‘liq ishonish mumkinmi?</summary><p>Yo‘q. U foydali — xatoni topishga yordam beradi, lekin modelning ichki jarayonining aniq aksi bo‘lmasligi va oraliq xatolarni o‘z ichiga olishi mumkin. Yakuniy natijani tekshirish kerak.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Bitta vazifani 5 ta AI vositasida bajarib, natijalarni taqqoslash jadvalini tuzish»</b> (4 soat).</p>
+  <p>Variantingizdagi vazifani bir xil prompt bilan <b>Claude, ChatGPT, Gemini, Microsoft Copilot va DeepSeek</b>da bajaring. Taqqoslash jadvalida kamida 6 ta mezon bo‘lsin: aniqlik (faktlarni tekshirib), o‘zbek tili sifati, shartga rioya (format, hajm), foydalilik, tezlik, maxfiylik bo‘yicha xavf. Hisobotga promptni, 5 ta javobning skrinshotini, jadvalni va «qaysi vazifaga qaysi vosita» xulosangizni qo‘shing. Shaxsiy ma’lumot ishlatmang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Fakultet dekani nomiga rasmiy ariza qoralamasi (sabab va sanalar shartli, shaxsiy ma’lumot o‘rnida [ ])",
+   "Excel formulasi: 30 talabaning ballari bo‘yicha «a’lo / yaxshi / qoniqarli / qoniqarsiz» ustuni (IF yoki IFS) va uning tushuntirishi",
+   "Mantiqiy jumboq (o‘zingiz tanlang, javobi ma’lum) — fikrlash rejimi yoqilgan va o‘chiq holatda",
+   "«Andijon viloyati bog‘dorchiligi» mavzusida 6 slaydli taqdimot rejasi (sarlavha + 3 band + ma’ruzachi izohi)",
+   "Ingliz tilidagi 1 betlik ilmiy maqola annotatsiyasini o‘zbek tiliga tarjima qilish va 5 gapda qisqartirish",
+   "Talabaning oylik shartli budjeti uchun jadval tuzilmasi va 3 ta tejash maslahati",
+   "Python’da ro‘yxatdagi eng katta ikkinchi sonni topuvchi funksiya va uning testlari",
+   "Kredit bo‘yicha masala: 12 oyga, oylik foiz shartli — umumiy to‘lovni bosqichma-bosqich hisoblash",
+   "Ish beruvchiga motivatsion xat (cover letter) qoralamasi — o‘zbek va ingliz tilida",
+   "«Talabalar yotoqxonasida energiya tejash» bo‘yicha 10 ta g‘oya va ularni samaradorlik bo‘yicha saralash",
+   "Kimyo yoki fizikadan bitta murakkab tushunchani 1-kurs talabasiga misollar bilan tushuntirish",
+   "Telegram kanal uchun «AI bilan o‘qish» mavzusida 5 ta post rejasi va bittasining to‘liq matni"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>5 ta vositada bir xil prompt bilan bajarilgan, skrinshotlar mavjud</td><td>1</td></tr>
+    <tr><td>Taqqoslash jadvali: kamida 6 mezon, har biriga ball va izoh</td><td>1</td></tr>
+    <tr><td>Faktlar va hisob-kitoblar mustaqil tekshirilgan (qanday tekshirilgani yozilgan)</td><td>1</td></tr>
+    <tr><td>Maxfiylik va obuna cheklovlari hisobga olingan, shaxsiy ma’lumot yo‘q</td><td>1</td></tr>
+    <tr><td>Asoslangan xulosa: qaysi vazifaga qaysi vosita va nega</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Copilot — ofis ichida</b>Word, Excel, PowerPoint, Outlook bilan birga ishlaydi; to‘liq imkoniyatlar obunaga bog‘liq, bepul chat esa hammaga ochiq.</div>
+    <div><b>Aniq so‘rov</b>«Jadvalni yaxshila» emas, «B ustunida 55 dan past bo‘lsa — «Qayta topshiradi»» kabi aniq shart.</div>
+    <div><b>Formulani tekshiring</b>Diapazon, shart belgisi va bitta qatorni qo‘lda hisoblash — 30 soniyalik odat katta xatodan saqlaydi.</div>
+    <div><b>Fikrlovchi model</b>Murakkab hisob va mantiqda aniqroq, lekin sekin va qimmat; oddiy savolga kerak emas.</div>
+    <div><b>Zanjir — qoralama</b>DeepThink ko‘rsatgan fikrlash foydali, lekin kafolat emas: yakuniy javobni tekshiring.</div>
+    <div><b>Ochiq og‘irliklar</b>Modelni o‘z kompyuteringizda ishga tushirish mumkin — ma’lumot sizda qoladi, lekin sifat va tezlik kompyuterga bog‘liq.</div>
+    <div><b>DeepSeek va maxfiylik</b>Ma’lumotlar Xitoydagi serverlarda; shaxsiy, rasmiy va xizmat ma’lumotlari yozilmaydi.</div>
+  </div>
+</section>

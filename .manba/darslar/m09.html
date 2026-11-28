@@ -1,0 +1,569 @@
+<!--meta
+{
+  "lead": "Kimyogar oqsil tuzilishini oylab emas, soatlab aniqlaydi; Farg‘ona vodiysidagi fermer dalasining qaysi burchagi kasallanganini dron rasmidan biladi; shifokor rentgen tasvirida AI belgilagan shubhali joyni qayta ko‘zdan kechiradi. Bu darsda AI ta’lim, ilm-fan, dizayn, dasturlash, tibbiyot, biznes va qishloq xo‘jaligida <b>aniq nima qilayotganini</b> va nimani <b>qila olmasligini</b> ko‘rasiz, keyin istalgan kasbga mos 5 qadamli ish tartibini o‘rganasiz.",
+  "goals": [
+    "ta’lim va ilm-fanda AI qo‘llanilishini (shaxsiy repetitor, AlphaFold, ilmiy adabiyot tahlili) misollar bilan tushuntira olasiz",
+    "dizayn, kontent, dasturlash va muhandislikda AI qaysi vazifalarni tezlashtirishini va qayerda xato qilishini ajrata olasiz",
+    "tibbiyot, biznes va qishloq xo‘jaligida AI imkoniyatlari va cheklovlarini, javobgarlik kimda qolishini izohlay olasiz",
+    "«vazifani bo‘lish → AI ga topshirish → tekshirish → tahrir → javobgarlik» tartibini istalgan kasbga qo‘llay olasiz",
+    "o‘z kelajakdagi kasbingiz uchun AI yordam beradigan va inson qo‘lida qoladigan vazifalarni ro‘yxat qila olasiz",
+    "sohaga mos aniq promptlar yozib, ulardagi xavflarni oldindan ko‘ra olasiz"
+  ],
+  "z": "AI — har kasbda yordamchi",
+  "pyto": "Bugungi asosiy savol: «AI mening kasbimda nima qila oladi?» Dars oxiridagi <b>«Kasbingizni tanlang»</b> simulyatorida o‘z yo‘nalishingizni toping — mustaqil ishingiz aynan shunga asoslanadi."
+}
+-->
+<div class="hook"><b class="q">AI sizning kasbingizni egallab oladimi yoki sizni kuchliroq qiladimi?</b><p>Tasavvur qiling: ikki nafar yosh agronom bir xil bilimga ega. Birinchisi har kuni 50 gektar dalani piyoda aylanib chiqadi. Ikkinchisi ertalab dron rasmini AI ga tahlil qildiradi, faqat muammoli 3 ta uchastkaga boradi va qolgan vaqtini fermerlar bilan suhbatga sarflaydi. Qaysi biri ko‘proq foyda keltiradi? Bu darsda AI har bir sohada <b>insonning o‘rnini emas, uning vazifalarining bir qismini</b> qanday o‘zgartirayotganini ko‘ramiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"AlphaFold","d":"Google DeepMind yaratgan AI tizimi: oqsilning aminokislotalar ketma-ketligidan uning 3D shaklini bashorat qiladi. Mualliflari 2024-yilda kimyo bo‘yicha Nobel mukofotiga sazovor bo‘lgan."},
+   {"t":"Kompyuter ko‘rishi (computer vision)","d":"AI ning rasm va videoni «tushunish» sohasi: rentgendagi shubhali joy, dalada kasal barg, ishlab chiqarishdagi nuqsonli mahsulotni topish."},
+   {"t":"Shaxsiy repetitor (AI tutor)","d":"Talabaga javobni tayyor bermasdan, savollar bilan yo‘naltirib tushuntiradigan AI rejimi (Sokrat usuli)."},
+   {"t":"Kod yordamchisi (coding assistant)","d":"Dasturchiga kod yozish, xatoni topish va tushuntirishda yordam beradigan AI: GitHub Copilot, Cursor, Claude Code kabi."},
+   {"t":"Generativ dizayn (generative design)","d":"Muhandis shartlarni (og‘irlik, mustahkamlik, material) beradi, AI esa yuzlab konstruksiya variantlarini taklif qiladi."},
+   {"t":"Aniq dehqonchilik (precision agriculture)","d":"Dalani bir xil emas, har bir uchastkasini o‘z ehtiyojiga qarab sug‘orish, o‘g‘itlash va dorilash. Datchik, dron, sun’iy yo‘ldosh va AI yordamida."},
+   {"t":"NDVI indeksi","d":"Sun’iy yo‘ldosh yoki dron rasmidan o‘simlik «yashilligi» va sog‘lig‘ini baholovchi ko‘rsatkich. Past qiymat — o‘simlik zaif yoki kasal bo‘lishi mumkin."},
+   {"t":"Inson nazoratda (human-in-the-loop)","d":"AI taklif beradi, lekin yakuniy qarorni malakali inson qabul qiladi va javobgarlikni o‘z zimmasiga oladi."},
+   {"t":"Kuchaytirish (augmentation)","d":"AI kasbni yo‘q qilmay, xodimning ish unumini oshirishi: bir xil vaqtda ko‘proq va sifatliroq ish."},
+   {"t":"Ish oqimi (workflow)","d":"Vazifani bajarish bosqichlari ketma-ketligi. AI bilan ishlashda: bo‘lish → topshirish → tekshirish → tahrir → javobgarlik."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ta’lim va ilm-fan" data-sub="9.1-mavzu">
+  <h2>Ta’lim va ilm-fanda AI</h2>
+  <p class="lead-p">Imtihon oldidan tunda «tushunmadim» degan savolga javob beradigan repetitor 10 yil oldin faqat boy oilalarda bor edi. Bugun AI yordamchi har bir talabaning telefonida. Lekin u <b>to‘g‘ri ishlatilsa</b> repetitor, noto‘g‘ri ishlatilsa — fikrlashni o‘chiruvchi «tayyor javob mashinasi».</p>
+
+  <h3>Talaba uchun: tayyor javob emas, tushuntiruvchi hamroh</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-talaba: Talaba nima qila oladi</h4><ul>
+      <li><b>Tushunmagan mavzuni</b> sodda tilda, misol bilan qayta tushuntirtirish («9-sinf o‘quvchisiga tushuntirgandek»).</li>
+      <li>Ma’ruza konspektidan <b>test savollari va kartochkalar</b> tuzdirib, o‘zini sinash (10-amaliy mashg‘ulotda batafsil).</li>
+      <li>Yozgan inshosiga <b>fikr-mulohaza</b> olish: mantiq, tuzilish, grammatika.</li>
+      <li>Til o‘rganishda <b>suhbatdosh</b>: ingliz, rus, koreys tilida mashq.</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-kitob: O‘qituvchi nima qila oladi</h4><ul>
+      <li>Bir mavzu uchun <b>turli darajadagi</b> topshiriqlar (oson, o‘rta, qiyin) tayyorlash.</li>
+      <li>Dars ishlanmasi, taqdimot rejasi, baholash mezonlari (rubrika) qoralamasi.</li>
+      <li>Talabalar ishiga <b>dastlabki</b> fikr-mulohaza (yakuniy baho — o‘qituvchining o‘zida).</li>
+      <li>Imkoniyati cheklangan talabalar uchun matnni ovozga aylantirish, soddalashtirish.</li>
+    </ul></div>
+  </div>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">Yomon prompt</h4><pre class="code">Fotosintez haqida referat yozib ber.</pre><p style="margin:0">Natija: tayyor matn — siz hech narsa o‘rganmaysiz, o‘qituvchi esa buni sezadi. Akademik halollik buziladi (12-ma’ruza).</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">Yaxshi prompt</h4><pre class="code">Sen biologiya repetitorisan. Men 1-kurs talabasiman,
+fotosintezni yaxshi tushunmayman. Javobni tayyor
+berma: menga 1 tadan savol ber, javobimni tekshir,
+xato qilsam ishora ber. 5 ta savoldan so‘ng
+qaysi qismini tushunmaganimni ayt.</pre><p style="margin:0">Natija: AI sizni <b>fikrlashga majbur qiladi</b> — bu Sokrat usuli.</p></div>
+  </div>
+
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Yirik AI kompaniyalari 2025-yildan boshlab maxsus «o‘qish rejimlari»ni chiqara boshladi: ularda AI javobni darhol aytmay, savollar bilan yo‘naltiradi. Nomi va joylashuvi vositaga qarab farq qiladi va tez o‘zgaradi (2026-yil holatiga ko‘ra) — rasmiy saytda tekshiring. Bunday rejim bo‘lmasa ham, yuqoridagi «yaxshi prompt» xuddi shu ishni qiladi.</p></div>
+
+  <h3>Ilm-fan uchun: AlphaFold va «50 yillik muammo»</h3>
+  <p>Oqsillar — hayotning «mashinalari». Ularning vazifasi <b>3D shakliga</b> bog‘liq. Olimlar o‘nlab yillar davomida bitta oqsil shaklini rentgen-kristallografiya kabi qimmat va uzoq tajribalar bilan aniqlashardi — ba’zan yillar ketardi. Google DeepMind jamoasi yaratgan <b>AlphaFold</b> bu muammoni AI bilan hal qilishda burilish yasadi.</p>
+  <div class="timeline">
+    <div class="tl"><span class="yr">2018</span><h4>Birinchi AlphaFold</h4><p>Oqsil shaklini bashorat qilish bo‘yicha xalqaro CASP tanlovida birinchi o‘rin.</p></div>
+    <div class="tl"><span class="yr">2020</span><h4>AlphaFold 2</h4><p>CASP tanlovida ko‘p oqsillar uchun tajriba aniqligiga yaqin natija. Olimlar buni «50 yillik muammoning yechimi» deb atashdi.</p></div>
+    <div class="tl"><span class="yr">2021–2022</span><h4>Ochiq baza</h4><p>Ilmga ma’lum bo‘lgan deyarli barcha oqsillar (200 milliondan ortiq) uchun bashorat qilingan shakllar bepul ochiq bazaga joylandi.</p></div>
+    <div class="tl"><span class="yr">2024</span><h4>Nobel mukofoti</h4><p>Kimyo bo‘yicha Nobel: Demis Hassabis va John Jumper (AlphaFold), shuningdek David Baker (oqsillarni kompyuterda loyihalash). Shu yili fizika bo‘yicha Nobel ham neyron tarmoqlar asoschilari John Hopfield va Geoffrey Hintonga berildi.</p></div>
+  </div>
+  <p>Bu nima beradi? Dori yaratish, fermentlar loyihalash, kasallik mexanizmini tushunish tezlashadi. Lekin <b>AlphaFold dori ixtiro qilmaydi</b>: bashorat — gipoteza, uni laboratoriyada tajriba bilan tasdiqlash shart. Bu — barcha sohalar uchun umumiy qoida.</p>
+
+  <div class="table-wrap"><div class="cap">9.1-jadval. Ilm-fanda AI qo‘llanilishi</div>
+  <table><thead><tr><th>Yo‘nalish</th><th>AI nima qiladi</th><th>Olim nima qiladi</th></tr></thead><tbody>
+    <tr><td>Adabiyot tahlili</td><td>Yuzlab maqola annotatsiyasini saralaydi, qisqa sharh tuzadi</td><td>Asl maqolani o‘qiydi, iqtiboslar haqiqiyligini tekshiradi</td></tr>
+    <tr><td>Biologiya, kimyo</td><td>Oqsil shakli, molekula xossalarini bashorat qiladi</td><td>Tajriba bilan tasdiqlaydi, gipoteza quradi</td></tr>
+    <tr><td>Materialshunoslik</td><td>Million variantdan istiqbolli birikmalarni tanlaydi</td><td>Eng yaxshilarini sintez qilib sinaydi</td></tr>
+    <tr><td>Ob-havo va iqlim</td><td>Prognozni tezroq hisoblaydi (yirik kompaniyalarning AI ob-havo modellari)</td><td>Natijani fizik modellar bilan solishtiradi</td></tr>
+    <tr><td>Tarix, filologiya</td><td>Qo‘lyozmalarni raqamlashtirish, eski yozuvni o‘qishga yordam</td><td>Talqin qiladi, kontekstni biladi</td></tr>
+    <tr><td>Statistik tahlil</td><td>Jadval tahlili uchun kod yozadi, grafik chizadi</td><td>To‘g‘ri usul tanlanganini tekshiradi, xulosa chiqaradi</td></tr>
+  </tbody></table></div>
+
+  <div class="callout warn"><span class="ct">Diqqat: soxta manbalar</span><p>Chatbotlar ba’zan <b>mavjud bo‘lmagan maqolalar</b>ni ishonarli muallif, jurnal va yil bilan «to‘qib» beradi (gallyutsinatsiya, 5-ma’ruza). Ilmiy ishda AI keltirgan har bir manbani Google Scholar yoki jurnal saytida <b>ochib ko‘rmaguningizcha</b> ishlatmang. Bu qoidaning buzilishi dunyo bo‘ylab talabalar va hatto advokatlar uchun jiddiy muammolarga sabab bo‘lgan.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 9.1-mavzu"><script type="application/json">
+  [{"s":"AlphaFold oqsil shaklini bashorat qiladi, lekin natijani tajribada tasdiqlash baribir kerak.","a":true,"e":"Bashorat — kuchli gipoteza. Dori yoki ferment yaratishda laboratoriya tajribasi shart."},
+   {"s":"2024-yilgi kimyo bo‘yicha Nobel mukofoti qisman AlphaFold mualliflariga berilgan.","a":true,"e":"Demis Hassabis va John Jumper (AlphaFold) hamda David Baker."},
+   {"s":"AI keltirgan ilmiy maqola havolasi har doim haqiqiy bo‘ladi.","a":false,"e":"Chatbotlar soxta manbalarni ishonarli qilib to‘qishi mumkin. Har bir manbani o‘zingiz ochib tekshiring."},
+   {"s":"«Referat yozib ber» — talaba uchun eng foydali prompt.","a":false,"e":"Tayyor matn o‘rgatmaydi va akademik halollikni buzadi. «Menga savol berib tushuntir» kabi repetitor promptlari foydaliroq."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Dizayn, kontent, kod" data-sub="9.2-mavzu">
+  <h2>Dizayn, kontent, dasturlash va muhandislikda AI</h2>
+  <p class="lead-p">Andijondagi kichik non do‘koni Instagram sahifasi uchun haftasiga 5 ta post, 2 ta banner va bitta reklama matni kerak. Ilgari buning uchun dizayner va kopirayter yollash kerak edi. Bugun AI qoralamani bir necha daqiqada beradi — lekin <b>brend ovozi, did va mas’uliyat</b> hamon insonda.</p>
+
+  <h3>Dizayn va vizual kontent</h3>
+  <p>Rasm generatsiya qiluvchi modellar (<span class="ai-logo" role="img" aria-label="Midjourney"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.369 17.676c-1.387 1.259-3.17 2.378-5.332 3.417.044.03.086.057.13.083l.018.01.019.012c.216.123.42.184.641.184.222 0 .426-.061.642-.184l.018-.011.019-.011c.14-.084.266-.178.492-.366l.178-.148c.279-.232.426-.342.625-.456.304-.174.612-.266.949-.266.337 0 .645.092.949.266l.023.014c.188.109.334.219.602.442l.178.148c.221.184.346.278.483.36l.028.017.018.01c.21.12.407.181.62.185h.022a.31.31 0 110 .618c-.337 0-.645-.092-.95-.266a3.137 3.137 0 01-.09-.054l-.022-.014-.022-.013-.02-.014a5.356 5.356 0 01-.49-.377l-.159-.132a3.836 3.836 0 00-.483-.36l-.027-.017-.019-.01a1.256 1.256 0 00-.641-.185c-.222 0-.426.061-.641.184l-.02.011-.018.011c-.14.084-.266.178-.492.366l-.158.132a5.125 5.125 0 01-.51.39l-.022.014-.022.014-.09.054a1.868 1.868 0 01-.95.266c-.337 0-.644-.092-.949-.266a3.137 3.137 0 01-.09-.054l-.022-.014-.022-.013-.026-.017a4.881 4.881 0 01-.425-.325.308.308 0 01-.12-.1l-.098-.081a3.836 3.836 0 00-.483-.36l-.027-.017-.019-.01a1.256 1.256 0 00-.641-.185c-.222 0-.426.061-.642.184l-.018.011-.019.011c-.14.084-.266.178-.492.366l-.158.132a5.125 5.125 0 01-.51.39l-.023.014-.022.014-.09.054A1.868 1.868 0 0112 22c-.337 0-.645-.092-.949-.266a3.137 3.137 0 01-.09-.054l-.022-.014-.022-.013-.021-.014a5.356 5.356 0 01-.49-.377l-.158-.132a3.836 3.836 0 00-.483-.36l-.028-.017-.018-.01a1.256 1.256 0 00-.642-.185c-.221 0-.425.061-.641.184l-.019.011-.018.011c-.141.084-.266.178-.492.366l-.158.132a5.125 5.125 0 01-.511.39l-.022.014-.022.014-.09.054a1.868 1.868 0 01-.986.264c-.746-.09-1.319-.38-1.89-.866l-.035-.03c-.047-.041-.118-.106-.192-.174l-.196-.181-.107-.1-.011-.01a1.531 1.531 0 00-.336-.253.313.313 0 00-.095-.03h-.005c-.119.022-.238.059-.361.11a.308.308 0 01-.077.061l-.008.005a.309.309 0 01-.126.034 5.66 5.66 0 00-.774.518l-.416.324-.055.043a6.542 6.542 0 01-.324.236c-.305.207-.552.315-.8.315a.31.31 0 01-.01-.618h.01c.09 0 .235-.062.438-.198l.04-.027c.077-.054.163-.117.27-.199l.385-.301.06-.047c.268-.206.506-.373.73-.505l-.633-1.21a.309.309 0 01.254-.451l20.287-1.305a.309.309 0 01.228.537zm-1.118.14L2.369 19.03l.423.809c.128-.045.256-.078.388-.1a.31.31 0 01.052-.005c.132 0 .26.032.386.093.153.073.294.179.483.35l.016.015.092.086.144.134.097.089c.065.06.125.114.16.144.485.418.948.658 1.554.736h.011a1.25 1.25 0 00.6-.172l.021-.011.019-.011.018-.011c.141-.084.266-.178.492-.366l.178-.148c.279-.232.426-.342.625-.456.305-.174.612-.266.95-.266.336 0 .644.092.948.266l.023.014c.188.109.335.219.603.442l.177.148c.222.184.346.278.484.36l.027.017.019.01c.215.124.42.185.641.185.222 0 .426-.061.641-.184l.019-.011.018-.011c.141-.084.267-.178.493-.366l.177-.148c.28-.232.427-.342.626-.456.304-.174.612-.266.949-.266.337 0 .644.092.949.266l.025.015c.187.109.334.22.603.443 1.867-.878 3.448-1.811 4.73-2.832l.02-.016zM3.653 2.026C6.073 3.06 8.69 4.941 10.8 7.258c2.46 2.7 4.109 5.828 4.637 9.149a.31.31 0 01-.421.335c-2.348-.945-4.54-1.258-6.59-1.02-1.739.2-3.337.792-4.816 1.703-.294.182-.62-.182-.405-.454 1.856-2.355 2.581-4.99 2.343-7.794-.195-2.292-1.031-4.61-2.284-6.709a.31.31 0 01.388-.442zM10.04 4.45c1.778.543 3.892 2.102 5.782 4.243 1.984 2.248 3.552 4.934 4.347 7.582a.31.31 0 01-.401.38l-.022-.01-.386-.154a10.594 10.594 0 00-.291-.112l-.016-.006c-.68-.247-1.199-.291-1.944-.101a.31.31 0 01-.375-.218C15.378 11.123 13.073 7.276 9.775 5c-.291-.201-.072-.653.266-.55zM4.273 2.996l.008.015c1.028 1.94 1.708 4.031 1.885 6.113.213 2.513-.31 4.906-1.673 7.092l-.02.031.003-.001c1.198-.581 2.47-.969 3.825-1.132l.055-.006c1.981-.23 4.083.029 6.309.837l.066.025-.007-.039c-.593-2.95-2.108-5.737-4.31-8.179l-.07-.078c-1.785-1.96-3.944-3.6-6.014-4.65l-.057-.028zm7.92 3.238l.048.048c2.237 2.295 3.885 5.431 4.974 9.191l.038.132.022-.004c.71-.133 1.284-.063 1.963.18l.027.01.066.024.046.018-.025-.073c-.811-2.307-2.208-4.62-3.936-6.594l-.058-.065c-1.02-1.155-2.103-2.132-3.15-2.856l-.015-.011z"></path></svg></span> Midjourney, <span class="ai-logo" role="img" aria-label="ChatGPT (OpenAI)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span> ChatGPT ichidagi rasm yaratish, <span class="ai-logo" role="img" aria-label="Google Gemini"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4285F4" fill-rule="evenodd" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span> Gemini va boshqalar) matndan rasm chiqaradi. Dizayner ular yordamida <b>g‘oya eskizlari</b> (moodboard), fon, kompozitsiya variantlarini tez ko‘radi. Logotip, qadoq, interfeys maketi kabi yakuniy ishlarda esa dizaynerning tajribasi, brend qoidalari va mualliflik huquqi masalalari hal qiluvchi.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">Yomon prompt</h4><pre class="code">Non do‘koni uchun chiroyli rasm.</pre><p style="margin:0">AI nimani tanlashni bilmaydi: uslub, rang, o‘lcham, matn — hammasi tasodifiy.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">Yaxshi prompt</h4><pre class="code">Instagram post uchun kvadrat rasm (1:1).
+Andijon tandir noni, issiq, bug‘i chiqib turibdi,
+yog‘och stol, ertalabki yumshoq yorug‘lik,
+fon xira. Uslub: real fotografiya.
+Rasmda matn bo‘lmasin.</pre><p style="margin:0">Format, obyekt, muhit, yorug‘lik, uslub va cheklov aniq (11-amaliy mashg‘ulotda rasm promptlarini batafsil o‘rganamiz).</p></div>
+  </div>
+
+  <h3>Kontent va SMM</h3>
+  <p>Matn yaratish — LLM larning eng kuchli tomoni: post g‘oyalari, sarlavha variantlari, reklama matni, ssenariy, tarjima, mijozga javob qoralamasi. Bu yerda asosiy xavf — <b>bir xillik</b> (hamma bir xil «AI uslubidagi» matn yozadi) va <b>fakt xatolari</b> (narx, manzil, aksiya shartlari).</p>
+  <div class="m09-chat">
+    <div class="m09-msg m09-u"><b>Siz</b>«Non uyi» nonvoyxonasi uchun Instagram post yoz. Auditoriya: Andijon shahrida yashovchi 20–35 yoshli oilalar. Mavzu: shanba kuni ertalab 7:00 dan issiq somsa. Ohang: samimiy, qisqa (3–4 gap), 1 ta savol bilan tugasin. Narx va manzilni o‘ylab topma — men qo‘shaman.</div>
+    <div class="m09-msg m09-a"><b>AI</b>Shanba tongini issiq somsa bilan boshlaymizmi? Soat 7:00 dan tandirdan yangi uzilgan somsalar sizni kutadi. Oilangiz bilan nonushtaga keling — choy biz tomondan. Sizga qaysi somsa yoqadi: go‘shtlimi yoki qovoqli? [manzil] · [narx]</div>
+  </div>
+  <p>E’tibor bering: promptda «narx va manzilni o‘ylab topma» deyildi — AI ularni <code>[manzil]</code> deb qoldirdi. Bu oddiy usul ko‘p xatoning oldini oladi.</p>
+
+  <h3>Dasturlash</h3>
+  <p>Dasturchilar AI ni eng faol ishlatadigan kasb egalaridan. Kod yordamchilari (GitHub Copilot, Cursor, <span class="ai-logo" role="img" aria-label="Claude"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D97757" fill-rule="evenodd" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span> Claude Code va boshqalar) muharrir ichida kodni davom ettiradi, xatoni tushuntiradi, test yozadi, hatto loyihada bir nechta faylni o‘zgartiradigan <b>agent</b> sifatida ishlaydi (2025–2026-yillarda ommalashdi).</p>
+  <div class="dodont">
+    <div class="do"><h4>AI yaxshi qiladi</h4><ul><li>Takroriy, shablon kod (forma, jadval, API chaqiruvi)</li><li>Notanish kodni tushuntirish</li><li>Xato xabarini (error) talqin qilish</li><li>Test va hujjat (dokumentatsiya) qoralamasi</li></ul></div>
+    <div class="dont"><h4>Inson albatta tekshiradi</h4><ul><li>Xavfsizlik: parol, SQL so‘rov, foydalanuvchi ma’lumoti</li><li>Mavjud bo‘lmagan kutubxona yoki funksiya nomi</li><li>Loyiha arxitekturasi va biznes mantiq</li><li>Litsenziya: boshqa kodni ko‘chirib olmaganmi</li></ul></div>
+  </div>
+
+  <h3>Muhandislik</h3>
+  <p>Muhandislikda AI uch yo‘nalishda yordam beradi: <b>generativ dizayn</b> (shartlarga mos yuzlab konstruksiya variantlari), <b>simulyatsiyani tezlashtirish</b> (mustahkamlik, issiqlik, havo oqimi hisob-kitoblarini taxminan tez baholash) va <b>hujjatlar</b> (smeta, texnik topshiriq, me’yoriy hujjatlardan qidirish). Lekin bino, ko‘prik yoki elektr tarmog‘i loyihasiga <b>imzoni muhandis qo‘yadi</b> va qurilish me’yorlari (QMQ, ShNQ) bo‘yicha javob beradi. AI hisoblagan sonni qo‘lda yoki sertifikatlangan dasturda qayta tekshirish majburiy.</p>
+
+  <div class="table-wrap"><div class="cap">9.2-jadval. Ijodiy va texnik kasblarda AI</div>
+  <table><thead><tr><th>Kasb</th><th>AI tezlashtiradigan vazifa</th><th>Ko‘p uchraydigan AI xatosi</th></tr></thead><tbody>
+    <tr><td>Grafik dizayner</td><td>Eskiz, fon, variantlar, rasm tahriri</td><td>Qo‘llar va matn buzilishi, brend ranglariga mos kelmaslik</td></tr>
+    <tr><td>SMM mutaxassisi</td><td>Post g‘oyalari, kontent-reja, sarlavhalar</td><td>Bir xil uslub, soxta narx/aksiya, mahalliy kontekstni bilmaslik</td></tr>
+    <tr><td>Jurnalist</td><td>Intervyu transkripsiyasi, tarjima, sarlavha variantlari</td><td>To‘qilgan iqtibos, eskirgan fakt</td></tr>
+    <tr><td>Dasturchi</td><td>Shablon kod, test, xatoni tushuntirish</td><td>Xavfsizlik teshigi, mavjud bo‘lmagan funksiya</td></tr>
+    <tr><td>Muhandis</td><td>Variantlar, hisob-kitob qoralamasi, hujjatlar</td><td>Me’yorni bilmaslik, birlikdagi xato (kN o‘rniga kg)</td></tr>
+  </tbody></table></div>
+
+  <div class="w-match" data-title="Vazifa va AI ning roli"><script type="application/json">
+  [["Instagram uchun 10 ta post g‘oyasi","Qoralama: AI tez beradi, siz eng yaxshisini tanlaysiz"],["Bino poydevorini hisoblash","AI faqat yordamchi: muhandis qayta hisoblaydi va imzolaydi"],["Notanish Python kodini tushunish","AI tushuntiradi, siz ishga tushirib tekshirasiz"],["Brend logotipining yakuniy varianti","Dizayner yaratadi; AI faqat eskiz va g‘oya"],["Intervyu audiosini matnga aylantirish","AI transkripsiya qiladi, jurnalist ismlar va iqtiboslarni tekshiradi"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tibbiyot, biznes, qishloq" data-sub="9.3-mavzu">
+  <h2>Tibbiyot, biznes va qishloq xo‘jaligida AI</h2>
+  <p class="lead-p">Uchta soha — uchta xil xavf darajasi. Biznesda AI xatosi pul yo‘qotishga, qishloq xo‘jaligida hosil yo‘qotishga, tibbiyotda esa <b>inson sog‘lig‘iga</b> zarar yetkazishi mumkin. Shuning uchun nazorat darajasi ham turlicha.</p>
+
+  <h3>:ik-yurak: Tibbiyot: AI — ikkinchi juft ko‘z, shifokor emas</h3>
+  <p>Tibbiyotda AI eng ko‘p <b>tasvirlar tahlili</b>da qo‘llaniladi: rentgen, KT (kompyuter tomografiyasi), MRT, mammografiya, ko‘z tubi rasmi, teri o‘smalari fotosurati. Model minglab belgilangan tasvirlar asosida o‘qitilgan va shubhali joyni belgilab beradi. Ko‘plab mamlakatlarda bunday dasturlar tibbiy asbob sifatida ro‘yxatdan o‘tkaziladi va faqat shifokor nazorati ostida ishlatiladi.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-rasm:</div><h4>Tasvir tahlili</h4><p>Rentgendagi o‘pka shishi, singan suyak, ko‘z tubidagi diabet belgilari — AI shubhali joyni belgilaydi, radiolog tasdiqlaydi.</p></div>
+    <div class="feature"><div class="ic">:ik-hujjat:</div><h4>Hujjatlar</h4><p>Shifokor va bemor suhbatidan tibbiy yozuv qoralamasi; shifokor kompyuterga emas, bemorga qaraydi.</p></div>
+    <div class="feature"><div class="ic">:ik-qidiruv:</div><h4>Tahlil va ilm</h4><p>Laboratoriya natijalaridagi xavfli kombinatsiyalarni eslatish, yangi dori molekulalarini qidirish.</p></div>
+  </div>
+  <div class="callout bad"><span class="ct">Qat’iy qoida</span><p><b>Tashxis va davolash uchun javobgarlik shifokorda.</b> AI xato qilishi mumkin: u o‘qitilgan bemorlar boshqa yosh, irq yoki boshqa uskunada olingan tasvirlar bo‘lsa, aniqligi tushadi. Talaba sifatida siz uchun xulosa: chatbotga belgilaringizni yozib, o‘zingizga tashxis qo‘ymang va dori tanlamang. AI dan faqat <b>shifokorga qanday savollar berishni</b> tayyorlashda foydalaning. Tibbiy ma’lumotlaringizni chatbotga yozish xavfi haqida — 12-ma’ruzada.</p></div>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">Xavfli prompt</h4><pre class="code">Boshim 3 kundan beri og‘riyapti, qaysi
+dorini ichay? Dozasini ayt.</pre></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">Xavfsiz prompt</h4><pre class="code">Ertaga terapevt qabuliga boraman. 3 kundan beri
+bosh og‘rig‘i bor. Shifokorga aytishim kerak
+bo‘lgan ma’lumotlar ro‘yxatini va beradigan
+savollarimni tuzib ber. Dori tavsiya qilma.</pre></div>
+  </div>
+
+  <h3>:ik-sumka: Biznes: mijozlarga xizmat, marketing, tahlil</h3>
+  <p>Biznesda AI eng tez joriy bo‘lmoqda, chunki natijasi pulda o‘lchanadi. Tipik yo‘nalishlar:</p>
+  <ul>
+    <li><b>Mijozlarga xizmat:</b> bank, internet-do‘kon yoki provayderning Telegram boti yoki sayt chati «Buyurtmam qayerda?», «Kartani qanday bloklayman?» kabi oddiy savollarga kechayu kunduz javob beradi. Murakkab yoki janjalli holat <b>operatorga</b> uzatilishi kerak.</li>
+    <li><b>Marketing:</b> reklama matni variantlari, auditoriya segmentlari, sharhlar (otzivlar) tahlili: «mijozlar ko‘proq nimadan norozi?».</li>
+    <li><b>Savdo va ombor:</b> qaysi mahsulot qachon tugashini bashorat qilish, narx tahlili, tavsiya tizimlari («bu mahsulotni olganlar buni ham oldi»).</li>
+    <li><b>Ofis ishi:</b> shartnoma qoralamasi, xat, hisobotni qisqartirish, Excel formulalari (8-amaliy mashg‘ulotda Copilot bilan).</li>
+  </ul>
+  <div class="callout warn"><span class="ct">Xavf</span><p>Bot mijozga <b>noto‘g‘ri va’da</b> bersa (masalan, mavjud bo‘lmagan chegirma), javobgarlik kompaniyada. Xorijda kompaniya chatboti noto‘g‘ri ma’lumot bergani uchun sud kompaniyani mijozga tovon to‘lashga majburlagan holatlar bo‘lgan. Shu sabab botga qat’iy qoidalar (system prompt, 5-ma’ruza) va bilim bazasi (RAG) beriladi.</p></div>
+
+  <h3>:ik-daraxt: Qishloq xo‘jaligi: dron, kasallik aniqlash, sug‘orish</h3>
+  <p>O‘zbekiston iqtisodiyotida qishloq xo‘jaligi muhim o‘rin tutadi, Farg‘ona vodiysi esa zich aholi va <b>cheklangan suv</b> sharoitida ishlaydi. Shuning uchun suvni tejaydigan va hosilni saqlaydigan texnologiyalar bu yerda ayniqsa dolzarb. Quyidagi misollar dunyoda keng tarqalgan; O‘zbekistonda ularning ayrimlari klasterlar va yirik fermer xo‘jaliklarida sinovdan o‘tkazilmoqda va qo‘llanilmoqda (ko‘lami hududga qarab turlicha — mahalliy ma’lumotni rasmiy manbalardan tekshiring).</p>
+  <div class="table-wrap"><div class="cap">9.3-jadval. Dala uchun AI</div>
+  <table><thead><tr><th>Texnologiya</th><th>Qanday ishlaydi</th><th>Vodiy misolida (taxminiy ssenariy)</th></tr></thead><tbody>
+    <tr><td>Dron va sun’iy yo‘ldosh monitoringi</td><td>Rasm oladi, AI NDVI kabi ko‘rsatkich bo‘yicha zaif uchastkalarni xaritada belgilaydi</td><td>Andijondagi paxta dalasida faqat sarg‘aygan 2 gektarga e’tibor qaratish</td></tr>
+    <tr><td>Dron bilan dorilash</td><td>Belgilangan zonaga aniq miqdorda dori sepadi</td><td>Butun dalani emas, faqat zararlangan qatorlarni ishlash — dori va pul tejaladi</td></tr>
+    <tr><td>Kasallikni rasmdan aniqlash</td><td>Fermer telefonda barg rasmini oladi, model kasallik yoki zararkunandani taxmin qiladi</td><td>Olma yoki gilos bargidagi dog‘ — zamburug‘ kasalligimi? Natijani agronom tasdiqlaydi</td></tr>
+    <tr><td>Aqlli sug‘orish</td><td>Tuproq namligi datchiklari + ob-havo prognozi → qachon va qancha suv berish taklifi</td><td>Tomchilatib sug‘orish tizimi bilan birga suvni tejash</td></tr>
+    <tr><td>Hosil prognozi</td><td>Ob-havo, tuproq, o‘tgan yillar ma’lumoti asosida hosilni oldindan baholash</td><td>Sovutgich omborlar va eksport shartnomalarini rejalash</td></tr>
+  </tbody></table></div>
+
+  <p>Quyidagi simulyatorda AI monitoringning asosiy g‘oyasini sinab ko‘ring: avval dalani «oddiy ko‘z» bilan ko‘rasiz, keyin AI tahlil qilgan xaritani ochasiz va qayerga dori sepishni tanlaysiz.</p>
+  <style>
+  #m09-dala .m09-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;max-width:520px;margin:10px 0}
+  #m09-dala .m09-c{aspect-ratio:1;border-radius:5px;border:1px solid var(--line);cursor:pointer;position:relative;transition:.15s}
+  #m09-dala .m09-c.sel{outline:3px solid var(--accent);outline-offset:-3px}
+  #m09-dala .m09-c.sel:after{content:"";position:absolute;inset:30%;border-radius:50%;background:var(--accent)}
+  #m09-dala .m09-bar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+  #m09-dala .m09-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--text-2)}
+  #m09-dala .m09-legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+  #m09-dala .m09-out{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:.93rem;color:var(--text-2)}
+  #m09-dala .m09-out b{color:var(--text)}
+  </style>
+  <div class="widget" id="m09-dala">
+    <div class="w-head"><span class="w-badge">Simulyator</span><span class="w-title">Dala monitoringi: dron + AI</span></div>
+    <p class="w-desc">10×6 = 60 ta uchastka (har biri ~0,5 ga). 1) «Oddiy ko‘rinish»da kasal joylarni topishga urinib ko‘ring. 2) «AI xaritasi»ni yoqing. 3) Dori sepiladigan uchastkalarni bosib tanlang va «Natija»ni bosing.</p>
+    <div class="m09-bar">
+      <div class="seg"><button type="button" data-v="oddiy" class="on">Oddiy ko‘rinish</button><button type="button" data-v="ai">AI xaritasi (NDVI)</button></div>
+      <button type="button" class="btn" data-a="avto">AI tavsiyasini tanlash</button>
+      <button type="button" class="btn primary" data-a="natija">Natija</button>
+      <button type="button" class="btn" data-a="yangi">Yangi dala</button>
+    </div>
+    <div class="m09-legend" data-leg hidden><span><i style="background:#2E9E5B"></i>sog‘lom</span><span><i style="background:#C9B634"></i>zaif</span><span><i style="background:#C2410C"></i>kasal / zararlangan</span></div>
+    <div class="m09-grid"></div>
+    <div class="m09-out">Uchastkalarni tanlang. Tanlanganlar: <b data-n>0</b></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m09-dala'); if(!w) return;
+    var grid=w.querySelector('.m09-grid'), out=w.querySelector('.m09-out'), leg=w.querySelector('[data-leg]');
+    var cells=[], mode='oddiy';
+    function rnd(a,b){return a+Math.random()*(b-a);}
+    function yangi(){
+      cells=[]; var cx=Math.floor(rnd(1,9)), cy=Math.floor(rnd(1,5)), cx2=Math.floor(rnd(0,10)), cy2=Math.floor(rnd(0,6));
+      for(var y=0;y<6;y++)for(var x=0;x<10;x++){
+        var d=Math.min(Math.hypot(x-cx,y-cy), Math.hypot(x-cx2,y-cy2)*1.3);
+        var v=0.78-Math.max(0,0.55-d*0.22)+rnd(-0.06,0.06);
+        cells.push({v:Math.max(0.15,Math.min(0.9,v)),s:false});
+      }
+      draw(); out.innerHTML='Uchastkalarni tanlang. Tanlanganlar: <b data-n>0</b>';
+    }
+    function cls(v){return v<0.45?2:(v<0.6?1:0);}
+    function col(c){
+      if(mode==='ai') return ['#2E9E5B','#C9B634','#C2410C'][cls(c.v)];
+      var g=Math.round(120+ (c.v-0.15)*60), r=Math.round(70+(0.9-c.v)*25);
+      return 'rgb('+r+','+g+',70)';
+    }
+    function draw(){
+      grid.innerHTML='';
+      cells.forEach(function(c,i){
+        var d=document.createElement('div'); d.className='m09-c'+(c.s?' sel':''); d.style.background=col(c);
+        d.title='Uchastka '+(i+1); d.addEventListener('click',function(){c.s=!c.s; draw(); var n=w.querySelector('[data-n]'); if(n) n.textContent=cells.filter(function(z){return z.s;}).length;});
+        grid.appendChild(d);
+      });
+      leg.hidden = mode!=='ai';
+    }
+    w.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){
+      w.querySelectorAll('.seg button').forEach(function(z){z.classList.remove('on');}); b.classList.add('on'); mode=b.getAttribute('data-v'); draw();
+    });});
+    w.querySelector('[data-a="avto"]').addEventListener('click',function(){cells.forEach(function(c){c.s=cls(c.v)>=1;}); draw(); var n=w.querySelector('[data-n]'); if(n) n.textContent=cells.filter(function(z){return z.s;}).length;});
+    w.querySelector('[data-a="yangi"]').addEventListener('click',yangi);
+    w.querySelector('[data-a="natija"]').addEventListener('click',function(){
+      var kasal=0, topildi=0, ortiqcha=0, tanl=0;
+      cells.forEach(function(c){var k=cls(c.v)>=1; if(k) kasal++; if(c.s){tanl++; if(k) topildi++; else ortiqcha++;}});
+      var DORI=12; // litr / uchastka (o‘quv misoli)
+      var butun=cells.length*DORI, aniq=tanl*DORI, tejash=butun?Math.round((butun-aniq)/butun*100):0;
+      var baho = kasal===0?'Bu dalada muammo yo‘q.':(topildi===kasal&&ortiqcha<=2?':ik-ok: Ajoyib: barcha muammoli uchastkalar topildi.':(topildi/kasal>=0.7?':ik-ogoh: Yaxshi, lekin '+(kasal-topildi)+' ta muammoli uchastka qoldi.':':ik-yoq: Ko‘p muammoli uchastka qoldi — «AI xaritasi»ni yoqib ko‘ring.'));
+      out.innerHTML='<b>'+baho+'</b><br>Muammoli (zaif + kasal) uchastkalar: <b>'+kasal+'</b> · siz topdingiz: <b>'+topildi+'</b> · keraksiz tanlangan: <b>'+ortiqcha+'</b><br>'+
+        'Butun dalaga dori sepish: <b>'+butun+' l</b> · siz tanlagan reja: <b>'+aniq+' l</b> → tejash ≈ <b>'+tejash+'%</b> <small>(o‘quv misoli, haqiqiy me’yor ekin va doriga bog‘liq)</small><br>'+
+        ':ik-info: Esda tuting: AI xaritasi «qayerga qarash kerak»ligini aytadi. Kasallik turini va dorini <b>agronom</b> dalaga borib tasdiqlaydi.';
+    });
+    yangi();
+  })();
+  </script>
+
+  <div class="hayot">
+    <div><span class="e">:ik-yurak:</span><b>Shifoxona</b>AI rentgendagi shubhali joyni qizil ramka bilan belgilaydi — radiolog qaraydi va xulosani o‘zi yozadi.</div>
+    <div><span class="e">:ik-chat:</span><b>Bank boti</b>«Kartam bloklandi» — bot yo‘riqnoma beradi; firibgarlik shubhasi bo‘lsa, operatorga ulaydi.</div>
+    <div><span class="e">:ik-daraxt:</span><b>Bog‘dor</b>Barg rasmini ilovaga yuklaydi — «zamburug‘ kasalligi ehtimoli yuqori» — agronom bilan maslahatlashadi.</div>
+  </div>
+
+  <div class="w-quiz" data-title="9.3-mavzu bo‘yicha savollar"><script type="application/json">
+  [{"q":"AI rentgen tasvirida o‘simta ehtimolini belgiladi. Keyingi to‘g‘ri qadam qaysi?","o":["Radiolog tasvirni o‘zi ko‘rib, xulosani tasdiqlaydi yoki rad etadi","Bemorga darhol AI xulosasini aytish","AI xulosasini tibbiy kartaga o‘zgarishsiz yozish","Boshqa chatbotdan ikkinchi fikr so‘rash va shu bilan yakunlash"],"a":0,"e":"Tibbiyotda AI — yordamchi. Tashxis uchun javobgarlik shifokorda."},
+   {"q":"Do‘kon chatboti mijozga mavjud bo‘lmagan chegirmani va’da qildi. Javobgarlik kimda?","o":["Botni ishlatayotgan kompaniyada","AI modelini yaratgan kompaniyada","Mijozda — u botga ishonmasligi kerak edi","Hech kimda"],"a":0,"e":"Bot kompaniya nomidan gapiradi, shuning uchun qoidalar, bilim bazasi va nazorat kompaniyaning vazifasi."},
+   {"q":"Dron + AI monitoringining asosiy foydasi nima?","o":["Muammoli uchastkani erta topib, suv va dorini faqat kerakli joyga sarflash","Agronomga umuman ehtiyoj qolmasligi","Hosilni ikki barobar kafolatli oshirish","Dalani sug‘orish shart bo‘lmay qolishi"],"a":0,"e":"Aniq dehqonchilik — resursni tejash va erta aniqlash. Kafolatli raqamlar yo‘q, agronom tasdig‘i kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Har qanday kasbda" data-sub="9.4-mavzu">
+  <h2>Har qanday kasbda AI bilan ishlash tartibi</h2>
+  <p class="lead-p">Kasblar har xil, lekin AI bilan sifatli ishlashning <b>tartibi bir xil</b>. Uni 5 qadamda eslab qoling. Bu tartib sizni ikki xatodan saqlaydi: «AI hammasini qiladi» deb nazoratni yo‘qotishdan va «AI hech narsaga yaramaydi» deb imkoniyatni boy berishdan.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 190" role="img" aria-label="AI bilan ishlashning 5 qadami">
+      <defs><marker id="m09ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#A78BFA"/></marker></defs>
+      <g font-family="Inter, sans-serif" text-anchor="middle">
+        <g><rect x="8" y="40" width="126" height="92" rx="14" fill="rgba(167,139,250,.14)" stroke="#A78BFA" stroke-width="2"/><text x="71" y="70" font-size="22" font-weight="700" fill="#A78BFA">1</text><text x="71" y="96" font-size="13" fill="currentColor" class="svg-text">Vazifani</text><text x="71" y="113" font-size="13" fill="currentColor" class="svg-text">bo‘lish</text></g>
+        <g><rect x="150" y="40" width="126" height="92" rx="14" fill="rgba(45,212,191,.14)" stroke="#2DD4BF" stroke-width="2"/><text x="213" y="70" font-size="22" font-weight="700" fill="#2DD4BF">2</text><text x="213" y="96" font-size="13" class="svg-text" fill="currentColor">AI ga</text><text x="213" y="113" font-size="13" class="svg-text" fill="currentColor">topshirish</text></g>
+        <g><rect x="292" y="40" width="126" height="92" rx="14" fill="rgba(251,191,36,.14)" stroke="#FBBF24" stroke-width="2"/><text x="355" y="70" font-size="22" font-weight="700" fill="#FBBF24">3</text><text x="355" y="96" font-size="13" class="svg-text" fill="currentColor">Tekshirish</text><text x="355" y="113" font-size="11" class="svg-muted" fill="currentColor">fakt, raqam, manba</text></g>
+        <g><rect x="434" y="40" width="126" height="92" rx="14" fill="rgba(96,165,250,.14)" stroke="#60A5FA" stroke-width="2"/><text x="497" y="70" font-size="22" font-weight="700" fill="#60A5FA">4</text><text x="497" y="96" font-size="13" class="svg-text" fill="currentColor">Tahrir</text><text x="497" y="113" font-size="11" class="svg-muted" fill="currentColor">o‘z ovozingiz</text></g>
+        <g><rect x="576" y="40" width="136" height="92" rx="14" fill="rgba(251,113,133,.14)" stroke="#FB7185" stroke-width="2"/><text x="644" y="70" font-size="22" font-weight="700" fill="#FB7185">5</text><text x="644" y="96" font-size="13" class="svg-text" fill="currentColor">Javobgarlik</text><text x="644" y="113" font-size="11" class="svg-muted" fill="currentColor">imzo — sizniki</text></g>
+        <path d="M134 86H148M276 86H290M418 86H432M560 86H574" stroke="#A78BFA" stroke-width="2" marker-end="url(#m09ar)"/>
+        <path d="M355 132 C355 172, 213 172, 213 136" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#m09ar)"/>
+        <text x="284" y="180" font-size="11" class="svg-muted" fill="currentColor">xato topilsa — promptni aniqlashtirib qaytaring</text>
+      </g>
+    </svg>
+    <figcaption><b>9.1-rasm.</b> Har qanday kasbda AI bilan ishlashning 5 qadami. 3-qadamdan 2-qadamga qaytish (iteratsiya) — normal holat.</figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li><div class="st-title">Vazifani bo‘lish</div><p>Katta ishni kichik qismlarga ajrating va har birini belgilang: <b>AI qila oladi</b> (qoralama, saralash, tarjima, g‘oya), <b>birga</b> (tahlil, reja) yoki <b>faqat inson</b> (qaror, imzo, bemor/mijoz bilan muloqot, maxfiy ma’lumot). Masalan, «kurs ishi» = mavzu tanlash + adabiyot qidirish + reja + yozish + hisob-kitob + himoya.</p></li>
+    <li><div class="st-title">AI ga topshirish</div><p>Faqat «AI qila oladi» qismini yaxshi prompt bilan bering: rol, vazifa, kontekst, format (6-ma’ruza). Maxfiy ma’lumotni olib tashlang yoki almashtiring (12-ma’ruza).</p></li>
+    <li><div class="st-title">Tekshirish</div><p>Har bir fakt, raqam, sana, ism va manbani mustaqil tekshiring. Kod bo‘lsa — ishga tushiring, hisob bo‘lsa — qayta hisoblang. Xato topilsa — 2-qadamga qayting.</p></li>
+    <li><div class="st-title">Tahrir</div><p>Matnni o‘z ovozingizga, auditoriyaga va qoidalarga moslang. Ortiqcha «suv»ni olib tashlang, mahalliy kontekst qo‘shing. AI matni — xom ashyo, mahsulot emas.</p></li>
+    <li><div class="st-title">Javobgarlik</div><p>Natijaga imzoni siz qo‘yasiz: o‘qituvchiga topshirilgan ish, mijozga xat, bemorga tavsiya. Kerak bo‘lsa, AI yordamidan foydalanganingizni e’lon qiling (12-ma’ruza). «AI shunday dedi» — oqlov emas.</p></li>
+  </ol>
+
+  <div class="w-order" data-title="Qadamlarni tartiblang" data-desc="Huquqshunos talaba fuqaroga ariza namunasini tayyorlayapti. Ish qadamlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Arizani qismlarga ajratadi: talablar, faktlar, huquqiy asos, so‘rov; maxfiy ma’lumotni alohida belgilaydi","Fuqaroning ismi va pasport ma’lumotlarini [F.I.Sh.] bilan almashtirib, AI dan ariza tuzilmasini so‘raydi","AI keltirgan qonun moddalarini lex.uz saytida bittalab tekshiradi","Matnni rasmiy uslubga va aniq holatga moslab tahrirlaydi, haqiqiy ma’lumotlarni o‘zi kiritadi","Hujjatni o‘zi imzolaydi va mazmuni uchun javob beradi"]
+  </script></div>
+
+  <div class="callout tip"><span class="ct">«Sendvich» qoidasi</span><p>Eng ishonchli ish usuli: <b>inson → AI → inson</b>. Boshida siz vazifa va mezonni belgilaysiz, o‘rtada AI tez qoralama beradi, oxirida siz tekshirib, javobgarlikni olasiz. Agar «non»ning biror qatlami tushib qolsa (siz boshlamagan yoki tekshirmagan bo‘lsangiz) — natija sifatsiz va xavfli bo‘ladi.</p></div>
+
+  <h3>Simulyator: «Kasbingizni tanlang»</h3>
+  <p>Quyida 16 ta kasb bor. O‘zingiznikini (yoki eng yaqinini) tanlang va ko‘ring: AI qaysi vazifalarda yordam beradi, qaysilari inson qo‘lida qoladi, qanday promptlar foydali va qanday xavflar bor. Pastda tanlangan kasb uchun 5 qadamli ish tartibi namunasi ham chiqadi.</p>
+  <style>
+  #m09-kasb .m09-kl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+  #m09-kasb .m09-kl button{padding:8px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+  #m09-kasb .m09-kl button.on{background:rgba(var(--accent-rgb),.18);border-color:var(--accent);color:var(--text)}
+  #m09-kasb .m09-tit{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  #m09-kasb .m09-tit h4{margin:0;font-size:1.15rem}
+  #m09-kasb .m09-gauge{flex:1 1 200px;max-width:320px}
+  #m09-kasb .m09-gauge small{color:var(--text-2)}
+  #m09-kasb .m09-track{height:10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+  #m09-kasb .m09-fill{height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent));transition:width .4s}
+  #m09-kasb .m09-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  #m09-kasb .m09-box{padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+  #m09-kasb .m09-box h5{margin:0 0 6px;font-size:.95rem}
+  #m09-kasb .m09-box ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.92rem}
+  #m09-kasb .m09-box.ai{border-top:3px solid var(--accent-2)} #m09-kasb .m09-box.in{border-top:3px solid var(--accent)} #m09-kasb .m09-box.xv{border-top:3px solid var(--bad)}
+  #m09-kasb .m09-pr{margin-top:12px}
+  #m09-kasb .m09-pr pre{white-space:pre-wrap;margin:6px 0}
+  #m09-kasb .m09-wf{margin-top:12px;display:grid;gap:6px}
+  #m09-kasb .m09-wf div{padding:8px 12px;border-radius:10px;background:var(--surface-2);font-size:.92rem;color:var(--text-2)}
+  #m09-kasb .m09-wf b{color:var(--text)}
+  #m09-kasb .m09-cp{font-size:.8rem;padding:4px 10px;margin-left:6px}
+  </style>
+  <div class="widget" id="m09-kasb">
+    <div class="w-head"><span class="w-badge">Simulyator</span><span class="w-title">Kasbingizni tanlang</span></div>
+    <p class="w-desc">Ma’lumotlar umumlashtirilgan o‘quv tavsifi (2026-yil holatiga ko‘ra). «AI ta’siri» shkalasi — rasmiy statistika emas, vazifalarning qancha qismiga AI yordam bera olishini sifat jihatdan ko‘rsatadi.</p>
+    <div class="m09-kl"></div>
+    <div class="m09-view"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m09-kasb'); if(!w) return;
+    var K=[
+     {id:"oqit",n:"O‘qituvchi",ic:"kitob",lv:3,
+      ai:["Dars ishlanmasi va taqdimot rejasi qoralamasi","Turli darajadagi test, topshiriq, misollar tuzish","Talaba ishiga dastlabki fikr-mulohaza","Ota-onalarga xat, e’lon matni"],
+      hu:["Sinfdagi muloqot, motivatsiya, tarbiya","Yakuniy baho va adolatli baholash","Har bir talabaning holatini bilish","Mavzuni hayotiy tajriba bilan bog‘lash"],
+      pr:["Sen tajribali metodistsan. 7-sinf «Kasrlarni qo‘shish» mavzusi uchun 45 daqiqalik dars rejasi tuz: maqsad, motivatsion boshlanish (bozordagi misol bilan), 3 ta faollik, 5 ta savollik mini-test. Jadval ko‘rinishida.","Quyidagi 5 ta test savolini 3 darajaga ajrat (oson/o‘rta/qiyin) va har biriga 1 tadan o‘xshash yangi savol qo‘sh: [savollar]"],
+      xv:["Savol javoblarida fakt xatosi — tekshirmay tarqatish","Talabalar ishlarini AI ga ism-familiya bilan yuklash (maxfiylik)","Barcha talabalarga bir xil, shablon topshiriqlar"],
+      task:"9-sinf uchun «Fotosintez» mavzusida 20 savollik test tayyorlash"},
+     {id:"shif",n:"Shifokor",ic:"yurak",lv:2,
+      ai:["Tibbiy tasvirlarda shubhali joyni belgilash (ruxsat etilgan dasturlarda)","Qabul yozuvlari va epikriz qoralamasi","Yangi klinik tavsiyalar va maqolalarni qisqacha sharhlash","Bemorga tushunarli tilda yo‘riqnoma qoralamasi"],
+      hu:["Bemorni ko‘rik qilish, suhbat, empatiya","Tashxis va davolash qarori","Etik qarorlar, oilaga yomon xabarni yetkazish","Javobgarlik va imzo"],
+      pr:["Quyidagi bemor uchun parhez yo‘riqnomasini oddiy o‘zbek tilida, 8-sinf o‘quvchisi tushunadigan darajada qayta yoz. Tibbiy atamalarni izohla. Yangi tavsiya qo‘shma: [shifokor yozgan matn, shaxsiy ma’lumotlarsiz]","Ushbu klinik tavsiyaning asosiy o‘zgarishlarini 5 bandda sanab ber va har bandda matndagi joyini ko‘rsat: [hujjat matni]"],
+      xv:["Bemor ma’lumotini ochiq chatbotga yozish — maxfiylik buzilishi","AI xulosasiga ko‘r-ko‘rona ishonish","Model boshqa populyatsiyada o‘qitilgan bo‘lsa, aniqlik pasayishi"],
+      task:"bemor uchun qandli diabetda ovqatlanish bo‘yicha yo‘riqnoma tayyorlash"},
+     {id:"huq",n:"Huquqshunos",ic:"tarozi",lv:3,
+      ai:["Ariza, da’vo, shartnoma tuzilmasi qoralamasi","Uzun hujjatni qisqacha sharhlash, xavfli bandlarni topish","Qonunchilikdan tegishli bo‘limlarni qidirishga yordam","Mijozga tushuntirish xati"],
+      hu:["Qonun moddasini rasmiy manbada (lex.uz) tekshirish","Huquqiy strategiya va sudda himoya","Mijoz bilan maxfiy muloqot","Hujjatga imzo va javobgarlik"],
+      pr:["Quyidagi ijara shartnomasini ijarachi nuqtai nazaridan tahlil qil: xavfli 5 ta bandni jadvalda ko‘rsat (band raqami, nima xavfli, qanday o‘zgartirish taklif qilinadi). Qonun moddalarini o‘ylab topma, faqat «tekshirish kerak» deb belgilab qo‘y: [shartnoma, ismlarsiz]","Fuqaroga «mehnat ta’tilini olish tartibi»ni 6 qadamda oddiy tilda tushuntir. Oxirida qaysi hujjatlarni tekshirish kerakligini yoz."],
+      xv:["To‘qilgan qonun moddasi yoki sud qarori","Mijoz sirlarini AI ga yuklash","Xorijiy qonunchilikni O‘zbekistonga tegishli deb berishi"],
+      task:"ijara shartnomasini ijarachi uchun tahlil qilish"},
+     {id:"iqt",n:"Iqtisodchi / buxgalter",ic:"kalkulyator",lv:3,
+      ai:["Excel formulalari va jadval tahlili","Hisobotni qisqacha sharhlash, grafik g‘oyalari","Moliyaviy matnlarni tarjima qilish","Ssenariylar: «agar narx 10% oshsa…»"],
+      hu:["Raqamlarning to‘g‘riligini hujjatlar bilan solishtirish","Soliq qonunchiligiga muvofiqlik","Moliyaviy qaror va mas’uliyat","Mijoz/rahbar bilan muzokara"],
+      pr:["Excel’da A ustunda sana, B da summa bor. Har oy bo‘yicha jami summani hisoblaydigan formula yoz va uni qadam-baqadam tushuntir.","Quyidagi choraklik ko‘rsatkichlarni tahlil qil: 3 ta asosiy o‘zgarish, sababi bo‘lishi mumkin bo‘lgan omillar (taxmin ekanini belgila), rahbarga 5 gaplik xulosa: [jadval, kompaniya nomisiz]"],
+      xv:["AI arifmetik xatosi — raqamni qayta hisoblamaslik","Eskirgan soliq stavkalari","Mijoz moliyaviy ma’lumotlarini sizdirish"],
+      task:"oylik sotuv hisobotini tahlil qilib rahbarga xulosa yozish"},
+     {id:"dast",n:"Dasturchi",ic:"kod",lv:4,
+      ai:["Shablon kod, testlar, hujjatlar","Xato xabarini tushuntirish, debugging","Notanish kodni tushuntirish, refaktoring","Agent rejimida kichik vazifalarni bajarish"],
+      hu:["Arxitektura va texnik qarorlar","Xavfsizlik va kod sifati tekshiruvi (code review)","Mijoz talablarini tushunish","Ishlab chiqarishga chiqarish (deploy) uchun javobgarlik"],
+      pr:["Python’da Telegram bot uchun funksiya yoz: foydalanuvchi /narx buyrug‘ini yuborsa, mahsulot nomini so‘rasin va lug‘atdan narxni qaytarsin. Kodni izohlar bilan yoz va 3 ta test misoli ber.","Mana xato xabari va kod. Xato sababini tushuntir, keyin tuzatilgan variantni ber va nima o‘zgarganini sanab o‘t: [kod, maxfiy kalitlarsiz]"],
+      xv:["Xavfsizlik teshiklari (SQL injection, kalitlar kodda)","Mavjud bo‘lmagan kutubxona — «paket gallyutsinatsiyasi»","API kalitlari va maxfiy kodni AI ga yuborish"],
+      task:"Telegram bot uchun buyurtma qabul qiluvchi funksiya yozish"},
+     {id:"diz",n:"Grafik dizayner",ic:"rasm",lv:4,
+      ai:["Moodboard, g‘oya eskizlari, fon va teksturalar","Rasmni tahrirlash: fonni olib tashlash, kengaytirish","Rang palitrasi va shrift juftliklari g‘oyalari","Ijtimoiy tarmoq uchun o‘lcham variantlari"],
+      hu:["Brend strategiyasi va konsepsiya","Did, kompozitsiya, yakuniy sifat","Mijoz bilan ishlash, taqdimot","Mualliflik huquqi va litsenziyani tekshirish"],
+      pr:["Andijondagi «Bog‘ishamol» choyxonasi uchun 3 xil logotip g‘oyasini so‘z bilan tasvirla: ramz, rang, shrift uslubi va nega u auditoriyaga mos ekani.","Instagram banner: 1080×1350, issiq ranglar, chap tomonda bo‘sh joy matn uchun, markazda choynak va piyola, milliy naqsh fon sifatida, real fotografiya uslubi."],
+      xv:["Rasmda buzilgan matn va qo‘llar","Boshqa rassom uslubini ko‘chirish — huquqiy va axloqiy muammo","Hamma ishlatadigan bir xil «AI ko‘rinishi»"],
+      task:"choyxona uchun ijtimoiy tarmoq bannerlari seriyasini tayyorlash"},
+     {id:"jur",n:"Jurnalist / SMM",ic:"mikrofon",lv:4,
+      ai:["Intervyu transkripsiyasi va tarjimasi","Sarlavha va post variantlari, kontent-reja","Uzun hujjatdan asosiy fikrlarni ajratish","Ssenariy qoralamasi (Reels, YouTube)"],
+      hu:["Faktlarni tekshirish va manbalar bilan ishlash","Intervyu olish, joyida bo‘lish","Tahririyat siyosati, etika","Mahalliy kontekst va auditoriyani his qilish"],
+      pr:["Quyidagi intervyu transkriptidan 5 ta eng kuchli iqtibosni ajrat (so‘zma-so‘z, o‘zgartirmasdan) va maqola uchun 3 xil sarlavha taklif qil: [transkript]","Universitet sport musobaqasi haqida 30 soniyalik Reels ssenariysi: kadrlar, ekrandagi matn, ovoz. Natijani va ismlarni o‘ylab topma — [joy belgisi] qoldir."],
+      xv:["To‘qilgan iqtibos va statistika","Deepfake materialni haqiqiy deb tarqatish","Manbani ko‘rsatmaslik — ishonchni yo‘qotish"],
+      task:"universitet tadbiri haqida maqola va post tayyorlash"},
+     {id:"agr",n:"Agronom / fermer",ic:"daraxt",lv:2,
+      ai:["Dron va sun’iy yo‘ldosh rasmlarini tahlil qilish (maxsus dasturlar)","Barg rasmidan kasallikni taxmin qilish","Sug‘orish va o‘g‘itlash jadvali qoralamasi","Hosil va narx prognozi, hujjatlar"],
+      hu:["Dalaga borib tashxisni tasdiqlash","Dori va o‘g‘it tanlash, xavfsizlik","Mahalliy tuproq va iqlimni bilish","Fermerlar bilan ishlash, qaror"],
+      pr:["Men Andijon viloyatida 2 gektar olma bog‘iga egaman. Bahorda (mart–may) bog‘ni parvarishlash bo‘yicha haftalik ish rejasi tuz. Dori nomlari va dozalarini yozma — «agronom bilan aniqlang» deb belgilab qo‘y.","Rasmdagi barg belgilarini tasvirla va qaysi kasalliklar bo‘lishi mumkinligini ehtimoli bilan sanab ber. Qanday qo‘shimcha belgilar bo‘yicha ajratish mumkinligini yoz."],
+      xv:["Rasmdan noto‘g‘ri tashxis — keraksiz dori","Boshqa iqlim uchun yozilgan maslahatlar","Kimyoviy dori dozasini AI dan olish"],
+      task:"olma bog‘i uchun bahorgi parvarish rejasini tuzish"},
+     {id:"muh",n:"Qurilish muhandisi",ic:"bino",lv:2,
+      ai:["Smeta va texnik topshiriq qoralamasi","Me’yoriy hujjatlardan kerakli bo‘limni topishga yordam","Generativ dizayn variantlari","Hisob-kitob uchun dastur yoki jadval tuzish"],
+      hu:["Konstruktiv hisobni tekshirish va imzolash","Qurilish me’yorlariga (QMQ/ShNQ) muvofiqlik","Obyektda nazorat va xavfsizlik","Mijoz va pudratchi bilan ishlash"],
+      pr:["Ikki qavatli turar-joy uchun texnik topshiriq tuzilmasini (bo‘limlar ro‘yxati) tuz. Har bo‘limga 1 gaplik izoh yoz.","Quyidagi hisob-kitobni qadam-baqadam tekshir: birliklar to‘g‘rimi, formulalar to‘g‘ri qo‘llanganmi? Xatoni topsang, qaysi qadamda ekanini ko‘rsat: [hisob]"],
+      xv:["Birliklardagi xato (kN/kg, mm/sm)","Xorijiy me’yorni mahalliy deb berish","AI hisobini tekshirmay loyihaga qo‘yish"],
+      task:"kichik binoning texnik topshirig‘ini tayyorlash"},
+     {id:"tarj",n:"Tarjimon / filolog",ic:"globus",lv:4,
+      ai:["Birinchi (xomaki) tarjima","Terminlar lug‘ati, glossariy","Matn uslubini tahlil qilish","Til o‘rganuvchilar uchun mashqlar"],
+      hu:["Badiiy va madaniy nozikliklar, ma’no ottenkalari","Rasmiy hujjat tarjimasining aniqligi va javobgarligi","Muallif ovozini saqlash","Ilmiy talqin va tahlil"],
+      pr:["Quyidagi inglizcha matnni o‘zbek tiliga tarjima qil. Rasmiy uslub. Noaniq yoki ikki ma’noli joylarni alohida ro‘yxatda ko‘rsat: [matn]","Abdulla Qodiriy uslubidagi quyidagi parchada qaysi badiiy vositalar bor? Har biriga misol keltir va izohla: [parcha]"],
+      xv:["O‘zbek tilida grammatik va uslubiy xatolar (resurs kam tillar)","Idiomalarni so‘zma-so‘z tarjima","Maxfiy hujjatni ochiq vositaga yuklash"],
+      task:"ilmiy maqola annotatsiyasini ingliz tilidan tarjima qilish"},
+     {id:"psix",n:"Psixolog",ic:"miya",lv:1,
+      ai:["Psixologik testlarni qayta ishlash (statistika)","Treninglar uchun mashqlar va ssenariylar","Ilmiy adabiyotni sharhlash","Ma’rifiy maqolalar qoralamasi"],
+      hu:["Mijoz bilan terapevtik munosabat","Inqiroz holatida yordam","Etik qarorlar, maxfiylik","Empatiya va tinglash"],
+      pr:["Talabalar uchun «Imtihon stressini boshqarish» mavzusida 60 daqiqalik trening rejasi tuz: 4 ta mashq, har birining maqsadi va vaqti.","Quyidagi so‘rovnoma natijalarini tavsifiy statistika bilan tahlil qil va natijalarni oddiy tilda tushuntir: [anonim jadval]"],
+      xv:["Chatbotni psixoterapevt o‘rniga ko‘rish","Mijoz sirlarini yuklash","Inqiroz holatida noto‘g‘ri maslahat"],
+      task:"talabalar uchun stressni boshqarish treningini tayyorlash"},
+     {id:"tadb",n:"Kichik biznes egasi",ic:"savat",lv:3,
+      ai:["Reklama matni, post, mahsulot tavsifi","Mijozlar sharhlarini tahlil qilish","Biznes-reja va narx hisob-kitobi qoralamasi","Telegram bot orqali savollarga javob"],
+      hu:["Mahsulot sifati, yetkazib beruvchilar","Mijoz bilan ishonch, nizolarni hal qilish","Moliyaviy qaror va xavf","Qonunchilik, soliq, litsenziya"],
+      pr:["Uzum Market’dagi do‘konim uchun «qo‘lda tikilgan atlas sumka» mahsulot tavsifini yoz: 5 ta afzallik, o‘lcham joyi [o‘lcham], parvarish bo‘yicha 3 maslahat. Uslub: samimiy, qisqa.","Quyidagi 30 ta mijoz sharhini tahlil qil: eng ko‘p maqtalgan 3 narsa, eng ko‘p shikoyat qilingan 3 narsa, har biriga 1 ta amaliy taklif: [sharhlar]"],
+      xv:["Bot noto‘g‘ri narx yoki va’da beradi","Raqobatchining matnini ko‘chirib olish","Mijozlar ma’lumotini ruxsatsiz yuklash"],
+      task:"onlayn do‘kon uchun yangi mahsulot kartochkasini tayyorlash"},
+     {id:"dav",n:"Davlat xizmatchisi",ic:"bayroq",lv:2,
+      ai:["Xat va hisobot qoralamalari","Murojaatlarni mavzu bo‘yicha saralash","Uzun me’yoriy hujjatni sharhlash","Fuqarolarga tushuntirish matnlari"],
+      hu:["Qaror qabul qilish va qonuniylik","Fuqaro bilan muloqot, adolat","Shaxsga doir ma’lumotlarni himoya qilish","Rasmiy hujjatga imzo"],
+      pr:["my.gov.uz orqali ariza berish tartibini keksa fuqarolar uchun 7 ta oddiy qadamda tushuntiruvchi yo‘riqnoma yoz. Har qadamda qaysi tugmani bosish kerakligini [tugma nomi] deb belgila.","Quyidagi 20 ta murojaat matnini 5 ta mavzuga ajrat va har mavzu bo‘yicha sonini ko‘rsat: [murojaatlar, F.I.Sh.siz]"],
+      xv:["Fuqarolar shaxsiy ma’lumotini ochiq AI ga yuklash","Avtomatik rad etish — xolislik xavfi","Noto‘g‘ri huquqiy tushuntirish"],
+      task:"fuqarolar uchun davlat xizmatidan foydalanish yo‘riqnomasini tayyorlash"},
+     {id:"tar",n:"Tarixchi / arxivchi",ic:"kitob",lv:2,
+      ai:["Eski hujjatlarni raqamlashtirish va matnga aylantirish (OCR)","Katta arxivdan kalit so‘zlar bo‘yicha qidirish","Manbalarni xronologik tartiblash","Ma’ruza va ko‘rgazma matni qoralamasi"],
+      hu:["Manba tanqidi: haqiqiylik va ishonchlilik","Tarixiy talqin, kontekst","Ilmiy xulosa va bahs","Eski yozuvlarni (arab grafikasi) professional o‘qish"],
+      pr:["Bobur va Andijon haqidagi ma’ruzam uchun reja tuz: 5 bo‘lim, har biriga tekshirilishi kerak bo‘lgan faktlar ro‘yxati. Sana va raqamlarni «manbada tekshirish» deb belgila.","Quyidagi OCR qilingan matndagi ehtimoliy tanib olish xatolarini toping va to‘g‘ri variantini taklif qiling, ishonchingizni foizda emas, «yuqori/past» deb belgilang: [matn]"],
+      xv:["To‘qilgan tarixiy fakt va sanalar","Tarixni bir tomonlama talqin","Manbasiz iqtibos"],
+      task:"Andijon tarixi bo‘yicha ko‘rgazma matnini tayyorlash"},
+     {id:"lab",n:"Biolog / kimyogar",ic:"qidiruv",lv:3,
+      ai:["Adabiyot sharhi va maqolalarni saralash","Tajriba ma’lumotlarini qayta ishlash uchun kod","Oqsil va molekula tuzilishi bashorati (AlphaFold kabi)","Laboratoriya protokoli qoralamasi"],
+      hu:["Tajribani rejalash va o‘tkazish","Xavfsizlik qoidalari","Natijalarni talqin qilish","Ilmiy halollik, mualliflik"],
+      pr:["Quyidagi tajriba natijalari jadvali uchun Python kodi yoz: o‘rtacha, standart chetlanish va grafik. Har qatorni izohla: [jadval]","Mana 10 ta maqola annotatsiyasi. Ularni 3 guruhga ajrat va har guruhning asosiy xulosasini yoz. Har bir xulosa qaysi annotatsiyadan olinganini ko‘rsat: [annotatsiyalar]"],
+      xv:["Soxta manbalar va iqtiboslar","Noto‘g‘ri statistik usul","Kimyoviy xavfsizlik bo‘yicha noto‘g‘ri maslahat"],
+      task:"laboratoriya ishi natijalarini qayta ishlab hisobot tayyorlash"},
+     {id:"sport",n:"Murabbiy (jismoniy tarbiya)",ic:"kubok",lv:1,
+      ai:["Mashg‘ulot rejasi qoralamasi","Video tahlil (harakat texnikasi) — maxsus ilovalar","Statistika va natijalarni kuzatish","Ota-onalar va jamoaga xabarlar"],
+      hu:["Sportchining salomatligi va xavfsizligi","Motivatsiya, psixologik qo‘llab-quvvatlash","Jonli kuzatuv va tuzatish","Musobaqada qaror"],
+      pr:["15–16 yoshli futbolchilar uchun haftalik (3 mashg‘ulot) chidamlilik rejasi tuz: isinish, asosiy qism, sovish. Yuklamani o‘rtacha darajada ber.","Jamoamning so‘nggi 10 o‘yin statistikasi: [jadval]. 3 ta kuchli va 3 ta zaif tomonni aniqla va mashg‘ulot uchun takliflar ber."],
+      xv:["Individual sog‘liq holatini hisobga olmaydigan reja","Jarohat bo‘yicha noto‘g‘ri maslahat","Bolalarning shaxsiy ma’lumotlarini yuklash"],
+      task:"o‘smirlar jamoasi uchun haftalik mashg‘ulot rejasini tuzish"}
+    ];
+    var LV=["","past","o‘rtadan past","o‘rta","yuqori"], kl=w.querySelector('.m09-kl'), view=w.querySelector('.m09-view');
+    function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+    function li(a){return a.map(function(x){return '<li>'+esc(x)+'</li>';}).join('');}
+    function show(k){
+      kl.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-id')===k.id);});
+      var h='<div class="m09-tit"><h4>:ik-'+k.ic+': '+esc(k.n)+'</h4><div class="m09-gauge"><small>AI ta’siri (vazifalar ulushi): <b>'+LV[k.lv]+'</b></small><div class="m09-track"><div class="m09-fill" style="width:'+(k.lv*25)+'%"></div></div></div></div>';
+      h+='<div class="m09-cols"><div class="m09-box ai"><h5>:ik-robot: AI yordam beradi</h5><ul>'+li(k.ai)+'</ul></div><div class="m09-box in"><h5>:ik-odam: Inson qo‘lida qoladi</h5><ul>'+li(k.hu)+'</ul></div><div class="m09-box xv"><h5>:ik-ogoh: Xavflar</h5><ul>'+li(k.xv)+'</ul></div></div>';
+      h+='<div class="m09-pr"><h5 style="margin:10px 0 0">:ik-chat: Namuna promptlar</h5>';
+      k.pr.forEach(function(p,i){h+='<pre class="code">'+esc(p)+'</pre><button type="button" class="btn m09-cp" data-i="'+i+'">Nusxa olish</button>';});
+      h+='</div><div class="m09-wf"><h5 style="margin:12px 0 2px">:ik-qadam: 5 qadamli tartib: '+esc(k.task)+'</h5>'+
+        '<div><b>1. Bo‘lish.</b> «'+esc(k.task)+'» vazifasini qismlarga ajrating. AI ga: '+esc(k.ai[0].toLowerCase())+'. O‘zingizga: '+esc(k.hu[0].toLowerCase())+'.</div>'+
+        '<div><b>2. Topshirish.</b> Yuqoridagi namuna prompt kabi rol, vazifa, kontekst va formatni bering; shaxsiy ma’lumotlarni [joy belgisi] bilan almashtiring.</div>'+
+        '<div><b>3. Tekshirish.</b> Asosiy xavfga e’tibor: '+esc(k.xv[0].toLowerCase())+'. Fakt va raqamlarni rasmiy manbada tekshiring.</div>'+
+        '<div><b>4. Tahrir.</b> Natijani o‘z auditoriyangiz, mahalliy sharoit va kasbiy me’yorlarga moslang.</div>'+
+        '<div><b>5. Javobgarlik.</b> Yakuniy natija va qaror — sizniki: '+esc(k.hu[k.hu.length-1].toLowerCase())+'.</div></div>';
+      view.innerHTML=h;
+      view.querySelectorAll('.m09-cp').forEach(function(b){b.addEventListener('click',function(){
+        var t=k.pr[+b.getAttribute('data-i')];
+        try{navigator.clipboard.writeText(t).then(function(){b.textContent='Nusxa olindi';},function(){b.textContent='Belgilab nusxa oling';});}catch(e){b.textContent='Belgilab nusxa oling';}
+      });});
+    }
+    K.forEach(function(k){var b=document.createElement('button'); b.type='button'; b.setAttribute('data-id',k.id); b.textContent=k.n; b.addEventListener('click',function(){show(k);}); kl.appendChild(b);});
+    show(K[0]);
+  })();
+  </script>
+
+  <div class="callout note"><span class="ct">Umumiy qonuniyat</span><p>Simulyatordagi barcha kasblarni solishtirsangiz, bitta naqsh ko‘rinadi: AI <b>matn, tasvir va raqamlar bilan ishlaydigan takroriy qismlarni</b> tezlashtiradi; inson qo‘lida esa <b>muloqot, jismoniy harakat, axloqiy qaror va javobgarlik</b> qoladi. Kelasi darsda bu o‘zgarish ish o‘rinlariga qanday ta’sir qilishi va qanday xavflar borligini muhokama qilamiz.</p></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Nima uchun xavfli</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«AI hammasini qiladi» deb butun vazifani bitta promptga berish</td><td>Sifatsiz, umumiy natija; xatolarni ko‘rmaysiz</td><td>Vazifani bo‘ling (1-qadam), AI ga faqat mos qismini bering</td></tr>
+    <tr><td>AI javobini tekshirmay topshirish</td><td>To‘qilgan fakt, soxta manba, noto‘g‘ri hisob</td><td>Har bir fakt va raqamni mustaqil tekshiring (3-qadam)</td></tr>
+    <tr><td>Chatbotdan tashxis yoki dori dozasini so‘rash</td><td>Sog‘liq uchun xavfli; AI sizni ko‘rmaydi</td><td>AI bilan faqat shifokorga savollar tayyorlang</td></tr>
+    <tr><td>Mijoz, bemor yoki talabaning shaxsiy ma’lumotini yuklash</td><td>Maxfiylik va qonun buziladi</td><td>Ism, raqamlarni [joy belgisi] bilan almashtiring</td></tr>
+    <tr><td>Xorijiy qonun, me’yor yoki iqlim maslahatini to‘g‘ridan-to‘g‘ri qo‘llash</td><td>AI ko‘pincha AQSh yoki Yevropa sharoitini nazarda tutadi</td><td>Promptda «O‘zbekiston sharoitida» deb yozing va rasmiy manbada tekshiring</td></tr>
+    <tr><td>«AI shunday dedi» deb javobgarlikdan qochish</td><td>Kasbiy va huquqiy javobgarlik baribir sizda</td><td>Imzo qo‘yishdan oldin natijani o‘zingiz tushuning va himoya qila oling</td></tr>
+    <tr><td>«Mening kasbimga AI kerak emas» deb umuman sinab ko‘rmaslik</td><td>Raqobatda ortda qolish</td><td>Kichik, xavfsiz vazifadan boshlab sinab ko‘ring</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Ta’limda AI — repetitor, tayyor javob mashinasi emas; ilm-fanda AlphaFold — 2024-yil Nobel, lekin bashoratni tajriba tasdiqlaydi.</li>
+    <li>Dizayn, kontent, kod va muhandislikda AI qoralamani tezlashtiradi; did, xavfsizlik, me’yor va imzo — insonda.</li>
+    <li>Tibbiyotda AI — «ikkinchi juft ko‘z»; tashxis va davolash uchun javobgarlik shifokorda.</li>
+    <li>Biznesda bot noto‘g‘ri va’da bersa, javobgar — kompaniya; qishloq xo‘jaligida AI suv va dorini tejashga yordam beradi, agronom tasdiqlaydi.</li>
+    <li>5 qadam: bo‘lish → AI ga topshirish → tekshirish → tahrir → javobgarlik. «Sendvich»: inson → AI → inson.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Kurs ishi</b>AI reja va adabiyot qidirishda yordam beradi; matnni siz yozasiz, manbalarni o‘zingiz tekshirasiz.</div>
+    <div><span class="e">:ik-savat:</span><b>Uzum do‘koni</b>Mahsulot tavsifi AI qoralamasi — narx, o‘lcham, tarkibni sotuvchi o‘zi kiritadi.</div>
+    <div><span class="e">:ik-bino:</span><b>my.gov.uz yo‘riqnomasi</b>AI keksalar uchun sodda tushuntirish yozadi — tugma nomlarini xodim saytda tekshiradi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"AI ta’sirida kasb emas, ko‘pincha kasbdagi alohida vazifalar o‘zgaradi.","a":true,"e":"Ko‘p kasblarda AI vazifalarning bir qismini tezlashtiradi (kuchaytirish), qolganlari insonda qoladi."},
+   {"s":"Qurilish muhandisi AI hisoblagan natijani tekshirmasdan loyihaga qo‘yishi mumkin, chunki AI matematikada xato qilmaydi.","a":false,"e":"LLM lar hisoblashda va birliklarda xato qilishi mumkin. Imzo qo‘ygan muhandis javobgar."},
+   {"s":"Promptda «narx va manzilni o‘ylab topma» deb yozish fakt xatolarini kamaytiradi.","a":true,"e":"AI joy belgisini qoldiradi, siz haqiqiy ma’lumotni o‘zingiz qo‘shasiz."},
+   {"s":"Psixolog uchun AI ta’siri eng yuqori, chunki uning ishi faqat suhbatdan iborat.","a":false,"e":"Terapevtik munosabat, empatiya va inqirozda yordam — insonga xos. AI faqat yordamchi vazifalarda (statistika, materiallar) ishlatiladi."},
+   {"s":"Dron xaritasi kasal uchastkani ko‘rsatsa, dorini darhol sepish kerak — agronomga ehtiyoj yo‘q.","a":false,"e":"Xarita «qayerga qarash kerak»ligini aytadi; kasallik turini va dorini agronom tasdiqlaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="9-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"AlphaFold nima qiladi?","o":["Oqsilning aminokislotalar ketma-ketligidan uning 3D shaklini bashorat qiladi","Yangi dorilarni avtomatik ishlab chiqaradi va sotadi","Shifokorlar o‘rniga tashxis qo‘yadi","Ilmiy maqolalarni avtomatik yozadi"],"a":0,"e":"AlphaFold — oqsil tuzilishini bashorat qiluvchi tizim; mualliflari 2024-yilda kimyo bo‘yicha Nobel olgan."},
+   {"q":"Talaba uchun eng foydali AI ishlatish usuli qaysi?","o":["AI ni savollar bilan tushuntiruvchi repetitor sifatida ishlatish","Uy vazifasini to‘liq AI ga yozdirish","AI javobini tekshirmay o‘qituvchiga topshirish","Faqat AI ning birinchi javobini olish"],"a":0,"e":"Sokrat usulidagi repetitor rejimi bilim beradi va akademik halollikni saqlaydi."},
+   {"q":"Tibbiyotda AI ning eng keng tarqalgan qo‘llanilishi qaysi?","o":["Rentgen, KT, MRT kabi tasvirlarni tahlil qilib, shubhali joyni belgilash","Bemorga mustaqil ravishda dori yozib berish","Operatsiyani shifokorsiz o‘tkazish","Shifoxonani to‘liq boshqarish"],"a":0,"e":"Tasvir tahlili — eng rivojlangan yo‘nalish; yakuniy xulosa shifokorda."},
+   {"q":"Dasturchi AI yozgan kodda nimaga ALBATTA e’tibor berishi kerak?","o":["Xavfsizlik teshiklari va mavjud bo‘lmagan kutubxonalarga","Kod chiroyli ranglarda ekaniga","Kod qisqa ekaniga","Izohlar inglizcha ekaniga"],"a":0,"e":"AI kodi ishlashi mumkin, lekin xavfsizlik xatolari yoki to‘qilgan paket nomlari bo‘lishi mumkin."},
+   {"q":"Aniq dehqonchilik (precision agriculture) g‘oyasi nima?","o":["Dalaning har bir uchastkasini o‘z ehtiyojiga qarab ishlash","Dalani faqat qo‘lda ishlash","Butun dalani bir xil miqdorda dorilash","Faqat sun’iy yo‘ldosh orqali hosil yig‘ish"],"a":0,"e":"Datchik, dron va AI yordamida suv, o‘g‘it va dorini faqat kerakli joyga berish."},
+   {"q":"Do‘kon chatboti mijozga noto‘g‘ri va’da berdi. Bu qaysi qadam e’tiborsiz qolganini ko‘rsatadi?","o":["Tekshirish va javobgarlik — botga qoidalar va nazorat berilmagan","Vazifani bo‘lish emas, faqat rasm sifati","Bot juda tez ishlagani","Mijoz noto‘g‘ri savol bergani"],"a":0,"e":"Kompaniya bot javoblarini qoidalar, bilim bazasi va inson nazorati bilan cheklashi kerak edi."},
+   {"q":"AI bilan ishlash tartibining to‘g‘ri ketma-ketligi qaysi?","o":["Bo‘lish → topshirish → tekshirish → tahrir → javobgarlik","Topshirish → javobgarlik → bo‘lish → tahrir → tekshirish","Tahrir → topshirish → bo‘lish → tekshirish → javobgarlik","Tekshirish → bo‘lish → javobgarlik → topshirish → tahrir"],"a":0,"e":"Avval vazifani bo‘lasiz, keyin AI ga berasiz, natijani tekshirib, tahrirlaysiz va javobgarlikni olasiz."},
+   {"q":"Qaysi vazifa AI ga eng kam topshiriladi?","o":["Bemorga og‘ir tashxisni yetkazish va qaror qabul qilish","Uzun hujjatni qisqacha sharhlash","Ijtimoiy tarmoq uchun post g‘oyalari","Excel formulasi yozish"],"a":0,"e":"Empatiya, etik qaror va javobgarlik talab qiladigan vazifalar insonda qoladi."},
+   {"q":"Huquqshunos AI keltirgan qonun moddasini qayerda tekshirishi kerak?","o":["Rasmiy qonunchilik bazasida (masalan, lex.uz)","Boshqa chatbotdan so‘rab","Ijtimoiy tarmoqdagi postlarda","Tekshirish shart emas"],"a":0,"e":"AI to‘qilgan yoki eskirgan moddani keltirishi mumkin; rasmiy manba — yagona ishonchli joy."},
+   {"q":"«Sendvich» qoidasi nimani anglatadi?","o":["Inson → AI → inson: boshida vazifa belgilanadi, oxirida tekshiriladi","AI → inson → AI: inson faqat o‘rtada ishlaydi","Faqat AI ishlaydi, inson tushlik qiladi","Ikki xil AI dan bir vaqtda foydalanish"],"a":0,"e":"Boshlash va yakunlash insonda bo‘lsa, AI tezligi sifatni buzmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Ta’limda AI dan talaba va o‘qituvchi qanday foydalanishi mumkin?</summary><p>Talaba — tushuntiruvchi repetitor, test va kartochkalar, inshoga fikr-mulohaza, til mashqi uchun; o‘qituvchi — dars ishlanmasi, turli darajadagi topshiriqlar, rubrika qoralamasi uchun. Yakuniy baho va tarbiya o‘qituvchida qoladi.</p></details>
+    <details class="qa"><summary>AlphaFold nima va nega u muhim?</summary><p>Google DeepMind tizimi oqsil shaklini aminokislotalar ketma-ketligidan bashorat qiladi. Ilgari yillar ketadigan ish tezlashdi; mualliflari 2024-yilda kimyo bo‘yicha Nobel olishdi. Bashorat tajribada tasdiqlanishi kerak.</p></details>
+    <details class="qa"><summary>Ilmiy ishda AI ishlatishning asosiy xavfi nima?</summary><p>Soxta (to‘qilgan) manbalar va iqtiboslar, eskirgan ma’lumotlar. Har bir manbani o‘zingiz ochib tekshirishingiz shart.</p></details>
+    <details class="qa"><summary>Dasturlashda AI qaysi vazifalarni tezlashtiradi va nimani inson tekshirishi kerak?</summary><p>Shablon kod, testlar, xatoni tushuntirish, hujjatlar. Inson — xavfsizlik, arxitektura, to‘qilgan kutubxonalar, litsenziya va ishlab chiqarish uchun javobgarlik.</p></details>
+    <details class="qa"><summary>Nima uchun tibbiyotda AI faqat shifokor nazoratida ishlatiladi?</summary><p>Xato inson sog‘lig‘iga zarar yetkazadi; model boshqa bemorlar yoki uskunada o‘qitilgan bo‘lsa aniqligi tushadi; tashxis va davolash uchun huquqiy va axloqiy javobgarlik shifokorda.</p></details>
+    <details class="qa"><summary>Biznesda AI ning 3 ta qo‘llanilish yo‘nalishini ayting.</summary><p>Mijozlarga xizmat (chatbotlar), marketing (matn, sharhlar tahlili), savdo va ombor prognozi, ofis hujjatlari.</p></details>
+    <details class="qa"><summary>Qishloq xo‘jaligida AI qanday yordam beradi? Farg‘ona vodiysi uchun nega dolzarb?</summary><p>Dron va sun’iy yo‘ldosh monitoringi, rasmdan kasallik aniqlash, aqlli sug‘orish, hosil prognozi. Vodiyda yer va suv cheklangan, shuning uchun resursni tejash muhim.</p></details>
+    <details class="qa"><summary>Har qanday kasbda AI bilan ishlashning 5 qadamini tushuntiring.</summary><p>Vazifani bo‘lish; mos qismini AI ga yaxshi prompt bilan topshirish; natijani tekshirish; o‘z ovozingiz va me’yorlarga moslab tahrirlash; javobgarlikni o‘z zimmangizga olish.</p></details>
+    <details class="qa"><summary>«Kuchaytirish» (augmentation) va «almashtirish» farqi nimada?</summary><p>Kuchaytirishda AI xodimning ish unumini oshiradi, kasb saqlanadi; almashtirishda vazifa to‘liq avtomatlashtiriladi. Ko‘p kasblarda hozircha kuchaytirish ustun, lekin alohida vazifalar avtomatlashadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Kurs dasturidagi mustaqil ta’lim mavzusi: <b>«O‘z kelajakdagi kasbingizda AI qo‘llanilishi bo‘yicha ish oqimini (workflow) chizish»</b> (4 soat).</p>
+  <ol class="num-list">
+    <li>«Kasbingizni tanlang» simulyatorida o‘z kasbingizni (yoki eng yaqinini) tanlang va undagi ro‘yxatlarni o‘z bilimingiz bilan to‘ldiring.</li>
+    <li>Kasbingizdan <b>bitta real vazifa</b>ni tanlang va uni 5 qadam bo‘yicha sxema qilib chizing (qog‘ozda, Canva, PowerPoint yoki draw.io’da). Har qadamda: kim bajaradi (AI/inson), qaysi vosita, qanday tekshiriladi.</li>
+    <li>Kamida 2 ta prompt yozing va ulardan birini haqiqiy AI vositasida sinab, natijani baholang (nima to‘g‘ri, nima noto‘g‘ri chiqdi).</li>
+    <li>Ish oqimingizdagi 3 ta asosiy xavf va ularga qarshi chorani yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Boshlang‘ich sinf o‘qituvchisi: «Ona tili» darsi uchun mashqlar to‘plamini tayyorlash ish oqimi.","Stomatolog yoki terapevt: bemorga parvarish yo‘riqnomasini tayyorlash (shaxsiy ma’lumotlarsiz) ish oqimi.","Yurist: fuqaroning murojaatiga javob xati tayyorlash ish oqimi (lex.uz bilan tekshiruv bosqichi majburiy).","Buxgalter: oylik xarajatlar jadvalini tahlil qilib, rahbarga xulosa yozish ish oqimi.","Dasturchi: Telegram bot uchun yangi buyruq qo‘shish ish oqimi (test va code review bilan).","Grafik dizayner: kichik kafe uchun menyu dizayni ish oqimi (mualliflik huquqini tekshirish bilan).","Jurnalist: mahalliy tadbir haqida reportaj tayyorlash ish oqimi (iqtiboslarni tekshirish bilan).","Agronom: bog‘dagi kasallikni aniqlash va chora ko‘rish ish oqimi (dalada tasdiqlash bilan).","Tarjimon: rasmiy hujjat tarjimasi ish oqimi (terminlar lug‘ati va muharrirlik bilan).","Kichik biznes egasi: Uzum Market uchun 10 ta mahsulot kartochkasini tayyorlash ish oqimi.","Davlat xizmatchisi: fuqarolar murojaatlarini saralash va javob qoralamasini tayyorlash ish oqimi (maxfiylikni saqlab).","Tarixchi yoki filolog: ilmiy maqola uchun adabiyot sharhini tayyorlash ish oqimi (har manbani tekshirish bilan)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (mustaqil ish)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Ish oqimi sxemasi 5 qadamni to‘liq va mantiqiy aks ettiradi</td><td>2</td></tr>
+    <tr><td>AI va inson vazifalari aniq ajratilgan, tekshirish bosqichi konkret</td><td>1</td></tr>
+    <tr><td>Kamida 2 ta sifatli prompt va bitta real sinov natijasi (skrinshot) bor</td><td>1</td></tr>
+    <tr><td>3 ta xavf va ularga qarshi choralar asosli yozilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Ta’lim</b>AI — repetitor va o‘qituvchi yordamchisi; tayyor javob emas, tushuntirish so‘rang.</div>
+    <div><b>Ilm-fan</b>AlphaFold — 2024-yil Nobel; AI gipoteza beradi, tajriba tasdiqlaydi. Manbalarni tekshiring.</div>
+    <div><b>Ijodiy va texnik kasblar</b>Qoralama tez; did, xavfsizlik, me’yor va mualliflik huquqi — insonda.</div>
+    <div><b>Tibbiyot</b>AI — ikkinchi juft ko‘z; tashxis va davolash uchun javobgar — shifokor.</div>
+    <div><b>Biznes</b>Botlar, marketing, prognoz; botning va’dasi uchun kompaniya javob beradi.</div>
+    <div><b>Qishloq xo‘jaligi</b>Dron, kasallik aniqlash, aqlli sug‘orish — suv va dorini tejash; agronom tasdiqlaydi.</div>
+    <div><b>5 qadam</b>Bo‘lish → topshirish → tekshirish → tahrir → javobgarlik.</div>
+    <div><b>Asosiy qonuniyat</b>AI vazifalarni o‘zgartiradi; muloqot, qaror va mas’uliyat insonda qoladi.</div>
+  </div>
+</section>

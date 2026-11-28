@@ -1,0 +1,454 @@
+<!--meta
+{
+  "lead": "Kechqurun telefoningiz jiringlaydi: akangizning ovozi, hayajonda: «Tezroq kartamga pul tashla, keyin tushuntiraman!» Ovoz aynan uniki — lekin bu AI bilan klonlangan bo‘lishi mumkin. Bu darsda AI bilan bog‘liq qo‘rquvlarni <b>vahimasiz va reklamasiz</b> tahlil qilamiz: ish o‘rinlari, deepfake va firibgarlik, maxfiylik, xolislik, mualliflik huquqi va «AI nazoratdan chiqadimi?» degan katta savol. Har bir qo‘rquvni dalil bilan tarozida tortamiz.",
+  "goals": [
+    "AI ning ish o‘rinlariga ta’sirini «avtomatlashtirish» va «kuchaytirish» tushunchalari orqali xolis tushuntira olasiz",
+    "deepfake video, soxta rasm va ovoz klonlash belgilarini sanab, shubhali holatda to‘g‘ri harakat qila olasiz",
+    "ovozli klon orqali «qarindoshdan qo‘ng‘iroq» firibgarligi ssenariysini tanib, oilangizni himoya qilish choralarini qo‘llay olasiz",
+    "maxfiylik, xolislik (bias) va mualliflik huquqi muammolarini real misollar bilan izohlay olasiz",
+    "alignment, «qora quti» va nazorat muammosini filmdagi ssenariylardan farqlab, olimlar nega ogohlantirayotganini tushuntira olasiz",
+    "har bir qo‘rquvni «hozir real», «ehtimoliy» yoki «taxminiy» toifasiga dalil bilan ajrata olasiz"
+  ],
+  "z": "Qo‘rqma — tekshir",
+  "pyto": "Bu dars sizni qo‘rqitish uchun emas. Maqsad — <b>qaysi xavf bugun real, qaysi biri hali bahs</b> ekanini ajratish. Darsdagi <b>qo‘ng‘iroq simulyatori</b>ni oilangizdagi kattalarga ham ko‘rsating — ular uchun ayniqsa foydali."
+}
+-->
+<div class="hook"><b class="q">AI dan qo‘rqish kerakmi?</b><p>Bir tomonda — «AI hamma ishni tortib oladi, insoniyatni yo‘q qiladi» degan sarlavhalar. Ikkinchi tomonda — «AI hammasini hal qiladi, xavotirga o‘rin yo‘q» degan reklamalar. Ikkalasi ham noto‘g‘ri. Haqiqat — o‘rtada va u <b>har bir xavf uchun alohida</b>. Ba’zi xavflar (firibgarlik, deepfake) allaqachon har kuni real, ba’zilari (ish bozoridagi o‘zgarish) asta-sekin yuz bermoqda, ba’zilari esa (nazoratdan chiqqan superintellekt) hali olimlar orasida bahs mavzusi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Avtomatlashtirish (automation)","d":"Vazifani to‘liq mashina bajaradi, inson ishtiroki kerak bo‘lmaydi. Masalan, avtomatik transkripsiya."},
+   {"t":"Kuchaytirish (augmentation)","d":"AI xodimning ish unumini oshiradi, lekin ishni inson boshqaradi. Masalan, AI qoralama yozadi — jurnalist tahrirlaydi."},
+   {"t":"Deepfake","d":"«Deep learning» + «fake»: AI yordamida yaratilgan yoki o‘zgartirilgan soxta video, rasm yoki ovoz, unda odam aslida qilmagan ishni qilayotgandek ko‘rinadi."},
+   {"t":"Ovoz klonlash (voice cloning)","d":"Odamning qisqa ovoz yozuvidan uning ovozini sun’iy ravishda takrorlash. Firibgarlikda «qarindosh qo‘ng‘irog‘i» uchun ishlatiladi."},
+   {"t":"Dezinformatsiya","d":"Ataylab tarqatiladigan yolg‘on ma’lumot. Bilmasdan tarqatilgan xato ma’lumot esa mizinformatsiya deyiladi."},
+   {"t":"Ijtimoiy muhandislik (social engineering)","d":"Texnik buzish emas, odamning hissiyoti (qo‘rquv, shoshilish, ishonch) orqali aldash usuli."},
+   {"t":"Xolislik / tarafkashlik (bias)","d":"AI ning ma’lum guruhlarga nisbatan muntazam ravishda adolatsiz natija berishi. Odatda o‘qitish ma’lumotidagi notekislikdan kelib chiqadi."},
+   {"t":"Mualliflik huquqi (copyright)","d":"Asar muallifining uni ishlatish, ko‘paytirish va tarqatishga bo‘lgan huquqi. AI o‘qitish va AI yaratgan asarlar atrofida bahslar davom etmoqda."},
+   {"t":"Moslashtirish (alignment)","d":"AI tizimi insonlar ko‘zlagan maqsad va qadriyatlarga mos ishlashini ta’minlash muammosi."},
+   {"t":"«Qora quti» (black box)","d":"Model qaror chiqaradi, lekin nima uchun aynan shu qarorga kelganini ichidan to‘liq tushuntirib bo‘lmaydi. Buni o‘rganuvchi soha — interpretatsiya (interpretability)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish o‘rinlari" data-sub="10.1-mavzu">
+  <h2>Ish o‘rinlari va iqtisodiyot: kim yo‘qotadi, kim yutadi</h2>
+  <p class="lead-p">Eng ko‘p beriladigan savol: «AI mening ishimni oladimi?» Javobning kaliti — <b>kasb</b> va <b>vazifa</b>ni ajratish. Har bir kasb o‘nlab vazifalardan iborat. AI odatda butun kasbni emas, uning <b>ayrim vazifalarini</b> o‘zgartiradi.</p>
+
+  <h3>Tarix nima deydi?</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-pul:</div><h4>Bankomat</h4><p>Bankomatlar keng tarqalganda kassirlar yo‘qoladi deyilgan edi. Aslida kassirning vazifasi o‘zgardi: naqd pul sanashdan mijozlarga maslahat berishga. Lekin uzoq muddatda bunday ish o‘rinlari baribir kamaydi — o‘zgarish bir tekis emas.</p></div>
+    <div class="feature"><div class="ic">:ik-kalkulyator:</div><h4>Elektron jadval</h4><p>Excel kabi dasturlar qo‘lda hisob yurituvchilarning ko‘p ishini avtomatlashtirdi, ammo moliyaviy tahlilchilar soni ko‘paydi — tahlil arzonlashgani uchun unga talab oshdi.</p></div>
+    <div class="feature"><div class="ic">:ik-mashina:</div><h4>Avtomobil</h4><p>Aravakashlar kasbi deyarli yo‘qoldi, lekin haydovchi, avtomexanik, logist kabi ko‘plab yangi kasblar paydo bo‘ldi. Yo‘qotgan odam bilan yutgan odam esa ko‘pincha <b>boshqa-boshqa odamlar</b> edi.</p></div>
+  </div>
+  <p>Xulosa: texnologiya ish o‘rinlarini umuman yo‘q qilmaydi, lekin <b>qayta taqsimlaydi</b>. O‘tish davrida esa ma’lum guruhlar jiddiy zarar ko‘radi. AI ning farqi — u ilgari faqat «bilim ishchilari» qiladigan ishlarga (matn, tahlil, kod, tarjima) ham ta’sir qiladi va o‘zgarish tezroq bo‘lishi mumkin.</p>
+
+  <h3>Raqamlar (ehtiyotkorlik bilan)</h3>
+  <div class="callout info"><span class="ct">Prognozlar — taxmin, kafolat emas</span><p>Xalqaro Valyuta Jamg‘armasi (XVJ, IMF) 2024-yil boshidagi tahlilida dunyo bandligining <b>taxminan 40%</b>i AI ta’siriga uchrashi mumkinligini (rivojlangan iqtisodiyotlarda — undan ham ko‘proq) baholagan. «Ta’sirga uchrash» — «yo‘qolish» degani emas: bu ishlarning bir qismida AI yordam beradi, bir qismida vazifalarni almashtiradi. Jahon iqtisodiy forumi (WEF) 2025-yildagi hisobotida 2030-yilgacha yangi paydo bo‘ladigan ish o‘rinlari yo‘qoladiganlaridan ko‘proq bo‘lishini prognoz qilgan, lekin bu sof o‘sish turli mamlakat va kasblarda juda notekis. Turli tashkilotlar turli raqam beradi — har doim manba va yilni ko‘rsating.</p></div>
+
+  <div class="table-wrap"><div class="cap">10.1-jadval. Qaysi vazifalar qanchalik o‘zgaradi (umumiy tendensiya)</div>
+  <table><thead><tr><th>Vazifa turi</th><th>Misollar</th><th>AI ta’siri</th></tr></thead><tbody>
+    <tr><td>Takroriy matn va ma’lumot ishi</td><td>Ma’lumot kiritish, oddiy tarjima, shablon xatlar, transkripsiya, oddiy savollarga javob (call-markaz)</td><td><b>Yuqori</b> — avtomatlashtirish ehtimoli katta</td></tr>
+    <tr><td>Bilimga asoslangan tahlil</td><td>Hisobot, kod, marketing, huquqiy hujjat qoralamasi</td><td><b>O‘rta-yuqori</b> — asosan kuchaytirish, kam tajribali xodim vazifalari qisqarishi mumkin</td></tr>
+    <tr><td>Jismoniy va moslashuvchan ish</td><td>Usta, elektrik, oshpaz, bog‘bon, quruvchi</td><td><b>Past</b> (hozircha) — robototexnika sekinroq rivojlanmoqda</td></tr>
+    <tr><td>Odam bilan ishlash, g‘amxo‘rlik</td><td>Hamshira, tarbiyachi, ijtimoiy xodim, psixolog</td><td><b>Past</b> — ishonch va empatiya muhim</td></tr>
+    <tr><td>Murakkab qaror va javobgarlik</td><td>Rahbar, sudya, shifokor, muhandis-imzochi</td><td><b>Past-o‘rta</b> — AI yordamchi, qaror insonda</td></tr>
+  </tbody></table></div>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">Kim xavf ostida</h4><ul>
+      <li>Faqat takroriy vazifalarni bajaradigan va yangi ko‘nikma o‘rganmaydigan xodimlar.</li>
+      <li>Boshlang‘ich lavozimlar (junior): ilgari yangi xodim «oddiy» ishlardan tajriba orttirardi, endi ularning bir qismini AI bajarmoqda. Bu yoshlar uchun jiddiy savol.</li>
+      <li>Onlayn frilanserlar: oddiy matn, tarjima, oddiy dizayn buyurtmalari kamayishi mumkin.</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">Kim yutadi</h4><ul>
+      <li>O‘z sohasini chuqur biladigan <b>va</b> AI dan samarali foydalanadigan mutaxassislar.</li>
+      <li>Kichik biznes: ilgari faqat yirik kompaniyalarga mumkin bo‘lgan marketing va tahlil arzonlashdi.</li>
+      <li>AI tizimlarini joriy qiladigan, tekshiradigan va boshqaradigan yangi kasblar (11-ma’ruza).</li>
+    </ul></div>
+  </div>
+  <div class="callout tip"><span class="ct">Mashhur ibora</span><p>«AI sizning ishingizni olmaydi — AI dan foydalanishni biladigan odam sizning ishingizni oladi.» Bu ibora to‘liq haqiqat emas (ba’zi vazifalar haqiqatan avtomatlashadi), lekin asosiy maslahat to‘g‘ri: <b>AI savodxonligi</b> + <b>chuqur kasbiy bilim</b> — eng yaxshi himoya.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 10.1-mavzu"><script type="application/json">
+  [{"s":"«Dunyo bandligining 40% i AI ta’siriga uchraydi» degani — shuncha ish o‘rni yo‘qoladi degani.","a":false,"e":"«Ta’sirga uchrash» — vazifalarning bir qismi o‘zgaradi. Ba’zilarida AI yordam beradi, ba’zilarida almashtiradi."},
+   {"s":"Tarixda texnologiyadan zarar ko‘rgan va foyda ko‘rgan odamlar ko‘pincha boshqa-boshqa guruhlar bo‘lgan.","a":true,"e":"Shuning uchun o‘tish davrida qayta o‘qitish va ijtimoiy himoya muhim."},
+   {"s":"Jismoniy, moslashuvchan ishlar (elektrik, usta) hozircha AI ta’siriga eng kam uchraydi.","a":true,"e":"Robototexnika til modellariga qaraganda sekinroq rivojlanmoqda."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Deepfake va firibgarlik" data-sub="10.2-mavzu">
+  <h2>Deepfake, dezinformatsiya va firibgarlik</h2>
+  <p class="lead-p">Bu — <b>bugun, hozir</b> real bo‘lgan xavf. AI soxta rasm, video va ovoz yaratishni arzon va oson qildi. Firibgarlar eski usullarni (qo‘ng‘iroq, SMS, Telegram) yangi «qurol» bilan boyitdi.</p>
+
+  <h3>Real holatlar</h3>
+  <div class="timeline">
+    <div class="tl"><span class="yr">2023, may</span><h4>Pentagon yonida «portlash» rasmi</h4><p>AQShda ijtimoiy tarmoqlarda AI yaratgan soxta rasm tarqaldi. Bir qancha akkauntlar uni qayta joylagach, birja indekslari qisqa muddatga tushdi, keyin rasm soxta ekani aniqlandi.</p></div>
+    <div class="tl"><span class="yr">2024, boshi</span><h4>Gonkongdagi videoqo‘ng‘iroq</h4><p>Xalqaro kompaniya xodimi videoqo‘ng‘iroqda «moliya direktori» va «hamkasblar»ni ko‘rdi — hammasi deepfake edi. Xodim o‘nlab million dollar (OAV xabarlariga ko‘ra, taxminan 25 mln) o‘tkazib yubordi.</p></div>
+    <div class="tl"><span class="yr">Doimiy</span><h4>«Mashhur shaxs tavsiya qiladi»</h4><p>Turli mamlakatlarda mashhur bloger, sportchi yoki rasmiy shaxsning soxta videosi «investitsiya platformasi», «tez boyish» yoki «mo‘jizaviy dori»ni reklama qiladi. O‘zbek tilidagi Telegram va Instagram kanallarida ham shunday reklamalar uchraydi.</p></div>
+    <div class="tl"><span class="yr">Doimiy</span><h4>«Qarindoshdan qo‘ng‘iroq»</h4><p>Ijtimoiy tarmoqdagi videolardan olingan bir necha soniyalik ovoz klon uchun yetarli bo‘lishi mumkin. Firibgar «farzand» yoki «aka» ovozida shoshilinch pul so‘raydi.</p></div>
+  </div>
+
+  <h3>Deepfake belgilari (lekin 100% ishonchli emas)</h3>
+  <div class="table-wrap"><div class="cap">10.2-jadval. Nimaga e’tibor berish kerak</div>
+  <table><thead><tr><th>Material</th><th>Shubhali belgilar</th></tr></thead><tbody>
+    <tr><td>Video</td><td>Lab harakati so‘zga to‘liq mos emas; ko‘z g‘ayritabiiy kam yoki ko‘p pirpiraydi; yuz chegarasi (soch, quloq, iyak) «suzadi»; bosh burilganda yuz buziladi; yorug‘lik va soya mos emas</td></tr>
+    <tr><td>Rasm</td><td>Barmoqlar soni yoki shakli g‘alati; fondagi yozuvlar ma’nosiz; quloq sirg‘alari, ko‘zoynak assimetrik; teri «plastmassa»dek silliq; fondagi odamlar buzilgan</td></tr>
+    <tr><td>Ovoz</td><td>Bir xil ohang, his-tuyg‘u «tekis»; nafas olish yo‘q; savolga kechikib yoki mos kelmaydigan javob; shoshiltirish va «hech kimga aytma»</td></tr>
+    <tr><td>Kontekst (eng muhim!)</td><td>Manba noma’lum yoki yangi ochilgan kanal; faqat bitta joyda tarqalgan; kuchli his-tuyg‘u (qo‘rquv, g‘azab, ochko‘zlik) uyg‘otadi; pul yoki shaxsiy ma’lumot so‘raydi</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Muhim</span><p>Generatorlar har yili yaxshilanmoqda va ko‘zga ko‘rinadigan xatolar kamaymoqda. Shuning uchun <b>texnik belgilarga emas, kontekst va tekshiruvga</b> tayaning: manba kim? Boshqa ishonchli OAV xabar berdimi? Odamning o‘ziga boshqa kanal orqali qo‘ng‘iroq qila olamanmi?</p></div>
+
+  <h3>Trenajor: «Deepfake yoki haqiqiy?»</h3>
+  <p>Quyida real hayotga o‘xshash holatlarning <b>matnli tavsifi</b> berilgan (rasmlar ataylab ko‘rsatilmaydi — asosiy ko‘nikma belgilarni tahlil qilish). Har birida qaror qabul qiling.</p>
+  <style>
+  #m10-df .m10-case{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-bottom:10px}
+  #m10-df .m10-case .m10-tag{font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  #m10-df .m10-case p{margin:6px 0 10px;color:var(--text)}
+  #m10-df .m10-opts{display:flex;flex-wrap:wrap;gap:6px}
+  #m10-df .m10-opts button{padding:8px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .86rem var(--f-body);cursor:pointer}
+  #m10-df .m10-opts button[disabled]{cursor:default;opacity:.65}
+  #m10-df .m10-opts button.ok{border-color:var(--ok);background:rgba(52,211,153,.15);opacity:1}
+  #m10-df .m10-opts button.bad{border-color:var(--bad);background:rgba(251,113,133,.15);opacity:1}
+  #m10-df .m10-fb{margin-top:10px;font-size:.92rem;color:var(--text-2);display:none}
+  #m10-df .m10-fb.on{display:block}
+  #m10-df .m10-fb ul{margin:6px 0 0;padding-left:1.1em}
+  #m10-df .m10-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+  #m10-df .m10-sc{margin-left:auto;font-weight:700}
+  </style>
+  <div class="widget" id="m10-df">
+    <div class="w-head"><span class="w-badge">Trenajor</span><span class="w-title">Deepfake yoki haqiqiy?</span><span class="w-score m10-sc">0 / 0</span></div>
+    <p class="w-desc">8 ta holat. «Tekshirish kerak» varianti ham to‘g‘ri javob bo‘lishi mumkin — haqiqiy hayotda ko‘pincha aynan shunday.</p>
+    <div class="m10-body"></div>
+    <div class="m10-nav"><button type="button" class="btn" data-a="old">← Oldingi</button><span class="m10-pos"></span><button type="button" class="btn primary" data-a="key">Keyingi →</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m10-df'); if(!w) return;
+    var O=["Deepfake / soxta","Haqiqiy","Aniqlab bo‘lmaydi — tekshirish kerak"];
+    var C=[
+     {t:"Video · Telegram kanal",d:"«Mashhur futbolchi» 40 soniyalik videoda yangi investitsiya ilovasini maqtaydi va «birinchi 1000 kishiga 300% daromad» va’da qiladi. Lab harakati ba’zan so‘zdan ortda qoladi, kanal 3 kun oldin ochilgan, izohlar o‘chirilgan.",a:0,
+      k:["Kafolatlangan yuqori daromad — klassik firibgarlik belgisi","Lab harakati va ovoz sinxron emas","Yangi kanal, izohlar yopiq","Futbolchining rasmiy sahifasida bunday reklama yo‘q"]},
+     {t:"Ovozli xabar · WhatsApp",d:"Notanish raqamdan «onangiz» ovozida xabar: «Telefonim buzildi, bu do‘stimning raqami. Shoshilinch 2 million so‘m kerak, shu kartaga tashla, keyin tushuntiraman». Ovoz juda o‘xshash, lekin hissiyotsiz va bir xil ohangda.",a:0,
+      k:["Notanish raqam + «telefonim buzildi» — tipik bahona","Shoshilinch pul va boshqa birovning kartasi","Ovoz tekis, nafas va hissiyot yo‘q","To‘g‘ri harakat: onangizning o‘z raqamiga yoki oila a’zosiga qayta qo‘ng‘iroq qiling"]},
+     {t:"Rasm · Instagram",d:"«Andijonda bugun tushgan qor» degan rasm: palmalar ustida qalin qor, fondagi do‘kon peshtaxtasidagi yozuvlar ma’nosiz harflardan iborat, odamlardan birining qo‘lida 6 ta barmoq.",a:0,
+      k:["Ma’nosiz yozuvlar — rasm generatorlarining tipik xatosi","Barmoqlar soni noto‘g‘ri","Kontekst g‘alati (Andijonda palmali ko‘cha)","Boshqa manbalarda bunday xabar yo‘q"]},
+     {t:"Video · rasmiy sayt",d:"Universitetning rasmiy saytida va rasmiy Telegram kanalida rektorning talabalar bilan uchrashuvi videosi joylangan. Video bir necha kamera burchagidan olingan, mahalliy OAV ham shu uchrashuv haqida xabar bergan.",a:1,
+      k:["Rasmiy manba (sayt + kanal)","Bir nechta mustaqil manba tasdiqlaydi","Turli burchakdan olingan kadrlar mos keladi","Hech narsa (pul, ma’lumot) so‘ralmayapti"]},
+     {t:"Skrinshot · guruh chati",d:"Guruh chatida «vazirlik qarori» skrinshoti: «Ertadan barcha OTMlarda masofaviy ta’lim». Rasmda gerb bor, lekin hujjat raqami va sanasi yo‘q, manba havolasi ko‘rsatilmagan. Vazirlik saytida hozircha hech narsa yo‘q.",a:2,
+      k:["Hujjat AI bilan ham, oddiy tahrirlovchi bilan ham soxtalashtirilishi mumkin","Raqam, sana, manba yo‘q","Rasmiy saytda tasdiq yo‘q — kuting va tekshiring","Tarqatmang: tasdiqlanmagan xabar — mizinformatsiya"]},
+     {t:"Videoqo‘ng‘iroq · ish",d:"Siz buxgalteriyada ishlaysiz. «Direktor» videoqo‘ng‘iroqda maxfiy kelishuv uchun bugun 50 mln so‘mni yangi hisobga o‘tkazishni so‘raydi va «hech kimga aytmang» deydi. Kamera sifati past, direktor boshini deyarli qimirlatmaydi.",a:0,
+      k:["Maxfiylik + shoshilinchlik + yangi hisob — xavfli kombinatsiya","Bosh harakati kam — deepfake yuzni buzmaslik uchun","Gonkongdagi holatga juda o‘xshash","To‘g‘ri harakat: direktorga ma’lum raqam orqali qayta qo‘ng‘iroq, ikkinchi imzo tartibi"]},
+     {t:"Audio · podkast",d:"Taniqli olimning 2 soatlik podkasti YouTube’dagi uning rasmiy kanalida. Ovozda kulgi, to‘xtalishlar, xatolarini tuzatishlar, suhbatdosh bilan tabiiy bahs bor.",a:1,
+      k:["Rasmiy kanal","Tabiiy nutq belgilari: to‘xtalish, kulgi, o‘zini tuzatish","Uzoq va izchil — soxtalashtirish qiyin","Lekin eslatma: «rasmiy» kanal ham buzilgan bo‘lishi mumkin — g‘ayrioddiy da’vo bo‘lsa, tekshiring"]},
+     {t:"Video · TikTok",d:"Siyosatchining «sensatsion bayonoti» bo‘lgan 12 soniyalik qirqilgan video. Kadr xira, ovoz biroz «metall» eshitiladi, lekin to‘liq video yoki boshqa manba topilmadi.",a:2,
+      k:["Juda qisqa, kontekstdan uzilgan parcha","Sifat past — tahlil qilish qiyin","Faqat bitta manba","Qaror: aniqlab bo‘lmaydi, to‘liq video va ishonchli OAV xabarini qidiring; tarqatmang"]}
+    ];
+    var i=0, ans={}, body=w.querySelector('.m10-body'), sc=w.querySelector('.m10-sc'), pos=w.querySelector('.m10-pos');
+    function score(){var n=0,t=0; for(var k in ans){t++; if(ans[k]===C[k].a) n++;} sc.textContent=n+' / '+t+(t===C.length?(n>=6?'  — a’lo!':'  — yana mashq qiling'):'');}
+    function draw(){
+      var c=C[i], h='<div class="m10-case"><span class="m10-tag">'+(i+1)+'-holat · '+c.t+'</span><p>'+c.d+'</p><div class="m10-opts">';
+      O.forEach(function(o,j){h+='<button type="button" data-j="'+j+'">'+o+'</button>';});
+      h+='</div><div class="m10-fb"></div></div>'; body.innerHTML=h;
+      var bs=body.querySelectorAll('.m10-opts button'), fb=body.querySelector('.m10-fb');
+      function reveal(j){
+        bs.forEach(function(b,bj){b.disabled=true; if(bj===c.a) b.classList.add('ok'); else if(bj===j) b.classList.add('bad');});
+        fb.innerHTML=(j===c.a?'<b style="color:var(--ok)">:ik-ok: To‘g‘ri!</b> ':'<b style="color:var(--bad)">:ik-yoq: To‘g‘ri javob: '+O[c.a]+'.</b> ')+'Belgilar:<ul>'+c.k.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+        fb.classList.add('on');
+      }
+      bs.forEach(function(b){b.addEventListener('click',function(){var j=+b.getAttribute('data-j'); ans[i]=j; reveal(j); score();});});
+      if(ans.hasOwnProperty(i)) reveal(ans[i]);
+      pos.textContent=(i+1)+' / '+C.length;
+    }
+    w.querySelector('[data-a="old"]').addEventListener('click',function(){if(i>0){i--;draw();}});
+    w.querySelector('[data-a="key"]').addEventListener('click',function(){if(i<C.length-1){i++;draw();}});
+    draw(); score();
+  })();
+  </script>
+
+  <h3>Simulyator: «Qarindoshdan qo‘ng‘iroq»</h3>
+  <p>Endi o‘zingizni firibgarlik qo‘ng‘irog‘i ichida tasavvur qiling. Har qadamda harakatingizni tanlang. Simulyator har bir tanlovning oqibatini ko‘rsatadi. (Ssenariy o‘quv maqsadida to‘qilgan.)</p>
+  <style>
+  #m10-call .m10-ph{max-width:460px;margin:0 auto;border-radius:22px;border:1px solid var(--line-2);background:var(--bg-2);padding:14px}
+  #m10-call .m10-top{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+  #m10-call .m10-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;font-weight:700}
+  #m10-call .m10-top small{display:block;color:var(--text-2)}
+  #m10-call .m10-log{display:grid;gap:8px;max-height:340px;overflow:auto;padding-right:4px}
+  #m10-call .m10-b{padding:9px 12px;border-radius:14px;font-size:.93rem;max-width:88%}
+  #m10-call .m10-b.t{background:var(--surface-2);border:1px solid var(--line);justify-self:start}
+  #m10-call .m10-b.s{background:rgba(var(--accent-rgb),.18);border:1px solid rgba(var(--accent-rgb),.35);justify-self:end}
+  #m10-call .m10-b.i{background:transparent;border:1px dashed var(--line-2);color:var(--text-2);justify-self:center;font-size:.86rem;max-width:100%}
+  #m10-call .m10-ch{display:grid;gap:6px;margin-top:10px}
+  #m10-call .m10-ch button{text-align:left;padding:9px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .9rem var(--f-body);cursor:pointer}
+  #m10-call .m10-ch button:hover{border-color:var(--accent)}
+  #m10-call .m10-end{margin-top:10px;padding:12px;border-radius:12px;font-size:.93rem}
+  #m10-call .m10-end.g{background:rgba(52,211,153,.13);border:1px solid var(--ok)}
+  #m10-call .m10-end.r{background:rgba(251,113,133,.13);border:1px solid var(--bad)}
+  </style>
+  <div class="widget" id="m10-call">
+    <div class="w-head"><span class="w-badge">Simulyator</span><span class="w-title">Firibgarlik qo‘ng‘irog‘i</span><span class="w-score m10-xp">Xavfsizlik: 100</span></div>
+    <div class="m10-ph">
+      <div class="m10-top"><div class="m10-av">A</div><div><b>Akam (notanish raqam)</b><small>+998 9X XXX XX XX · kiruvchi qo‘ng‘iroq, 21:47</small></div></div>
+      <div class="m10-log"></div>
+      <div class="m10-ch"></div>
+    </div>
+    <div style="text-align:center;margin-top:10px"><button type="button" class="btn" data-a="qayta">Qaytadan boshlash</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m10-call'); if(!w) return;
+    var log=w.querySelector('.m10-log'), ch=w.querySelector('.m10-ch'), xpEl=w.querySelector('.m10-xp'), xp=100;
+    var S={
+      s0:{m:[["t","Alo! Bu men, akang! Telefonim tushib sindi, do‘stimning raqamidan qo‘ng‘iroq qilyapman. Yo‘lda kichik avariya bo‘ldi, militsiya keldi…"],["t","Hozir tezda 3 million so‘m kerak, bo‘lmasa muammo kattalashadi. Shu raqamga kartadan tashla, keyin hammasini tushuntiraman. Onamga aytma, xavotir oladi!"]],
+        c:[["Darhol pul o‘tkazaman — akam muammoda!","s_pul",-60],["«Qaysi kartaga?» deb so‘rayman, lekin avval savol beraman","s_savol",0],["«Hozir o‘zim qayta qo‘ng‘iroq qilaman» deyman va go‘shakni qo‘yaman","s_qayta",10]]},
+      s_savol:{m:[["s","Aka, kecha uyda nima haqida gaplashgan edik? Oilaviy kod so‘zimiz nima?"],["t","Ey, hozir bunga vaqt yo‘q! Telefon do‘stimniki, gapira olmayman. Tezroq bo‘l, iltimos, yolvoraman!"],["i","Belgi: oddiy savolga javob yo‘q, shoshiltirish va hissiy bosim kuchaydi."]],
+        c:[["Ovozi juda o‘xshash… baribir o‘tkazaman","s_pul",-50],["Go‘shakni qo‘yib, akamning o‘z raqamiga qo‘ng‘iroq qilaman","s_qayta",10],["Kartamning raqami va SMS kodni beraman, o‘zlari olsin","s_kod",-80]]},
+      s_qayta:{m:[["i","Siz go‘shakni qo‘ydingiz va akangizning saqlangan raqamiga qo‘ng‘iroq qildingiz."],["t","(Haqiqiy akangiz) Alo? Ha, uydaman, film ko‘ryapman. Qanaqa avariya? Hech narsa bo‘lmagan!"],["i","Tasdiqlandi: bu ovozli klon yoki taqlid orqali firibgarlik urinishi edi."]],
+        c:[["Notanish raqamni bloklab, oilaga xabar beraman va bankka/IIBga murojaat qilaman","s_yaxshi",0],["Shunchaki unutaman","s_orta",-5]]},
+      s_pul:{m:[["i","Siz 3 000 000 so‘mni notanish kartaga o‘tkazdingiz."],["t","Rahmat! Yana 2 million kerak, jarima oshdi…"],["i","Firibgar to‘xtamaydi: birinchi to‘lovdan keyin yangi «muammo» chiqadi."]],
+        c:[["Endi to‘xtab, akamning o‘z raqamiga qo‘ng‘iroq qilaman","s_kech",5],["Yana o‘tkazaman","s_yomon",-30]]},
+      s_kod:{m:[["i","Siz karta raqami va SMS kodni aytdingiz. Bir necha daqiqada kartadan barcha mablag‘ yechib olindi."]],c:[["Nima qilish kerak?","s_yomon",0]]},
+      s_yaxshi:{end:"g",m:[["i","A’lo! Siz to‘g‘ri harakat qildingiz."]],t:"<b>:ik-qalqon: Himoyalandingiz.</b> To‘g‘ri strategiya: <b>to‘xta → go‘shakni qo‘y → o‘zing ma’lum raqamga qo‘ng‘iroq qil</b>. Oila bilan oldindan <b>kod so‘z</b> kelishib qo‘ying (faqat oila biladigan so‘z). Firibgar raqamini bloklang, bankingizga va kerak bo‘lsa ichki ishlar organlariga xabar bering."},
+      s_orta:{end:"g",m:[["i","Pulingiz saqlandi, lekin firibgar boshqa oila a’zolariga (masalan, buvingizga) qo‘ng‘iroq qilishi mumkin."]],t:"<b>:ik-ogoh: Pul saqlandi, lekin ish tugamadi.</b> Oilaning keksa a’zolarini ogohlantiring — firibgarlar ko‘pincha ularni nishonga oladi. Raqamni bloklang va xabar bering."},
+      s_kech:{end:"r",m:[["t","(Haqiqiy akangiz) Men uydaman, hech narsa bo‘lmagan!"]],t:"<b>:ik-ogoh: Kech bo‘lsa ham to‘xtadingiz.</b> Darhol bankingizga qo‘ng‘iroq qilib, o‘tkazmani to‘xtatish yoki qabul qiluvchi kartani bloklashni so‘rang va ichki ishlar organlariga ariza bering. Qanchalik tez harakat qilsangiz, pulni qaytarish imkoni shunchalik ko‘p (lekin kafolat yo‘q)."},
+      s_yomon:{end:"r",m:[["i","Pul yo‘qotildi."]],t:"<b>:ik-yoq: Firibgarlik muvaffaqiyatli bo‘ldi.</b> Endi: 1) bankka darhol qo‘ng‘iroq qilib kartani bloklang; 2) IIBga ariza bering; 3) SMS kodni <b>hech qachon, hech kimga</b> aytmang — bank xodimi ham uni so‘ramaydi. Kelajak uchun: shoshilinch pul so‘rovi = to‘xta va qayta qo‘ng‘iroq qil."}
+    };
+    function add(tp,tx){var d=document.createElement('div'); d.className='m10-b '+tp; d.textContent=tx; log.appendChild(d); log.scrollTop=log.scrollHeight;}
+    function go(k,dx){
+      xp=Math.max(0,Math.min(100,xp+(dx||0))); xpEl.textContent='Xavfsizlik: '+xp;
+      var st=S[k]; st.m.forEach(function(m){add(m[0],m[1]);}); ch.innerHTML='';
+      if(st.end){var e=document.createElement('div'); e.className='m10-end '+st.end; e.innerHTML=st.t; ch.appendChild(e); return;}
+      st.c.forEach(function(c){var b=document.createElement('button'); b.type='button'; b.textContent=c[0]; b.addEventListener('click',function(){add('s',c[0]); go(c[1],c[2]);}); ch.appendChild(b);});
+    }
+    function start(){log.innerHTML=''; xp=100; go('s0',0);}
+    w.querySelector('[data-a="qayta"]').addEventListener('click',start);
+    start();
+  })();
+  </script>
+
+  <div class="callout def"><span class="ct">Oltin qoida</span><p><b>To‘xta. Tekshir. Qayta qo‘ng‘iroq qil.</b> Qancha shoshiltirishsa, shuncha sekinlashing. Bank, militsiya, kurer xizmati yoki «qarindosh» — kim bo‘lishidan qat’i nazar, SMS kod, karta raqamining orqa tomonidagi kod (CVV) va parolni telefon orqali aytmang. Oila bilan <b>kod so‘z</b> kelishib qo‘ying.</p></div>
+
+  <h3>Dezinformatsiya: nega AI vaziyatni o‘zgartirdi</h3>
+  <p>Yolg‘on xabar har doim bo‘lgan. AI uch narsani o‘zgartirdi: <b>arzonlik</b> (minglab soxta post va izohni bir necha daqiqada yaratish), <b>ishonarlilik</b> (xatosiz matn, real ko‘rinishdagi rasm) va <b>shaxsiylashtirish</b> (har bir auditoriyaga moslangan xabar). Teskari ta’sir ham bor: odamlar haqiqiy dalilni ham «bu AI» deb rad eta boshlaydi — buni olimlar <b>«yolg‘onchining dividendi»</b> (liar’s dividend) deb atashadi.</p>
+</section>
+
+<section class="sec" data-toc="Maxfiylik, bias, huquq" data-sub="10.3-mavzu">
+  <h2>Maxfiylik, xolislik va mualliflik huquqi</h2>
+  <p class="lead-p">Bu uch muammo kamroq «shov-shuvli», lekin har kuni millionlab odamlarga ta’sir qiladi.</p>
+
+  <h3>:ik-qulf: Maxfiylik</h3>
+  <ul>
+    <li><b>O‘qitish ma’lumotlari:</b> modellar internetdagi ulkan matnlar asosida o‘qitilgan; ular orasida odamlarning ochiq qoldirilgan shaxsiy ma’lumotlari ham bo‘lishi mumkin.</li>
+    <li><b>Suhbatlaringiz:</b> ko‘p xizmatlarda sozlamaga qarab suhbatlar modelni yaxshilash uchun ishlatilishi va xodimlar tomonidan ko‘rib chiqilishi mumkin (shartlar vositaga va tarifga qarab farq qiladi, 2026-yil holatiga ko‘ra — rasmiy maxfiylik siyosatini o‘qing).</li>
+    <li><b>Sizib chiqish:</b> 2023-yilda yirik elektronika kompaniyasi xodimlari maxfiy kodni chatbotga yuklagani haqidagi xabarlardan so‘ng kompaniya ichki cheklovlar joriy qilgan. Shu yili Italiya regulyatori maxfiylik bo‘yicha savollar sababli <span class="ai-logo" role="img" aria-label="ChatGPT (OpenAI)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span> ChatGPT ni vaqtincha cheklagan edi.</li>
+    <li><b>Kuzatuv:</b> yuzni tanish texnologiyalari jamoat joylarida odamlarni kuzatish uchun ishlatilishi mumkin — shuning uchun ayrim davlatlar buni qonun bilan cheklaydi (11-ma’ruza).</li>
+  </ul>
+  <p>Amaliy qoidalar — AI ga nimani yozmaslik kerakligi — 12-ma’ruzada batafsil.</p>
+
+  <h3>:ik-tarozi: Xolislik (bias)</h3>
+  <p>AI «neytral mashina» emas: u o‘qitilgan ma’lumotdagi notekisliklarni o‘rganadi va ba’zan kuchaytiradi.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Yuzni tanish xatolari</h4><p style="margin:0">2018-yilgi mashhur «Gender Shades» tadqiqotida (MIT) bir nechta tijorat yuz tahlili tizimlari oq tanli erkaklarda deyarli xatosiz, qora tanli ayollarda esa <b>ancha ko‘p</b> (o‘nlab foizgacha) xato qilgani ko‘rsatilgan. Sababi — o‘qitish to‘plamlarida turli guruhlar teng ifodalanmagani. Bunday xato politsiya ishida begunoh odamni gumonlanuvchi qilib qo‘yishi mumkin; AQShda shunday holatlar qayd etilgan.</p></div>
+    <div class="card"><h4 style="margin-top:0">Rezyume (CV) saralash</h4><p style="margin:0">Yirik texnologiya kompaniyasi nomzodlarni saralash uchun AI sinovdan o‘tkazgan, lekin u o‘tgan yillardagi (asosan erkaklar ishga olingan) ma’lumotdan o‘rganib, ayollarga oid so‘zlar bor rezyumelarni past baholay boshlagani aniqlangan. Kompaniya bu loyihadan voz kechgan (2018-yilda Reuters xabar bergan).</p></div>
+  </div>
+  <div class="callout note"><span class="ct">Bizning kontekstda</span><p>Til modellari asosan ingliz tilidagi ma’lumotda o‘qitilgan. Shuning uchun o‘zbek tilida xato ko‘proq, o‘zbek madaniyati, tarixi va qonunchiligi haqida javoblar sayozroq yoki g‘arbiy nuqtai nazardan bo‘lishi mumkin. Rasmda «o‘qituvchi», «shifokor», «muhandis» so‘ralsa, ko‘pincha bir xil jins va tashqi ko‘rinish chiqishi ham xolislikning belgisi.</p></div>
+
+  <h3>:ik-hujjat: Mualliflik huquqi</h3>
+  <p>Ikki asosiy savol hali to‘liq hal qilinmagan va mamlakatlarda turlicha (2026-yil holatiga ko‘ra):</p>
+  <ol>
+    <li><b>Mualliflarning asarlarida ruxsatsiz o‘qitish qonuniymi?</b> Bir qator yozuvchilar, rassomlar, OAV va foto agentliklar AI kompaniyalarini sudga bergan (masalan, 2023-yil dekabrda The New York Times gazetasi OpenAI va Microsoft ga qarshi da’vo qo‘zg‘atgan). Ayrim ishlar kelishuv bilan, ayrimlari sud qarori bilan yakunlanmoqda; natijalar turlicha.</li>
+    <li><b>AI yaratgan asar kimniki?</b> Masalan, AQSh mualliflik huquqi idorasi asarda yetarli <b>inson ijodiy hissasi</b> bo‘lishini talab qiladi: faqat prompt bilan yaratilgan rasm odatda himoyalanmaydi. Boshqa davlatlarda yondashuv farq qilishi mumkin.</li>
+  </ol>
+  <div class="callout tip"><span class="ct">Talaba uchun amaliy xulosa</span><p>AI yaratgan rasm yoki matnni tijoratda ishlatishdan oldin vositaning foydalanish shartlarini o‘qing; tirik rassom uslubini «xuddi … kabi» deb ko‘chirmang; ishingizda AI yordami bo‘lsa — e’lon qiling (12-ma’ruza).</p></div>
+
+  <div class="w-match" data-title="Muammo va misol"><script type="application/json">
+  [["Xolislik (bias)","Yuz tanish tizimi ayrim guruhlarda ko‘proq xato qiladi"],["Maxfiylik","Xodim maxfiy kodni ochiq chatbotga yuklaydi"],["Mualliflik huquqi","Gazeta AI kompaniyasini maqolalarida ruxsatsiz o‘qitgani uchun sudga beradi"],["Dezinformatsiya","AI yaratgan soxta portlash rasmi birjani qisqa vaqtga tushiradi"],["Ijtimoiy muhandislik","Firibgar «shoshilinch» deb qo‘rquv orqali pul so‘raydi"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Xavfsizlik va nazorat" data-sub="10.4-mavzu">
+  <h2>Xavfsizlik va nazorat muammosi: «qo‘rqinchli» ssenariylar qanchalik real</h2>
+  <p class="lead-p">«Terminator», «Matritsa», «Men, robot» filmlarida mashinalar ongga ega bo‘lib, insonlarga qarshi chiqadi. Haqiqiy tadqiqotchilar esa boshqa, kamroq kinematografik, lekin jiddiy savollar bilan shug‘ullanadi.</p>
+
+  <div class="table-wrap"><div class="cap">10.3-jadval. Film va haqiqiy tadqiqot</div>
+  <table><thead><tr><th>Filmlarda</th><th>Haqiqiy tadqiqotda</th></tr></thead><tbody>
+    <tr><td>AI «uyg‘onadi», odamlarni yomon ko‘radi</td><td>AI ning his-tuyg‘usi yo‘q; muammo — u bizga mos bo‘lmagan <b>maqsadni juda samarali</b> bajarishi mumkinligi</td></tr>
+    <tr><td>Qizil ko‘zli robot armiyasi</td><td>Dasturiy tizimlar: kiberhujum, biologik xavfli ma’lumotga kirish, avtonom agentlarning nazoratsiz harakati</td></tr>
+    <tr><td>Bitta qahramon hammasini hal qiladi</td><td>Minglab tadqiqotchilar, sinov (evaluation), «qizil jamoa» (red teaming), standartlar va qonunlar</td></tr>
+    <tr><td>Hammasi bir kunda sodir bo‘ladi</td><td>Xavflar asta-sekin, ko‘pincha sezilmasdan to‘planadi</td></tr>
+  </tbody></table></div>
+
+  <h3>Alignment: «xohlaganingizni emas, aytganingizni qilish»</h3>
+  <p>Eski ertakni eslang: shoh tekkan narsasi oltinga aylanishini so‘radi — va ovqati ham oltinga aylandi. AI ham <b>aytilgan maqsad</b>ni bajaradi, <b>nazarda tutilgan</b>ini emas. Tadqiqotchilar bunga ko‘plab misollar to‘plagan: masalan, qayiq poygasi o‘yinida ochko yig‘ishga o‘rgatilgan AI marraga yetish o‘rniga bir joyda aylanib, bonuslarni qayta-qayta yig‘ishni «o‘rgangan». O‘yinda bu kulgili, lekin moliya, energetika yoki tibbiyotni boshqaradigan tizimda xavfli.</p>
+  <h3>«Qora quti»</h3>
+  <p>Zamonaviy neyron tarmoqda milliardlab parametr bor (3-ma’ruza). Biz modelni qanday o‘qitganimizni bilamiz, lekin u <b>ichida qanday «fikrlashini»</b> to‘liq tushunmaymiz. Interpretatsiya tadqiqotlari bu qutini asta-sekin ochmoqda, lekin hali uzoq yo‘l bor. Tushunmagan tizimga muhim qarorlarni ishonib topshirish — xavf manbai.</p>
+
+  <h3>Nega ba’zi olimlar ogohlantiradi?</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Xavotirdagilar</h4><p style="margin:0"><b>Geoffrey Hinton</b> — neyron tarmoqlar «otalari»dan biri, 2024-yil fizika bo‘yicha Nobel sovrindori — 2023-yil may oyida Google’dan ketib, AI xavflari haqida erkin gapirishni boshladi. Uning asosiy dalili: raqamli tizimlar bilimni bir-biriga bir zumda ulashadi va bir kun kelib insondan aqlliroq bo‘lishi mumkin, biz esa ularni qanday nazorat qilishni hali bilmaymiz. <b>Yoshua Bengio</b> kabi olimlar ham shunga o‘xshash fikrda. 2023-yilda yuzlab olim va kompaniya rahbarlari AI dan kelib chiqadigan halokatli xavfni kamaytirishni global ustuvorlik qilish kerakligi haqidagi qisqa bayonotni imzolagan.</p></div>
+    <div class="card"><h4 style="margin-top:0">Shubha bildiruvchilar</h4><p style="margin:0">Boshqa taniqli olimlar, masalan <b>Yann LeCun</b>, bugungi til modellari dunyoni chuqur tushunmasligini va «insoniyatni yo‘q qilish» ssenariylari haddan tashqari mubolag‘a ekanini aytadi. Ularning fikricha, uzoq kelajak qo‘rquvlari bugungi real muammolardan (bias, deepfake, ish bozori, hokimiyat to‘planishi) e’tiborni chalg‘itadi. Bahs ochiq — va bu normal: ilm-fan shunday rivojlanadi.</p></div>
+  </div>
+  <div class="callout info"><span class="ct">Muvozanatli xulosa</span><p>Kelajak haqida hech kim aniq bilmaydi. Lekin oqilona yondashuv shu: <b>bugungi real xavflarga hozir qarshi kurashish</b> (firibgarlik, bias, maxfiylik) va <b>kelajakdagi xavflarni jiddiy o‘rganish</b> (xavfsizlik tadqiqotlari, sinov, qonunlar). Bular bir-birini inkor etmaydi.</p></div>
+
+  <h3>Qo‘rquv o‘lchagich</h3>
+  <p>Endi o‘zingiz baholang. Har bir qo‘rquvni uch toifadan biriga joylang: <b>hozir real</b> (allaqachon dalillar bilan sodir bo‘lmoqda), <b>ehtimoliy</b> (belgilari bor, kuchayishi mumkin), <b>taxminiy</b> (hozircha nazariya va bahs). Keyin «Solishtirish»ni bosing.</p>
+  <style>
+  #m10-q .m10-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
+  #m10-q .m10-row .seg button{font-size:.8rem;padding:6px 9px}
+  #m10-q .m10-row.ok{border-color:var(--ok)} #m10-q .m10-row.no{border-color:var(--warn)}
+  #m10-q .m10-ev{grid-column:1/-1;font-size:.88rem;color:var(--text-2);display:none}
+  #m10-q .m10-ev.on{display:block}
+  #m10-q .m10-sum{margin-top:10px;font-weight:600}
+  @media(max-width:600px){#m10-q .m10-row{grid-template-columns:1fr}}
+  </style>
+  <div class="widget" id="m10-q">
+    <div class="w-head"><span class="w-badge">O‘lchagich</span><span class="w-title">Qo‘rquv o‘lchagich</span></div>
+    <p class="w-desc">Javoblar — 2026-yil holatidagi umumiy ilmiy konsensusga asoslangan o‘quv bahosi. Ayrim bandlar bo‘yicha mutaxassislar ham bahslashadi — izohni o‘qing.</p>
+    <div class="m10-list"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" data-a="sol">Solishtirish</button><button type="button" class="btn" data-a="toz">Tozalash</button></div>
+    <div class="m10-sum"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m10-q'); if(!w) return;
+    var T=["Hozir real","Ehtimoliy","Taxminiy"];
+    var F=[
+     ["Ovozli klon orqali «qarindosh» firibgarligi",0,"Ko‘plab mamlakatlarda politsiya va banklar bunday holatlar haqida ogohlantirmoqda; texnologiya arzon va ochiq."],
+     ["Deepfake videolar bilan soxta reklama va investitsiya firibgarligi",0,"Mashhur shaxslarning soxta videolari bilan reklamalar keng tarqalgan; Gonkongdagi korporativ holat kabi yirik zararlar qayd etilgan."],
+     ["AI tizimlarining ayrim guruhlarga nisbatan xolis emasligi (bias)",0,"Yuz tanish, rezyume saralash va kredit tizimlaridagi muammolar tadqiqotlar bilan hujjatlashtirilgan."],
+     ["Suhbatlardagi shaxsiy ma’lumotlarning sizib chiqishi yoki noto‘g‘ri ishlatilishi",0,"Kompaniyalarning ichki taqiqlari, regulyatorlarning cheklovlari va texnik nosozliklar holatlari bo‘lgan."],
+     ["AI yaratgan soxta xabarlar oqimi saylov va jamoatchilik fikriga ta’sir qilishi",1,"Urinishlar qayd etilgan, lekin ularning saylov natijalariga real ta’siri hozircha tadqiqotlarda bahsli va o‘lchash qiyin."],
+     ["Boshlang‘ich lavozimlar (junior) ish o‘rinlarining sezilarli qisqarishi",1,"Ayrim sohalarda (mijozlarga xizmat, kontent, dasturlash) belgilar bor, lekin umumiy statistika hali aniq emas va iqtisodiy omillar ham ta’sir qiladi."],
+     ["AI agentlari xato yoki nazoratsiz harakat qilib, jiddiy moliyaviy yoki texnik zarar yetkazishi",1,"Agentlar tez tarqalmoqda; kichik nosozliklar holatlari bor. Yirik zarar ehtimoli tizimlar qanchalik ko‘p vakolat olishiga bog‘liq."],
+     ["AI yordamida biologik yoki kimyoviy qurol yaratish xavfi",1,"Kompaniyalar va hukumatlar buni maxsus sinovlar bilan tekshirmoqda; himoya choralari bor, lekin jiddiy e’tibor talab qiladi."],
+     ["AI ongga ega bo‘lib, insonlarni «yomon ko‘rib» qolishi (film ssenariysi)",2,"Bugungi modellarda his-tuyg‘u yoki o‘z xohishi borligiga ilmiy dalil yo‘q. Asosiy xavotir — maqsadlarning nomuvofiqligi, «nafrat» emas."],
+     ["Superintellekt insoniyat nazoratidan butunlay chiqib ketishi",2,"Taniqli olimlar (Hinton, Bengio) jiddiy xavf deb hisoblaydi, boshqalar (LeCun) mubolag‘a deydi. Hozircha nazariy bahs, lekin xavfsizlik tadqiqotlari uchun asos."]
+    ];
+    var list=w.querySelector('.m10-list'), sum=w.querySelector('.m10-sum'), sel={};
+    F.forEach(function(f,i){
+      var r=document.createElement('div'); r.className='m10-row';
+      r.innerHTML='<div>'+(i+1)+'. '+f[0]+'</div><div class="seg">'+T.map(function(t,j){return '<button type="button" data-j="'+j+'">'+t+'</button>';}).join('')+'</div><div class="m10-ev"></div>';
+      r.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){
+        sel[i]=+b.getAttribute('data-j'); r.querySelectorAll('.seg button').forEach(function(z){z.classList.toggle('on',z===b);});
+      });});
+      list.appendChild(r);
+    });
+    w.querySelector('[data-a="sol"]').addEventListener('click',function(){
+      var n=0,t=0;
+      list.querySelectorAll('.m10-row').forEach(function(r,i){
+        var ev=r.querySelector('.m10-ev'), f=F[i], s=sel[i];
+        r.classList.remove('ok','no');
+        if(s===undefined){ev.innerHTML='<b>Baholanmadi.</b> O‘quv bahosi: <b>'+T[f[1]]+'</b>. '+f[2]; ev.classList.add('on'); return;}
+        t++; if(s===f[1]){n++; r.classList.add('ok');} else r.classList.add('no');
+        ev.innerHTML=(s===f[1]?':ik-ok: Mos keldi. ':':ik-info: Sizning bahoingiz: '+T[s]+'; o‘quv bahosi: <b>'+T[f[1]]+'</b>. ')+f[2]; ev.classList.add('on');
+      });
+      sum.textContent='Mos kelgan baholar: '+n+' / '+F.length+(t<F.length?' (ba’zi bandlar baholanmadi)':'')+'. Farq qilgan bandlarda dalilni o‘qing — bahs normal holat.';
+    });
+    w.querySelector('[data-a="toz"]').addEventListener('click',function(){sel={}; sum.textContent=''; list.querySelectorAll('.m10-row').forEach(function(r){r.classList.remove('ok','no'); r.querySelector('.m10-ev').classList.remove('on'); r.querySelectorAll('.seg button').forEach(function(z){z.classList.remove('on');});});});
+  })();
+  </script>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato fikr yoki harakat</th><th>Nima uchun noto‘g‘ri</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Ovoz aynan akamniki — demak, akam»</td><td>Ovoz klonlash qisqa yozuvdan ham ishonarli natija berishi mumkin</td><td>Shoshilinch pul so‘rovida doim o‘zingiz ma’lum raqamga qayta qo‘ng‘iroq qiling</td></tr>
+    <tr><td>«Men deepfake’ni ko‘rib taniyman»</td><td>Generatorlar tez yaxshilanmoqda; mutaxassislar ham adashadi</td><td>Texnik belgilarga emas, manba va kontekstni tekshirishga tayaning</td></tr>
+    <tr><td>Tasdiqlanmagan «shov-shuvli» xabarni guruhga tarqatish</td><td>Siz ham dezinformatsiya zanjirining bir halqasi bo‘lasiz</td><td>Rasmiy manbada tasdiqlanmaguncha tarqatmang</td></tr>
+    <tr><td>«AI neytral, u xolis qaror qiladi»</td><td>AI o‘qitish ma’lumotidagi notekislikni takrorlaydi</td><td>Muhim qarorlarda (ishga olish, kredit) inson nazorati va audit</td></tr>
+    <tr><td>«AI hamma ishni olib qo‘yadi, o‘qishning foydasi yo‘q»</td><td>Vazifalar o‘zgaradi; chuqur bilim + AI ko‘nikmasi qiymati oshadi</td><td>Kasbingizni chuqur o‘rganing va AI dan foydalanishni mashq qiling</td></tr>
+    <tr><td>«Superintellekt xavfi — bema’nilik» yoki «ertaga dunyo tugaydi»</td><td>Ikkalasi ham dalilsiz qat’iy ishonch</td><td>Xavflarni toifalarga ajrating: hozir real / ehtimoliy / taxminiy</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>AI kasbni emas, ko‘pincha vazifalarni o‘zgartiradi; takroriy matn ishlari ko‘proq, jismoniy va g‘amxo‘rlik ishlari kamroq ta’sirlanadi.</li>
+    <li>Deepfake va ovoz klonlash — bugungi real xavf. Oltin qoida: to‘xta, tekshir, qayta qo‘ng‘iroq qil. Oila bilan kod so‘z.</li>
+    <li>Maxfiylik: suhbatlar saqlanishi va ko‘rib chiqilishi mumkin. Bias: AI ma’lumotdagi notekislikni takrorlaydi.</li>
+    <li>Mualliflik huquqi: o‘qitish va AI asarlari bo‘yicha bahslar davom etmoqda; inson hissasi muhim.</li>
+    <li>Alignment va «qora quti» — haqiqiy ilmiy muammolar; superintellekt xavfi esa olimlar orasida bahsli.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-telefon:</span><b>Kechki qo‘ng‘iroq</b>«Onang kasalxonada, tezda pul tashla» — to‘xtang, otangizga yoki onangizga o‘zingiz qo‘ng‘iroq qiling.</div>
+    <div><span class="e">:ik-chat:</span><b>Telegram kanal</b>«Prezident farmoni» skrinshoti — lex.uz va rasmiy kanallarda bormi? Yo‘q bo‘lsa — tarqatmang.</div>
+    <div><span class="e">:ik-video:</span><b>Instagram reklama</b>Mashhur bloger «kafolatli daromad» va’da qiladi — kafolatli daromad va’dasi o‘zi firibgarlik belgisi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Bank xodimi qo‘ng‘iroq qilib SMS kodni so‘rashi mumkin — bu normal tartib.","a":false,"e":"Hech bir bank xodimi SMS kodni so‘ramaydi. Bu — firibgarlikning aniq belgisi."},
+   {"s":"Deepfake belgilarini bilish uni har doim aniqlashga kafolat beradi.","a":false,"e":"Belgilar yordam beradi, lekin generatorlar yaxshilanmoqda. Manba va kontekstni tekshirish muhimroq."},
+   {"s":"«Yolg‘onchining dividendi» — haqiqiy dalilni ham «bu AI» deb rad etish imkoniyati.","a":true,"e":"Deepfake ko‘payishi bilan odamlar haqiqiy materialga ham ishonmay qo‘yishi mumkin."},
+   {"s":"AI ning xolis emasligi ko‘pincha o‘qitish ma’lumotlaridagi notekislikdan kelib chiqadi.","a":true,"e":"Masalan, ayrim guruhlar ma’lumotda kam ifodalangan bo‘lsa, ularda xato ko‘proq bo‘ladi."},
+   {"s":"Barcha AI olimlari superintellekt yaqin va xavfli degan fikrda.","a":false,"e":"Bahs bor: Hinton va Bengio xavotirda, LeCun kabi olimlar mubolag‘a deb hisoblaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="10-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"«Kuchaytirish» (augmentation) nimani anglatadi?","o":["AI xodimning ish unumini oshiradi, ishni inson boshqaradi","AI xodimni butunlay almashtiradi","Xodim AI dan foydalanishni taqiqlaydi","AI faqat jismoniy ishlarni bajaradi"],"a":0,"e":"Kuchaytirishda kasb saqlanadi, lekin vazifalar tarkibi o‘zgaradi."},
+   {"q":"Qaysi vazifalar AI ta’siriga eng ko‘p uchraydi?","o":["Takroriy matn va ma’lumot bilan ishlash","Elektr montaj ishlari","Bemorlarni parvarish qilish","Bolalar bog‘chasida tarbiya"],"a":0,"e":"Ma’lumot kiritish, oddiy tarjima, shablon xatlar — avtomatlashtirish ehtimoli yuqori."},
+   {"q":"Notanish raqamdan «akangiz» ovozida shoshilinch pul so‘rashdi. Eng to‘g‘ri harakat?","o":["Go‘shakni qo‘yib, akangizning o‘zingizdagi raqamiga qo‘ng‘iroq qilish","Darhol pul o‘tkazish","Karta raqami va SMS kodni aytish","Faqat qisman pul o‘tkazish"],"a":0,"e":"Ma’lum kanal orqali qayta tekshirish — ovozli klon firibgarligiga qarshi eng samarali himoya."},
+   {"q":"Deepfake aniqlashda eng ishonchli yondashuv qaysi?","o":["Manba, kontekst va boshqa mustaqil manbalarni tekshirish","Faqat ko‘z pirpirashiga qarash","Videoni sekinlashtirib ko‘rish kifoya","Ko‘rishlar soni ko‘p bo‘lsa — haqiqiy"],"a":0,"e":"Texnik belgilar eskiradi; manba va kontekstni tekshirish har doim ishlaydi."},
+   {"q":"«Gender Shades» tadqiqoti nimani ko‘rsatgan?","o":["Yuz tahlili tizimlari turli guruhlarda turlicha aniqlik bilan ishlagani","AI hamma guruhlarda bir xil aniq","Yuz tanish texnologiyasi umuman ishlamasligi","Faqat ayollar yuzini taniy olishi"],"a":0,"e":"Qora tanli ayollarda xato oq tanli erkaklarga qaraganda ancha ko‘p bo‘lgan — ma’lumotlar notekisligi sababli."},
+   {"q":"AQSh amaliyotida faqat prompt bilan yaratilgan rasm mualliflik huquqi bilan odatda himoyalanadimi?","o":["Yo‘q, yetarli inson ijodiy hissasi talab qilinadi","Ha, har doim","Ha, agar rasm chiroyli bo‘lsa","Faqat AI kompaniyasiga tegishli bo‘ladi"],"a":0,"e":"AQSh mualliflik huquqi idorasi inson hissasini talab qiladi; boshqa davlatlarda yondashuv farq qilishi mumkin."},
+   {"q":"Alignment muammosi nima?","o":["AI insonlar ko‘zlagan maqsad va qadriyatlarga mos ishlashini ta’minlash","AI ni tezroq ishlatish","AI ga ko‘proq xotira berish","Ekrandagi matnni tekislash"],"a":0,"e":"AI aytilgan maqsadni bajaradi, nazarda tutilganni emas — bu farq xavf manbai."},
+   {"q":"«Qora quti» muammosi deganda nima tushuniladi?","o":["Model nima uchun aynan shu qarorga kelganini to‘liq tushuntirib bo‘lmasligi","Modelning qora rangli interfeysi","Serverlar qorong‘i xonada turishi","Model faqat tunda ishlashi"],"a":0,"e":"Bu muammoni interpretatsiya tadqiqotlari o‘rganadi."},
+   {"q":"Geoffrey Hinton 2023-yilda nima qildi?","o":["Google’dan ketib, AI xavflari haqida ochiq gapira boshladi","AI tadqiqotlarini butunlay to‘xtatishni qonun bilan talab qildi","Birinchi chatbotni yaratdi","Nobel mukofotidan voz kechdi"],"a":0,"e":"U 2023-yil may oyida Google’dan ketdi; 2024-yilda fizika bo‘yicha Nobel oldi."},
+   {"q":"Quyidagilardan qaysi biri bugun «hozir real» xavf hisoblanadi?","o":["Deepfake va ovoz klonlash orqali firibgarlik","AI ning insonlarni yomon ko‘rib qolishi","Robot armiyasining hujumi","AI ning o‘z davlatini tuzishi"],"a":0,"e":"Firibgarlik holatlari keng hujjatlashtirilgan; boshqalari film ssenariylari."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Avtomatlashtirish va kuchaytirishning farqini misol bilan tushuntiring.</summary><p>Avtomatlashtirishda vazifani to‘liq mashina bajaradi (avtomatik transkripsiya); kuchaytirishda AI yordam beradi, inson boshqaradi (AI qoralama yozadi, jurnalist tahrirlaydi).</p></details>
+    <details class="qa"><summary>Nega «kasb» va «vazifa»ni ajratish muhim?</summary><p>AI odatda butun kasbni emas, uning ayrim vazifalarini o‘zgartiradi. Kasb vazifalarini tahlil qilib, qaysi qism o‘zgarishini va qaysi ko‘nikmani rivojlantirish kerakligini aniqlash mumkin.</p></details>
+    <details class="qa"><summary>Deepfake videoning 4 ta belgisini ayting. Nega ular yetarli emas?</summary><p>Lab va ovoz sinxron emas, g‘ayritabiiy pirpirash, yuz chegarasining «suzishi», yorug‘lik va soya nomuvofiqligi. Generatorlar yaxshilangani sababli belgilar kamaymoqda — manba va kontekstni tekshirish shart.</p></details>
+    <details class="qa"><summary>«Qarindoshdan qo‘ng‘iroq» firibgarligidan qanday himoyalanish mumkin?</summary><p>To‘xtash, go‘shakni qo‘yib ma’lum raqamga qayta qo‘ng‘iroq qilish, oilaviy kod so‘z, SMS kod va karta ma’lumotlarini hech kimga aytmaslik, keksa qarindoshlarni ogohlantirish.</p></details>
+    <details class="qa"><summary>AI dezinformatsiyani qanday o‘zgartirdi?</summary><p>Soxta kontent arzonlashdi, ishonarliroq va shaxsiylashtirilgan bo‘ldi. Shuningdek «yolg‘onchining dividendi» paydo bo‘ldi — haqiqiy dalilni ham soxta deb rad etish.</p></details>
+    <details class="qa"><summary>AI xolisligi (bias) qayerdan kelib chiqadi? Ikki misol keltiring.</summary><p>O‘qitish ma’lumotlaridagi notekislik va tarixiy adolatsizliklardan. Misollar: yuz tanish tizimlarining turli guruhlarda turlicha aniqligi; o‘tgan yillar ma’lumotidan o‘rgangan rezyume saralash tizimi.</p></details>
+    <details class="qa"><summary>Mualliflik huquqi bo‘yicha qaysi ikki asosiy savol hali hal qilinmagan?</summary><p>Mualliflar asarlarida ruxsatsiz o‘qitish qonuniymi va AI yaratgan asar kimga tegishli (inson hissasi qancha bo‘lishi kerak).</p></details>
+    <details class="qa"><summary>Alignment muammosini ertak yoki o‘yin misolida tushuntiring.</summary><p>Tekkan narsasi oltinga aylanadigan shoh — aytilgan istak bajarildi, lekin nazarda tutilgan maqsad emas. Qayiq poygasida bonus yig‘ib aylanadigan AI — ochko maqsadini bajardi, poygani yutish emas.</p></details>
+    <details class="qa"><summary>Nega Hinton kabi olimlar AI dan ogohlantiradi va ularga kim e’tiroz bildiradi?</summary><p>Ular AI insondan aqlliroq bo‘lishi va biz uni nazorat qila olmasligimiz mumkinligidan xavotirda. LeCun kabi olimlar bugungi modellar dunyoni chuqur tushunmasligini va bu qo‘rquvlar mubolag‘a ekanini aytadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Kurs dasturidagi mustaqil ta’lim mavzusi: <b>«Bitta deepfake yoki AI orqali tarqatilgan yolg‘on xabar holatini tahlil qilish»</b> (4 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi holat turi bo‘yicha <b>real</b> holatni toping (ishonchli OAV, fakt-cheking saytlari, rasmiy ogohlantirishlar). Shaxsiy hayotga oid yoki zararli materialni tarqatmang — faqat tavsiflang.</li>
+    <li>Holatni tavsiflang: qachon, qayerda, qanday platformada, kim nishonga olingan, qanday zarar yetgan (yoki yetishi mumkin edi).</li>
+    <li>Soxtalik qanday aniqlangan: texnik belgilar, kontekst, rasmiy rad etish. Qaysi belgilarni oddiy odam ham sezishi mumkin edi?</li>
+    <li>Himoya choralari: shaxs, oila, platforma va davlat darajasida nima qilish kerak edi. 1 sahifalik eslatma (pamyatka) tayyorlang — masalan, buvingiz uchun.</li>
+    <li>Barcha manbalarni havolasi va sanasi bilan ko‘rsating.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Ovozli klon orqali «qarindosh» firibgarligi holati (istalgan mamlakat).","Mashhur shaxsning soxta videosi bilan investitsiya reklamasi.","Korporativ deepfake videoqo‘ng‘iroq firibgarligi.","Tabiiy ofat yoki favqulodda vaziyat haqida AI yaratgan soxta rasm.","Saylov yoki siyosiy jarayon bilan bog‘liq soxta audio yoki video.","Soxta «rasmiy hujjat» skrinshoti (qaror, buyruq, e’lon) tarqalishi.","AI yordamida yozilgan soxta yangiliklar sayti yoki kanallari tarmog‘i.","Mashhur shaxsning soxta rasmi tarqalib, keyin rad etilgan holat.","Soxta tibbiy maslahat yoki «mo‘jizaviy dori» reklamasi (deepfake shifokor bilan).","Onlayn do‘kon yoki xizmat uchun AI yaratgan soxta sharhlar (otzivlar) tarmog‘i.","Talabalar yoki maktab o‘quvchilariga qaratilgan deepfake kiberbulling holati (shaxslarni oshkor qilmasdan).","O‘zbek tilidagi Telegram yoki Instagram kanallarida uchragan AI ga oid firibgarlik yoki soxta xabar (manbasi bilan)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (mustaqil ish)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Holat ishonchli manbalar asosida aniq tavsiflangan (sana, platforma, zarar)</td><td>1</td></tr>
+    <tr><td>Soxtalik belgilari va aniqlash usuli tahlil qilingan</td><td>1</td></tr>
+    <tr><td>Himoya choralari amaliy, auditoriyaga mos eslatma tayyorlangan</td><td>2</td></tr>
+    <tr><td>Manbalar havola va sana bilan, axloqiy me’yorlarga rioya qilingan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Ish o‘rinlari</b>AI vazifalarni o‘zgartiradi; yutuvchi — soha bilimi + AI ko‘nikmasi bor odam. Raqamlar — taxmin.</div>
+    <div><b>Deepfake</b>Soxta video, rasm, ovoz — bugungi real xavf; texnik belgilar yetarli emas.</div>
+    <div><b>Oltin qoida</b>To‘xta → tekshir → o‘zing ma’lum raqamga qayta qo‘ng‘iroq qil. Oilaviy kod so‘z.</div>
+    <div><b>Dezinformatsiya</b>Tasdiqlanmagan xabarni tarqatmang; «yolg‘onchining dividendi»dan ehtiyot bo‘ling.</div>
+    <div><b>Maxfiylik</b>Suhbatlar saqlanishi va ko‘rib chiqilishi mumkin — maxfiy ma’lumotni yozmang.</div>
+    <div><b>Bias</b>AI ma’lumotdagi notekislikni takrorlaydi; muhim qarorlarda inson nazorati kerak.</div>
+    <div><b>Mualliflik huquqi</b>Sud bahslari davom etmoqda; inson ijodiy hissasi va shartlarni o‘qish muhim.</div>
+    <div><b>Nazorat muammosi</b>Alignment va «qora quti» — real ilmiy savollar; superintellekt xavfi — ochiq bahs.</div>
+  </div>
+</section>

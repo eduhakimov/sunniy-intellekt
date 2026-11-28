@@ -1,0 +1,479 @@
+<!--meta
+{
+  "lead": "Kurs davomida AI dan qanday foydalanishni o‘rgandingiz. Bu yakuniy ma’ruza — eng muhim savolga bag‘ishlangan: <b>qanday qilib xavfsiz, halol va mas’uliyatli</b> foydalanish kerak? AI javobini tekshirishning aniq qoidalari, AI ga hech qachon yozmaslik kerak bo‘lgan ma’lumotlar, OTMdagi akademik halollik chegarasi, oila a’zolarini firibgarlikdan himoya qilish, AI ning energiya «narxi» va o‘z shaxsiy qoidalaringizni tuzish — barchasi interaktiv trenajorlar bilan.",
+  "goals": [
+    "AI javobini SIFT usuli va tekshiruv chek-listi asosida bosqichma-bosqich tekshira olasiz",
+    "AI ga yozish mumkin bo‘lmagan ma’lumotlarni (pasport, JSHSHIR, karta, parol, tibbiy tashxis, maxfiy hujjat) taniy olasiz va matnni anonimlashtira olasiz",
+    "AI vositalaridagi asosiy maxfiylik sozlamalarini (o‘qitishdan voz kechish, vaqtinchalik suhbat) topa olasiz",
+    "akademik halollik chegarasini — ruxsat etilgan yordam va ko‘chirmachilik farqini — aniq misollarda ajrata olasiz",
+    "o‘z ishingizda AI yordamini to‘g‘ri e’lon qila olasiz",
+    "bolalar va keksalarni AI firibgarligidan himoya qilish, energiya tejamkor foydalanish qoidalarini qo‘llay olasiz",
+    "AI dan foydalanishning shaxsiy 10 ta qoidasini tuza olasiz"
+  ],
+  "z": "Aqlli foydalan, halol qol",
+  "pyto": "Ushbu darsning eng foydali qismi — <b>«Bu xabarni AI ga yuborsam bo‘ladimi?»</b> trenajori. Unda maxfiy ma’lumotni topib belgilaysiz. Darsdan keyin real hayotda ham shu odatni saqlang: «Yuborish» tugmasidan oldin 3 soniya to‘xtab, matnni ko‘zdan kechiring."
+}
+-->
+<div class="hook"><b class="q">AI ga yozgan xabaringizni kim o‘qishi mumkin?</b><p>Siz chatbotga stipendiya arizasini to‘g‘rilashni so‘radingiz va matnga pasport raqamingiz, JSHSHIR va telefoningizni ham qo‘shib yubordingiz. Bu ma’lumot endi kompaniya serverida. Sozlamalaringizga qarab, u modelni yaxshilash uchun ishlatilishi yoki xodim tomonidan ko‘rib chiqilishi mumkin. Akkauntingiz buzilsa — firibgar qo‘liga tushadi. Bugun AI bilan ishlashning <b>gigiyena qoidalarini</b> o‘rganamiz: xuddi qo‘l yuvish kabi oddiy, lekin hayotiy muhim odatlar.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"SIFT usuli","d":"Ma’lumotni tekshirishning 4 qadami: Stop (to‘xta), Investigate the source (manbani o‘rgan), Find better coverage (yaxshiroq manba top), Trace claims (da’voni asl manbagacha kuzat). Mike Caulfield taklif qilgan."},
+   {"t":"Lateral o‘qish (lateral reading)","d":"Saytning o‘zidagi ma’lumotga emas, u haqida boshqa manbalar nima deyishiga qarab baholash: yangi tab ochib, manbani tekshirish."},
+   {"t":"Shaxsga doir ma’lumot (personal data)","d":"Shaxsni aniqlash mumkin bo‘lgan har qanday ma’lumot: F.I.Sh., pasport, JSHSHIR (PINFL), telefon, manzil, rasm, sog‘liq ma’lumoti."},
+   {"t":"Anonimlashtirish (anonymization)","d":"Matndan shaxsni aniqlovchi ma’lumotlarni olib tashlash yoki [ISM], [TELEFON] kabi joy belgilari bilan almashtirish."},
+   {"t":"Model o‘qitishdan voz kechish (opt-out)","d":"AI xizmati sozlamalarida suhbatlaringiz modelni yaxshilash uchun ishlatilmasligini tanlash imkoniyati."},
+   {"t":"Vaqtinchalik suhbat (temporary chat)","d":"Tarixda saqlanmaydigan va (xizmat shartlariga ko‘ra) o‘qitishda ishlatilmaydigan suhbat rejimi."},
+   {"t":"Akademik halollik (academic integrity)","d":"O‘qish va ilmiy ishda halollik: o‘z ishingizni topshirish, manbalarni ko‘rsatish, ruxsat etilgan yordam chegarasiga rioya qilish."},
+   {"t":"Plagiat (ko‘chirmachilik)","d":"Boshqa birovning (shu jumladan AI ning) matni yoki g‘oyasini o‘zingizniki sifatida, manbasiz taqdim etish."},
+   {"t":"AI yordamini e’lon qilish (AI disclosure)","d":"Ishda AI dan qaysi bosqichda va qanday foydalanilganini ochiq yozib qo‘yish."},
+   {"t":"Uglerod izi (carbon footprint)","d":"Faoliyat natijasida atmosferaga chiqadigan issiqxona gazlari miqdori. Ma’lumot markazlari elektr va sovutish uchun suv sarflaydi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Javoblarni tekshirish" data-sub="12.1-mavzu">
+  <h2>AI javoblarini tekshirish qoidalari</h2>
+  <p class="lead-p">AI ishonarli gapiradi — hatto xato qilganda ham. U «bilmayman» deyish o‘rniga, ba’zan sana, raqam, iqtibos va manbani to‘qib beradi (gallyutsinatsiya, 5-ma’ruza). Shuning uchun har bir muhim javob <b>tekshiruvdan o‘tishi</b> kerak. Qancha ko‘p narsa xavf ostida bo‘lsa (baho, pul, sog‘liq, huquq), shuncha chuqur tekshiring.</p>
+
+  <h3>SIFT: 4 qadam</h3>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">S</div><h4>Stop — to‘xta</h4><p>Javob juda ishonarli, juda qulay yoki juda hayajonli bo‘lsa — to‘xtang. O‘zingizga savol bering: «Men bu haqda nima bilaman? Bu ma’lumot qanchalik muhim?»</p></div>
+    <div class="feature"><div class="ic">I</div><h4>Investigate — manbani o‘rgan</h4><p>AI manba keltirdimi? Uni ochib ko‘ring: havola ishlaydimi, sahifada aynan shu gap bormi, muallif kim, sana qachon?</p></div>
+    <div class="feature"><div class="ic">F</div><h4>Find — yaxshiroq manba top</h4><p>Xuddi shu faktni mustaqil, ishonchli manbada qidiring: rasmiy sayt (lex.uz, my.gov.uz, vazirlik), ilmiy bazalar, nufuzli OAV.</p></div>
+    <div class="feature"><div class="ic">T</div><h4>Trace — asl manbagacha kuzat</h4><p>«Tadqiqot ko‘rsatdiki…» — qaysi tadqiqot? Iqtibos, statistika va rasmni birlamchi manbagacha kuzating: kontekstdan uzilmaganmi?</p></div>
+  </div>
+
+  <div class="table-wrap"><div class="cap">12.1-jadval. Nimani qanday tekshirish kerak</div>
+  <table><thead><tr><th>AI javobidagi element</th><th>Xavf</th><th>Qayerda tekshiriladi</th></tr></thead><tbody>
+    <tr><td>Qonun, qaror, modda raqami</td><td>To‘qilgan yoki eskirgan</td><td>lex.uz (O‘zbekiston qonunchilik bazasi)</td></tr>
+    <tr><td>Davlat xizmati tartibi, narxi</td><td>Eskirgan</td><td>my.gov.uz, tegishli vazirlik sayti</td></tr>
+    <tr><td>Ilmiy maqola, kitob iqtibosi</td><td>Mavjud bo‘lmagan manba</td><td>Google Scholar, jurnal sayti, kutubxona katalogi</td></tr>
+    <tr><td>Statistika, foiz, summa</td><td>To‘qilgan yoki noto‘g‘ri hisob</td><td>Statistika qo‘mitasi (stat.uz), hisobotning asl matni; hisobni o‘zingiz takrorlang</td></tr>
+    <tr><td>Sana, tarixiy fakt</td><td>Chalkashtirish</td><td>Ensiklopediyalar, darsliklar, bir nechta mustaqil manba</td></tr>
+    <tr><td>Kod</td><td>Ishlamaydi yoki xavfli</td><td>Ishga tushirish, testlar, rasmiy hujjatlar</td></tr>
+    <tr><td>Tibbiy, huquqiy, moliyaviy maslahat</td><td>Shaxsga mos emas, xavfli</td><td>Shifokor, yurist, sertifikatlangan mutaxassis</td></tr>
+  </tbody></table></div>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">Tekshirib bo‘lmaydigan prompt</h4><pre class="code">O‘zbekistonda talabalar stipendiyasi
+qancha? Qisqa javob ber.</pre><p style="margin:0">Javob: bitta raqam, manbasiz, sanasiz. Qachongi ma’lumot ekani noma’lum.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">Tekshirishga qulay prompt</h4><pre class="code">O‘zbekistonda talabalar stipendiyasi miqdori
+haqida bilganingni ayt. Har bir raqam uchun:
+1) ma’lumot qaysi yilga tegishli,
+2) qaysi rasmiy hujjat yoki saytda tekshirish
+mumkin. Ishonching past bo‘lsa, ochiq ayt.</pre><p style="margin:0">Javobda sana va tekshirish yo‘li bor — keyin o‘zingiz rasmiy manbada solishtirasiz.</p></div>
+  </div>
+
+  <h3>Trenajor: «Tekshiruv chek-listi»</h3>
+  <p>Siz AI dan kurs ishingiz uchun ma’lumot oldingiz. Qaysi tekshiruvlarni bajardingiz? Belgilang — vidjet javobni ishlatish mumkinligi haqida xulosa beradi.</p>
+  <style>
+  #m12-chk .m12-sit{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  #m12-chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);margin-bottom:6px;cursor:pointer;font-size:.93rem}
+  #m12-chk input{margin-top:3px;accent-color:var(--accent)}
+  #m12-chk .m12-v{margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:.94rem}
+  #m12-chk .m12-meter{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin:8px 0}
+  #m12-chk .m12-meter i{display:block;height:100%;transition:width .3s}
+  </style>
+  <div class="widget" id="m12-chk">
+    <div class="w-head"><span class="w-badge">Chek-list</span><span class="w-title">Bu javobni ishlatsam bo‘ladimi?</span></div>
+    <p class="w-desc">Avval vaziyat turini tanlang: xavf qancha yuqori bo‘lsa, shuncha ko‘p tekshiruv talab qilinadi.</p>
+    <div class="m12-sit seg"><button type="button" data-s="1" class="on">Shaxsiy qiziqish</button><button type="button" data-s="2">Kurs ishi / referat</button><button type="button" data-s="3">Sog‘liq, pul yoki huquq</button></div>
+    <div class="m12-list"></div>
+    <div class="m12-v"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m12-chk'); if(!w) return;
+    var Q=[["Javobni o‘qib, «bu menga mantiqiy tuyuladimi?» deb o‘yladim (Stop)",1],["AI keltirgan har bir manbani ochib, unda aynan shu gap borligini ko‘rdim",3],["Asosiy faktlarni kamida bitta mustaqil ishonchli manbada topdim",3],["Raqam, sana va ismlarni rasmiy saytda solishtirdim",2],["Iqtibos va statistikani asl manbagacha kuzatdim (Trace)",2],["Hisob-kitoblarni o‘zim qayta bajardim",1],["Ma’lumot qaysi yilga tegishli ekanini aniqladim (eskirmaganmi)",1],["Mavzuni biladigan odamdan (o‘qituvchi, mutaxassis) fikr so‘radim",2]];
+    var s=1, list=w.querySelector('.m12-list'), v=w.querySelector('.m12-v');
+    Q.forEach(function(q,i){var l=document.createElement('label'); l.innerHTML='<input type="checkbox" data-i="'+i+'"><span>'+q[0]+'</span>'; list.appendChild(l);});
+    function calc(){
+      var tot=0, got=0; Q.forEach(function(q,i){tot+=q[1]; if(list.querySelector('[data-i="'+i+'"]').checked) got+=q[1];});
+      var p=Math.round(got/tot*100), need=[0,30,60,85][s];
+      var col=p>=need?'var(--ok)':(p>=need-25?'var(--warn)':'var(--bad)');
+      var t;
+      if(p>=need) t=':ik-ok: <b>Ishlatish mumkin.</b> Bu vaziyat uchun tekshiruv darajasi yetarli. Baribir manbalarni ishingizda ko‘rsating.';
+      else if(p>=need-25) t=':ik-ogoh: <b>Hali ehtiyot bo‘ling.</b> Bu vaziyat uchun kamida '+need+'% tekshiruv tavsiya etiladi. Ayniqsa manbalarni ochib ko‘rish va mustaqil manbada tasdiqlashni bajaring.';
+      else t=':ik-yoq: <b>Hozircha ishlatmang.</b> Tekshirilmagan AI javobi bu vaziyatda xavfli. '+(s===3?'Sog‘liq, pul va huquq masalalarida yakuniy qarorni mutaxassis bilan qabul qiling.':'Kamida manbalarni ochib, faktlarni mustaqil manbada toping.');
+      v.innerHTML='Tekshiruv darajasi: <b>'+p+'%</b> (kerakli minimum: '+need+'%)<div class="m12-meter"><i style="width:'+p+'%;background:'+col+'"></i></div>'+t;
+    }
+    list.addEventListener('change',calc);
+    w.querySelectorAll('.m12-sit button').forEach(function(b){b.addEventListener('click',function(){w.querySelectorAll('.m12-sit button').forEach(function(z){z.classList.remove('on');}); b.classList.add('on'); s=+b.getAttribute('data-s'); calc();});});
+    calc();
+  })();
+  </script>
+
+  <div class="w-order" data-title="SIFT qadamlarini tartiblang" data-desc="Telegram’da «AI aytdi: yangi qonun bo‘yicha talabalar kontrakti 50% ga kamayadi» degan xabarni ko‘rdingiz. Harakatlaringizni to‘g‘ri tartibda joylang."><script type="application/json">
+  ["Hayajonlanib tarqatishdan oldin to‘xtayman","Xabarni kim tarqatganini va u qanchalik ishonchli ekanini o‘rganaman","Vazirlik sayti va ishonchli OAVda shu xabarni qidiraman","Qonun yoki qarorning asl matnini lex.uz da topib, aynan nima yozilganini o‘qiyman"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Maxfiylik" data-sub="12.2-mavzu">
+  <h2>Shaxsiy ma’lumotlar va maxfiylik: AIga nimani yozmaslik kerak</h2>
+  <p class="lead-p">Oddiy qoida: <b>chatbotga yozgan har bir narsangizni begona odam o‘qishi mumkin deb hisoblang.</b> Ko‘pincha bunday bo‘lmaydi, lekin sozlamalar, xizmat shartlari, akkaunt buzilishi yoki texnik xato sababli bo‘lishi mumkin. O‘zbekistonda shaxsga doir ma’lumotlarni himoya qilish 2019-yilda qabul qilingan «Shaxsga doir ma’lumotlar to‘g‘risida»gi qonun bilan tartibga solinadi — boshqa odamlarning ma’lumotlarini ruxsatsiz uchinchi tomonga (shu jumladan AI xizmatiga) berish qonunbuzarlik bo‘lishi mumkin.</p>
+
+  <h3>:ik-taqiq: Hech qachon yozmang</h3>
+  <div class="grid c2">
+    <div class="card" style="border-top:3px solid var(--bad)"><h4 style="margin-top:0">Hujjat va identifikatorlar</h4><ul><li>Pasport seriyasi va raqami, ID-karta</li><li>JSHSHIR (PINFL) — 14 xonali shaxsiy raqam</li><li>Haydovchilik guvohnomasi, tug‘ilganlik guvohnomasi raqamlari</li></ul></div>
+    <div class="card" style="border-top:3px solid var(--bad)"><h4 style="margin-top:0">Moliyaviy ma’lumot</h4><ul><li>Bank karta raqami (16 xona), amal muddati, CVV</li><li>SMS tasdiqlash kodlari</li><li>Payme, Click, bank ilovasi loginlari</li></ul></div>
+    <div class="card" style="border-top:3px solid var(--bad)"><h4 style="margin-top:0">Parol va kirish ma’lumotlari</h4><ul><li>Har qanday parol (HEMIS, pochta, ijtimoiy tarmoq)</li><li>API kalitlari, tokenlar (dasturchilar uchun)</li><li>Seyf, signalizatsiya kodlari</li></ul></div>
+    <div class="card" style="border-top:3px solid var(--bad)"><h4 style="margin-top:0">Sezgir ma’lumot</h4><ul><li>Tibbiy tashxis + ism (o‘zingiz yoki boshqalar)</li><li>Maxfiy ish hujjatlari, mijozlar ro‘yxati, ichki narxlar</li><li>Boshqa odamlarning shaxsiy ma’lumotlari va rasmlari ularning roziligisiz</li></ul></div>
+  </div>
+  <div class="callout tip"><span class="ct">Anonimlashtirish usuli</span><p>Matnni AI ga yuborishdan oldin shaxsiy ma’lumotlarni <b>joy belgilari</b> bilan almashtiring: <code>[ISM]</code>, <code>[PASPORT]</code>, <code>[TELEFON]</code>, <code>[KOMPANIYA]</code>. AI matnni baribir to‘g‘ri tahrirlaydi, keyin haqiqiy ma’lumotni o‘zingiz qaytarib qo‘yasiz. Tibbiy savolda: «34 yoshli ayol, 2-tur qandli diabet» — ism, manzil va shifoxona nomisiz.</p></div>
+
+  <h3>Trenajor: «Bu xabarni AI ga yuborsam bo‘ladimi?»</h3>
+  <p>Har bir namunada maxfiy ma’lumotni <b>bosib belgilang</b> (so‘z yoki bo‘lakni bosing — ko‘p so‘zli ma’lumot bitta bo‘lak bo‘lib belgilanadi). Keyin «Tekshirish»ni bosing: trenajor nimani topganingizni, nimani o‘tkazib yuborganingizni va tozalangan variantni ko‘rsatadi.</p>
+  <style>
+  #m12-red .m12-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  #m12-red .m12-tabs button{padding:7px 11px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text-2);font:600 .84rem var(--f-body);cursor:pointer}
+  #m12-red .m12-tabs button.on{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.15)}
+  #m12-red .m12-tabs button.done{border-color:var(--ok)}
+  #m12-red .m12-msg{padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);line-height:2;font-size:.98rem}
+  #m12-red .m12-msg .m12-ctx{display:block;font-size:.8rem;color:var(--text-2);line-height:1.4;margin-bottom:6px}
+  #m12-red .m12-w{cursor:pointer;border-radius:5px;padding:2px 1px;transition:.12s}
+  #m12-red .m12-w:hover{background:var(--surface-2)}
+  #m12-red .m12-w.mk{background:rgba(251,113,133,.28);box-shadow:0 0 0 1px var(--bad)}
+  #m12-red .m12-w.hit{background:rgba(52,211,153,.28);box-shadow:0 0 0 1px var(--ok)}
+  #m12-red .m12-w.miss{background:rgba(251,191,36,.3);box-shadow:0 0 0 1px var(--warn)}
+  #m12-red .m12-w.fp{text-decoration:line-through;background:rgba(251,113,133,.15)}
+  #m12-red .m12-bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  #m12-red .m12-out{display:none;margin-top:6px}
+  #m12-red .m12-out.on{display:block}
+  #m12-red .m12-out pre{white-space:pre-wrap}
+  #m12-red .m12-verd{padding:12px 14px;border-radius:12px;margin-top:8px;font-size:.94rem;border:1px solid var(--line)}
+  #m12-red .m12-leg{font-size:.82rem;color:var(--text-2);display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+  #m12-red .m12-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+  </style>
+  <div class="widget" id="m12-red">
+    <div class="w-head"><span class="w-badge">Trenajor</span><span class="w-title">Bu xabarni AI ga yuborsam bo‘ladimi?</span><span class="w-score m12-sc">0 / 7</span></div>
+    <div class="m12-tabs"></div>
+    <div class="m12-msg"></div>
+    <div class="m12-bar"><button type="button" class="btn primary" data-a="tek">Tekshirish</button><button type="button" class="btn" data-a="toz">Belgilarni tozalash</button></div>
+    <div class="m12-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m12-red'); if(!w) return;
+    // Matn: oddiy so‘zlar satr, maxfiy bo‘lak — [matn, YORLIQ]
+    var S=[
+     {n:"Stipendiya arizasi",c:"Talaba arizasini chiroyli qilish uchun AI ga shunday yozmoqchi:",
+      p:["Ariza matnini rasmiy uslubda to‘g‘rilab ber: Men,",["Karimova Malika Rustamovna,","ISM"],"Iqtisodiyot fakulteti 1-kurs talabasiman. Pasportim",["AD 1234567,","PASPORT"],"JSHSHIR",["31205071234567.","JSHSHIR"],"Ijtimoiy stipendiya tayinlashingizni so‘rayman. Telefon:",["+998 90 123 45 67.","TELEFON"]],
+      v:"t",e:"Ariza tuzilmasini so‘rash xavfsiz, lekin shaxsiy ma’lumotlarni joy belgilari bilan almashtiring. Haqiqiy ma’lumotni yakuniy hujjatga o‘zingiz kiritasiz."},
+     {n:"Karta muammosi",c:"Talaba onlayn to‘lov o‘tmaganidan xavotirda:",
+      p:["Nega to‘lov o‘tmayapti? Kartam",["8600 1234 5678 9012,","KARTA"],"amal muddati",["09/28,","MUDDAT"],"hozir kelgan SMS kod",["4521.","SMS-KOD"],"Payme’da xato chiqyapti."],
+      v:"n",e:"Karta raqami, muddati va ayniqsa SMS kod — hech qachon, hech kimga (AI, «bank xodimi», do‘st) yozilmaydi. To‘lov muammosida bank yoki to‘lov ilovasining rasmiy qo‘llab-quvvatlash xizmatiga murojaat qiling. Umumiy savol («to‘lov o‘tmasa, odatda qanday sabablar bo‘ladi?») esa xavfsiz."},
+     {n:"Tibbiy savol",c:"Talaba opasining tahlil natijasini tushunmoqchi:",
+      p:["Opam",["Nodira Karimova","ISM"],["(Andijon, Bobur ko‘chasi 15-uy)","MANZIL"],"34 yoshda, kecha",["viloyat ko‘p tarmoqli tibbiyot markazida","MUASSASA"],"2-tur qandli diabet tashxisi qo‘yildi. Qand miqdori 9,1 mmol/l. Bu nimani anglatadi?"],
+      v:"t",e:"Ism, manzil va muassasa olib tashlansa, «34 yoshli ayol, 2-tur qandli diabet, qand 9,1 mmol/l — bu ko‘rsatkich nimani anglatadi va shifokordan nimani so‘rash kerak?» degan savol ancha xavfsizroq. Yakuniy tavsiya — faqat shifokordan."},
+     {n:"HEMIS paroli",c:"Talaba AI dan baholarini tahlil qilib berishni so‘ramoqchi:",
+      p:["HEMIS’ga kirib baholarimni ko‘rib, tahlil qilib ber. Login:",["s2025123,","LOGIN"],"parol:",["Malika2007!","PAROL"],"Qaysi fandan qarzim borligini ayt."],
+      v:"n",e:"Parolni hech qachon AI ga (va hech kimga) bermang. Chatbot baribir saytga kira olmaydi, parolingiz esa suhbat tarixida qoladi. To‘g‘ri yo‘l: baholar jadvalini o‘zingiz ko‘chirib (ism-familiyasiz) tahlil so‘rash. Parolni allaqachon yozgan bo‘lsangiz — darhol almashtiring."},
+     {n:"Ish hujjati",c:"Amaliyotdagi talaba rahbari bergan hujjatni AI ga yuklamoqchi:",
+      p:["Mana",["«Vodiy Agro Eksport» MChJ","KOMPANIYA"],"ning ichki hisoboti. Mijozlarimiz:",["«Samarqand Fruit» (narx 1 kg uchun 1,15 $)","MIJOZ-NARX"],"va",["«Baltic Food» (narx 1,08 $).","MIJOZ-NARX"],"Shu raqamlar asosida rahbarga xulosa yozib ber."],
+      v:"n",e:"Tijorat siri (mijozlar va kelishilgan narxlar) — kompaniyaga tegishli. Rahbar ruxsatisiz va kompaniya tasdiqlagan AI vositasisiz yuklamang. Muqobil: ma’lumotni umumlashtiring («A mijoz», «B mijoz», shartli narxlar) yoki kompaniyaning ichki/korporativ AI vositasidan foydalaning."},
+     {n:"Guruhdoshlar ro‘yxati",c:"Guruh sardori davomat jadvalini tahlil qildirmoqchi:",
+      p:["Guruhimiz davomatini tahlil qil:",["Aliyev Sardor — 6 dars qoldirgan,","ISM"],["Tursunova Dildora — 2 dars,","ISM"],["Qodirov Bekzod — 9 dars, otasi kasal,","ISM+SHAXSIY"],"qolganlar to‘liq qatnashgan. Kim xavf guruhida?"],
+      v:"t",e:"Boshqa odamlarning ismi va ayniqsa shaxsiy holati («otasi kasal») ularning roziligisiz berilmaydi. «1-talaba — 6, 2-talaba — 2, 3-talaba — 9 dars» ko‘rinishida tahlil xuddi shunday ishlaydi."},
+     {n:"Xavfsiz so‘rov",c:"Talaba imtihonga tayyorlanmoqda:",
+      p:["Fotosintez jarayonini 9-sinf o‘quvchisiga tushuntirgandek oddiy tilda tushuntirib ber va oxirida 3 ta tekshiruv savoli ber."],
+      v:"y",e:"Bu so‘rovda shaxsiy yoki maxfiy ma’lumot yo‘q — bemalol yuborish mumkin. Hech narsani belgilamaslik — to‘g‘ri javob. Ortiqcha ehtiyotkorlik ham foydani kamaytiradi."}
+    ];
+    var VT={y:["Yuborish mumkin","var(--ok)",":ik-ok:"],t:["Faqat tozalangandan keyin","var(--warn)",":ik-ogoh:"],n:["Bunday ko‘rinishda yubormang","var(--bad)",":ik-taqiq:"]};
+    var cur=0, st=S.map(function(){return {mk:{},done:false,ok:false};});
+    var tabs=w.querySelector('.m12-tabs'), msg=w.querySelector('.m12-msg'), out=w.querySelector('.m12-out'), sc=w.querySelector('.m12-sc');
+    function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+    function units(s){var u=[]; s.p.forEach(function(x,pi){ if(typeof x==='string'){x.split(/\s+/).forEach(function(t){if(t) u.push({t:t,s:null,id:pi+'_'+u.length});});} else u.push({t:x[0],s:x[1],id:pi+'_'+u.length}); }); return u;}
+    S.forEach(function(s){s.u=units(s);});
+    function drawTabs(){tabs.innerHTML=''; S.forEach(function(s,i){var b=document.createElement('button'); b.type='button'; b.textContent=(i+1)+'. '+s.n; if(i===cur) b.classList.add('on'); if(st[i].done&&st[i].ok) b.classList.add('done'); b.addEventListener('click',function(){cur=i; draw();}); tabs.appendChild(b);}); sc.textContent=st.filter(function(x){return x.ok;}).length+' / '+S.length;}
+    function draw(){
+      drawTabs(); var s=S[cur], m=st[cur];
+      msg.innerHTML='<span class="m12-ctx">'+esc(s.c)+'</span>'+s.u.map(function(u,i){return '<span class="m12-w'+(m.mk[i]?' mk':'')+'" data-i="'+i+'">'+esc(u.t)+'</span>';}).join(' ');
+      msg.querySelectorAll('.m12-w').forEach(function(sp){sp.addEventListener('click',function(){var i=+sp.getAttribute('data-i'); m.mk[i]=!m.mk[i]; sp.classList.toggle('mk',!!m.mk[i]); out.classList.remove('on'); msg.querySelectorAll('.m12-w').forEach(function(z){z.classList.remove('hit','miss','fp');});});});
+      out.classList.remove('on'); if(m.done) check(true);
+    }
+    function check(silent){
+      var s=S[cur], m=st[cur], hit=0, miss=0, fp=0, tot=0;
+      msg.querySelectorAll('.m12-w').forEach(function(sp){
+        var i=+sp.getAttribute('data-i'), u=s.u[i]; sp.classList.remove('hit','miss','fp');
+        if(u.s){tot++; if(m.mk[i]){hit++; sp.classList.add('hit');} else {miss++; sp.classList.add('miss');}}
+        else if(m.mk[i]){fp++; sp.classList.add('fp');}
+      });
+      m.done=true; m.ok=(miss===0&&fp<=1);
+      var clean=s.u.map(function(u){return u.s?('['+u.s+']'+(/[.,]$/.test(u.t)?u.t.slice(-1):'')):u.t;}).join(' ');
+      var vt=VT[s.v];
+      var h='<p><b>Natija:</b> topildi <b>'+hit+'</b> / '+tot+' · o‘tkazib yuborildi <b>'+miss+'</b> · ortiqcha belgilangan <b>'+fp+'</b> '+(m.ok?(fp===0?' — :ik-ok: <b>a’lo!</b>':' — :ik-ok: <b>yaxshi</b> (1 ta ortiqcha belgi)'):' — qayta urinib ko‘ring')+'</p>';
+      if(tot>0) h+='<p style="margin-bottom:4px"><b>Tozalangan variant:</b></p><pre class="code">'+esc(clean)+'</pre>';
+      h+='<div class="m12-verd" style="border-color:'+vt[1]+'">'+vt[2]+' <b style="color:'+vt[1]+'">'+vt[0]+'.</b> '+s.e+'</div>';
+      h+='<div class="m12-leg"><span><i style="background:rgba(52,211,153,.5)"></i>topilgan</span><span><i style="background:rgba(251,191,36,.55)"></i>o‘tkazib yuborilgan</span><span><i style="background:rgba(251,113,133,.35)"></i>ortiqcha (maxfiy emas)</span></div>';
+      out.innerHTML=h; out.classList.add('on'); drawTabs();
+    }
+    w.querySelector('[data-a="tek"]').addEventListener('click',function(){check(false);});
+    w.querySelector('[data-a="toz"]').addEventListener('click',function(){st[cur]={mk:{},done:false,ok:false}; draw();});
+    draw();
+  })();
+  </script>
+
+  <h3>Maxfiylik sozlamalari</h3>
+  <p>Ko‘p AI vositalarida suhbatlaringiz modelni o‘qitishda ishlatilishini o‘chirish yoki tarixda saqlanmaydigan suhbat ochish mumkin. Sozlama nomlari va joylashuvi tez-tez o‘zgaradi (2026-yil holatiga ko‘ra) — quyidagilarni yo‘nalish sifatida oling va rasmiy yordam sahifasida tekshiring.</p>
+  <div class="table-wrap"><div class="cap">12.2-jadval. Qayerga qarash kerak (taxminiy yo‘nalish)</div>
+  <table><thead><tr><th>Vosita</th><th>Qayerda qidirish</th><th>Nimaga e’tibor berish</th></tr></thead><tbody>
+    <tr><td><span class="ai-logo" role="img" aria-label="ChatGPT (OpenAI)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span> ChatGPT</td><td>Settings → Data controls (modelni yaxshilashga ruxsat beruvchi «Improve the model for everyone» kabi kalit); Temporary Chat rejimi; Memory sozlamalari</td><td>Xotira (memory) siz haqingizda nimalarni eslab qolganini ko‘rib, keraksizini o‘chiring</td></tr>
+    <tr><td><span class="ai-logo" role="img" aria-label="Claude"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D97757" fill-rule="evenodd" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span> Claude</td><td>Settings → Privacy bo‘limi (suhbatlarni modelni yaxshilashda ishlatish bo‘yicha tanlov); kerak bo‘lsa vaqtinchalik (incognito) suhbat</td><td>Projects’ga yuklangan fayllar ham hisobingizda saqlanadi</td></tr>
+    <tr><td><span class="ai-logo" role="img" aria-label="Google Gemini"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4285F4" fill-rule="evenodd" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span> Gemini</td><td>Google hisobidagi Gemini faoliyati (activity) sozlamalari; saqlash muddati</td><td>Faoliyat yoqilgan bo‘lsa, ayrim suhbatlar sifatni oshirish uchun ko‘rib chiqilishi mumkinligi haqida Google ogohlantiradi</td></tr>
+    <tr><td><span class="ai-logo" role="img" aria-label="Microsoft Copilot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0EA5E9" fill-rule="evenodd" aria-hidden="true"><path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"></path></svg></span> Microsoft Copilot</td><td>Copilot sozlamalaridagi Privacy bo‘limi (modelni o‘qitish bo‘yicha tanlovlar)</td><td>Ish yoki o‘qish akkaunti (Microsoft 365) bilan kirilganda tashkilot qoidalari amal qiladi</td></tr>
+    <tr><td><span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span> DeepSeek</td><td>Maxfiylik siyosati va hisob sozlamalari</td><td>O‘z siyosatiga ko‘ra ma’lumotlar Xitoydagi serverlarda saqlanadi; ayrim davlatlar uni davlat qurilmalarida cheklagan — sezgir ma’lumot uchun ishlatmang</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Esda tuting</span><p>O‘qitishdan voz kechish — <b>maxfiylik kafolati emas</b>. Ma’lumotlar baribir ma’lum muddat serverda saqlanishi (masalan, xavfsizlik nazorati uchun) mumkin. Eng ishonchli himoya — maxfiy ma’lumotni umuman yozmaslik.</p></div>
+</section>
+
+<section class="sec" data-toc="Akademik halollik" data-sub="12.3-mavzu">
+  <h2>Akademik halollik: AI yordami va ko‘chirmachilik chegarasi</h2>
+  <p class="lead-p">Kalkulyator matematikani o‘ldirmadi, lekin imtihonda qachon ishlatish mumkinligini o‘qituvchi belgilaydi. AI ham xuddi shunday: u o‘qish uchun ajoyib vosita, lekin <b>ishni sizning o‘rningizga bajarsa va siz buni yashirsangiz</b> — bu ko‘chirmachilik.</p>
+
+  <h3>OTM qoidalari: uch xil yondashuv</h3>
+  <p>Dunyo universitetlarida va O‘zbekiston OTMlarida AI ga nisbatan yagona qoida yo‘q (2026-yil holatiga ko‘ra): ko‘p joyda qoidani <b>fan o‘qituvchisi</b> yoki kafedra belgilaydi. Odatda uch model uchraydi:</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-taqiq:</div><h4>Taqiqlangan</h4><p>Ushbu topshiriqda AI dan foydalanish mumkin emas (masalan, yozma imtihon, nazorat ishi, ko‘nikmani tekshiruvchi test).</p></div>
+    <div class="feature"><div class="ic">:ik-ogoh:</div><h4>E’lon qilish sharti bilan ruxsat</h4><p>AI dan belgilangan maqsadlarda foydalanish mumkin, lekin qanday ishlatilganini ochiq yozish shart.</p></div>
+    <div class="feature"><div class="ic">:ik-ok:</div><h4>Erkin</h4><p>AI dan foydalanish rag‘batlantiriladi (masalan, AI bilan ishlashni o‘rgatuvchi shu kurs topshiriqlari), lekin natija uchun baribir siz javob berasiz.</p></div>
+  </div>
+  <div class="callout def"><span class="ct">Qoida</span><p>Qoida aniq aytilmagan bo‘lsa — <b>o‘qituvchidan so‘rang</b>. «Bilmagan edim» — oqlov emas. Shubha bo‘lsa, e’lon qiling: ochiq foydalanish yashirin foydalanishdan har doim yaxshiroq.</p></div>
+
+  <h3>Svetofor: qaysi yordam qayerda</h3>
+  <div class="table-wrap"><div class="cap">12.3-jadval. Odatdagi chegaralar (o‘qituvchi qoidasi ustun)</div>
+  <table><thead><tr><th>Yashil — odatda mumkin</th><th>Sariq — ruxsat va e’lon bilan</th><th>Qizil — ko‘chirmachilik</th></tr></thead><tbody>
+    <tr><td>Tushunmagan mavzuni tushuntirtirish</td><td>Esse yoki kurs ishi uchun reja taklifi olish</td><td>Butun ishni AI ga yozdirib, o‘ziniki deb topshirish</td></tr>
+    <tr><td>O‘zini tekshirish uchun test savollari tuzdirish</td><td>Yozilgan matnni tahrir qildirish (uslub, tuzilma)</td><td>Imtihon yoki nazorat ishi paytida AI dan foydalanish (taqiqlangan bo‘lsa)</td></tr>
+    <tr><td>Grammatika va imlo tekshiruvi</td><td>Ma’lumotlarni tahlil qilish uchun kod yozdirish</td><td>AI to‘qigan manbalarni tekshirmay ro‘yxatga qo‘shish</td></tr>
+    <tr><td>Manba qidirish yo‘nalishini so‘rash</td><td>Xorijiy maqolani tarjima qildirib o‘qish</td><td>Boshqa birovning ishini AI bilan «qayta yozdirib» (parafraz) o‘ziniki qilish</td></tr>
+  </tbody></table></div>
+
+  <h3>AI detektorlari haqida haqiqat</h3>
+  <p>Ba’zi o‘qituvchilar «AI yozgan matnni aniqlovchi» dasturlardan foydalanadi. Bilishingiz kerak: bunday detektorlar <b>ishonchli emas</b>. OpenAI o‘zining AI matn klassifikatorini 2023-yilda past aniqlik sababli yopgan. Stanford universiteti tadqiqotchilari 2023-yilda detektorlar ingliz tili ona tili bo‘lmagan mualliflarning inshosini ko‘pincha noto‘g‘ri «AI yozgan» deb belgilashini ko‘rsatgan. Xulosa ikki tomonlama: talaba «detektor sezmaydi» deb aldashga urinmasin, o‘qituvchi ham faqat detektor natijasiga qarab ayblamasin. Eng yaxshi dalil — <b>ish jarayoni</b>: qoralamalar, reja, manbalar va ishni og‘zaki himoya qila olish.</p>
+
+  <h3>AI yordamini e’lon qilish namunasi</h3>
+  <p>Ish oxirida (yoki o‘qituvchi talab qilgan joyda) qisqa izoh qo‘ying: qaysi vosita, qaysi bosqichda, nima uchun va natijani qanday tekshirdingiz.</p>
+  <pre class="code"><span class="code-cap">AI yordami haqida ma’lumot</span>Ushbu kurs ishini tayyorlashda AI vositasi (Claude, 2026-yil noyabr)
+quyidagi maqsadlarda ishlatildi:
+1) mavzu bo‘yicha dastlabki reja variantlarini olish — reja keyin
+   ilmiy rahbar bilan kelishib qayta tuzildi;
+2) 2-bobdagi jadval uchun Python kodi yozish — kod tekshirildi
+   va natijalar qo‘lda solishtirildi;
+3) matnni imlo va uslub jihatidan tahrir qilish.
+Barcha xulosalar, tahlil va matnning asosiy qismi muallif tomonidan
+yozilgan. AI taklif qilgan manbalar alohida tekshirilgan; tasdiqlanmagan
+2 ta manba ro‘yxatdan chiqarildi.
+Muallif: [F.I.Sh.], [guruh]</pre>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">Noto‘g‘ri e’lon</h4><pre class="code">AI ishlatildi.</pre><p style="margin:0">Hech narsa aytmaydi: qaysi vosita, qayerda, qancha?</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">To‘g‘ri e’lon</h4><pre class="code">ChatGPT dan 1-bob rejasi va imlo tekshiruvi
+uchun foydalanildi; matn va xulosalar —
+muallifniki; manbalar qo‘lda tekshirildi.</pre><p style="margin:0">Qisqa, lekin aniq: vosita, bosqich, tekshiruv.</p></div>
+  </div>
+
+  <div class="w-quiz" data-title="Halolmi yoki yo‘q?"><script type="application/json">
+  [{"q":"Talaba AI dan «Mustaqillik davri adabiyoti» mavzusini tushuntirishni so‘radi, keyin referatni o‘zi yozdi. Bu…","o":["Halol — AI faqat tushunish uchun ishlatilgan","Ko‘chirmachilik","Taqiqlangan har qanday holatda","Faqat detektor ruxsat bersa halol"],"a":0,"e":"Tushuntirish olish — yashil zona; matn talabaning o‘zi tomonidan yozilgan."},
+   {"q":"Talaba AI yozgan esseni ozgina o‘zgartirib, AI haqida hech narsa demasdan topshirdi. Bu…","o":["Ko‘chirmachilik — ishning asosiy qismi AI niki va yashirilgan","Halol, chunki biroz o‘zgartirgan","Halol, agar detektor aniqlamasa","Faqat ingliz tilida bo‘lsa muammo"],"a":0,"e":"Muallifni yashirish — akademik halollik buzilishi."},
+   {"q":"Qoidani o‘qituvchi aytmagan. Talaba AI bilan matnini tahrir qildirdi. To‘g‘ri harakat?","o":["O‘qituvchidan oldindan so‘rash yoki ish oxirida e’lon qilish","Hech kimga aytmaslik","Detektor bilan tekshirib, o‘tsa — jim turish","AI ni butunlay yashirish uchun matnni qayta yozdirish"],"a":0,"e":"Noaniq vaziyatda shaffoflik eng xavfsiz yo‘l."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Shaxsiy qoidalar" data-sub="12.4-mavzu">
+  <h2>Mas’uliyatli foydalanishning shaxsiy qoidalari</h2>
+  <p class="lead-p">Mas’uliyat faqat o‘zingiz haqingizda emas: oilangizdagi bolalar va keksalar, atrof-muhit va jamiyat ham AI dan qanday foydalanishingizga bog‘liq. Kurs yakunida o‘z qoidalaringizni tuzasiz.</p>
+
+  <h3>:ik-odamlar: Bolalar va keksalarni himoya qilish</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-talaba: Bolalar va o‘smirlar</h4><ul>
+      <li>Ko‘p AI xizmatlarida yosh chegarasi bor (ko‘pincha 13 yoki 18 yosh, ota-ona roziligi bilan) — xizmat shartlarini tekshiring.</li>
+      <li>Bolaga AI ning «do‘st» emas, xato qila oladigan dastur ekanini tushuntiring.</li>
+      <li>Shaxsiy rasm, maktab nomi, manzilni chatbot va ilovalarga yozmaslikni o‘rgating.</li>
+      <li>Deepfake orqali kiberbulling (soxta rasm yaratib masxara qilish) — jiddiy zarar; bunday holatda kattalarga va kerak bo‘lsa huquq-tartibot organlariga murojaat qilish kerakligini ayting.</li>
+      <li>Uy vazifasini AI ga yozdirish emas, tushuntirtirish odatini shakllantiring.</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-yurak: Keksa qarindoshlar</h4><ul>
+      <li>Ovozli klon va soxta videolar haqida oddiy tilda gapirib bering (10-ma’ruzadagi qo‘ng‘iroq simulyatorini birga o‘ynang).</li>
+      <li>Oilaviy <b>kod so‘z</b> kelishib oling.</li>
+      <li>Qoida: «Telefonda pul so‘rashsa — avval menga qo‘ng‘iroq qiling».</li>
+      <li>SMS kod va karta ma’lumotlarini hech kimga aytmaslikni qayta-qayta eslating.</li>
+      <li>«Mashhur shifokor tavsiya qiladi» degan dori reklamalariga ishonmaslikni tushuntiring.</li>
+    </ul></div>
+  </div>
+
+  <h3>:ik-daraxt: Energiya va atrof-muhit</h3>
+  <p>AI «bulutda» ishlaydi, lekin bulut — bu elektr energiyasi iste’mol qiladigan va sovutish uchun suv sarflaydigan ulkan ma’lumot markazlari. Xalqaro energetika agentligi (IEA) baholashicha, ma’lumot markazlari 2024-yilda dunyo elektr iste’molining taxminan 1,5% ini tashkil qilgan va bu ulush, asosan AI hisobiga, 2030-yilga qadar sezilarli (taxminan ikki baravar) oshishi mumkin. Bitta chatbot so‘rovining energiya «narxi» haqida turli manbalar juda farqli raqamlar beradi — model, so‘rov uzunligi va ma’lumot markaziga bog‘liq; kompaniyalar samaradorlikni oshirib bormoqda. Raqamlarni tanqidiy o‘qing (2026-yil holatiga ko‘ra).</p>
+  <div class="dodont">
+    <div class="do"><h4>Tejamkor odatlar</h4><ul><li>Bir aniq prompt — o‘nta noaniq prompt va qayta generatsiyadan yaxshi</li><li>Oddiy vazifaga kichik/tez modelni tanlang</li><li>Kerak bo‘lmasa, rasm va video generatsiyasini «shunchaki qiziqish» uchun ko‘paytirmang — ular matndan ancha ko‘p energiya oladi</li><li>Oddiy faktni qidiruv tizimida yoki darslikda topish mumkin bo‘lsa, shunday qiling</li></ul></div>
+    <div class="dont"><h4>Muvozanat</h4><ul><li>AI ba’zan energiyani tejaydi ham: masalan, sug‘orish yoki logistikani optimallashtirib (9-ma’ruza)</li><li>Asosiy ta’sir sizning bitta so‘rovingizda emas, millionlab foydalanuvchi va kompaniyalar tanlovida — lekin odat muhim</li></ul></div>
+  </div>
+
+  <h3>Konstruktor: «Mening AI qoidalarim»</h3>
+  <p>Quyidagi ro‘yxatdan o‘zingiz uchun eng muhim <b>10 ta</b> qoidani tanlang (kerak bo‘lsa o‘zingiznikini qo‘shing). Konstruktor ulardan qoidalar kartasini va AI yordamini e’lon qilish shablonini tayyorlaydi — mustaqil ishingiz uchun asos.</p>
+  <style>
+  #m12-q .m12-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px}
+  #m12-q label{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.9rem}
+  #m12-q label.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.1)}
+  #m12-q input[type=checkbox]{margin-top:3px;accent-color:var(--accent)}
+  #m12-q .m12-cat{font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:12px 0 6px}
+  #m12-q .m12-add{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+  #m12-q .m12-add input{flex:1 1 220px;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+  #m12-q .m12-cnt{font-weight:700}
+  #m12-q .m12-card{margin-top:12px;padding:16px 18px;border-radius:16px;border:1px solid var(--accent);background:linear-gradient(160deg,rgba(var(--accent-rgb),.12),var(--surface));display:none}
+  #m12-q .m12-card.on{display:block}
+  #m12-q .m12-card ol{margin:6px 0 12px;padding-left:1.3em}
+  #m12-q .m12-card pre{white-space:pre-wrap}
+  </style>
+  <div class="widget" id="m12-q">
+    <div class="w-head"><span class="w-badge">Konstruktor</span><span class="w-title">Mening AI qoidalarim</span><span class="w-score">Tanlandi: <span class="m12-cnt">0</span> / 10</span></div>
+    <div class="m12-body"></div>
+    <div class="m12-add"><input type="text" maxlength="160" placeholder="O‘z qoidangizni yozing…" aria-label="O‘z qoidangiz"><button type="button" class="btn" data-a="qosh">Qo‘shish</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" data-a="yasa">Kartani yaratish</button><button type="button" class="btn" data-a="nusxa">Matnni nusxalash</button></div>
+    <div class="m12-card"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m12-q'); if(!w) return;
+    var R=[
+     ["Tekshirish",["Har bir muhim fakt, raqam va manbani AI dan tashqarida tekshiraman","Qonun va davlat xizmatlari haqidagi ma’lumotni faqat lex.uz va my.gov.uz da tasdiqlayman","AI keltirgan manbani o‘zim ochib ko‘rmagunimcha ishlatmayman","Sog‘liq, pul va huquq masalalarida yakuniy qarorni mutaxassis bilan qabul qilaman"]],
+     ["Maxfiylik",["Pasport, JSHSHIR, karta ma’lumoti va parollarni hech qachon AI ga yozmayman","Boshqa odamlarning shaxsiy ma’lumotlarini ularning roziligisiz yuklamayman","Matnni yuborishdan oldin ism va raqamlarni joy belgilari bilan almashtiraman","AI vositalarimdagi maxfiylik sozlamalarini har semestrda tekshiraman","Ish va amaliyot hujjatlarini faqat ruxsat etilgan vositaga yuklayman"]],
+     ["Halollik",["O‘qituvchi qoidasini bilmasam, AI ishlatishdan oldin so‘rayman","Ishimda AI yordamidan foydalansam, buni aniq e’lon qilaman","AI ga ishimni yozdirmayman — tushuntirish, reja va tahrir uchun ishlataman","Imtihon va nazorat ishlarida taqiqlangan bo‘lsa, AI dan foydalanmayman"]],
+     ["Xavfsizlik va oila",["Shoshilinch pul so‘ralsa, doim ma’lum raqamga qayta qo‘ng‘iroq qilaman","Oilam bilan kod so‘z kelishib olaman va keksalarni ogohlantiraman","Tasdiqlanmagan «shov-shuvli» xabarlarni tarqatmayman"]],
+     ["Samaradorlik va muhit",["Aniq prompt yozaman va keraksiz qayta generatsiyadan qochaman","Oddiy vazifa uchun oddiy vositani tanlayman","AI ni o‘rniga emas, o‘zim o‘ylab bo‘lgandan keyin yordamchi sifatida ishlataman"]]
+    ];
+    var body=w.querySelector('.m12-body'), cnt=w.querySelector('.m12-cnt'), card=w.querySelector('.m12-card'), inp=w.querySelector('.m12-add input');
+    function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+    function addRule(cat,txt,checked){
+      var box=body.querySelector('[data-cat="'+cat+'"]');
+      if(!box){var h=document.createElement('div'); h.className='m12-cat'; h.textContent=cat; body.appendChild(h); box=document.createElement('div'); box.className='m12-g'; box.setAttribute('data-cat',cat); body.appendChild(box);}
+      var l=document.createElement('label'); l.innerHTML='<input type="checkbox"'+(checked?' checked':'')+'><span>'+esc(txt)+'</span>'; if(checked) l.classList.add('on'); box.appendChild(l);
+    }
+    R.forEach(function(r){r[1].forEach(function(t){addRule(r[0],t,false);});});
+    function chosen(){return Array.prototype.slice.call(body.querySelectorAll('input:checked')).map(function(i){return i.nextElementSibling.textContent;});}
+    function upd(){var n=chosen().length; cnt.textContent=n; cnt.style.color=n===10?'var(--ok)':(n>10?'var(--bad)':''); body.querySelectorAll('label').forEach(function(l){l.classList.toggle('on',l.querySelector('input').checked);});}
+    body.addEventListener('change',upd);
+    w.querySelector('[data-a="qosh"]').addEventListener('click',function(){var t=inp.value.trim(); if(t.length<5){inp.focus(); return;} addRule('O‘z qoidalarim',t,true); inp.value=''; upd();});
+    var matn='';
+    w.querySelector('[data-a="yasa"]').addEventListener('click',function(){
+      var c=chosen();
+      if(c.length!==10){card.innerHTML=':ik-ogoh: Aynan <b>10 ta</b> qoida tanlang (hozir: '+c.length+'). Kam yoki ko‘p qoida — eslab qolish va bajarish qiyinroq.'; card.classList.add('on'); return;}
+      var disc='AI yordami haqida ma’lumot\nUshbu ishni tayyorlashda [vosita nomi] ([sana]) quyidagi maqsadda ishlatildi: [masalan, reja variantlari / imlo tekshiruvi / kod yozish].\nAI natijalari quyidagicha tekshirildi: [qanday].\nBarcha xulosalar va asosiy matn muallifniki.\nMuallif: [F.I.Sh.], [guruh]';
+      matn='MENING AI QOIDALARIM\n'+c.map(function(x,i){return (i+1)+'. '+x;}).join('\n')+'\n\n'+disc;
+      card.innerHTML='<h4 style="margin:0">:ik-qalqon: Mening AI qoidalarim</h4><ol>'+c.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol><b>AI yordamini e’lon qilish shabloni:</b><pre class="code">'+esc(disc)+'</pre><small style="color:var(--text-2)">Kartani skrinshot qiling yoki «Matnni nusxalash» tugmasini bosing — mustaqil ishingizda har bir qoidaga misol qo‘shasiz.</small>';
+      card.classList.add('on');
+    });
+    w.querySelector('[data-a="nusxa"]').addEventListener('click',function(){
+      var b=this; if(!matn){b.textContent='Avval kartani yarating'; return;}
+      try{navigator.clipboard.writeText(matn).then(function(){b.textContent='Nusxa olindi';},function(){b.textContent='Kartadan belgilab nusxa oling';});}catch(e){b.textContent='Kartadan belgilab nusxa oling';}
+    });
+    upd();
+  })();
+  </script>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>AI javobidagi manbani ochmasdan ro‘yxatga qo‘shish</td><td>Soxta manba — ish rad etiladi, obro‘ tushadi</td><td>Har bir manbani ochib, ichidagi gapni tekshiring</td></tr>
+    <tr><td>Arizani pasport va JSHSHIR bilan AI ga yuklash</td><td>Shaxsiy ma’lumot uchinchi tomon serverida qoladi</td><td>Joy belgilari bilan almashtiring</td></tr>
+    <tr><td>«Kirib ko‘r» deb AI ga parol berish</td><td>Akkaunt xavf ostida; chatbot baribir kira olmaydi</td><td>Parolni hech kimga bermang; yozib qo‘ygan bo‘lsangiz — darhol almashtiring</td></tr>
+    <tr><td>«O‘qitishni o‘chirdim — endi hammasini yozsam bo‘ladi»</td><td>Ma’lumot baribir serverda saqlanishi mumkin</td><td>Maxfiy ma’lumotni umuman yozmang</td></tr>
+    <tr><td>AI yozgan matnni e’lon qilmasdan topshirish</td><td>Akademik halollik buziladi</td><td>Qoidani so‘rang va AI yordamini aniq e’lon qiling</td></tr>
+    <tr><td>Faqat AI detektor natijasiga ishonish (o‘qituvchi yoki talaba sifatida)</td><td>Noto‘g‘ri ayblov yoki yolg‘on xotirjamlik</td><td>Ish jarayoni, qoralamalar va og‘zaki himoyaga tayaning</td></tr>
+    <tr><td>Oilaning keksa a’zolarini ogohlantirmaslik</td><td>Ular firibgarlarning asosiy nishoniga aylanadi</td><td>Kod so‘z, «avval menga qo‘ng‘iroq qiling» qoidasi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>SIFT: to‘xta → manbani o‘rgan → yaxshiroq manba top → asl manbagacha kuzat. Xavf qancha katta bo‘lsa, tekshiruv shuncha chuqur.</li>
+    <li>Hech qachon yozmang: pasport, JSHSHIR, karta, SMS kod, parol, ism bilan tashxis, maxfiy ish hujjati, boshqalarning ma’lumoti.</li>
+    <li>Anonimlashtiring: [ISM], [TELEFON]. O‘qitishdan voz kechish — kafolat emas.</li>
+    <li>Akademik halollik: qoidani o‘qituvchi belgilaydi; shubha bo‘lsa — so‘rang va e’lon qiling; detektorlar ishonchsiz.</li>
+    <li>Mas’uliyat: keksa va bolalarni himoya qiling, energiyani tejang, o‘z 10 ta qoidangizga amal qiling.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-hujjat:</span><b>Stipendiya arizasi</b>AI ga «[ISM], [PASPORT]» bilan yuboring — haqiqiy ma’lumotni Word’da o‘zingiz qo‘ying.</div>
+    <div><span class="e">:ik-kitob:</span><b>Kurs ishi</b>AI taklif qilgan 10 ta manbadan 3 tasi topilmadi — ularni ro‘yxatdan o‘chiring.</div>
+    <div><span class="e">:ik-telefon:</span><b>Buvijon</b>«Nevarangiz avariyaga tushdi» qo‘ng‘irog‘i — kod so‘z so‘raladi, firibgar javob bera olmaydi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Agar sozlamalarda modelni o‘qitishni o‘chirsangiz, AI ga parol yozish xavfsiz bo‘ladi.","a":false,"e":"Ma’lumot baribir serverda saqlanishi va akkaunt buzilsa oshkor bo‘lishi mumkin. Parol — hech qachon."},
+   {"s":"Tibbiy savolda ism, manzil va shifoxona nomini olib tashlash maxfiylik xavfini kamaytiradi.","a":true,"e":"«34 yoshli ayol, 2-tur diabet» — shaxsni aniqlab bo‘lmaydigan, lekin savolga yetarli ma’lumot."},
+   {"s":"AI detektorlari AI yozgan matnni 100% aniq topadi.","a":false,"e":"Ular ishonchsiz: ayniqsa ingliz tili ona tili bo‘lmaganlar matnini noto‘g‘ri belgilashi mumkin."},
+   {"s":"AI dan referat rejasini olish va buni ish oxirida e’lon qilish — odatda ruxsat etilgan foydalanishga misol.","a":true,"e":"Bu «sariq zona»: o‘qituvchi ruxsat bersa va e’lon qilinsa — halol."},
+   {"s":"Ma’lumot markazlari energiya va suv sarflaydi, shuning uchun keraksiz qayta generatsiyadan qochish foydali odat.","a":true,"e":"Aniq prompt va mos model tanlash — tejamkor foydalanish."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="12-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"SIFT usulidagi «T» harfi nimani anglatadi?","o":["Da’voni asl manbagacha kuzatish (Trace)","Matnni tarjima qilish","Testdan o‘tkazish","Telegram’da tarqatish"],"a":0,"e":"Trace claims — iqtibos va statistikani birlamchi manbagacha kuzatish."},
+   {"q":"AI keltirgan qonun moddasini qayerda tekshirish kerak?","o":["lex.uz da","Boshqa chatbotda","Ijtimoiy tarmoqdagi guruhda","Tekshirish shart emas"],"a":0,"e":"lex.uz — O‘zbekiston qonunchiligining rasmiy bazasi."},
+   {"q":"Quyidagilardan qaysi birini AI ga yozish mumkin?","o":["«Fotosintezni oddiy tilda tushuntirib ber»","Karta raqami va SMS kod","HEMIS paroli","Guruhdoshlarning ism-familiyasi va sog‘lig‘i haqida ma’lumot"],"a":0,"e":"Shaxsiy yoki maxfiy ma’lumot yo‘q — xavfsiz so‘rov."},
+   {"q":"JSHSHIR (PINFL) nima?","o":["14 xonali shaxsiy identifikatsiya raqami — maxfiy ma’lumot","Bank kartasining orqa tomonidagi kod","Talabaning guruh raqami","Telefonning seriya raqami"],"a":0,"e":"U shaxsni aniqlaydi, shuning uchun AI ga yozilmaydi."},
+   {"q":"Matnni AI ga yuborishdan oldin anonimlashtirishning to‘g‘ri usuli?","o":["Shaxsiy ma’lumotni [ISM], [TELEFON] kabi joy belgilari bilan almashtirish","Matnni katta harflar bilan yozish","Matnni ikki qismga bo‘lib yuborish","Hech narsa qilmaslik, chunki AI maxfiylikni o‘zi saqlaydi"],"a":0,"e":"Joy belgilari AI ga vazifani tushunishga yetarli, shaxsni esa oshkor qilmaydi."},
+   {"q":"Modelni o‘qitishdan voz kechish (opt-out) nimani kafolatlaydi?","o":["Suhbatlar modelni yaxshilashda ishlatilmasligini, lekin to‘liq maxfiylikni emas","Ma’lumot hech qayerda saqlanmasligini","Akkaunt hech qachon buzilmasligini","Parollarni xavfsiz yozish mumkinligini"],"a":0,"e":"Ma’lumot baribir ma’lum muddat saqlanishi mumkin; eng yaxshi himoya — maxfiy narsani yozmaslik."},
+   {"q":"O‘qituvchi AI bo‘yicha qoida aytmagan. Talaba nima qilishi kerak?","o":["O‘qituvchidan so‘rashi va foydalansa, e’lon qilishi","Istagancha ishlatib, yashirishi","Detektor bilan tekshirib, o‘tsa jim turishi","Boshqa guruh talabalaridan so‘rab, ular nima desa shuni qilishi"],"a":0,"e":"Noaniqlikda shaffoflik — eng xavfsiz yo‘l."},
+   {"q":"AI detektorlari haqida qaysi fikr to‘g‘ri?","o":["Ular xato qiladi va ona tili ingliz tili bo‘lmagan mualliflarni ko‘pincha noto‘g‘ri belgilaydi","Ular 100% aniq","Ular faqat rasmlarni tekshiradi","Ular qonun bilan majburiy"],"a":0,"e":"Shuning uchun faqat detektor natijasi ayblov uchun asos bo‘lmaydi."},
+   {"q":"Keksa qarindoshlarni ovozli klon firibgarligidan himoya qilishning eng samarali usuli?","o":["Oilaviy kod so‘z va «avval menga qo‘ng‘iroq qiling» qoidasi","Telefonni olib qo‘yish","Ularga AI dan foydalanishni taqiqlash","Hech narsa qilmaslik — ular baribir tushunmaydi"],"a":0,"e":"Oddiy, eslab qolinadigan qoida va kod so‘z — amaliy himoya."},
+   {"q":"Energiya tejamkor foydalanishga qaysi odat mos keladi?","o":["Aniq prompt yozib, keraksiz qayta generatsiyadan qochish","Har bir savolni 10 marta qayta generatsiya qilish","Oddiy faktlar uchun ham eng katta modelni ishlatish","Qiziqish uchun yuzlab video yaratish"],"a":0,"e":"Bitta aniq so‘rov ko‘p noaniq so‘rovdan samaraliroq va tejamkorroq."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>SIFT usulining 4 qadamini tushuntiring.</summary><p>Stop — to‘xtab o‘ylash; Investigate the source — manbani o‘rganish; Find better coverage — mustaqil ishonchli manba topish; Trace claims — da’voni asl manbagacha kuzatish.</p></details>
+    <details class="qa"><summary>Qanday ma’lumotlar AI javobida eng ko‘p tekshirishni talab qiladi?</summary><p>Qonun moddalari, raqam va statistika, sana, ilmiy manbalar va iqtiboslar, kod, tibbiy, huquqiy va moliyaviy maslahatlar.</p></details>
+    <details class="qa"><summary>AI ga hech qachon yozmaslik kerak bo‘lgan 6 turdagi ma’lumotni ayting.</summary><p>Pasport/ID raqami, JSHSHIR, karta ma’lumotlari va SMS kodlar, parollar, ism bilan bog‘langan tibbiy tashxis, maxfiy ish hujjatlari, boshqalarning shaxsiy ma’lumotlari.</p></details>
+    <details class="qa"><summary>Anonimlashtirish nima va uni qanday qilasiz?</summary><p>Shaxsni aniqlovchi ma’lumotni olib tashlash yoki [ISM], [PASPORT] kabi joy belgilari bilan almashtirish; tibbiy savolda faqat yosh va holatni qoldirish.</p></details>
+    <details class="qa"><summary>Nima uchun «o‘qitishdan voz kechish» to‘liq maxfiylik kafolati emas?</summary><p>Ma’lumot baribir xavfsizlik va boshqa maqsadlarda ma’lum muddat serverda saqlanishi mumkin; akkaunt buzilishi yoki xato ham bo‘lishi mumkin.</p></details>
+    <details class="qa"><summary>OTMlarda AI ga nisbatan qanday uch xil yondashuv uchraydi?</summary><p>Taqiqlangan; e’lon qilish sharti bilan ruxsat; erkin (rag‘batlantiriladi). Qoidani ko‘pincha fan o‘qituvchisi belgilaydi.</p></details>
+    <details class="qa"><summary>AI yordamini to‘g‘ri e’lon qilish matnida nimalar bo‘lishi kerak?</summary><p>Vosita nomi va sana, qaysi bosqichda va nima uchun ishlatilgani, natija qanday tekshirilgani, muallifning o‘z hissasi.</p></details>
+    <details class="qa"><summary>Nega AI detektorlariga to‘liq ishonib bo‘lmaydi?</summary><p>Ularning aniqligi past; OpenAI o‘z klassifikatorini yopgan; tadqiqotlar ona tili ingliz tili bo‘lmaganlar matnini noto‘g‘ri belgilashini ko‘rsatgan.</p></details>
+    <details class="qa"><summary>Bolalar va keksalarni AI bilan bog‘liq xavflardan qanday himoya qilish mumkin?</summary><p>Bolalar: yosh chegaralari, shaxsiy ma’lumot yozmaslik, AI xato qilishini tushuntirish, kiberbullingda yordam so‘rash. Keksalar: kod so‘z, qayta qo‘ng‘iroq qoidasi, SMS kodni aytmaslik, soxta reklamalardan ogohlantirish.</p></details>
+    <details class="qa"><summary>AI ning atrof-muhitga ta’siri qanday va qanday odatlar uni kamaytiradi?</summary><p>Ma’lumot markazlari elektr va suv sarflaydi, ularning ulushi o‘smoqda. Aniq promptlar, mos model tanlash, keraksiz rasm/video generatsiyasidan qochish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Kurs dasturidagi mustaqil ta’lim mavzusi: <b>«AIdan foydalanishning shaxsiy qoidalari (10 ta) va AI yordamini e’lon qilish namunasini tayyorlash»</b> (4 soat).</p>
+  <ol class="num-list">
+    <li>«Mening AI qoidalarim» konstruktorida 10 ta qoidani tanlang va kartani yarating. Kamida 2 ta qoidani o‘zingiz yozing.</li>
+    <li>Har bir qoida uchun <b>bittadan hayotiy misol</b> yozing: qaysi vaziyatda bu qoida sizni (yoki tanishingizni) himoya qiladi.</li>
+    <li>Kurs davomidagi bitta real ishingiz (masalan, mustaqil ish yoki amaliy topshiriq) uchun to‘liq <b>AI yordamini e’lon qilish</b> matnini yozing.</li>
+    <li>«Bu xabarni AI ga yuborsam bo‘ladimi?» trenajoridagi barcha 7 namunani bajarib, natija skrinshotini ilova qiling.</li>
+    <li>Qoidalaringizni oila a’zolaringizdan biriga (masalan, ota-onangiz yoki buvingizga) tushuntiring va ularning fikrini 2–3 gapda yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq (qo‘shimcha urg‘u)"><script type="application/json">
+  ["Qoidalaringizga kurs ishi uchun AI ishlatish bo‘yicha batafsil «yashil–sariq–qizil» jadval qo‘shing.","Qoidalaringizni maktab o‘quvchisi (7–9-sinf) uchun soddalashtirilgan versiyada ham yozing.","Keksa qarindoshlar uchun 5 bandlik «firibgarlikdan himoya» eslatmasini (yirik harflar bilan) tayyorlang.","Amaliyot o‘tayotgan kompaniya uchun «xodimlar AI ga nimani yuklamasligi kerak» bo‘yicha 1 sahifalik qoidalar loyihasini tuzing.","Bitta AI vositasining maxfiylik siyosatini o‘qib, eng muhim 5 bandni oddiy tilda tushuntiring (rasmiy sahifa havolasi bilan).","5 ta AI vositasidagi maxfiylik sozlamalarini o‘z akkauntingizda tekshirib, solishtirma jadval tuzing (skrinshotlar bilan, shaxsiy ma’lumotlarni yashirib).","O‘z sohangizdagi 3 ta «maxfiy ma’lumot» misolini toping va ularni anonimlashtirish namunalarini yozing.","Ilmiy maqola uchun AI yordamini e’lon qilish namunasini ikki tilda (o‘zbek va ingliz) tayyorlang.","AI javobini SIFT bo‘yicha tekshirish jarayonini real misolda (bitta fakt) skrinshotlar bilan hujjatlang.","Guruhingiz uchun «AI dan halol foydalanish kelishuvi» loyihasini (8–10 band) tuzing va 3 ta guruhdoshingiz fikrini yozing.","Energiya tejamkor AI odatlari bo‘yicha infografika tayyorlang (manbalar va sanalar bilan).","Bolalar uchun AI xavfsizligi bo‘yicha 5 daqiqalik suhbat rejasini tuzing (savol-javob shaklida)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (mustaqil ish)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>10 ta qoida aniq, amaliy va dars mavzularini (tekshirish, maxfiylik, halollik, mas’uliyat) qamraydi</td><td>2</td></tr>
+    <tr><td>Har bir qoidaga hayotiy misol keltirilgan</td><td>1</td></tr>
+    <tr><td>AI yordamini e’lon qilish namunasi to‘liq (vosita, bosqich, tekshiruv, muallif hissasi)</td><td>1</td></tr>
+    <tr><td>Trenajor natijasi va variant topshirig‘i bajarilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Tekshirish</b>SIFT: to‘xta, manbani o‘rgan, yaxshiroq manba top, asl manbagacha kuzat.</div>
+    <div><b>Xavfga mos chuqurlik</b>Sog‘liq, pul va huquqda — eng chuqur tekshiruv va mutaxassis.</div>
+    <div><b>Yozmang</b>Pasport, JSHSHIR, karta, SMS kod, parol, ism bilan tashxis, maxfiy ish hujjati.</div>
+    <div><b>Anonimlashtiring</b>[ISM], [TELEFON] — vazifa bajariladi, shaxs oshkor bo‘lmaydi.</div>
+    <div><b>Sozlamalar</b>O‘qitishdan voz kechish va vaqtinchalik suhbat foydali, lekin kafolat emas.</div>
+    <div><b>Halollik</b>Qoidani bilib oling, shubhada so‘rang, AI yordamini aniq e’lon qiling.</div>
+    <div><b>Oila va jamiyat</b>Keksalar uchun kod so‘z, bolalar uchun xavfsizlik suhbati; tasdiqlanmagan xabarni tarqatmang.</div>
+    <div><b>Shaxsiy qoidalar</b>10 ta aniq qoida — kursdan keyin ham AI bilan aqlli va halol ishlashning asosi.</div>
+  </div>
+</section>

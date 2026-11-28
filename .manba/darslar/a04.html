@@ -1,0 +1,522 @@
+<!--meta
+{
+  "lead": "Bugun — kursning asosiy trenajori. <b>Prompt quruvchi</b>da rol, vazifa, kontekst, format, misollar, cheklovlar va ohangni alohida maydonlarga yozib, tayyor promptni yig‘asiz; <b>prompt tekshiruvchi</b> uni 0–100 ballga baholab, aniq maslahat beradi. So‘ng 6 ta haqiqiy «yomon» promptni tuzatasiz — har biri avtomatik tekshiriladi — va oxirida guruhdoshingiz qayta ishlata oladigan <b>prompt shabloni</b> yozasiz.",
+  "goals": [
+    "prompt quruvchi yordamida 7 qismdan iborat to‘liq prompt yig‘a olasiz va uni istalgan AI vositasiga ko‘chira olasiz",
+    "yomon promptning kamchiligini (kontekst, auditoriya, format, hajm, noaniq so‘zlar) tez aniqlay olasiz",
+    "6 xil sohadagi yomon promptlarni tekshiruvchida kamida 70 ball va barcha majburiy talablar bilan tuzata olasiz",
+    "prompt sifatini va AI javobi sifatini rubrika bo‘yicha alohida baholay olasiz",
+    "ikki promptni A/B usulida solishtirib, yaxshisini asoslay olasiz",
+    "{o‘rinbosar}lari bor, boshqalar qayta ishlata oladigan prompt shablonini yoza olasiz"
+  ],
+  "z": "Qur, tekshir, yaxshila",
+  "pyto": "Tekshiruvchi — haqiqiy AI emas, kalit so‘zlarga asoslangan qoidalar to‘plami. U sizga <b>odat</b> o‘rgatadi: har promptda vazifa, kontekst, auditoriya, format va hajm bormi? Lekin yakuniy hakam — AIning haqiqiy javobi. Shuning uchun eng yaxshi promptlaringizni albatta haqiqiy vositada sinab ko‘ring."
+}
+-->
+<div class="hook"><b class="q">Qaysi prompt 100 ball oladi?</b><p>Dekanat yangi talabalarga yo‘riqnoma tayyorlamoqchi. Uch kishi AIga uch xil so‘rov yozdi: <i>«Yo‘riqnoma yoz»</i>, <i>«Yangi talabalar uchun zo‘r yo‘riqnoma yozing»</i> va <i>«Siz universitet psixologisiz. Birinchi kursga endi kelgan, yotoqxonada yashaydigan talabalar uchun moslashish bo‘yicha 8 bandli yo‘riqnoma yozing: har band 2 gap, sodda va samimiy ohangda; dekanat va psixolog bilan bog‘lanish uchun [TELEFON] bo‘sh joyini qoldiring»</i>. Qaysi biri yaxshiroq ekanini sezib turibsiz. Bugun buni <b>o‘lchashni</b> va istalgan promptni bosqichma-bosqich 100 ballga yaqinlashtirishni o‘rganasiz.</p></div>
+
+<style>
+.a04-pw{white-space:pre-wrap;word-break:break-word}
+.a04-in{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:400 .94rem/1.5 var(--f-body);resize:vertical}
+textarea.a04-in{min-height:70px}
+.a04-score{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.a04-num{font:700 2rem var(--f-mono);min-width:3.2ch;color:var(--accent)}
+.a04-bar{flex:1;min-width:150px;height:12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.a04-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bad),var(--warn),var(--ok));transition:width .45s}
+.a04-lvl{font-weight:700}
+.a04-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.a04-chips span{font:600 .78rem var(--f-mono);padding:4px 9px;border-radius:999px;border:1px solid var(--line)}
+.a04-chips span.on{border-color:var(--ok);color:var(--ok);background:rgba(52,211,153,.1)}
+.a04-chips span.off{border-style:dashed;color:var(--text-2)}
+.a04-tips{margin:10px 0 0;padding-left:1.2em}
+.a04-tips li{margin:4px 0}
+.a04-task{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:16px 0;background:var(--surface)}
+.a04-task h4{margin:0 0 8px}
+.a04-task .bad{border-left:3px solid var(--bad);padding:6px 10px;background:rgba(251,113,133,.07);border-radius:0 8px 8px 0;margin:8px 0;font-style:italic}
+.a04-task .sc{font-size:.93rem;color:var(--text-2);margin:6px 0}
+.a04-req{list-style:none;padding:0;margin:10px 0 0}
+.a04-req li{padding:3px 0;font-size:.93rem}
+.a04-req li.ok{color:var(--ok)} .a04-req li.no{color:var(--bad)}
+.a04-verdict{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:700}
+.a04-verdict.ok{background:rgba(52,211,153,.12);color:var(--ok);border:1px solid var(--ok)}
+.a04-verdict.no{background:rgba(251,113,133,.1);color:var(--bad);border:1px solid var(--bad)}
+</style>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Prompt quruvchi (prompt builder)","d":"Promptni qismlar bo‘yicha alohida maydonlarga yozib, so‘ng bitta tayyor matnga yig‘adigan vosita."},
+   {"t":"Prompt tekshiruvchi (prompt checker)","d":"Promptda kerakli qismlar bor-yo‘qligini qoidalar asosida tekshirib, ball va maslahat beradigan dastur. Bu darsdagi tekshiruvchi — kalit so‘zlarga asoslangan."},
+   {"t":"Majburiy element","d":"Topshiriq sharti bo‘yicha promptda albatta bo‘lishi kerak bo‘lgan ma’lumot: mavzu nomi, sinf, hajm, format…"},
+   {"t":"Noaniq so‘z (vague word)","d":"O‘lchab bo‘lmaydigan baho so‘zi: «yaxshi», «zo‘r», «chiroyli», «biror narsa», «ko‘proq». Har kim har xil tushunadi."},
+   {"t":"Hajm (length)","d":"Javob uzunligi raqam bilan: «80 so‘zgacha», «5 band», «10 ta savol», «1 sahifa»."},
+   {"t":"Bo‘sh joy (placeholder)","d":"Shaxsiy yoki hali noma’lum ma’lumot o‘rniga qo‘yiladigan belgi: [F.I.Sh.], [SANA], [TELEFON]. Maxfiylik uchun foydali odat."},
+   {"t":"Rubrika (rubric)","d":"Natijani bir necha mezon bo‘yicha (masalan, 1–5 ball) baholash jadvali. Prompt emas, javob sifatini o‘lchaydi."},
+   {"t":"A/B solishtirish","d":"Bitta vazifa uchun ikki xil promptni sinab, qaysi biri yaxshiroq natija berishini aniqlash usuli."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p class="lead-p">6-ma’ruzadan eslang: promptning 5 asosiy qismi va 3 ta qo‘shimcha qismi bor. Bugungi tekshiruvchi aynan shularni qidiradi.</p>
+  <div class="table-wrap"><div class="cap">4.1-jadval. Tekshiruvchi nimani tekshiradi va necha ball beradi</div>
+  <table><thead><tr><th>Tekshiruv</th><th>Savol</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Vazifa bor</td><td>AI aniq nima qilishi kerak?</td><td>15</td></tr>
+    <tr><td>Vazifa buyruq fe’li bilan</td><td>«tushuntiring», «tuzing», «taqqoslang» kabi fe’l bormi?</td><td>10</td></tr>
+    <tr><td>Kontekst</td><td>Siz kimsiz, natija nima uchun, vaziyat qanday?</td><td>15</td></tr>
+    <tr><td>Auditoriya</td><td>Natija kim uchun? («9-sinf o‘quvchilari uchun»)</td><td>10</td></tr>
+    <tr><td>Format</td><td>Jadval, ro‘yxat, band, xat, formula…</td><td>10</td></tr>
+    <tr><td>Hajm</td><td>Raqam bilan: «80 so‘zgacha», «10 ta», «5 band»</td><td>10</td></tr>
+    <tr><td>Rol</td><td>«Siz … siz», «… sifatida»</td><td>8</td></tr>
+    <tr><td>Cheklov</td><td>«…dan oshmasin», «faqat…», «taxmin qilmang»</td><td>8</td></tr>
+    <tr><td>Ohang</td><td>Rasmiy, samimiy, ilmiy, do‘stona…</td><td>7</td></tr>
+    <tr><td>Misol</td><td>«Masalan: …», namuna</td><td>7</td></tr>
+    <tr><td>Jarima</td><td>Har bir noaniq so‘z: «yaxshi», «zo‘r», «biror narsa»…</td><td>−5 (eng ko‘pi −20)</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Fe’l qayerda turadi?</span><p>Inglizcha qo‘llanmalarda «vazifani fe’l bilan boshlang» (Explain…, Write…) deyiladi. O‘zbek tilida esa fe’l odatda gap oxirida keladi: «Hujayra organoidlarini <b>tushuntiring</b>». Shuning uchun tekshiruvchi buyruq fe’li gap boshida ham, oxirida ham bo‘lishini qabul qiladi. Muhimi — fe’l <b>aniq harakatni</b> bildirsin: «haqida» emas, «tushuntiring», «taqqoslang», «tuzing».</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Tekshiruvchidan 100 ball olgan prompt har doim eng yaxshi javob beradi.","a":false,"e":"Tekshiruvchi faqat qismlar borligini ko‘radi. Ma’no, faktlar va natija sifatini faqat haqiqiy sinov ko‘rsatadi."},
+   {"s":"«Fizika haqida» — vazifa emas, mavzu.","a":true,"e":"Unda harakat (fe’l) yo‘q: AI nima qilishini bilmaydi."},
+   {"s":"Shaxsiy ma’lumot o‘rniga [F.I.Sh.] kabi bo‘sh joy qoldirish foydali odat.","a":true,"e":"Maxfiylik saqlanadi, matnni keyin o‘zingiz to‘ldirasiz."},
+   {"s":"«Chiroyli va zo‘r qilib yozing» — aniq format talabi.","a":false,"e":"Ikkala so‘z ham noaniq; ularni hajm, ohang va tuzilma bilan almashtiring."}]
+  </script></div>
+</section>
+
+<script>
+/* a04: umumiy prompt tekshiruvchi (qoidalarga asoslangan, AI emas) */
+(function(){
+  var L='[\\p{L}‘-]';
+  function rx(p){ return new RegExp('(^|[^\\p{L}‘])('+p+')(?![\\p{L}‘])','iu'); }
+  function rxg(p){ return new RegExp('(^|[^\\p{L}‘])('+p+')(?![\\p{L}‘])','giu'); }
+  var VERB='(?:yoz|tuz|tushuntir|tayyorla|yarat|tahlil\\s+qil|tarjima\\s+qil|qisqartir|taqqosla|solishtir|sanab\\s+ber|tekshir|tuzat|o‘ylab\\s+top|hisobla|ishlab\\s+chiq|rejala|xulosala|aytib\\s+ber|ko‘rsat|tavsifla|izohla|tavsiya\\s+qil|taklif\\s+qil|tasnifla|ajrat|aniqla|baholang|baho\\s+ber|tahrirla|chiz|ber|qil|top)(?:ib\\s+bering|ib\\s+ber|ing|ng|gin)?';
+  var POLITE='(?:yoz|tuz|tushuntir|tayyorla|yarat|tahlil\\s+qil|tarjima\\s+qil|qisqartir|taqqosla|solishtir|sanab\\s+ber|tekshir|tuzat|o‘ylab\\s+top|hisobla|ishlab\\s+chiq|rejala|xulosala|aytib\\s+ber|ko‘rsat|tavsifla|izohla|tavsiya\\s+qil|taklif\\s+qil|tasnifla|ajrat|aniqla|baho\\s+ber|tahrirla|chiz|ber|qil|top)(?:ib\\s+bering|ing|ng|gin)';
+  var R={
+    vaz:rx(VERB), pol:rxg(POLITE),
+    rol:rx('(?:siz|sen)\\s+(?:(?:'+L+'+|\\{[^}\\n]*\\})\\s+){0,3}'+L+'+(?:siz|san)|(?:'+L+'+|\\{[^}\\n]*\\})\\s+sifatida|'+L+'+\\s+rolida|'+L+'+\\s+rolini'),
+    aud:rx('(?:'+L+'+\\s+){0,2}(?:talaba|o‘quvchi|bola|mijoz|xaridor|bemor|ota-ona|o‘qituvchi|boshlovchi|fermer|mutaxassis|obunachi|kattalar|keksa|sinf|kurs|ona|yosh|rahbar|xodim)'+L+'*\\s+(?:uchun|ga\\s+mo‘ljal'+L+'*)|auditoriya'+L+'*|tinglovchi'+L+'*|'+L+'+\\s+tushunadigan'),
+    kon:rx('men\\s+'+L+'+|mening|bizning|menda|chunki|maqsad'+L+'*|vaziyat'+L+'*|ertaga|hozir|[0-9]+-kurs'+L+'*|[0-9]+-sinf'+L+'*|imtihon'+L+'*|seminar'+L+'*|nazorat'+L+'*|loyiha'+L+'*|do‘kon'+L+'*|kanal'+L+'*|issiqxona'+L+'*|ustun'+L+'*|jadvalim'+L+'*|firma'+L+'*|kompaniya'+L+'*|kundan\\s+beri'),
+    hajm:rx('[0-9]+(?:\\s*[-–]\\s*[0-9]+)?\\s*(?:ta|so‘z|gap|band|qator|abzas|sahifa|daqiqa|savol|variant|bet|belgi|slayd)'+L+'*'),
+    mis:rx('masalan|misol'+L+'*|namuna'+L+'*|quyidagi\\s+kabi|quyidagidek'),
+    che:rx('faqat|ishlatma'+L+'*|yozma'+L+'*|qo‘shma'+L+'*|kerak\\s+emas|oshmasin|oshmasligi|ko‘p\\s+emas|taxmin\\s+qilma'+L+'*|bo‘lmasin|qoching|o‘ylab\\s+topma'+L+'*|o‘ylab\\s+chiqarma'+L+'*|eslating'),
+    ohg:rx('ohang'+L+'*|uslub'+L+'*|rasmiy|norasmiy|samimiy|do‘stona|hazil'+L+'*|ilmiy|jiddiy|ilhomlantiruvchi|xushmuomala|sodda\\s+tilda|hurmat'+L+'*'),
+    noa:rxg('yaxshi|zo‘r|chiroyli|ajoyib|biror\\s+narsa|nimadir|qandaydir|ko‘proq|ozroq|mukammal|zo‘rroq|va\\s+hokazo|h\\.k\\.')
+  };
+  R.frm=rx('post\\s+ko‘rinishida|jadval'+L+'*|ro‘yxat'+L+'*|punkt'+L+'*|markdown|sarlavha'+L+'*|json|csv|slayd'+L+'*|band'+L+'*|formula'+L+'*|variant'+L+'*|qator'+L+'*|xat\\s+ko‘rinishida|ariza\\s+shaklida|kalit'+L+'*');
+  (function(){ var H=/(?:^|[^\p{L}])[0-9]+(?:\s*[-–]\s*[0-9]+)?[\s-]*(?:words?|sentences?|items?|points?|bullets?|lines?|paragraphs?|pages?|minutes?|questions?|options?|variants?|versions?|slides?|characters?|tests?|rows?|columns?|examples?|ideas?|tips?|steps?|causes?|reasons?|tasks?|cards?|parts?)(?![\p{L}])|[0-9]+(?:\s*[-–]\s*[0-9]+)?\s*(?:слов|предложени|пункт|строк|абзац|страниц|минут|вопрос|вариант|слайд|символ|тест|причин|пример|шаг|совет|иде|карточ|задани|част)|[0-9]+(?:\s*[-–]\s*[0-9]+)?\s*(?:个|道|条|句|段|页|分钟|字|词|行|张|项|点|种|题|篇|份)/iu, h=R.hajm; R.hajm={test:function(x){ return h.test(x)||H.test(x); }}; })();
+  function norm(t){ return String(t||'').replace(/[ʻʼ'`´’]/g,'‘'); }
+  function wc(t){ var s=String(t||'').trim(); return (s.match(/\S+/g)||[]).length+Math.floor((s.match(/[\u4e00-\u9fff]/g)||[]).length/2); }
+  var NAMES={vaz:'Vazifa',verb:'Buyruq fe’li',kon:'Kontekst',aud:'Auditoriya',frm:'Format',hajm:'Hajm',rol:'Rol',che:'Cheklov',ohg:'Ohang',mis:'Misol'};
+  var PTS={vaz:15,verb:10,kon:15,aud:10,frm:10,hajm:10,rol:8,che:8,ohg:7,mis:7};
+  var TIP={vaz:'Vazifa yo‘q yoki aniq emas: AI nima qilishi kerakligini bitta gapda yozing.',
+    verb:'Vazifa buyruq fe’li bilan ifodalanmagan: «haqida» o‘rniga «tushuntiring», «tuzing», «taqqoslang» kabi fe’l ishlating.',
+    kon:'Kontekst kam: siz kimsiz, natija nima uchun kerak, vaziyat qanday? 1–2 gap qo‘shing.',
+    aud:'Auditoriya ko‘rsatilmagan: natija kim uchun? («9-sinf o‘quvchilari uchun», «mijozlar uchun»).',
+    frm:'Format yo‘q: jadval, ro‘yxat, «5 band», xat yoki formula — natija qanday ko‘rinishda bo‘lsin?',
+    hajm:'Hajm raqam bilan berilmagan: «80 so‘zgacha», «10 ta savol», «5 band» kabi yozing.',
+    rol:'Rol yo‘q: «Siz tajribali … siz» yoki «… sifatida javob bering» qo‘shing.',
+    che:'Cheklov yo‘q: hajm chegarasi, «faqat berilgan matndan», «taxmin qilmang» kabi chegaralar qo‘shing.',
+    ohg:'Ohang ko‘rsatilmagan: rasmiy, samimiy, ilmiy yoki do‘stona?',
+    mis:'Misol yo‘q: maxsus uslub yoki shakl kerak bo‘lsa, 1 ta namuna bering («Masalan: …»).'};
+  function analyze(text, f){
+    var t=norm(text), has={}, words=wc(text), vague=[], m;
+    if(f){
+      var vz=norm(f.vazifa||'');
+      has.vaz=wc(vz)>=2; has.verb=R.vaz.test(vz);
+      has.rol=wc(f.rol)>=2; has.kon=wc(f.kontekst)>=6||R.kon.test(norm(f.kontekst)); has.mis=wc(f.misol)>=2; has.che=wc(f.cheklov)>=2; has.ohg=wc(f.ohang)>=1;
+      has.frm=wc(f.format)>=1||R.frm.test(t);
+    } else {
+      has.verb=R.vaz.test(t); has.vaz=has.verb&&words>=3;
+      has.rol=R.rol.test(t); has.kon=R.kon.test(t); has.mis=R.mis.test(t); has.che=R.che.test(t); has.ohg=R.ohg.test(t); has.frm=R.frm.test(t);
+    }
+    has.aud=R.aud.test(t); has.hajm=R.hajm.test(t);
+    R.noa.lastIndex=0; while((m=R.noa.exec(t))){ vague.push(String(text).substr(m.index+m[1].length,m[2].length)); }
+    var score=0, tips=[];
+    Object.keys(PTS).forEach(function(k){ if(has[k]) score+=PTS[k]; else tips.push(TIP[k]); });
+    if(vague.length){ score-=Math.min(20,vague.length*5); tips.unshift('Noaniq so‘zlar topildi: «'+vague.slice(0,5).join('», «')+'». Ularni o‘lchanadigan talab bilan almashtiring.'); }
+    R.pol.lastIndex=0; var verbs=0; while(R.pol.exec(t)) verbs++;
+    if(verbs>=6){ score-=5; tips.push('Bitta promptda juda ko‘p buyruq ('+verbs+' ta fe’l). Vazifani bosqichlarga bo‘lishni o‘ylab ko‘ring (prompt zanjiri).'); }
+    if(words>90 && !/"""|###|<\w+>/.test(text)) tips.push('Prompt uzun: tahlil qilinadigan matn bo‘lsa, uni """ … """ bilan ajrating.');
+    if(words>0 && words<10){ score=Math.min(score,30); tips.unshift('Prompt juda qisqa ('+words+' so‘z) — AI faqat umumiy javob bera oladi.'); }
+    if(!has.vaz) score=Math.min(score,25);
+    score=Math.max(0,Math.min(100,score)); if(!String(text).trim()) score=0;
+    return {score:score,has:has,tips:tips,vague:vague,words:words};
+  }
+  function level(s){ return s>=90?['A’lo','var(--ok)']:s>=70?['Yaxshi','var(--ok)']:s>=40?['O‘rtacha','var(--warn)']:['Zaif','var(--bad)']; }
+  function paint(box,res,empty){
+    var num=box.querySelector('.a04-num'), bar=box.querySelector('.a04-bar i'), lv=box.querySelector('.a04-lvl'), ch=box.querySelector('.a04-chips'), tp=box.querySelector('.a04-tips');
+    if(num) num.textContent=res.score; if(bar) bar.style.width=res.score+'%';
+    if(lv){ var l=level(res.score); lv.textContent=empty?'':l[0]; lv.style.color=l[1]; }
+    if(ch) ch.innerHTML=Object.keys(PTS).map(function(k){ return '<span class="'+(res.has[k]?'on':'off')+'">'+(res.has[k]?'✓ ':'· ')+NAMES[k]+'</span>'; }).join('');
+    if(tp) tp.innerHTML=empty?'':(res.tips.length?res.tips.slice(0,6).map(function(x){return '<li>'+x+'</li>';}).join(''):'<li>:ik-ok: Barcha qismlar bor. Endi promptni haqiqiy AIda sinang va natijani rubrika bilan baholang.</li>');
+  }
+  window.A04={analyze:analyze,paint:paint,norm:norm,level:level,wc:wc};
+})();
+</script>
+
+<section class="sec" data-toc="Prompt quruvchi" data-sub="4.1-mavzu">
+  <h2>Prompt quruvchi: rol, vazifa, kontekst, format</h2>
+  <p class="lead-p">Avval bitta namunani birgalikda quramiz, keyin simulyatorda o‘zingiz yig‘asiz. Prompt quruvchining afzalligi — hech bir qism «esdan chiqmaydi»: bo‘sh maydon darhol ko‘zga tashlanadi.</p>
+
+  <h3>Namunaviy topshiriq. Yotoqxona talabalari uchun yo‘riqnoma</h3>
+  <p><b>Shart:</b> siz talabalar kengashi a’zosisiz. Yotoqxonaga endi joylashgan 1-kurs talabalari uchun AI yordamida qisqa moslashish yo‘riqnomasi tayyorlashingiz kerak.</p>
+  <ol class="steps">
+    <li><div class="st-title">Vazifani bitta gapda yozing</div><p>«Yotoqxonaga endi joylashgan talabalar uchun moslashish bo‘yicha 8 bandli yo‘riqnoma <b>yozing</b>». Fe’l — «yozing», hajm — «8 band», mavzu — «moslashish».</p></li>
+    <li><div class="st-title">Rolni tanlang</div><p>Kim eng yaxshi maslahat bera oladi? «Siz universitet psixologi va tajribali tyutorsiz». Rol uslubni belgilaydi: g‘amxo‘r, amaliy.</p></li>
+    <li><div class="st-title">Kontekstni qo‘shing</div><p>AI bilmaydigan narsalar: «Talabalar asosan viloyat tumanlaridan, birinchi marta uydan uzoqda yashayapti; ko‘pchilik pul rejalash va vaqtni boshqarishda qiynaladi».</p></li>
+    <li><div class="st-title">Format va hajm</div><p>«Har band: qalin sarlavha + 2 gap. Oxirida “Kimga murojaat qilish” bo‘limi». Raqam va tuzilma aniq.</p></li>
+    <li><div class="st-title">Cheklov va ohang</div><p>«Telefon va xona raqamlari o‘rniga [TELEFON], [XONA] qoldiring; nasihatomuz emas, samimiy va hurmatli ohang».</p></li>
+    <li><div class="st-title">Tekshiring va sinang</div><p>Quruvchida ball 90+ bo‘lsa — nusxalab, haqiqiy AI vositasida sinang. Natijani 4.3-bo‘limdagi rubrika bilan baholang.</p></li>
+  </ol>
+
+  <h3>Simulyator: prompt quruvchi + tekshiruvchi</h3>
+  <p>Maydonlarni to‘ldiring — tayyor prompt va ball avtomatik yangilanadi. «Vazifa» majburiy, qolganlari ixtiyoriy, lekin har biri ball qo‘shadi. Auditoriyani istalgan maydonda (odatda kontekst yoki vazifada) ko‘rsating.</p>
+  <div class="card" id="a04-b">
+    <style>
+      #a04-b .a04-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      @media (max-width:760px){#a04-b .a04-g{grid-template-columns:1fr}}
+      #a04-b label{display:block;font:700 .8rem var(--f-mono);margin:0 0 4px;letter-spacing:.03em}
+      #a04-b label small{font-weight:400;color:var(--text-2)}
+      #a04-b .full{grid-column:1/-1}
+      #a04-b .a04-pv{margin-top:14px;padding:14px;border-radius:12px;border:1px dashed var(--line-2);background:var(--surface);white-space:pre-wrap;word-break:break-word;line-height:1.6;min-height:40px}
+      #a04-b .a04-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+    </style>
+    <h4 style="margin-top:0">:ik-asbob: Prompt quruvchi</h4>
+    <div class="a04-tools"><button class="btn sm" type="button" data-ex="0">Namuna: yomon</button><button class="btn sm" type="button" data-ex="1">Namuna: yotoqxona yo‘riqnomasi</button><button class="btn sm" type="button" data-ex="2">Namuna: fermer</button><button class="btn sm" type="button" id="a04-bclr">Tozalash</button></div>
+    <div class="a04-g">
+      <div><label for="a04-rol" style="color:#A78BFA">ROL <small>— kim sifatida?</small></label><input class="a04-in" id="a04-rol" data-f="rol" placeholder="Siz tajribali … siz"></div>
+      <div><label for="a04-ohg" style="color:#2DD4BF">OHANG <small>— qanday ruhda?</small></label><input class="a04-in" id="a04-ohg" data-f="ohang" placeholder="samimiy, rasmiy, ilmiy…"></div>
+      <div class="full"><label for="a04-vaz" style="color:#F472B6">VAZIFA * <small>— aniq nima qilsin? (fe’l bilan)</small></label><textarea class="a04-in" id="a04-vaz" data-f="vazifa" placeholder="… tushuntiring / tuzing / taqqoslang"></textarea></div>
+      <div class="full"><label for="a04-kon" style="color:#60A5FA">KONTEKST <small>— siz kimsiz, nima uchun, kim uchun?</small></label><textarea class="a04-in" id="a04-kon" data-f="kontekst" placeholder="Men … ; natija … uchun kerak; auditoriya — …"></textarea></div>
+      <div><label for="a04-frm" style="color:#34D399">FORMAT <small>— ko‘rinishi va hajmi</small></label><textarea class="a04-in" id="a04-frm" data-f="format" placeholder="jadval: … | … ; 5 band; 80 so‘zgacha"></textarea></div>
+      <div><label for="a04-mis" style="color:#D97706">MISOLLAR <small>— namuna (ixtiyoriy)</small></label><textarea class="a04-in" id="a04-mis" data-f="misol" placeholder="Masalan: …"></textarea></div>
+      <div class="full"><label for="a04-che" style="color:#FB7185">CHEKLOVLAR <small>— nima qilmasin, qaysi chegaradan chiqmasin</small></label><input class="a04-in" id="a04-che" data-f="cheklov" placeholder="… dan oshmasin; taxmin qilmang; [ISM] bo‘sh joy qoldiring"></div>
+    </div>
+    <div class="a04-pv" id="a04-pv">Tayyor prompt shu yerda yig‘iladi.</div>
+    <div class="a04-tools"><button class="btn primary sm" type="button" id="a04-copy">Nusxalash</button></div>
+    <div class="a04-score"><span class="a04-num">0</span><div class="a04-bar"><i></i></div><span class="a04-lvl"></span></div>
+    <div class="a04-chips"></div>
+    <ul class="a04-tips"></ul>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a04-b'); if(!w||!window.A04) return;
+    var EX=[
+      {vazifa:'Yotoqxona haqida yaxshi narsa yoz'},
+      {rol:'Siz universitet psixologi va tajribali tyutorsiz.',ohang:'samimiy va hurmatli, nasihatomuz emas',vazifa:'Yotoqxonaga endi joylashgan talabalar uchun moslashish bo‘yicha yo‘riqnoma yozing.',kontekst:'Men talabalar kengashi a’zosiman. Yo‘riqnoma 1-kurs talabalari uchun: ular asosan viloyat tumanlaridan, birinchi marta uydan uzoqda yashayapti, pul rejalash va vaqtni boshqarishda qiynaladi.',format:'8 band: har band qalin sarlavha + 2 gap. Oxirida «Kimga murojaat qilish» bo‘limi.',misol:'Masalan: «Haftalik byudjet — stipendiyani 4 ga bo‘ling…»',cheklov:'Jami 250 so‘zdan oshmasin; telefon va xona raqamlari o‘rniga [TELEFON], [XONA] qoldiring.'},
+      {rol:'Siz agronom maslahatchi sifatida javob bering.',ohang:'sodda tilda, xotirjam',vazifa:'Pomidor barglaridagi sariq dog‘larning ehtimoliy sabablarini aniqlang va har biri uchun birinchi chorani tavsiya qiling.',kontekst:'Mening Andijon viloyatidagi issiqxonamda 5 kundan beri pastki barglarda sariq dog‘lar paydo bo‘lyapti. Kechasi namlik yuqori, har kuni sug‘oraman. Javob fermerlar uchun tushunarli bo‘lsin.',format:'jadval: sabab | belgisi | qanday tekshirish | birinchi chora; 4 ta qator',misol:'',cheklov:'Taxmin qilayotgan joyingizni ochiq ayting, aniq tashxis uchun agronom yoki laboratoriyaga murojaat qilishni eslating.'}
+    ];
+    var ins=w.querySelectorAll('[data-f]'), pv=document.getElementById('a04-pv');
+    function get(){ var f={}; ins.forEach(function(i){ f[i.getAttribute('data-f')]=i.value.trim(); }); return f; }
+    function assemble(f){ var p=[];
+      if(f.rol) p.push(f.rol); if(f.kontekst) p.push(f.kontekst); if(f.vazifa) p.push(f.vazifa);
+      if(f.format) p.push('Format: '+f.format); if(f.misol) p.push(f.misol); if(f.cheklov) p.push('Cheklovlar: '+f.cheklov); if(f.ohang) p.push('Ohang: '+f.ohang);
+      return p.join('\n'); }
+    function upd(){ var f=get(), txt=assemble(f); pv.textContent=txt||'Tayyor prompt shu yerda yig‘iladi.'; var r=A04.analyze(txt,f); A04.paint(w,r,!txt);
+      if(r.score>=90 && window.KG && window.KG.setScore) window.KG.setScore('a04-builder',1,1,'Prompt quruvchi: 90+ ball'); }
+    ins.forEach(function(i){ i.addEventListener('input',upd); });
+    w.querySelectorAll('[data-ex]').forEach(function(b){ b.addEventListener('click',function(){ var e=EX[+b.getAttribute('data-ex')]; ins.forEach(function(i){ i.value=e[i.getAttribute('data-f')]||''; }); upd(); }); });
+    document.getElementById('a04-bclr').addEventListener('click',function(){ ins.forEach(function(i){ i.value=''; }); upd(); });
+    document.getElementById('a04-copy').addEventListener('click',function(){ var t=assemble(get()); if(!t){ if(window.KG) KG.toast('Avval vazifani yozing'); return; }
+      function ok(){ if(window.KG) KG.toast('Prompt nusxalandi — endi AI vositasiga qo‘ying'); }
+      function fb(){ var x=document.createElement('textarea'); x.value=t; document.body.appendChild(x); x.select(); try{document.execCommand('copy'); ok();}catch(e){} document.body.removeChild(x); }
+      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,fb); else fb(); });
+    upd();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Maydonlar faqat «karkas»</span><p>Quruvchi qismlarni ketma-ket yig‘adi. Haqiqiy AIga yuborishdan oldin promptni bir marta o‘qib chiqing: gaplar bir-biriga tabiiy ulanishi, takror bo‘lmasligi kerak. Kerak bo‘lsa, nusxalab, qo‘lda biroz tahrirlang.</p></div>
+
+  <h3>Sinov ishlari: tekshiruvchi qanday baho beradi?</h3>
+  <div class="w-trials" data-title="Avval bashorat, keyin tekshiring"><script type="application/json">
+  [{"t":"Rol bor, lekin hammasi noaniq","task":"<p>Quruvchida faqat ikki maydonni to‘ldiring. Rol: <i>«Siz zo‘r o‘qituvchisiz»</i>. Vazifa: <i>«Zo‘r test tuzing»</i>.</p>","predict":{"q":"Ball qaysi oraliqda bo‘ladi?","o":["90–100","60–80","40 dan past","Aynan 50"],"a":2},"result":"Taxminan 20–25 ball, «Zaif».","why":"Vazifa va rol bor, lekin kontekst, auditoriya, format, hajm yo‘q, ikki marta «zo‘r» — jarima. Prompt ham 10 so‘zdan qisqa."},
+   {"t":"Hajm qo‘shilganda","task":"<p>Oldingi promptga Format maydoniga <i>«10 ta savol, har birida 4 variant»</i> qo‘shing.</p>","predict":{"q":"Qaysi tekshiruvlar yashil bo‘ladi?","o":["Faqat Format","Format va Hajm","Hech biri","Ohang"],"a":1},"result":"Format ham, Hajm ham yashil.","why":"«10 ta savol», «4 variant» — raqam + birlik (hajm) va «variant» (format) kalit so‘zi."},
+   {"t":"Fe’lsiz vazifa","task":"<p>Vazifa maydoniga faqat <i>«Fotosintez mavzusi bo‘yicha konspekt»</i> deb yozing.</p>","predict":{"q":"«Buyruq fe’li» tekshiruvi nima ko‘rsatadi?","o":["✓ — konspekt so‘zi bor","· — buyruq fe’li topilmadi","Xato beradi","Ball 100 bo‘ladi"],"a":1},"result":"«Buyruq fe’li» kulrang (topilmadi).","why":"«Konspekt» — ot. Fe’l qo‘shing: «…konspekt <b>tuzing</b>».","more":"Inson bunday so‘rovni tushunadi, lekin aniq harakat yozilsa (tuzing, qisqartiring, jadvalga soling) natija oldindan aytib bo‘ladigan bo‘ladi."},
+   {"t":"Kalit so‘zlar bilan «aldash»","task":"<p>Vazifaga: <i>«Jadval rasmiy masalan faqat 5 ta talabalar uchun yozing»</i> — ma’nosiz, lekin kalit so‘zlarga boy gap yozing.</p>","predict":{"q":"Tekshiruvchi nima qiladi?","o":["Ma’nosizlikni sezib, 0 ball beradi","Ko‘p qismlarni «topadi» va ancha yuqori ball beradi","Sahifa ishlamay qoladi","Avtomatik tuzatadi"],"a":1},"result":"Ball sezilarli ko‘tariladi.","why":"Bu — qoidalarga asoslangan tekshiruvchining cheklovi: u ma’noni tushunmaydi. Shuning uchun 4.3-bo‘limda natijani rubrika bilan baholashni o‘rganasiz."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yomon promptlarni tuzatish" data-sub="4.2-mavzu">
+  <h2>Yomon promptlarni tuzatish</h2>
+  <p class="lead-p">Yomon promptni tuzatish — shifokor ishiga o‘xshaydi: avval tashxis (nima yetishmaydi?), keyin davolash (kerakli qismni qo‘shish), oxirida nazorat (tekshiruvchi va haqiqiy sinov).</p>
+
+  <h3>Namunaviy topshiriq. «Ingliz tilini o‘rgat»</h3>
+  <ol class="steps">
+    <li><div class="st-title">Tashxis</div><p>«Ingliz tilini o‘rgat» — fe’l bor, lekin: kim o‘rganadi (daraja?), nima uchun (IELTS? sayohat?), qanday shaklda (dars rejasi? lug‘at? suhbat?), qancha (kuniga necha daqiqa?) — hammasi noma’lum.</p></li>
+    <li><div class="st-title">Kontekst va auditoriya</div><p>«Men 1-kurs talabasiman, ingliz tilim A2 darajada, 3 oydan keyin xalqaro dasturga hujjat topshirmoqchiman».</p></li>
+    <li><div class="st-title">Vazifani toraytirish</div><p>«Butun tilni o‘rgat» emas: «kundalik 30 daqiqalik, 4 haftalik o‘quv rejasini tuzing».</p></li>
+    <li><div class="st-title">Format va hajm</div><p>«Jadval: hafta | kun | mashg‘ulot (lug‘at, grammatika, tinglash, gapirish) | daqiqa; har hafta oxirida 1 ta o‘z-o‘zini tekshirish».</p></li>
+    <li><div class="st-title">Cheklov va ohang</div><p>«Faqat bepul manbalardan foydalanishni taklif qiling; aniq sayt nomlarini bilmasangiz — manba turini yozing. Do‘stona, motivatsion ohang».</p></li>
+  </ol>
+  <pre class="code a04-pw"><span class="code-cap">tuzatilgan prompt</span>Siz tajribali ingliz tili o‘qituvchisisiz. Men 1-kurs talabasiman, ingliz tilim A2 darajada,
+3 oydan keyin xalqaro almashinuv dasturiga hujjat topshirmoqchiman. Menga kuniga 30 daqiqalik
+4 haftalik o‘quv rejasini tuzing. Format: jadval — hafta | kun | mashg‘ulot turi | daqiqa;
+har hafta oxirida 1 ta o‘z-o‘zini tekshirish testi. Faqat bepul manba turlarini taklif qiling,
+aniq bilmagan sayt nomlarini o‘ylab topmang. Ohang — do‘stona va motivatsion.</pre>
+
+  <h3>Mustaqil topshiriqlar 1–6: tuzating va tekshiring</h3>
+  <p>Har bir kartochkada «yomon» prompt va vaziyat berilgan. Vaziyatdagi ma’lumotlardan foydalanib, yaxshi prompt yozing va <b>Tekshirish</b>ni bosing. Topshiriq bajarilgan hisoblanadi, agar: <b>1)</b> tekshiruvchi bali kamida <b>70</b> bo‘lsa va <b>2)</b> barcha majburiy elementlar bo‘lsa. Natija o‘ng tomondagi natija paneliga yoziladi.</p>
+
+  <div id="a04-tasks"></div>
+  <script>
+  (function(){
+    var box=document.getElementById('a04-tasks'); if(!box||!window.A04) return;
+    var T=[
+      {t:'1. Talaba: seminarga tayyorgarlik',bad:'Fizikadan yordam ber.',sc:'Siz muhandislik fakultetining 1-kurs talabasisiz. Ertaga «Nyuton qonunlari» bo‘yicha seminar. AI 3 ta qonunni kundalik hayotdan (avtobus, futbol) misollar bilan jadvalda tushuntirsin va o‘zingizni tekshirish uchun 3 ta savol bersin.',
+       req:[['Mavzu aniq: Nyuton qonunlari',/nyuton|newton|ньютон|牛顿/i],['Kontekst: kursingiz yoki seminar',/kurs|seminar|course|first-year|second-year|курс|семинар|研讨|年级|课程|大一/i],['Format: jadval',/jadval|table|таблиц|表格/i],['Savollar soni raqam bilan',/[0-9]+\s*ta\s+(?:savol|test)|[0-9]+\s*(?:test\s+)?(?:questions?|tests?|вопрос|тест)|[0-9]+\s*(?:个|道)?\s*(?:问题|题|测验|测试)/i]]},
+      {t:'2. SMM: Telegram post',bad:'Do‘konimga reklama yoz.',sc:'Andijondagi telefon aksessuarlari do‘koni. Dam olish kunlari zaryadlovchilarga 10% chegirma. Auditoriya — talabalar. Telegram kanal uchun 60 so‘zgacha, 2 ta variant, samimiy ohangda; isbotsiz «eng zo‘r» kabi da’volarsiz.',
+       req:[['Platforma: Telegram',/telegram/i],['Taklif: chegirma',/chegirma|%|discount|sale|скидк|折|优惠/i],['Hajm: so‘z soni',/[0-9]+\s*so[‘'ʻ’`]?z|[0-9]+[\s-]*(?:words?|слов)|[0-9]+\s*个?\s*(?:词|字)/i],['Ohang ko‘rsatilgan',/samimiy|do[‘'ʻ’`]stona|ohang|tone|friendly|warm|тон|дружеск|душевн|语气|亲切|友好/i],['Auditoriya: talabalar',/talaba|student|студент|学生/i]]},
+      {t:'3. O‘qituvchi: test',bad:'Test tuz.',sc:'Siz biologiya o‘qituvchisisiz. 9-sinf uchun «Hujayra» mavzusida 10 ta test kerak: har birida 4 ta variant, bitta to‘g‘ri javob, oxirida javoblar kaliti.',
+       req:[['Sinf: 9-sinf',/9-sinf|9\s*-?\s*sinf|9(?:th)?\s*-?\s*grade|grade\s*9|9\s*-?\s*(?:-?й\s*)?класс|九年级|9\s*年级/i],['Mavzu: Hujayra',/hujayra|cell|клетк|细胞/i],['Soni: 10 ta',/10\s*ta|10\s*(?:test|questions?|вопрос|тест|个|道)/i],['4 ta variant',/4\s*ta\s+variant|4\s+variant|4\s*(?:options?|choices?|answer\s+options?|вариант)|4\s*个?\s*选项/i],['Javoblar kaliti',/kalit|key|ключ|答案/i]]},
+      {t:'4. Talaba: dekanatga ariza',bad:'Dekanga ariza yoz.',sc:'Siz 2-kurs talabasisiz. Viloyat sport musobaqasida qatnashgani uchun 3 kunlik dars qoldirishingizni uzrli deb hisoblashni so‘rab ariza kerak. Rasmiy uslub, 120 so‘zgacha. Ism-familiya, guruh va sanani AIga yozmang — o‘rniga [F.I.Sh.], [GURUH], [SANA] bo‘sh joylarini so‘rang.',
+       req:[['Sabab: musobaqa',/musobaqa|competition|contest|tournament|соревнован|конкурс|турнир|比赛|竞赛/i],['Ohang: rasmiy',/rasmiy|formal|official|официальн|формальн|正式/i],['Hajm: so‘z soni',/[0-9]+\s*so[‘'ʻ’`]?z|[0-9]+[\s-]*(?:words?|слов)|[0-9]+\s*个?\s*(?:词|字)/i],['Bo‘sh joylar: [ … ]',/\[[^\]]{2,}\]/]]},
+      {t:'5. Fermer: issiqxona muammosi',bad:'Pomidorim kasal, nima qilay?',sc:'Issiqxonada pomidorning pastki barglarida 5 kundan beri sariq dog‘lar, keyin barglar quriyapti. Kechasi namlik yuqori. AI 4 ta ehtimoliy sababni jadvalda bersin (sabab | belgisi | qanday tekshirish), taxminni ochiq aytsin va agronomga murojaat qilishni eslatsin.',
+       req:[['Belgilar tasvirlangan: sariq dog‘',/sariq|dog[‘'ʻ’`]?|yellow|spots?|желт|жёлт|пятн|黄|斑/i],['Format: jadval',/jadval|table|таблиц|表格/i],['Mutaxassisga murojaat',/agronom|mutaxassis|laboratoriya|specialist|expert|lab|агроном|специалист|эксперт|лаборатор|农艺师|专家|实验室/i],['Sabablar soni raqam bilan',/[0-9]+\s*ta\s+(?:ehtimoliy\s+)?sabab|[0-9]+\s*(?:probable\s+|possible\s+|likely\s+)?(?:causes?|reasons?)|[0-9]+\s*(?:вероятн[а-яё]*\s+|возможн[а-яё]*\s+)?причин|[0-9]+\s*个?\s*(?:可能的?)?原因/i]]},
+      {t:'6. Excel: baho formulasi',bad:'Excelda formula kerak.',sc:'B ustunda talabalar ballari (0–100). C ustunga baho chiqsin: 86 va undan yuqori — 5, 71–85 — 4, 55–70 — 3, 55 dan past — 2. B katak bo‘sh bo‘lsa, C ham bo‘sh qolsin. Formulani C2 uchun bering va har bir qismini 1 gapda tushuntirsin.',
+       req:[['Ustunlar: B va C',/\bB\b|B2|B\s+ustun/i],['Chegaralar: 86, 71, 55',/86/],['Maxsus holat: bo‘sh katak',/bo[‘'ʻ’`]?sh|empty|blank|пуст|空/i],['Izoh so‘ralgan',/tushuntir|izoh|explain|explanation|comment|объясн|поясн|解释|说明/i]]}
+    ];
+    function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+    T.forEach(function(d,i){
+      var c=document.createElement('div'); c.className='a04-task'; c.id='a04-t'+(i+1);
+      c.innerHTML='<h4>'+esc(d.t)+'</h4><div class="bad">✕ Yomon prompt: «'+esc(d.bad)+'»</div><p class="sc"><b>Vaziyat:</b> '+esc(d.sc)+'</p>'+
+        '<textarea class="a04-in" rows="5" aria-label="Tuzatilgan prompt" placeholder="Tuzatilgan promptingizni shu yerga yozing…"></textarea>'+
+        '<div class="row" style="margin-top:8px"><button class="btn primary sm" type="button">:ik-tekshir: Tekshirish</button></div>'+
+        '<div class="a04-res" hidden><div class="a04-score"><span class="a04-num">0</span><div class="a04-bar"><i></i></div><span class="a04-lvl"></span></div><ul class="a04-req"></ul><div class="a04-verdict"></div><ul class="a04-tips"></ul></div>';
+      box.appendChild(c);
+      var ta=c.querySelector('textarea'), res=c.querySelector('.a04-res');
+      c.querySelector('button').addEventListener('click',function(){
+        var txt=ta.value; res.hidden=false; var r=A04.analyze(txt); A04.paint(res,r,!txt.trim());
+        var n=A04.norm(txt), got=0;
+        res.querySelector('.a04-req').innerHTML=d.req.map(function(q){ var ok=q[1].test(txt)||q[1].test(n); if(ok) got++; return '<li class="'+(ok?'ok':'no')+'">'+(ok?'✓ ':'✗ ')+esc(q[0])+'</li>'; }).join('')+
+          '<li class="'+(r.score>=70?'ok':'no')+'">'+(r.score>=70?'✓ ':'✗ ')+'Tekshiruvchi bali ≥ 70 (hozir: '+r.score+')</li>';
+        var pass=got===d.req.length && r.score>=70, v=res.querySelector('.a04-verdict');
+        v.className='a04-verdict '+(pass?'ok':'no'); v.innerHTML=pass?':ik-kubok: Topshiriq bajarildi! Endi bu promptni haqiqiy AIda sinab ko‘ring.':'Hali emas: qizil belgilangan talablarni qo‘shing.';
+        if(window.KG&&window.KG.setScore) window.KG.setScore('a04-task'+(i+1),got+(r.score>=70?1:0),d.req.length+1,d.t);
+      });
+    });
+  })();
+  </script>
+
+  <div class="callout warn"><span class="ct">Talablarni «to‘ldirish» uchun emas</span><p>Tekshiruvchi kalit so‘zlarni qidiradi, shuning uchun uni aldash oson. Lekin maqsad — ball emas, <b>AIdan haqiqatan foydali javob olish</b>. Promptingiz tabiiy, mantiqli o‘qilishi kerak; vaziyatdagi ma’lumotlarni o‘z so‘zlaringiz bilan yozing.</p></div>
+
+  <h3>Mustaqil topshiriq 7: zaiflik va promptni moslang</h3>
+  <div class="w-match" data-title="Prompt → asosiy zaifligi"><script type="application/json">
+  [["«Menga biror narsa yozib ber»","Vazifa ham, mavzu ham yo‘q"],
+   ["«Kimyo haqida»","Buyruq fe’li yo‘q — faqat mavzu"],
+   ["«Ota-onalarga chiroyli xabar yozing»","Noaniq so‘z: «chiroyli» o‘lchanmaydi"],
+   ["«Iqtisodiyotni tushuntir, test tuz, taqdimot qil va tarjima qil»","Bitta promptda juda ko‘p vazifa"],
+   ["«Mahsulotim uchun tavsif yozing»","Kontekst yo‘q: mahsulot xususiyatlari noma’lum"],
+   ["«Inflyatsiyani tushuntiring»","Auditoriya va hajm yo‘q"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Sifatni baholash" data-sub="4.3-mavzu">
+  <h2>Prompt sifatini baholash</h2>
+  <p class="lead-p">Promptni baholashning ikki darajasi bor. <b>Birinchi daraja</b> — prompt o‘zi: unda kerakli qismlar bormi? (tekshiruvchi shuni o‘lchaydi). <b>Ikkinchi, asosiy daraja</b> — natija: AI javobi vazifani haqiqatan hal qildimi? Ikkinchisini faqat haqiqiy sinov va <b>rubrika</b> ko‘rsatadi.</p>
+
+  <h3>Namunaviy topshiriq. Natijani rubrika bilan baholash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Mezonlarni oldindan belgilang</div><p>Javobni o‘qishdan <b>oldin</b> nimaga qarashingizni yozib qo‘ying — aks holda chiroyli matn sizni «ishontirib» qo‘yadi.</p></li>
+    <li><div class="st-title">Faktlarni tekshiring</div><p>Raqamlar, sanalar, nomlar, formulalar — kamida ikkitasini mustaqil manbadan tekshiring (9-amaliy).</p></li>
+    <li><div class="st-title">Talablarni sanab chiqing</div><p>Promptda «8 band, har biri 2 gap» degan edingizmi? Sanang. AI ko‘pincha hajmdan biroz chetga chiqadi.</p></li>
+    <li><div class="st-title">Ball qo‘ying va xulosa qiling</div><p>Qaysi mezon past bo‘ldi? Promptning qaysi qismini kuchaytirish kerak? Tuzating va qayta sinang.</p></li>
+  </ol>
+  <div class="table-wrap"><div class="cap">4.2-jadval. Natijani baholash rubrikasi (har biri 1–5 ball)</div>
+  <table><thead><tr><th>Mezon</th><th>5 ball</th><th>1 ball</th><th>Pastligi nimani bildiradi</th></tr></thead><tbody>
+    <tr><td>To‘g‘rilik</td><td>Faktlar tekshirildi, xato yo‘q</td><td>Uydirma fakt yoki hisob xatosi</td><td>Cheklov «taxmin qilmang» + tekshirish</td></tr>
+    <tr><td>Vazifaga moslik</td><td>Aynan so‘ralgan narsa</td><td>Boshqa narsa yozilgan</td><td>Vazifa noaniq yoki juda keng</td></tr>
+    <tr><td>Format va hajm</td><td>Talab qilingan tuzilma va uzunlik</td><td>Tuzilmasiz, uzun «suv»</td><td>Format/hajm raqam bilan berilmagan</td></tr>
+    <tr><td>Auditoriyaga moslik</td><td>Kitobxon darhol tushunadi</td><td>Juda murakkab yoki juda sodda</td><td>Auditoriya ko‘rsatilmagan</td></tr>
+    <tr><td>Ishlatishga tayyorlik</td><td>Darhol ishlatsa bo‘ladi</td><td>To‘liq qayta yozish kerak</td><td>Kontekst yetishmagan</td></tr>
+  </tbody></table></div>
+
+  <div class="card" id="a04-rb">
+    <style>
+      #a04-rb .r{display:grid;grid-template-columns:minmax(130px,1fr) 2fr 2.2em;gap:10px;align-items:center;margin:8px 0}
+      #a04-rb input[type=range]{width:100%;accent-color:var(--accent)}
+      #a04-rb .v{font:700 1rem var(--f-mono);color:var(--accent);text-align:right}
+      #a04-rb .t{margin-top:10px;font-weight:700}
+    </style>
+    <h4 style="margin-top:0">:ik-tarozi: Rubrika kalkulyatori</h4>
+    <p style="margin-top:0;font-size:.92rem;color:var(--text-2)">AI javobini o‘qib, har bir mezonga ball qo‘ying.</p>
+    <div id="a04-rbl"></div>
+    <div class="t" id="a04-rbt"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a04-rb'); if(!w) return;
+    var M=['To‘g‘rilik','Vazifaga moslik','Format va hajm','Auditoriyaga moslik','Ishlatishga tayyorlik'], l=document.getElementById('a04-rbl'), t=document.getElementById('a04-rbt');
+    M.forEach(function(m,i){ var d=document.createElement('div'); d.className='r'; d.innerHTML='<span>'+m+'</span><input type="range" min="1" max="5" value="3" aria-label="'+m+'"><span class="v">3</span>'; l.appendChild(d); });
+    function upd(){ var s=0, low=[]; l.querySelectorAll('.r').forEach(function(r,i){ var v=+r.querySelector('input').value; r.querySelector('.v').textContent=v; s+=v; if(v<=2) low.push(M[i]); });
+      var c=s>=21?'var(--ok)':s>=15?'var(--warn)':'var(--bad)';
+      t.innerHTML='<span style="color:'+c+'">Jami: '+s+' / 25</span> — '+(s>=21?'natija deyarli tayyor.':s>=15?'yaxshi qoralama, 1–2 ta aniqlashtiruvchi xabar kerak.':'promptni qayta ishlash kerak.')+(low.length?'<br><span style="font-weight:400">Past mezonlar: '+low.join(', ')+' — jadvaldagi oxirgi ustunga qarang.</span>':''); }
+    l.querySelectorAll('input').forEach(function(i){ i.addEventListener('input',upd); }); upd();
+  })();
+  </script>
+
+  <h3>Mustaqil topshiriq 8: A/B solishtirish</h3>
+  <p>Bitta vazifa uchun ikki xil prompt yozing (masalan, birida rol va misol bor, ikkinchisida yo‘q). Tekshiruvchi ikkalasini baholaydi. Keyin ikkalasini haqiqiy AIda sinab, rubrika bilan solishtiring: ball farqi natijadagi farqqa mos keldimi?</p>
+  <div class="card" id="a04-ab">
+    <style>
+      #a04-ab .a04-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      @media (max-width:760px){#a04-ab .a04-g{grid-template-columns:1fr}}
+      #a04-ab textarea{min-height:120px}
+      #a04-ab .side{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+      #a04-ab .win{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
+      #a04-ab .a04-v{margin-top:12px;font-weight:700}
+    </style>
+    <h4 style="margin-top:0">:ik-tarozi: A/B solishtirgich</h4>
+    <div class="a04-g">
+      <div class="side" id="a04-A"><b>A prompt</b><textarea class="a04-in" aria-label="A prompt">Inflyatsiyani tushuntiring.</textarea><div class="a04-score"><span class="a04-num">0</span><div class="a04-bar"><i></i></div><span class="a04-lvl"></span></div><div class="a04-chips"></div></div>
+      <div class="side" id="a04-B"><b>B prompt</b><textarea class="a04-in" aria-label="B prompt">Siz iqtisodiyot o‘qituvchisisiz. Men 1-kurs talabasiman, ertaga seminar. Inflyatsiyani oilaviy byudjet misolida 9-sinf o‘quvchisi tushunadigan qilib 100 so‘zda tushuntiring, oxirida 3 ta savol bering. Masalan: «Bir yil oldin 10 ming so‘mga 2 ta non…». Ohang — sodda va do‘stona.</textarea><div class="a04-score"><span class="a04-num">0</span><div class="a04-bar"><i></i></div><span class="a04-lvl"></span></div><div class="a04-chips"></div></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn primary sm" type="button" id="a04-abgo">Solishtirish</button></div>
+    <div class="a04-v" id="a04-abv"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a04-ab'); if(!w||!window.A04) return;
+    var A=document.getElementById('a04-A'), B=document.getElementById('a04-B'), v=document.getElementById('a04-abv');
+    function go(){ var ta=A.querySelector('textarea').value, tb=B.querySelector('textarea').value, ra=A04.analyze(ta), rb=A04.analyze(tb);
+      A04.paint(A,ra,!ta.trim()); A04.paint(B,rb,!tb.trim()); A.classList.toggle('win',ra.score>rb.score); B.classList.toggle('win',rb.score>ra.score);
+      var d=Math.abs(ra.score-rb.score);
+      v.innerHTML=d===0?'Ballar teng. Endi haqiqiy AIda sinang — farq faqat natijada ko‘rinadi.':(ra.score>rb.score?'A':'B')+' prompt '+d+' ball yuqori. Bu — taxmin. Ikkalasini AIda sinab, rubrika bilan tasdiqlang yoki rad eting.'; }
+    document.getElementById('a04-abgo').addEventListener('click',go); go();
+  })();
+  </script>
+
+  <h3>Mustaqil topshiriq 9: qismlarni tartiblang</h3>
+  <div class="w-order" data-title="Prompt qismlarini tavsiya etilgan tartibda joylang" data-desc="Bu — fermer promptining gaplari. Ularni tavsiya etilgan tartibda joylang: rol → kontekst → vazifa → format → misol → cheklov → ohang."><script type="application/json">
+  ["Siz agronom maslahatchisiz.","Issiqxonamda 5 kundan beri pomidor barglarida sariq dog‘lar paydo bo‘lyapti, kechasi namlik yuqori.","Ehtimoliy sabablarni aniqlang va har biri uchun birinchi chorani tavsiya qiling.","Javob — jadval: sabab | belgisi | qanday tekshirish | birinchi chora; 4 qator.","Masalan: «Ortiqcha namlik | pastki barglarda dog‘ | kechqurun barglarni ko‘ring | shamollatishni oshiring».","Taxminlarni ochiq ayting va agronomga murojaat qilishni eslating.","Ohang — sodda va xotirjam, fermerlar uchun."]
+  </script></div>
+
+  <h3>Mustaqil topshiriq 10: haqiqiy AI bilan sinov</h3>
+  <p>Endi simulyatordan haqiqiy vositaga o‘tamiz. <span class="ai-logo" role="img" aria-label="Claude"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D97757" fill-rule="evenodd" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span> Claude, <span class="ai-logo" role="img" aria-label="ChatGPT (OpenAI)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span> ChatGPT yoki <span class="ai-logo" role="img" aria-label="Google Gemini"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4285F4" fill-rule="evenodd" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span> Gemini’dan birini oching (1-amaliy mashg‘ulotda hisob ochgansiz). Interfeys tez-tez yangilanadi (2026-yil holatiga ko‘ra) — tugmalar biroz boshqacha ko‘rinishi mumkin.</p>
+  <ul class="checklist">
+    <li data-pts="2">1–6-topshiriqlardan birini tanlang: avval <b>yomon</b> promptni yangi suhbatda yuboring, natijani saqlang.</li>
+    <li data-pts="2">Keyin <b>tuzatilgan</b> promptni boshqa yangi suhbatda yuboring (birinchi suhbat ta’sir qilmasligi uchun).</li>
+    <li data-pts="2">Ikkala javobni rubrika kalkulyatorida baholang va ikkala jami ballni yozing.</li>
+    <li data-pts="2">Tuzatilgan javobdagi kamida 2 ta faktni yoki raqamni mustaqil tekshiring.</li>
+    <li data-pts="2"><b>Natija — skrinshot:</b> ikkala suhbat oynasi + rubrika natijasi. Discord’dagi dars postiga yuboring.</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Kalit so‘zlarni ma’nosiz terib ballni oshirish</td><td>Ball yuqori, natija yomon</td><td>Tabiiy, mantiqli gaplar; yakuniy hakam — natija</td></tr>
+    <tr><td>Vaziyatdagi ma’lumotni promptga ko‘chirmaslik</td><td>AI muhim tafsilotni bilmaydi (narx, sana, sinf)</td><td>AI bilmaydigan hamma faktni yozing</td></tr>
+    <tr><td>Shaxsiy ma’lumotni to‘liq yozish</td><td>Maxfiylik xavfi</td><td>[F.I.Sh.], [TELEFON], [SANA]</td></tr>
+    <tr><td>Hajmni so‘z bilan berish: «qisqa», «ko‘proq»</td><td>Natija uzunligi oldindan noma’lum</td><td>«80 so‘zgacha», «5 band»</td></tr>
+    <tr><td>A/B sinovda ikkala promptni bitta suhbatda yuborish</td><td>Ikkinchi javobga birinchisi ta’sir qiladi</td><td>Har birini yangi suhbatda</td></tr>
+    <tr><td>Natijani o‘qimasdan «zo‘r» deb baholash</td><td>Xato va uydirma faktlar o‘tib ketadi</td><td>Avval mezon, keyin o‘qish, keyin ball</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: guruhdoshingiz uchun prompt shabloni</h3>
+    <p>Siz yozgan prompt shunchalik yaxshi bo‘lsinki, guruhdoshingiz uni o‘z fani uchun faqat <code>{o‘rinbosar}</code>larni almashtirib ishlata olsin. Shablon talablari: kamida <b>3 ta</b> turli <code>{o‘rinbosar}</code>; tekshiruvchi bali <b>80+</b>; rol, vazifa (fe’l bilan), format, hajm va auditoriya bo‘lishi shart. <span class="xp">+50 XP</span></p>
+    <p><b>Maslahat:</b> 7-ma’ruzadagi shablonlarni eslang. O‘rinbosar nomlari tushunarli bo‘lsin: <code>{fan}</code>, <code>{mavzu}</code>, <code>{daraja}</code>, <code>{hajm}</code>.</p>
+    <div class="card" id="a04-boss" style="margin-top:12px">
+      <style>
+        #a04-boss textarea{min-height:150px;font-family:var(--f-mono);font-size:.88rem}
+        #a04-boss .pv{margin-top:12px;padding:12px;border-radius:12px;border:1px dashed var(--line-2);white-space:pre-wrap;word-break:break-word;line-height:1.6}
+        #a04-boss .pv .ph{color:#F59E0B;font-weight:700}
+      </style>
+      <textarea class="a04-in" aria-label="Shablon" placeholder="Siz {fan} o‘qituvchisisiz. Men {daraja}man. «{mavzu}» mavzusini … tushuntiring …"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn primary sm" type="button" data-b="chk">:ik-tekshir: Tekshirish</button><button class="btn sm" type="button" data-b="try">Guruhdosh sifatida sinash</button></div>
+      <div class="a04-res" hidden><div class="a04-score"><span class="a04-num">0</span><div class="a04-bar"><i></i></div><span class="a04-lvl"></span></div><div class="a04-chips"></div><ul class="a04-req"></ul><div class="a04-verdict"></div><ul class="a04-tips"></ul></div>
+      <div class="pv" hidden></div>
+    </div>
+    <script>
+    (function(){
+      var w=document.getElementById('a04-boss'); if(!w||!window.A04) return;
+      var ta=w.querySelector('textarea'), res=w.querySelector('.a04-res'), pv=w.querySelector('.pv');
+      var SAMPLE={fan:'tarix',mavzu:'Buyuk ipak yo‘li',daraja:'1-kurs talabasi',hajm:'150',auditoriya:'1-kurs talabalari',soni:'5',format:'jadval',ohang:'do‘stona'};
+      function names(t){ var m, r=/\{([^{}\n]{1,40})\}/g, o=[]; while((m=r.exec(t))){ var n=m[1].trim(); if(n&&o.indexOf(n)<0) o.push(n); } return o; }
+      function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+      w.querySelector('[data-b="chk"]').addEventListener('click',function(){
+        var t=ta.value, r=A04.analyze(t), ns=names(t); res.hidden=false; A04.paint(res,r,!t.trim());
+        var req=[['Kamida 3 ta turli {o‘rinbosar} (hozir: '+ns.length+')',ns.length>=3],['Rol',r.has.rol],['Vazifa buyruq fe’li bilan',r.has.verb],['Format',r.has.frm],['Hajm (raqam yoki {hajm} kabi o‘rinbosar)',r.has.hajm||/\{[^}]*(hajm|soni|son|size|length|count|number|words|amount|объ[её]м|количеств|длин|числ|篇幅|数量|字数|长度)[^}]*\}/i.test(t)],['Auditoriya (yoki {auditoriya}/{daraja} o‘rinbosari)',r.has.aud||/\{[^}]*(auditoriya|daraja|sinf|kurs|audience|level|grade|class|course|year|аудитори|уров|класс|курс|受众|水平|年级|对象)[^}]*\}/i.test(t)],['Tekshiruvchi bali ≥ 80 (hozir: '+r.score+')',r.score>=80]];
+        var got=0; res.querySelector('.a04-req').innerHTML=req.map(function(q){ if(q[1]) got++; return '<li class="'+(q[1]?'ok':'no')+'">'+(q[1]?'✓ ':'✗ ')+esc(q[0])+'</li>'; }).join('');
+        var pass=got===req.length, v=res.querySelector('.a04-verdict'); v.className='a04-verdict '+(pass?'ok':'no');
+        v.innerHTML=pass?':ik-toj: Boss yengildi! Shabloningizni guruhdoshingizga yuboring va u qanday natija olganini birga muhokama qiling.':'Hali emas: qizil talablarni bajaring.';
+        if(window.KG&&window.KG.setScore) window.KG.setScore('a04-boss',got,req.length,'Boss: prompt shabloni');
+      });
+      w.querySelector('[data-b="try"]').addEventListener('click',function(){
+        var t=ta.value, ns=names(t); pv.hidden=false;
+        if(!ns.length){ pv.textContent='Shablonda {o‘rinbosar} yo‘q — guruhdoshingiz nimani almashtirishini bilmaydi.'; return; }
+        pv.innerHTML='<b>Guruhdosh namuna qiymatlar bilan to‘ldirdi:</b>\n'+esc(t).replace(/\{([^{}\n]{1,40})\}/g,function(a,n){ n=n.trim(); var v=SAMPLE[n]||('['+n+': namuna]'); return '<span class="ph">'+esc(v)+'</span>'; })+'\n\n<span style="color:var(--text-2)">O‘qib ko‘ring: gaplar tabiiy chiqdimi? Agar biror joy g‘alati bo‘lsa, o‘rinbosar nomini yoki atrofidagi so‘zlarni o‘zgartiring.</span>';
+      });
+    })();
+    </script>
+    <ul class="checklist">
+      <li data-pts="2">Shabloningizni bitta guruhdoshingizga yuboring; u o‘z fani bo‘yicha to‘ldirib, haqiqiy AIda sinasin.</li>
+      <li data-pts="2">Guruhdoshingiz natijani rubrika bilan baholasin; uning 1 ta taklifi asosida shablonni yaxshilang.</li>
+      <li data-pts="1"><b>Natija — skrinshot:</b> yakuniy shablon + guruhdoshingiz olgan javob + rubrika bali.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Tekshiruvchi bali 95, lekin AI javobida uydirma fakt bor. Bu nimani anglatadi?","o":["Prompt qismlari to‘liq, lekin natija baribir tekshirilishi kerak","Tekshiruvchi buzilgan","AI vositasi yaroqsiz","Ball yuqori bo‘lsa, fakt to‘g‘ri"],"a":0,"e":"Tekshiruvchi promptni o‘lchaydi, natija to‘g‘riligini emas."},
+   {"q":"«Ota-onalarga chiroyli xabar yozing» promptida birinchi navbatda nimani tuzatish kerak?","o":["«Chiroyli»ni aniq ohang, hajm va mazmun bilan almashtirish","Rolni olib tashlash","Faqat inglizchaga o‘tkazish","Hech narsani"],"a":0,"e":"Noaniq so‘z o‘lchanadigan talablarga aylantiriladi."},
+   {"q":"Ariza promptida ism-familiya o‘rniga [F.I.Sh.] yozish nima uchun?","o":["Shaxsiy ma’lumotni AI xizmatiga bermaslik uchun","AI ismni bilmaydi","Ball oshishi uchun","Qonun bo‘yicha majburiy"],"a":0,"e":"Maxfiylik odati: matnni keyin o‘zingiz to‘ldirasiz."},
+   {"q":"A/B sinovni to‘g‘ri o‘tkazish uchun nima qilish kerak?","o":["Har bir promptni alohida yangi suhbatda yuborib, bir xil rubrika bilan baholash","Ikkalasini bitta xabarda yuborish","Faqat tekshiruvchi baliga qarash","Qaysi biri uzunroq bo‘lsa, o‘shani tanlash"],"a":0,"e":"Oldingi suhbat ta’sirini yo‘qotish va bir xil mezon."},
+   {"q":"Yaxshi prompt shablonining belgisi qaysi?","o":["Tushunarli {o‘rinbosar}lar va o‘zgarmas qismda rol, format, cheklovlar","Faqat {x} va {y}","Juda qisqa: «{mavzu} yoz»","O‘rinbosarsiz tayyor matn"],"a":0,"e":"Boshqalar ham qayta ishlata olishi kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Prompt quruvchi qanday ishlaydi va uning afzalligi nimada?</summary><p>Promptni qismlar bo‘yicha alohida maydonlarga yozib, bitta matnga yig‘adi. Hech bir qism esdan chiqmaydi, bo‘sh maydon darhol ko‘rinadi.</p></details>
+    <details class="qa"><summary>Tekshiruvchi qaysi 10 ta jihatni tekshiradi?</summary><p>Vazifa, buyruq fe’li, kontekst, auditoriya, format, hajm, rol, cheklov, ohang, misol; noaniq so‘zlar uchun jarima.</p></details>
+    <details class="qa"><summary>Nega o‘zbek tilida «vazifani fe’l bilan boshlang» qoidasi so‘zma-so‘z qo‘llanmaydi?</summary><p>O‘zbek tilida fe’l odatda gap oxirida keladi. Muhimi — vazifa aniq buyruq fe’li bilan ifodalanishi: «…tushuntiring», «…tuzing».</p></details>
+    <details class="qa"><summary>Qoidalarga asoslangan tekshiruvchining qanday cheklovlari bor?</summary><p>Ma’noni tushunmaydi, kalit so‘zlar bilan aldash mumkin, faktlarni tekshirmaydi, natija sifatini o‘lchay olmaydi.</p></details>
+    <details class="qa"><summary>Yomon promptni tuzatishning 3 bosqichini ayting.</summary><p>Tashxis (nima yetishmaydi), davolash (kerakli qismlarni qo‘shish), nazorat (tekshiruvchi va haqiqiy sinov).</p></details>
+    <details class="qa"><summary>Natijani baholash rubrikasining 5 mezoni qaysilar?</summary><p>To‘g‘rilik, vazifaga moslik, format va hajm, auditoriyaga moslik, ishlatishga tayyorlik.</p></details>
+    <details class="qa"><summary>A/B solishtirish qanday o‘tkaziladi?</summary><p>Bitta vazifa uchun ikki prompt; har biri alohida yangi suhbatda; natijalar bir xil rubrika bilan baholanadi; xulosa — qaysi qism farq berdi.</p></details>
+    <details class="qa"><summary>[F.I.Sh.], [SANA] kabi bo‘sh joylar nima uchun ishlatiladi?</summary><p>Shaxsiy ma’lumotni AI xizmatiga bermaslik va tayyor matnni keyin o‘zi to‘ldirish uchun.</p></details>
+    <details class="qa"><summary>Qayta ishlatiladigan shablonga qanday talablar qo‘yiladi?</summary><p>Tushunarli o‘rinbosarlar (kamida 3 ta), o‘zgarmas qismida rol, vazifa, format, hajm, auditoriya va cheklovlar; bir necha qiymat bilan sinalgan.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Kurs dasturidagi mustaqil ta’lim mavzusi: <b>«O‘z o‘qishingiz uchun 10 ta yaxshi prompt yozish va har birining natijasini baholash»</b> (4 soat). Bu amaliy mashg‘ulotda siz ma’ruzadagi (6-ma’ruza) ishni <b>o‘lchov</b> bilan davom ettirasiz: har bir prompt tekshiruvchida, har bir natija rubrikada baholanadi.</p>
+  <ol class="num-list">
+    <li>Variantingizdagi fan bo‘yicha 10 ta prompt yozing: kamida 3 tasi prompt quruvchida yig‘ilgan, kamida 2 tasi shablon ko‘rinishida bo‘lsin.</li>
+    <li>Har bir promptning tekshiruvchi balini yozing (maqsad — har biri 70+).</li>
+    <li>Har bir promptni haqiqiy AIda sinab, natijani rubrika kalkulyatorida baholang (5 mezon × 1–5 ball).</li>
+    <li>Jadval: № | prompt | tekshiruvchi bali | rubrika bali | eng past mezon | qanday yaxshiladim. Oxirida xulosa: tekshiruvchi bali va natija sifati qanchalik mos keldi?</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: fan va qo‘shimcha talab"><script type="application/json">
+  ["Oliy matematika — promptlardan biri bosqichma-bosqich yechimni tekshirish uchun bo‘lsin.","Ingliz tili — promptlardan biri suhbat mashqi (role-play) uchun bo‘lsin.","O‘zbekiston tarixi — promptlardan biri seminar munozara savollari uchun bo‘lsin.","Fizika — promptlardan biri laboratoriya ishi hisobotini tekshirish uchun bo‘lsin.","Kimyo — promptlardan biri reaksiyalarni tenglashtirish mashqi uchun bo‘lsin.","Biologiya — promptlardan biri sxema/jadval ko‘rinishidagi konspekt uchun bo‘lsin.","Iqtisodiyot nazariyasi — promptlardan biri hayotiy misol (bozor, Uzum, kredit) bilan tushuntirish uchun bo‘lsin.","Informatika — promptlardan biri Excel formulasini tushuntirish uchun bo‘lsin.","Pedagogika va psixologiya — promptlardan biri dars rejasi uchun bo‘lsin.","Huquqshunoslik asoslari — promptlardan biri qonun moddasini sodda tilga o‘girish uchun bo‘lsin.","Qishloq xo‘jaligi — promptlardan biri mavsumiy ish rejasi jadvali uchun bo‘lsin.","Falsafa — promptlardan biri ikki faylasuf qarashlarini taqqoslash jadvali uchun bo‘lsin."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (mustaqil ish)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>10 ta prompt, har birining tekshiruvchi bali 70+</td><td>2</td></tr>
+    <tr><td>Har bir natija rubrika bilan halol baholangan, faktlar tekshirilgan</td><td>1</td></tr>
+    <tr><td>Kamida 3 ta prompt natijaga qarab yaxshilangan (oldin/keyin)</td><td>1</td></tr>
+    <tr><td>Xulosa: tekshiruvchi bali va haqiqiy sifat solishtirilgan, skrinshotlar ilova qilingan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Quruvchi</b>7 maydon — hech bir qism esdan chiqmaydi; vazifa majburiy.</div>
+    <div><b>Tekshiruvchi</b>Vazifa, fe’l, kontekst, auditoriya, format, hajm, rol, cheklov, ohang, misol; noaniq so‘zga jarima.</div>
+    <div><b>Tuzatish</b>Tashxis → davolash → nazorat. Vaziyatdagi faktlarni promptga ko‘chiring.</div>
+    <div><b>Maxfiylik</b>Shaxsiy ma’lumot o‘rniga [F.I.Sh.], [SANA], [TELEFON].</div>
+    <div><b>Ikki daraja</b>Prompt sifati (tekshiruvchi) ≠ natija sifati (rubrika). Asosiysi — natija.</div>
+    <div><b>A/B</b>Har prompt — yangi suhbatda, bir xil rubrika bilan.</div>
+    <div><b>Shablon</b>Tushunarli {o‘rinbosar}lar — butun guruh uchun vaqt tejaydi.</div>
+  </div>
+</section>

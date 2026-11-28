@@ -1,0 +1,562 @@
+<!--meta
+{
+  "lead": "Spam filtrini qanday yozish mumkin? Birinchi yo‘l — «yutdingiz», «bepul», «havolani bosing» kabi so‘zlar ro‘yxatini qo‘lda tuzish. Ikkinchi yo‘l — kompyuterga minglab spam va oddiy xatni ko‘rsatib, farqni <b>o‘zi topishga</b> qo‘yib berish. Ikkinchi yo‘l — mashinali o‘qitish. Bu darsda u qanday ishlashini formulalarsiz, o‘z qo‘lingiz bilan ko‘rasiz: spam filtrini ikki usulda quring, bitta sun’iy neyronni slayderlar bilan boshqaring va uni bir tugma bilan «o‘qiting».",
+  "goals": [
+    "klassik dasturlash va mashinali o‘qitish farqini misolda tushuntira olasiz",
+    "ML masalasini «ma’lumot — belgilar — natija» ko‘rinishida tavsiflay olasiz va o‘qitish turlarini (o‘qituvchili, o‘qituvchisiz, mustahkamlovchi) farqlay olasiz",
+    "sun’iy neyronning ishlashini (kirishlar, og‘irliklar, siljish, faollashtirish) tushuntira olasiz va uni o‘qitish jarayonini kuzata olasiz",
+    "neyron tarmoq qatlamlari va «chuqur» o‘qitish nima ekanini ayta olasiz",
+    "model, parametr, o‘qitish (training) va xulosa chiqarish (inference) tushunchalarini farqlay olasiz",
+    "haddan tashqari moslashish (yodlab olish) xavfini va ma’lumot sifatining ahamiyatini izohlay olasiz"
+  ],
+  "z": "Ma’lumotdan o‘rganish",
+  "pyto": "Bu darsda matematika yo‘q — faqat <b>qo‘shish va ko‘paytirish</b>. Neyron — bu «og‘irlikli ovoz berish»: har bir kirish o‘z ovozini beradi, ba’zilari kuchliroq. Slayderlarni qo‘rqmasdan suring: buzib qo‘ysangiz, «Tasodifiy» tugmasi hammasini qaytadan boshlaydi."
+}
+-->
+<div class="hook"><b class="q">Olmani nokdan qanday ajratasiz?</b><p>Bir zumda ajratasiz. Endi buni kompyuterga qoida bilan tushuntirib ko‘ring: «yumaloq bo‘lsa — olma»? Lekin cho‘ziq olmalar ham bor. «Qizil bo‘lsa — olma»? Yashil olma va qizg‘ish nok-chi? Har bir qoidaga istisno topiladi. Siz esa bolaligingizda hech qanday qoida yodlamagansiz — shunchaki yuzlab olma va nokni <b>ko‘rgansiz</b>. Mashinali o‘qitish aynan shu g‘oyaga asoslangan: qoidalarni yozish o‘rniga, mashinaga ko‘p misol ko‘rsatamiz va qonuniyatni u o‘zi topadi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Mashinali o‘qitish (machine learning, ML)","d":"Dasturga qoidalarni qo‘lda yozmasdan, uni misollar (ma’lumot) asosida qonuniyat topishga o‘rgatish."},
+   {"t":"Belgi (feature)","d":"Har bir misolni tavsiflovchi o‘lchov yoki xususiyat: mevaning og‘irligi va rangi, xabardagi so‘zlar, talabaning davomati."},
+   {"t":"Natija, yorliq (label)","d":"Model bashorat qilishi kerak bo‘lgan javob: «spam / oddiy», «o‘tdi / yiqildi», uy narxi."},
+   {"t":"Neyron (sun’iy neyron)","d":"Kirishlarni og‘irliklarga ko‘paytirib qo‘shadigan, siljish qo‘shib, faollashtirish funksiyasidan o‘tkazadigan kichik hisoblash birligi."},
+   {"t":"Og‘irlik (weight)","d":"Har bir kirishning «ahamiyati» — u qanchalik kuchli ta’sir qilishini bildiruvchi son. O‘qitish aynan og‘irliklarni sozlashdir."},
+   {"t":"Siljish (bias)","d":"Neyronning «qo‘zg‘alish chegarasi»ni suruvchi qo‘shimcha son: neyron qanchalik oson «yonishini» belgilaydi."},
+   {"t":"Faollashtirish funksiyasi (activation function)","d":"Yig‘indini neyron chiqishiga aylantiruvchi funksiya: pog‘ona (0 yoki 1), sigmoida (0…1 oralig‘ida silliq), ReLU (manfiy bo‘lsa 0)."},
+   {"t":"Parametrlar (parameters)","d":"Modelning o‘qitish jarayonida sozlanadigan barcha sonlari — og‘irliklar va siljishlar. GPT-3’da ular 175 mlrd ta edi."},
+   {"t":"O‘qitish (training)","d":"Modelga misollarni ko‘rsatib, xatosini kamaytirish uchun parametrlarini qayta-qayta tuzatish jarayoni. Qimmat va uzoq."},
+   {"t":"Xulosa chiqarish (inference)","d":"O‘qitilgan modelni yangi ma’lumotga qo‘llash: siz ChatGPT’ga savol berganingizda aynan inference bo‘ladi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mashinali o‘qitish" data-sub="3.1-mavzu">
+  <h2>Mashinali o‘qitish: dasturni yozish emas, ma’lumotdan o‘rgatish</h2>
+  <p class="lead-p">Klassik dasturlashda inson <b>qoidalarni</b> yozadi, kompyuter ularni ma’lumotga qo‘llab <b>javob</b> beradi. Mashinali o‘qitishda esa inson <b>ma’lumot va javoblarni</b> beradi, kompyuter esa <b>qoidalarni</b> (modelni) o‘zi topadi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 660 220" role="img" aria-label="Klassik dasturlash va mashinali o‘qitish sxemasi">
+      <g font-family="Inter, Segoe UI, sans-serif" font-size="14" text-anchor="middle">
+        <text x="165" y="22" fill="#8F89B8" font-weight="700">Klassik dasturlash</text>
+        <rect x="10" y="40" width="120" height="44" rx="10" fill="#60A5FA" fill-opacity=".14" stroke="#60A5FA"/><text x="70" y="67" fill="#60A5FA">Qoidalar</text>
+        <rect x="10" y="100" width="120" height="44" rx="10" fill="#60A5FA" fill-opacity=".14" stroke="#60A5FA"/><text x="70" y="127" fill="#60A5FA">Ma’lumot</text>
+        <rect x="160" y="70" width="90" height="44" rx="10" fill="#A78BFA" fill-opacity=".18" stroke="#A78BFA"/><text x="205" y="97" fill="#A78BFA">Dastur</text>
+        <rect x="280" y="70" width="40" height="44" rx="10" fill="none"/><text x="300" y="97" fill="#34D399" font-weight="700">Javob</text>
+        <path d="M130 62 L158 85 M130 122 L158 100 M250 92 L270 92" stroke="#8F89B8" stroke-width="2"/>
+        <text x="495" y="22" fill="#8F89B8" font-weight="700">Mashinali o‘qitish</text>
+        <rect x="345" y="40" width="120" height="44" rx="10" fill="#2DD4BF" fill-opacity=".14" stroke="#2DD4BF"/><text x="405" y="67" fill="#2DD4BF">Ma’lumot</text>
+        <rect x="345" y="100" width="120" height="44" rx="10" fill="#2DD4BF" fill-opacity=".14" stroke="#2DD4BF"/><text x="405" y="127" fill="#2DD4BF">Javoblar</text>
+        <rect x="495" y="70" width="90" height="44" rx="10" fill="#A78BFA" fill-opacity=".18" stroke="#A78BFA"/><text x="540" y="97" fill="#A78BFA">O‘qitish</text>
+        <text x="630" y="97" fill="#FBBF24" font-weight="700">Model</text>
+        <path d="M465 62 L493 85 M465 122 L493 100 M585 92 L605 92" stroke="#8F89B8" stroke-width="2"/>
+        <text x="495" y="180" fill="#8F89B8" font-size="13">Model = topilgan «qoidalar». Keyin u yangi ma’lumotga javob beradi.</text>
+        <text x="165" y="180" fill="#8F89B8" font-size="13">Qoidalarni inson oldindan yozadi.</text>
+      </g>
+    </svg>
+    <figcaption><b>3.1-rasm.</b> Klassik dasturlashda qoidalar — kirish, ML’da esa qoidalar (model) — chiqish.</figcaption>
+  </figure>
+
+  <h3>Laboratoriya: spam filtrini ikki usulda quramiz</h3>
+  <p>Chapda — <b>klassik yondashuv</b>: kalit so‘zlarni o‘zingiz tanlab, qoida yozasiz. O‘ngda — <b>mashinali o‘qitish</b>: model 12 ta belgilangan xabardan so‘zlarning «spamlik og‘irligi»ni o‘zi hisoblaydi. Ikkalasi ham ilgari ko‘rmagan <b>8 ta yangi xabar</b>da sinaladi. Qaysi biri yaxshiroq ishlaydi?</p>
+  <div class="card" id="m03-spam">
+    <style>
+      #m03-spam .m03-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      @media (max-width:760px){#m03-spam .m03-g{grid-template-columns:minmax(0,1fr)}}
+      #m03-spam .m03-p{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface)}
+      #m03-spam .m03-p h5{margin:0 0 8px;font-size:1rem}
+      #m03-spam .m03-ch{display:flex;flex-wrap:wrap;gap:6px}
+      #m03-spam .m03-ch label{display:inline-flex;gap:5px;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-2);font-size:.88rem;cursor:pointer;font-family:var(--f-mono)}
+      #m03-spam .m03-ch label.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.15)}
+      #m03-spam .m03-ch input{accent-color:var(--accent);margin:0}
+      #m03-spam .m03-acc{font:700 1.6rem var(--f-mono);color:var(--accent)}
+      #m03-spam ul.m03-t{list-style:none;padding:0;margin:8px 0 0;font-size:.88rem}
+      #m03-spam ul.m03-t li{padding:5px 8px;border-radius:8px;margin:3px 0;display:flex;gap:8px;align-items:flex-start;background:var(--surface-2)}
+      #m03-spam ul.m03-t li .m03-m{flex:0 0 auto;font-weight:700;font-family:var(--f-mono)}
+      #m03-spam ul.m03-t li.ok .m03-m{color:var(--ok)} #m03-spam ul.m03-t li.no .m03-m{color:var(--bad)}
+      #m03-spam .m03-w{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-family:var(--f-mono);font-size:.82rem;margin-top:8px}
+      #m03-spam .m03-bar{display:inline-block;height:8px;border-radius:4px;vertical-align:middle;margin-left:6px}
+      #m03-spam .m03-train{max-height:150px;overflow-y:auto;font-size:.82rem;margin-top:6px;padding:6px 8px;border-radius:10px;background:var(--surface-2)}
+      #m03-spam .m03-o{display:flex;gap:8px;margin-top:10px}
+      #m03-spam .m03-o input{flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #m03-spam .m03-orez{margin-top:8px;font-size:.9rem;line-height:1.5}
+    </style>
+    <div class="m03-g">
+      <div class="m03-p">
+        <h5>:ik-qalam: Klassik: qoidani o‘zingiz yozing</h5>
+        <p style="margin:0 0 8px;font-size:.9rem">«Xabarda tanlangan so‘zlardan kamida <b class="m03-nk">1</b> tasi bo‘lsa — SPAM»</p>
+        <div class="m03-ch m03-sozlar"></div>
+        <label style="display:block;margin-top:8px;font-size:.9rem">Kamida nechta so‘z: <input type="range" class="m03-n" min="1" max="3" value="1" style="vertical-align:middle;accent-color:var(--accent);width:90px;max-width:40%"></label>
+        <div style="margin-top:8px">Yangi xabarlarda aniqlik: <span class="m03-acc m03-acc1">–</span></div>
+        <ul class="m03-t m03-t1"></ul>
+      </div>
+      <div class="m03-p">
+        <h5>:ik-miya: ML: misollardan o‘rgansin</h5>
+        <details><summary style="cursor:pointer;font-size:.9rem">O‘qitish ma’lumoti: 12 ta belgilangan xabar</summary><div class="m03-train"></div></details>
+        <div class="row" style="margin-top:8px"><button class="btn sm primary m03-orgat" type="button">:ik-ijro: Modelni o‘qitish</button></div>
+        <div class="m03-ml" style="display:none">
+          <div style="margin-top:8px">Yangi xabarlarda aniqlik: <span class="m03-acc m03-acc2">–</span></div>
+          <div style="font-size:.85rem;margin-top:6px;color:var(--text-2)">Model o‘zi topgan og‘irliklar (so‘z o‘zagi → spamlik):</div>
+          <div class="m03-w"></div>
+          <ul class="m03-t m03-t2"></ul>
+          <div class="m03-o"><input type="text" placeholder="O‘z xabaringizni yozib sinang…" aria-label="sinov xabari"><button class="btn sm" type="button">Sinash</button></div>
+          <div class="m03-orez"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m03-spam'); if(!w) return;
+    var TR=[["Tabriklaymiz! Siz 5 000 000 so‘m yutdingiz, havolani bosing",1],["Bepul iPhone! Faqat bugun, tezda ro‘yxatdan o‘ting",1],["Kartangiz bloklandi, kodni yuboring va pulni qaytaring",1],["Aksiya! 90% chegirma, havolani bosing",1],["Tezda pul ishlang, kuniga 1 000 000 so‘m, bepul kurs",1],["Sovrin yutdingiz! Karta raqamingizni yuboring",1],["Ertaga soat 9 da ma’ruza 214-xonada bo‘ladi",0],["Onajon, darsdan keyin bozorga kirib non olaman",0],["Kurs ishi topshiriqni Discord’ga yuboring, muddat juma",0],["Stipendiya kartaga tushdi, bugun choyxonaga boramizmi?",0],["Imtihon jadvali dekanat saytida e’lon qilindi",0],["Do‘stim, kecha yuborgan havolang ochilmadi",0]];
+    var TE=[["Siz yutdingiz! Sovrinni olish uchun havolani bosing",1],["Bepul internet paketi, kodni yuboring",1],["Chegirma aksiya faqat bugun, tezda buyurtma bering",1],["Kartangizdan pul yechildi, qaytarish uchun karta raqamingizni yuboring",1],["Bugun ma’ruza bo‘lmaydi, dekanat e’lon qildi",0],["Bozorda olma arzon, 2 kilo olib keldim",0],["Topshiriq havolasini guruhga yubordim",0],["Tezda kel, futbol boshlanyapti!",0]];
+    var SZ=["yutdi","bepul","havol","bosing","tezda","pul","aksiya","yubor","karta","kod"];
+    function tok(s){ return s.toLowerCase().replace(/[ʻ'`]/g,'‘').split(/[^a-zа-яё0-9‘’]+/i).filter(function(x){return x.length>1&&!/^[0-9]+$/.test(x);}).map(function(x){return x.length>5?x.slice(0,5):x;}); }
+    function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    // --- klassik ---
+    var sb=w.querySelector('.m03-sozlar'), tanl={yutdi:1,bepul:1,havol:1};
+    SZ.forEach(function(s){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox"'+(tanl[s]?' checked':'')+'>'+s+'…'; if(tanl[s]) l.classList.add('on');
+      l.querySelector('input').addEventListener('change',function(){ if(this.checked) tanl[s]=1; else delete tanl[s]; l.classList.toggle('on',this.checked); klassik(); }); sb.appendChild(l); });
+    w.querySelector('.m03-n').addEventListener('input',klassik);
+    function klassik(){
+      var n=+w.querySelector('.m03-n').value; w.querySelector('.m03-nk').textContent=n;
+      var ok=0, ul=w.querySelector('.m03-t1'); ul.innerHTML='';
+      TE.forEach(function(t){ var s=t[0].toLowerCase(), c=0; Object.keys(tanl).forEach(function(k){ if(s.indexOf(k)>=0) c++; });
+        var p=c>=n?1:0, tog=p===t[1]; if(tog) ok++;
+        var li=document.createElement('li'); li.className=tog?'ok':'no'; li.innerHTML='<span class="m03-m">'+(tog?'✓':'✗')+' '+(p?'SPAM':'oddiy')+'</span><span>'+esc(t[0])+'</span>'; ul.appendChild(li); });
+      w.querySelector('.m03-acc1').textContent=ok+' / '+TE.length;
+    }
+    klassik();
+    // --- ML (naive Bayes, soddalashtirilgan) ---
+    var tb=w.querySelector('.m03-train'); tb.innerHTML=TR.map(function(t){return '<div>'+(t[1]?'<b style="color:var(--bad)">SPAM</b>':'<b style="color:var(--ok)">oddiy</b>')+' · '+esc(t[0])+'</div>';}).join('');
+    var M=null;
+    function orgat(){
+      var cs={},ch={},ns=0,nh=0,V={},ds=0,dh=0;
+      TR.forEach(function(t){ var u={}; tok(t[0]).forEach(function(x){u[x]=1;V[x]=1;}); Object.keys(u).forEach(function(x){ if(t[1]){cs[x]=(cs[x]||0)+1;ns++;} else {ch[x]=(ch[x]||0)+1;nh++;} }); if(t[1]) ds++; else dh++; });
+      var v=Object.keys(V).length, W={};
+      Object.keys(V).forEach(function(x){ W[x]=Math.log(((cs[x]||0)+1)/(ns+v))-Math.log(((ch[x]||0)+1)/(nh+v)); });
+      M={W:W,p:Math.log(ds/dh),def:Math.log(1/(ns+v))-Math.log(1/(nh+v))};
+    }
+    function bashorat(s){ var u={},z=M.p,hissa=[]; tok(s).forEach(function(x){u[x]=1;}); Object.keys(u).forEach(function(x){ var q=(x in M.W)?M.W[x]:0; z+=q; if(x in M.W) hissa.push([x,q]); }); return [z>0?1:0,z,hissa]; }
+    w.querySelector('.m03-orgat').addEventListener('click',function(){
+      orgat(); w.querySelector('.m03-ml').style.display='';
+      var arr=Object.keys(M.W).map(function(k){return [k,M.W[k]];}).sort(function(a,b){return b[1]-a[1];});
+      var top=arr.slice(0,6), bot=arr.slice(-6).reverse(), h='';
+      for(var i=0;i<6;i++){ h+='<div>'+top[i][0]+' <span style="color:var(--bad)">+'+top[i][1].toFixed(1)+'</span><span class="m03-bar" style="width:'+Math.round(top[i][1]*14)+'px;background:var(--bad)"></span></div>';
+        h+='<div>'+bot[i][0]+' <span style="color:var(--ok)">'+bot[i][1].toFixed(1)+'</span><span class="m03-bar" style="width:'+Math.round(-bot[i][1]*14)+'px;background:var(--ok)"></span></div>'; }
+      w.querySelector('.m03-w').innerHTML=h;
+      var ok=0, ul=w.querySelector('.m03-t2'); ul.innerHTML='';
+      TE.forEach(function(t){ var r=bashorat(t[0]), tog=r[0]===t[1]; if(tog) ok++;
+        var li=document.createElement('li'); li.className=tog?'ok':'no'; li.innerHTML='<span class="m03-m">'+(tog?'✓':'✗')+' '+(r[0]?'SPAM':'oddiy')+'</span><span>'+esc(t[0])+'</span>'; ul.appendChild(li); });
+      w.querySelector('.m03-acc2').textContent=ok+' / '+TE.length;
+      this.innerHTML=':ik-takror: Qayta o‘qitish';
+    });
+    function sinash(){
+      var s=w.querySelector('.m03-o input').value.trim(), o=w.querySelector('.m03-orez'); if(!s||!M) return;
+      var r=bashorat(s); r[2].sort(function(a,b){return Math.abs(b[1])-Math.abs(a[1]);});
+      o.innerHTML='<b>'+(r[0]?':ik-ogoh: SPAM':':ik-ok: oddiy xabar')+'</b> (ball: '+r[1].toFixed(2)+'). '+(r[2].length?'Eng ta’sirli so‘zlar: '+r[2].slice(0,4).map(function(x){return x[0]+' ('+(x[1]>0?'+':'')+x[1].toFixed(1)+')';}).join(', '):'Model bu so‘zlarning birortasini o‘qitishda ko‘rmagan — u faqat boshlang‘ich ehtimolga tayanyapti. Bu ML’ning cheklovi: ma’lumotda yo‘q narsani bilmaydi.');
+    }
+    w.querySelector('.m03-o button').addEventListener('click',sinash);
+    w.querySelector('.m03-o input').addEventListener('keydown',function(e){ if(e.key==='Enter') sinash(); });
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Nimani ko‘rdingiz?</span><p>Qo‘lda yozilgan qoida «tezda» yoki «havola» so‘zlari bor oddiy xabarlarni ham spam deb belgilaydi, yangi so‘zlarni esa umuman bilmaydi. ML modeli so‘zlarning <b>og‘irligini</b> misollardan o‘zi topdi: masalan, «havola» spamda ham, oddiy xabarda ham uchraydi, shuning uchun uning og‘irligi kichik. Haqiqiy spam filtrlari xuddi shu g‘oyada, lekin milliardlab xat va ancha murakkab modellar bilan ishlaydi. Shu bilan birga ML ham xato qiladi — ayniqsa o‘qitish ma’lumoti kam bo‘lsa (bizda atigi 12 ta!).</p></div>
+
+  <h3>ML masalasi qanday tavsiflanadi</h3>
+  <p>Har qanday ML masalasi uch narsadan iborat: <b>ma’lumot</b> (misollar to‘plami), <b>belgilar</b> (har bir misolni tavsiflovchi o‘lchovlar) va <b>natija</b> (bashorat qilinadigan javob). Bu sxema har bir sohada ishlaydi:</p>
+  <div class="table-wrap"><div class="cap">3.1-jadval. Turli sohalarda ML masalalari</div>
+  <table><thead><tr><th>Soha</th><th>Ma’lumot</th><th>Belgilar (features)</th><th>Natija (label)</th></tr></thead><tbody>
+    <tr><td>Ta’lim</td><td>Oldingi yillardagi talabalar</td><td>Davomat, oraliq ballar, topshiriqlar soni</td><td>Imtihondan o‘tadi / o‘tmaydi</td></tr>
+    <tr><td>Qishloq xo‘jaligi</td><td>Paxta barglari rasmlari</td><td>Rasm piksellari (rang, dog‘lar shakli)</td><td>Sog‘lom / kasallik turi</td></tr>
+    <tr><td>Tibbiyot</td><td>Bemorlar tahlillari (anonim)</td><td>Yosh, qon bosimi, qand miqdori</td><td>Xavf guruhi: past / o‘rta / yuqori</td></tr>
+    <tr><td>Savdo (Uzum, bozor)</td><td>Oldingi oylar sotuvi</td><td>Oy, bayramlar, narx, ob-havo</td><td>Keyingi hafta sotiladigan miqdor</td></tr>
+    <tr><td>Bank</td><td>Kredit olgan mijozlar tarixi</td><td>Daromad, oldingi kreditlar, ish staji</td><td>Kreditni qaytaradi / qaytarmaydi</td></tr>
+    <tr><td>Filologiya</td><td>Mualliflari ma’lum matnlar</td><td>So‘z uzunligi, tez-tez ishlatiladigan so‘zlar</td><td>Muallif kim</td></tr>
+  </tbody></table></div>
+
+  <h3>O‘qitishning uch turi</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-talaba:</div><h4>O‘qituvchili (supervised)</h4><p>Har bir misolning to‘g‘ri javobi bor: «bu xat — spam», «bu rasm — mushuk». Eng keng tarqalgan tur: spam filtr, Face ID, narx bashorati.</p></div>
+    <div class="feature"><div class="ic">:ik-aralash:</div><h4>O‘qituvchisiz (unsupervised)</h4><p>Javoblar yo‘q — model o‘xshash narsalarni o‘zi guruhlaydi. Masalan, do‘kon xaridorlarini odatlariga ko‘ra guruhlarga ajratish.</p></div>
+    <div class="feature"><div class="ic">:ik-oyin:</div><h4>Mustahkamlovchi (reinforcement)</h4><p>Model harakat qiladi va «mukofot» yoki «jarima» oladi. AlphaGo o‘zi bilan o‘zi o‘ynab shu yo‘l bilan kuchaygan. Chatbotlarni odamlar baholari bilan sozlashda ham ishlatiladi.</p></div>
+  </div>
+  <div class="callout warn"><span class="ct">Ma’lumot sifati — hamma narsa</span><p>Inglizcha ibora bor: <b>«Garbage in, garbage out»</b> — «axlat kirsa, axlat chiqadi». Agar o‘qitish ma’lumotida faqat shahar bemorlari bo‘lsa, model qishloq bemorlarida yomon ishlashi mumkin; agar ma’lumotda xolislik (bias) bo‘lsa, model uni o‘rganib oladi va kuchaytiradi. Bu mavzu 5- va 10-ma’ruzalarda davom etadi.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 3.1-mavzu"><script type="application/json">
+  [{"s":"Mashinali o‘qitishda dasturchi barcha qoidalarni qo‘lda yozadi.","a":false,"e":"ML’da qoidalarni (modelni) kompyuter ma’lumotdan o‘zi topadi."},
+   {"s":"Spam filtri — o‘qituvchili o‘qitish misoli.","a":true,"e":"Har bir o‘qitish xatida «spam» yoki «oddiy» degan to‘g‘ri javob bor."},
+   {"s":"Xaridorlarni javoblarsiz, o‘xshashligiga ko‘ra guruhlash — o‘qituvchisiz o‘qitish.","a":true,"e":"Javoblar (yorliqlar) yo‘q, model guruhlarni o‘zi topadi."},
+   {"s":"Ma’lumot qancha ko‘p bo‘lsa, uning sifati muhim emas.","a":false,"e":"Sifatsiz yoki xolis ma’lumotdan o‘rgangan model ham sifatsiz yoki xolis bo‘ladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Neyron va neyron tarmoq" data-sub="3.2-mavzu">
+  <h2>Neyron va neyron tarmoq: og‘irliklar, qatlamlar, faollashtirish</h2>
+  <p class="lead-p">Sun’iy neyron miyadagi nerv hujayrasidan ilhomlangan, lekin u juda sodda hisoblash birligi. Uni <b>«og‘irlikli ovoz berish»</b> deb tasavvur qiling.</p>
+
+  <h3>Hayotiy misol: konsertga borasizmi?</h3>
+  <p>Shanba kuni do‘stlaringiz konsertga taklif qildi. Qaror uch narsaga bog‘liq: <b>x₁</b> — eng yaqin do‘stingiz boradimi (1 yoki 0), <b>x₂</b> — chipta arzonmi, <b>x₃</b> — dushanba kuni imtihon yo‘qmi. Siz uchun do‘stingiz juda muhim (og‘irlik <b>w₁ = 3</b>), narx o‘rtacha (<b>w₂ = 1</b>), imtihon esa juda muhim (<b>w₃ = 2</b>). Siz biroz uyda o‘tirishni yaxshi ko‘rasiz — bu «chegara»ni siljish <b>b = −3</b> bildiradi.</p>
+  <pre class="code"><span class="code-cap">neyron hisobi</span>z = w₁·x₁ + w₂·x₂ + w₃·x₃ + b
+  = 3·1  + 1·0  + 2·1  + (−3)  = 2        <span class="tc"># do‘st boradi, chipta qimmat, imtihon yo‘q</span>
+chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!»</span></pre>
+  <figure class="fig">
+    <svg viewBox="0 0 640 230" role="img" aria-label="Sun’iy neyron sxemasi">
+      <g font-family="Inter, Segoe UI, sans-serif" font-size="14" text-anchor="middle">
+        <circle cx="60" cy="50" r="24" fill="#60A5FA" fill-opacity=".15" stroke="#60A5FA" stroke-width="2"/><text x="60" y="55" fill="#60A5FA">x₁</text>
+        <circle cx="60" cy="115" r="24" fill="#60A5FA" fill-opacity=".15" stroke="#60A5FA" stroke-width="2"/><text x="60" y="120" fill="#60A5FA">x₂</text>
+        <circle cx="60" cy="180" r="24" fill="#60A5FA" fill-opacity=".15" stroke="#60A5FA" stroke-width="2"/><text x="60" y="185" fill="#60A5FA">x₃</text>
+        <path d="M84 52 L256 108 M84 115 L254 115 M84 178 L256 122" stroke="#8F89B8" stroke-width="2"/>
+        <text x="170" y="68" fill="#FBBF24">w₁</text><text x="170" y="108" fill="#FBBF24">w₂</text><text x="170" y="170" fill="#FBBF24">w₃</text>
+        <circle cx="290" cy="115" r="36" fill="#A78BFA" fill-opacity=".18" stroke="#A78BFA" stroke-width="2"/><text x="290" y="122" fill="#A78BFA" font-size="24">Σ</text>
+        <text x="290" y="175" fill="#8F89B8" font-size="12">+ siljish b</text>
+        <path d="M326 115 L394 115" stroke="#8F89B8" stroke-width="2"/>
+        <rect x="396" y="88" width="92" height="54" rx="10" fill="#2DD4BF" fill-opacity=".15" stroke="#2DD4BF" stroke-width="2"/><text x="442" y="112" fill="#2DD4BF">f(z)</text><text x="442" y="130" fill="#8F89B8" font-size="11">faollashtirish</text>
+        <path d="M488 115 L556 115" stroke="#8F89B8" stroke-width="2"/>
+        <circle cx="585" cy="115" r="26" fill="#34D399" fill-opacity=".15" stroke="#34D399" stroke-width="2"/><text x="585" y="120" fill="#34D399">y</text>
+        <text x="60" y="222" fill="#8F89B8" font-size="12">kirishlar</text><text x="290" y="222" fill="#8F89B8" font-size="12">yig‘indi z</text><text x="585" y="222" fill="#8F89B8" font-size="12">chiqish</text>
+      </g>
+    </svg>
+    <figcaption><b>3.2-rasm.</b> Sun’iy neyron: kirishlar og‘irliklarga ko‘paytiriladi, qo‘shiladi, siljish qo‘shiladi va faollashtirish funksiyasidan o‘tadi.</figcaption>
+  </figure>
+
+  <h3>Faollashtirish funksiyalari</h3>
+  <div class="table-wrap"><div class="cap">3.2-jadval. Uchta keng tarqalgan faollashtirish funksiyasi</div>
+  <table><thead><tr><th>Nomi</th><th>Qoidasi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+    <tr><td>Pog‘ona (step)</td><td>z &gt; 0 bo‘lsa 1, aks holda 0</td><td>Eng birinchi neyronlar va perseptron (1958); «ha/yo‘q»</td></tr>
+    <tr><td>Sigmoida (sigmoid)</td><td>z ni 0 dan 1 gacha silliq songa aylantiradi</td><td>Ehtimol kabi javob kerak bo‘lsa: «spam bo‘lish ehtimoli 0.93»</td></tr>
+    <tr><td>ReLU</td><td>z manfiy bo‘lsa 0, aks holda z ning o‘zi</td><td>Zamonaviy chuqur tarmoqlarning yashirin qatlamlarida juda keng ishlatiladi</td></tr>
+  </tbody></table></div>
+
+  <h3>Laboratoriya: bitta neyron bilan o‘ynang va uni o‘qiting</h3>
+  <p>Vazifa: talaba imtihondan <b>o‘tadimi</b>? <b>x₁</b> — tayyorgarlik (0 — umuman tayyorlanmagan, 1 — juda yaxshi tayyorlangan), <b>x₂</b> — davomat (0 dan 1 gacha). Grafikdagi <span style="color:var(--ok)">yashil</span> nuqtalar — o‘tgan, <span style="color:var(--bad)">qizil</span> nuqtalar — o‘tolmagan talabalar. Neyronning chegara chizig‘i (z = 0) ularni ikkiga ajratishi kerak.</p>
+  <ol class="steps">
+    <li><div class="st-title">Qo‘lda sozlang</div><p>w₁, w₂ va b slayderlarini surib, chiziq yashil va qizil nuqtalarni ajratadigan holatga keltiring. «Xatolar» soni 0 bo‘lishi kerak.</p></li>
+    <li><div class="st-title">Bitta talabani sinang</div><p>x₁ va x₂ slayderlari bilan (yoki grafikni bosib) yangi talabani tanlang — neyron uning natijasini bashorat qiladi. Bu <b>xulosa chiqarish (inference)</b>.</p></li>
+    <li><div class="st-title">Mashinaga o‘rgating</div><p>«Tasodifiy» tugmasini bosing, keyin «1 epoxa» yoki «Avto-o‘qitish». Neyron har bir xatosidan keyin og‘irliklarni biroz tuzatadi (perseptron qoidasi) — bu <b>o‘qitish (training)</b>.</p></li>
+  </ol>
+  <div class="card" id="m03-neyron">
+    <style>
+      #m03-neyron .m03-ng{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+      @media (max-width:760px){#m03-neyron .m03-ng{grid-template-columns:minmax(0,1fr)}}
+      #m03-neyron canvas{width:100%;max-width:420px;aspect-ratio:1/1;display:block;margin:0 auto;border-radius:14px;border:1px solid var(--line);cursor:crosshair;touch-action:manipulation}
+      #m03-neyron .m03-sl{display:grid;grid-template-columns:3.2em 1fr 3.6em;gap:8px;align-items:center;margin:5px 0;font-family:var(--f-mono);font-size:.92rem}
+      #m03-neyron .m03-sl input{width:100%;accent-color:var(--accent)}
+      #m03-neyron .m03-sl b{text-align:right}
+      #m03-neyron .m03-hd{font-size:.8rem;color:var(--text-2);margin:10px 0 2px;letter-spacing:.06em;text-transform:uppercase}
+      #m03-neyron .m03-f{font-family:var(--f-mono);font-size:.9rem;padding:10px 12px;border-radius:12px;background:var(--surface-2);line-height:1.6;margin-top:8px;overflow-x:auto}
+      #m03-neyron .m03-out{font:700 1.15rem var(--f-mono)}
+      #m03-neyron select{padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #m03-neyron .m03-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+      #m03-neyron .m03-st{margin-top:8px;font-size:.92rem;line-height:1.5}
+    </style>
+    <h4 style="margin-top:0">:ik-miya: Neyron maydonchasi</h4>
+    <div class="m03-ng">
+      <div><canvas width="420" height="420" aria-label="Neyron qaror chizig‘i grafigi"></canvas>
+        <p style="font-size:.82rem;color:var(--text-2);text-align:center;margin:6px 0 0">gorizontal — x₁ (tayyorgarlik), vertikal — x₂ (davomat). Fon rangi — neyron chiqishi.</p></div>
+      <div>
+        <div class="m03-hd">Kirish (bitta talaba)</div>
+        <div class="m03-sl"><span>x₁</span><input type="range" data-k="x1" min="0" max="1" step="0.01" value="0.55"><b></b></div>
+        <div class="m03-sl"><span>x₂</span><input type="range" data-k="x2" min="0" max="1" step="0.01" value="0.7"><b></b></div>
+        <div class="m03-hd">Parametrlar (o‘qitiladi)</div>
+        <div class="m03-sl"><span>w₁</span><input type="range" data-k="w1" min="-6" max="6" step="0.1" value="1"><b></b></div>
+        <div class="m03-sl"><span>w₂</span><input type="range" data-k="w2" min="-6" max="6" step="0.1" value="-1"><b></b></div>
+        <div class="m03-sl"><span>b</span><input type="range" data-k="b" min="-6" max="6" step="0.1" value="0.5"><b></b></div>
+        <label style="display:block;margin-top:8px">Faollashtirish: <select><option value="step">pog‘ona (0/1)</option><option value="sig">sigmoida</option><option value="relu">ReLU</option></select></label>
+        <div class="m03-f"></div>
+        <div class="m03-btns"><button class="btn sm m03-rand" type="button">:ik-aralash: Tasodifiy</button><button class="btn sm m03-ep" type="button">1 epoxa</button><button class="btn sm primary m03-auto" type="button">:ik-ijro: Avto-o‘qitish</button></div>
+        <div class="m03-st"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m03-neyron'); if(!w) return;
+    var D=[[0.1,0.2,0],[0.2,0.5,0],[0.3,0.3,0],[0.15,0.8,0],[0.4,0.4,0],[0.5,0.2,0],[0.25,0.65,0],[0.6,0.1,0],[0.7,0.6,1],[0.8,0.3,1],[0.5,0.8,1],[0.9,0.9,1],[0.65,0.75,1],[0.85,0.55,1],[0.4,0.95,1],[0.95,0.2,1]];
+    var cv=w.querySelector('canvas'), cx=cv.getContext('2d'), sel=w.querySelector('select'), S={}, ep=0, tm=null;
+    var inp={}; w.querySelectorAll('input[type=range]').forEach(function(r){ inp[r.dataset.k]=r; });
+    function rd(){ for(var k in inp) S[k]=parseFloat(inp[k].value); }
+    function setv(k,v){ v=Math.max(+inp[k].min,Math.min(+inp[k].max,v)); inp[k].value=v; S[k]=+inp[k].value; }
+    function f(z){ var a=sel.value; return a==='step'?(z>0?1:0):a==='sig'?1/(1+Math.exp(-z)):Math.max(0,z); }
+    function zz(x1,x2){ return S.w1*x1+S.w2*x2+S.b; }
+    function xatolar(){ var e=0; D.forEach(function(p){ if((zz(p[0],p[1])>0?1:0)!==p[2]) e++; }); return e; }
+    function col(n){ return getComputedStyle(w).getPropertyValue(n).trim()||'#888'; }
+    function chiz(){
+      var dpr=window.devicePixelRatio||1, W=cv.clientWidth||420; if(cv.width!==Math.round(W*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(W*dpr); }
+      var N=cv.width; cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,N,N);
+      var ok=col('--ok'), bad=col('--bad'), ac=col('--accent'), tx=col('--text'), ln=col('--line-2'), G=30, c=N/G;
+      for(var i=0;i<G;i++) for(var j=0;j<G;j++){ var x1=(i+.5)/G, x2=1-(j+.5)/G, z=zz(x1,x2), o=sel.value==='relu'?Math.min(1,f(z)/2):f(z);
+        cx.globalAlpha=0.06+0.22*Math.abs(o-0.5)*2*(sel.value==='step'?0.6:1); cx.fillStyle=(z>0?ok:bad); cx.fillRect(i*c,j*c,c+1,c+1); }
+      cx.globalAlpha=1; cx.strokeStyle=ln; cx.lineWidth=1*dpr;
+      for(var g=1;g<5;g++){ cx.beginPath(); cx.moveTo(g*N/5,0); cx.lineTo(g*N/5,N); cx.moveTo(0,g*N/5); cx.lineTo(N,g*N/5); cx.stroke(); }
+      // chegara chizig‘i: w1*x1 + w2*x2 + b = 0
+      cx.strokeStyle=ac; cx.lineWidth=3*dpr; cx.beginPath();
+      if(Math.abs(S.w2)>1e-6){ var y0=-(S.b)/S.w2, y1=-(S.w1+S.b)/S.w2; cx.moveTo(0,(1-y0)*N); cx.lineTo(N,(1-y1)*N); }
+      else if(Math.abs(S.w1)>1e-6){ var xv=-S.b/S.w1; cx.moveTo(xv*N,0); cx.lineTo(xv*N,N); }
+      cx.stroke();
+      D.forEach(function(p){ var px=p[0]*N, py=(1-p[1])*N, hit=((zz(p[0],p[1])>0?1:0)===p[2]);
+        cx.beginPath(); cx.arc(px,py,7*dpr,0,7); cx.fillStyle=p[2]?ok:bad; cx.fill(); cx.lineWidth=2*dpr; cx.strokeStyle=hit?tx:ac; cx.stroke();
+        if(!hit){ cx.beginPath(); cx.arc(px,py,12*dpr,0,7); cx.strokeStyle=ac; cx.lineWidth=2*dpr; cx.stroke(); } });
+      var qx=S.x1*N, qy=(1-S.x2)*N; cx.strokeStyle=tx; cx.lineWidth=2*dpr; cx.beginPath(); cx.moveTo(qx-10*dpr,qy); cx.lineTo(qx+10*dpr,qy); cx.moveTo(qx,qy-10*dpr); cx.lineTo(qx,qy+10*dpr); cx.stroke();
+      cx.beginPath(); cx.arc(qx,qy,6*dpr,0,7); cx.stroke();
+    }
+    function yangila(){
+      w.querySelectorAll('.m03-sl').forEach(function(r){ var i=r.querySelector('input'); r.querySelector('b').textContent=(+i.value).toFixed(i.step==='0.01'?2:1); });
+      var z=zz(S.x1,S.x2), o=f(z), e=xatolar(), pas=(sel.value==='step'?o===1:sel.value==='sig'?o>0.5:o>0);
+      w.querySelector('.m03-f').innerHTML='z = '+S.w1.toFixed(1)+'·'+S.x1.toFixed(2)+' + ('+S.w2.toFixed(1)+')·'+S.x2.toFixed(2)+' + ('+S.b.toFixed(1)+') = <b>'+z.toFixed(2)+'</b><br>chiqish = '+({step:'pog‘ona',sig:'sigmoida',relu:'ReLU'}[sel.value])+'(z) = <span class="m03-out" style="color:'+(pas?'var(--ok)':'var(--bad)')+'">'+o.toFixed(sel.value==='step'?0:2)+'</span> → '+(pas?'o‘tadi':'o‘tmaydi');
+      w.querySelector('.m03-st').innerHTML='Xatolar (16 ta talabadan): <b style="color:'+(e?'var(--bad)':'var(--ok)')+'">'+e+'</b> · epoxa: '+ep+(e===0?' · :ik-tabrik: Chiziq hammasini to‘g‘ri ajratdi!':'')+(sel.value!=='step'?'<br><small style="color:var(--text-2)">O‘qitish tugmalari perseptron qoidasidan foydalanadi (pog‘ona funksiyasi bilan) — chegara chizig‘i barcha funksiyalar uchun bir xil: z = 0.</small>':'');
+      chiz();
+    }
+    function epoxa(){
+      var lr=0.5, e=0;
+      D.forEach(function(p){ var y=zz(p[0],p[1])>0?1:0, d=p[2]-y; if(d){ e++; setv('w1',S.w1+lr*d*p[0]); setv('w2',S.w2+lr*d*p[1]); setv('b',S.b+lr*d); } });
+      ep++; return e;
+    }
+    w.addEventListener('input',function(){ rd(); yangila(); });
+    sel.addEventListener('change',yangila);
+    w.querySelector('.m03-rand').addEventListener('click',function(){ if(tm){clearInterval(tm);tm=null;} setv('w1',Math.random()*8-4); setv('w2',Math.random()*8-4); setv('b',Math.random()*4-2); ep=0; yangila(); });
+    w.querySelector('.m03-ep').addEventListener('click',function(){ epoxa(); yangila(); });
+    w.querySelector('.m03-auto').addEventListener('click',function(){
+      if(tm){clearInterval(tm);tm=null;return;}
+      tm=setInterval(function(){ var e=epoxa(); yangila(); if(e===0||ep>=200){ clearInterval(tm); tm=null; } },180);
+    });
+    cv.addEventListener('click',function(ev){ var r=cv.getBoundingClientRect(); setv('x1',(ev.clientX-r.left)/r.width); setv('x2',1-(ev.clientY-r.top)/r.height); yangila(); });
+    window.addEventListener('resize',chiz);
+    new MutationObserver(chiz).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+    rd(); yangila();
+  })();
+  </script>
+  <div class="callout info"><span class="ct">Bitta neyronning chegarasi</span><p>Bitta neyron faqat <b>to‘g‘ri chiziq</b> bilan ajrata oladi. Agar o‘tgan talabalar grafikning o‘rtasida, o‘tmaganlar esa atrofida joylashgan bo‘lsa, bitta chiziq yetmaydi. 1969-yilgi «Perceptrons» kitobi aynan shu cheklovni ko‘rsatgan edi (2-ma’ruza). Yechim — ko‘p neyronni <b>qatlamlarga</b> birlashtirish.</p></div>
+
+  <h3>Neyron tarmoq: qatlamlar</h3>
+  <p>Neyronlar qatlamlarga joylashtiriladi: <b>kirish qatlami</b> ma’lumotni qabul qiladi, <b>yashirin qatlamlar</b> (hidden layers) uni bosqichma-bosqich qayta ishlaydi, <b>chiqish qatlami</b> javob beradi. Har bir qatlam oldingisi topgan narsalardan murakkabroq «tushuncha» yasaydi. Masalan, rasm taniydigan tarmoqda birinchi qatlamlar chiziq va burchaklarni, o‘rtadagilari ko‘z va quloq shakllarini, oxirgilari esa «mushuk yuzi»ni taniydi. Yashirin qatlamlar ko‘p bo‘lsa — bu <b>chuqur</b> neyron tarmoq, uni o‘qitish esa <b>chuqur o‘qitish</b> (deep learning).</p>
+  <figure class="fig">
+    <svg viewBox="0 0 640 260" role="img" aria-label="Uch qatlamli neyron tarmoq sxemasi">
+      <g stroke="#8F89B8" stroke-opacity=".35" stroke-width="1.2">
+        <path d="M90 60L250 40M90 60L250 100M90 60L250 160M90 60L250 220M90 130L250 40M90 130L250 100M90 130L250 160M90 130L250 220M90 200L250 40M90 200L250 100M90 200L250 160M90 200L250 220"/>
+        <path d="M250 40L410 60M250 40L410 130M250 40L410 200M250 100L410 60M250 100L410 130M250 100L410 200M250 160L410 60M250 160L410 130M250 160L410 200M250 220L410 60M250 220L410 130M250 220L410 200"/>
+        <path d="M410 60L560 100M410 130L560 100M410 200L560 100M410 60L560 170M410 130L560 170M410 200L560 170"/>
+      </g>
+      <g stroke-width="2">
+        <circle cx="90" cy="60" r="18" fill="#60A5FA" fill-opacity=".2" stroke="#60A5FA"/><circle cx="90" cy="130" r="18" fill="#60A5FA" fill-opacity=".2" stroke="#60A5FA"/><circle cx="90" cy="200" r="18" fill="#60A5FA" fill-opacity=".2" stroke="#60A5FA"/>
+        <circle cx="250" cy="40" r="18" fill="#A78BFA" fill-opacity=".2" stroke="#A78BFA"/><circle cx="250" cy="100" r="18" fill="#A78BFA" fill-opacity=".2" stroke="#A78BFA"/><circle cx="250" cy="160" r="18" fill="#A78BFA" fill-opacity=".2" stroke="#A78BFA"/><circle cx="250" cy="220" r="18" fill="#A78BFA" fill-opacity=".2" stroke="#A78BFA"/>
+        <circle cx="410" cy="60" r="18" fill="#A78BFA" fill-opacity=".2" stroke="#A78BFA"/><circle cx="410" cy="130" r="18" fill="#A78BFA" fill-opacity=".2" stroke="#A78BFA"/><circle cx="410" cy="200" r="18" fill="#A78BFA" fill-opacity=".2" stroke="#A78BFA"/>
+        <circle cx="560" cy="100" r="18" fill="#34D399" fill-opacity=".2" stroke="#34D399"/><circle cx="560" cy="170" r="18" fill="#34D399" fill-opacity=".2" stroke="#34D399"/>
+      </g>
+      <g font-family="Inter, Segoe UI, sans-serif" font-size="13" text-anchor="middle" fill="#8F89B8">
+        <text x="90" y="250">kirish qatlami</text><text x="330" y="250">yashirin qatlamlar</text><text x="560" y="230">chiqish</text>
+        <text x="600" y="104" text-anchor="start" fill="#34D399">spam</text><text x="600" y="174" text-anchor="start" fill="#34D399">oddiy</text>
+      </g>
+    </svg>
+    <figcaption><b>3.3-rasm.</b> Kichik neyron tarmoq: 3 kirish, ikkita yashirin qatlam (4 va 3 neyron), 2 chiqish. Har bir chiziq — bitta og‘irlik (parametr).</figcaption>
+  </figure>
+  <div class="callout note"><span class="ct">Hisoblab ko‘ring</span><p>3.3-rasmdagi tarmoqda nechta parametr bor? Og‘irliklar: 3·4 + 4·3 + 3·2 = 12 + 12 + 6 = 30. Siljishlar: har bir yashirin va chiqish neyronida bittadan: 4 + 3 + 2 = 9. Jami — <b>39 parametr</b>. Zamonaviy katta til modellarida esa ular <b>yuz milliardlab</b> bo‘lishi mumkin.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 3.2-mavzu"><script type="application/json">
+  [{"s":"Og‘irlik qancha katta bo‘lsa, shu kirish neyron qaroriga shuncha kuchli ta’sir qiladi.","a":true,"e":"Og‘irlik — kirishning «ovoz kuchi». Manfiy og‘irlik qarorga qarshi ta’sir qiladi."},
+   {"s":"Bitta neyron istalgan murakkab shakldagi chegarani chiza oladi.","a":false,"e":"Bitta neyron faqat to‘g‘ri chiziq (tekislik) bilan ajratadi; murakkab chegaralar uchun ko‘p qatlam kerak."},
+   {"s":"ReLU funksiyasi manfiy z uchun 0 qaytaradi.","a":true,"e":"ReLU(z) = max(0, z)."},
+   {"s":"«Chuqur» o‘qitish deganda tarmoqda ko‘p yashirin qatlam borligi tushuniladi.","a":true,"e":"Chuqurlik — qatlamlar soni."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Model, o‘qitish, inference" data-sub="3.3-mavzu">
+  <h2>Model, parametrlar, o‘qitish (training) va xulosa chiqarish (inference)</h2>
+  <p class="lead-p">Neyron maydonchasida siz ikki xil ish qildingiz: <b>o‘qitish</b> tugmasini bosganingizda neyron og‘irliklarini o‘zgartirdi; x₁ va x₂ ni surganingizda esa og‘irliklar o‘zgarmadi — neyron faqat javob berdi. Bu ikki bosqich — har qanday AI’ning hayot sikli.</p>
+  <div class="callout def"><span class="ct">Ta’riflar</span><p><strong>Model</strong> — ma’lumotdan o‘rganilgan «qoidalar to‘plami»: arxitektura (qatlamlar tuzilishi) + parametrlar. <strong>Parametrlar</strong> — model ichidagi o‘qitiladigan sonlar (og‘irliklar va siljishlar). <strong>O‘qitish</strong> — parametrlarni xatoni kamaytiradigan qilib sozlash. <strong>Xulosa chiqarish (inference)</strong> — tayyor modelni yangi ma’lumotga qo‘llash.</p></div>
+
+  <h3>Analogiya: imtihonga tayyorlanish va imtihon</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-kitob: O‘qitish = imtihonga tayyorlanish</h4><ul>
+      <li>Ko‘p misol yechasiz (ma’lumot), javoblar bilan solishtirasiz (natija).</li>
+      <li>Xato qilsangiz — tushunchangizni tuzatasiz (parametrlar o‘zgaradi).</li>
+      <li>Uzoq davom etadi va ko‘p kuch talab qiladi: haftalar, oylar.</li>
+      <li>Katta modellar uchun — minglab maxsus protsessor, oylab vaqt va juda katta xarajat.</li>
+      <li>Bir marta (yoki vaqti-vaqti bilan) qilinadi.</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">:ik-hujjat: Inference = imtihonning o‘zi</h4><ul>
+      <li>Yangi savol keladi — bilganingiz asosida javob berasiz.</li>
+      <li>Imtihon paytida yangi narsa o‘rganmaysiz (parametrlar o‘zgarmaydi).</li>
+      <li>Tez: soniyalar ichida.</li>
+      <li>Lekin millionlab odam har kuni savol bersa, umumiy xarajat va energiya sarfi ham katta.</li>
+      <li>Siz ChatGPT yoki Claude’ga yozgan har bir xabar — bitta inference.</li>
+    </ul></div>
+  </div>
+
+  <h3>O‘qitish sikli qanday ishlaydi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Bashorat (oldinga hisob)</div><p>Model misolni ko‘radi va hozirgi parametrlari bilan javob beradi. Boshida parametrlar tasodifiy — javob ham tasodifiy.</p></li>
+    <li><div class="st-title">Xatoni o‘lchash (loss)</div><p>Javob to‘g‘ri natija bilan solishtiriladi va «qanchalik adashdik» degan son hisoblanadi — <b>xato funksiyasi</b> (loss function).</p></li>
+    <li><div class="st-title">Parametrlarni tuzatish</div><p>Har bir parametr xatoni kamaytiradigan tomonga <b>biroz</b> suriladi. Bu usul <b>gradient tushish</b> (gradient descent) deyiladi: tumanli tog‘dan pastga tushayotgan odam har qadamda oyog‘i ostidagi eng tik pastlik tomonga yuradi. Qaysi parametr qanchalik aybdorligini hisoblash — 2-ma’ruzadagi <b>orqaga tarqalish</b>.</p></li>
+    <li><div class="st-title">Takrorlash</div><p>Bu sikl barcha misollar ustida qayta-qayta takrorlanadi. Barcha misollarni bir marta ko‘rib chiqish — bitta <b>epoxa</b> (epoch).</p></li>
+  </ol>
+
+  <h3>Yodlab olish xavfi: haddan tashqari moslashish</h3>
+  <p>Tasavvur qiling, talaba imtihonga tayyorlanib, 50 ta namunaviy savolning javoblarini <b>yodlab oldi</b>, lekin mavzuni tushunmadi. Agar imtihonda aynan o‘sha savollar tushsa — «a’lo», boshqacha savol tushsa — yiqiladi. ML’da bu <b>haddan tashqari moslashish</b> (overfitting) deyiladi: model o‘qitish ma’lumotini yodlab oladi, yangi ma’lumotda esa yomon ishlaydi.</p>
+  <div class="table-wrap"><div class="cap">3.3-jadval. Ma’lumot qanday bo‘linadi</div>
+  <table><thead><tr><th>Qism</th><th>Nima uchun</th><th>Talaba analogiyasi</th></tr></thead><tbody>
+    <tr><td>O‘qitish to‘plami (training set)</td><td>Parametrlarni sozlash</td><td>Darslikdagi mashqlar</td></tr>
+    <tr><td>Tekshiruv to‘plami (validation set)</td><td>O‘qitish jarayonini nazorat qilish, sozlamalarni tanlash</td><td>Sinov (probniy) imtihon</td></tr>
+    <tr><td>Test to‘plami (test set)</td><td>Yakuniy, xolis baholash — model uni hech qachon ko‘rmagan</td><td>Haqiqiy imtihon — savollar oldindan noma’lum</td></tr>
+  </tbody></table></div>
+  <p>Spam laboratoriyasida biz aynan shunday qildik: model 12 ta xabarda o‘qitildi, lekin <b>boshqa</b> 8 ta xabarda baholandi.</p>
+
+  <h3>Parametrlar masshtabi: 3 dan yuz milliardlargacha</h3>
+  <p>Neyron maydonchasidagi modelda atigi <b>3 ta</b> parametr bor edi (w₁, w₂, b). Haqiqiy modellar qanchalik katta? Qatorni bosing. Shkala <b>logarifmik</b>: har bir bo‘linma — 10 barobar ko‘p.</p>
+  <div class="card" id="m03-masshtab">
+    <style>
+      #m03-masshtab .m03-r{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,2.2fr);gap:10px;align-items:center;width:100%;padding:7px 8px;border-radius:10px}
+      #m03-masshtab .m03-r:hover{background:var(--surface-2)}
+      #m03-masshtab .m03-r.on{background:rgba(var(--accent-rgb),.13)}
+      #m03-masshtab .m03-r:focus-visible{outline:2px solid var(--accent)}
+      #m03-masshtab .m03-nm{font-size:.9rem;line-height:1.25}
+      #m03-masshtab .m03-tr{height:18px;border-radius:6px;background:var(--surface-2);position:relative;overflow:hidden}
+      #m03-masshtab .m03-tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,var(--accent-2),var(--accent))}
+      #m03-masshtab .m03-tr i.taxmin{background:repeating-linear-gradient(45deg,var(--accent) 0 6px,transparent 6px 11px)}
+      #m03-masshtab .m03-tr span{position:absolute;right:6px;top:0;font:600 .75rem/18px var(--f-mono);color:var(--text)}
+      #m03-masshtab .m03-ax{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,2.2fr);gap:10px;font:.72rem var(--f-mono);color:var(--text-2);padding:0 8px}
+      #m03-masshtab .m03-ax div{display:flex;justify-content:space-between}
+      #m03-masshtab .m03-pn{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2);line-height:1.55}
+    </style>
+    <h4 style="margin-top:0">:ik-olcham: Parametrlar soni (logarifmik shkala)</h4>
+    <div class="m03-rows"></div>
+    <div class="m03-ax"><span></span><div><span>10⁰</span><span>10³</span><span>10⁶</span><span>10⁹</span><span>10¹²</span></div></div>
+    <div class="m03-pn"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m03-masshtab'); if(!w) return;
+    var R=[
+      ["Bizning neyron (maydoncha)",3,0,"Aniq: w₁, w₂ va b — jami 3 ta parametr."],
+      ["3.3-rasmdagi kichik tarmoq",39,0,"Aniq: 30 ta og‘irlik + 9 ta siljish = 39."],
+      ["Qo‘lda yozilgan raqamlarni taniydigan kichik tarmoq",1e5,1,"Taxminiy misol: bunday o‘quv tarmoqlarida odatda o‘n minglab – yuz minglab parametr bo‘ladi (tuzilishiga qarab)."],
+      ["Telefondagi kichik rasm yoki nutq modellari",1e7,1,"Taxminiy misol: millionlab – o‘n millionlab parametr. Ular telefonning o‘zida, internetsiz ishlashi uchun ataylab kichik qilinadi."],
+      ["GPT-3 (2020)",1.75e11,0,"175 mlrd parametr (OpenAI e’lon qilgan raqam)."],
+      ["Bugungi eng katta modellar",5e11,1,"Taxminiy: yuzlab milliard va undan ko‘p. Ko‘pchilik kompaniyalar aniq sonni oshkor qilmaydi (2026-yil holatiga ko‘ra) — shuning uchun chiziq shtrixlangan."]
+    ];
+    var rows=w.querySelector('.m03-rows'), pan=w.querySelector('.m03-pn'), bt=[];
+    function fmt(n){ return n>=1e9?(n/1e9).toLocaleString('ru-RU',{maximumFractionDigits:0})+' mlrd':n>=1e6?(n/1e6).toLocaleString('ru-RU',{maximumFractionDigits:0})+' mln':n>=1e3?(n/1e3).toLocaleString('ru-RU',{maximumFractionDigits:0})+' ming':String(n); }
+    function vaqt(s){ return s<120?Math.round(s)+' soniya':s<7200?Math.round(s/60)+' daqiqa':s<172800?Math.round(s/3600)+' soat':s<3e7*2?Math.round(s/86400)+' kun':Math.round(s/31557600).toLocaleString('ru-RU')+' yil'; }
+    function hajm(b){ return b<1e3?b+' bayt':b<1e6?(b/1e3).toFixed(0)+' KB':b<1e9?(b/1e6).toFixed(0)+' MB':(b/1e9).toFixed(0)+' GB'; }
+    R.forEach(function(r,i){
+      var b=document.createElement('button'); b.type='button'; b.className='m03-r';
+      var pct=Math.max(2,Math.log10(r[1])/12*100);
+      b.innerHTML='<span class="m03-nm">'+r[0]+'</span><span class="m03-tr"><i class="'+(r[2]?'taxmin':'')+'" style="width:'+pct+'%"></i><span>'+(r[2]?'~':'')+fmt(r[1])+'</span></span>';
+      b.addEventListener('click',function(){tanla(i);}); rows.appendChild(b); bt.push(b);
+    });
+    function tanla(i){
+      var r=R[i]; bt.forEach(function(b,j){b.classList.toggle('on',i===j);});
+      pan.innerHTML='<b>'+r[0]+'</b>: '+(r[2]?'~':'')+fmt(r[1])+' parametr.<br>'+r[3]+'<br>:ik-soat: Har bir parametrni qog‘ozga <b>1 soniyada</b> yozsangiz, to‘xtovsiz: <b>'+vaqt(r[1])+'</b>.<br>:ik-saqlash: Har bir parametr 2 baytdan saqlansa (16-bitli format), xotira: <b>'+hajm(r[1]*2)+'</b>.';
+    }
+    tanla(4);
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Kattaroq — har doim yaxshiroqmi?</span><p>Yo‘q. Katta model ko‘proq narsani «biladi», lekin o‘qitish va ishlatish qimmatroq, sekinroq va ko‘proq energiya sarflaydi. Ko‘p vazifalar uchun kichikroq, yaxshi o‘qitilgan model yetarli — shuning uchun AI kompaniyalari bir oilada turli o‘lchamdagi modellarni chiqaradi (masalan, 2026-yil holatiga ko‘ra Claude’da Haiku, Sonnet, Opus; Gemini’da Flash va Pro). Bu haqda 8-ma’ruzada.</p></div>
+
+  <div class="w-order" data-title="O‘qitish siklini tartiblang" data-desc="Bir epoxa ichidagi qadamlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Parametrlarni tasodifiy qiymatlar bilan boshlash","Model misol uchun bashorat qiladi","Bashorat to‘g‘ri javob bilan solishtirilib, xato hisoblanadi","Parametrlar xatoni kamaytiradigan tomonga biroz suriladi","Keyingi misolga o‘tib, jarayon takrorlanadi"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri fikr</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Sun’iy neyron — miya hujayrasining aniq nusxasi»</td><td>U faqat ilhom manbai. Sun’iy neyron — qo‘shish va ko‘paytirishdan iborat juda sodda formula; biologik neyron ancha murakkab.</td></tr>
+    <tr><td>«ChatGPT bilan suhbatlashganimda u mendan o‘rganyapti»</td><td>Suhbat paytida model parametrlari o‘zgarmaydi — bu inference. Kompaniya keyinchalik suhbatlarni yangi o‘qitish uchun ishlatishi mumkin (sozlamalarga bog‘liq — 1-amaliy mashg‘ulotda).</td></tr>
+    <tr><td>«O‘qitish ma’lumotida a’lo natija — demak model zo‘r»</td><td>Bu yodlab olish bo‘lishi mumkin. Modelni faqat u ko‘rmagan test ma’lumotida baholang.</td></tr>
+    <tr><td>«Ko‘proq ma’lumot har doim yaxshi»</td><td>Sifatsiz, takroriy yoki xolis ma’lumot modelni buzadi. Miqdor ham, sifat ham muhim.</td></tr>
+    <tr><td>«Parametr ko‘p — model aqlliroq»</td><td>Kattalik muhim, lekin ma’lumot sifati, o‘qitish usuli va vazifaga moslik ham hal qiluvchi.</td></tr>
+    <tr><td>«Model nima uchun bunday qaror qilganini doim tushuntira oladi»</td><td>Katta neyron tarmoqlar ko‘pincha «qora quti»: millionlab parametrdan aniq sababni ajratib olish qiyin. Bu — faol tadqiqot sohasi.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Klassik dastur: <b>qoidalar + ma’lumot → javob</b>. ML: <b>ma’lumot + javoblar → model (qoidalar)</b>.</li>
+    <li>ML masalasi: <b>ma’lumot</b>, <b>belgilar</b> (features), <b>natija</b> (label). Turlari: o‘qituvchili, o‘qituvchisiz, mustahkamlovchi.</li>
+    <li>Neyron: <b>z = w₁x₁ + w₂x₂ + … + b</b>, chiqish = f(z). Og‘irlik — ahamiyat, siljish — chegara.</li>
+    <li>Ko‘p qatlam = chuqur tarmoq. Parametrlar = barcha og‘irliklar va siljishlar.</li>
+    <li><b>O‘qitish</b> — parametrlarni tuzatish (sekin, qimmat); <b>inference</b> — tayyor modeldan foydalanish (tez). Test — ko‘rilmagan ma’lumotda.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-xat:</span><b>Gmail</b>Milliardlab «spam» belgisidan o‘rgangan klassifikator — siz «Spam» tugmasini bosganingizda unga yangi misol berasiz.</div>
+    <div><span class="e">:ik-daraxt:</span><b>Paxta dalasi</b>Barg rasmlari (ma’lumot) → piksellar (belgilar) → kasallik turi (natija).</div>
+    <div><span class="e">:ik-chat:</span><b>Chatbot</b>O‘qitish — oylar; sizning har bir savolingiz — bir necha soniyalik inference.</div>
+  </div>
+  <div class="w-match" data-title="Atama va misolni moslang"><script type="application/json">
+  [["Belgi (feature)","Talabaning davomat foizi"],["Natija (label)","«Imtihondan o‘tdi» yoki «o‘tmadi»"],["Og‘irlik (weight)","Kirishning qarorga ta’sir kuchi"],["Siljish (bias)","Neyronning «yonish» chegarasini suruvchi son"],["Inference","Tayyor modelga yangi savol berish"],["Haddan tashqari moslashish","Mashq javoblarini yodlab, yangi savolda yiqilish"]]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Neyron maydonchasida x₁ ni o‘zgartirsangiz, neyron og‘irliklari ham o‘zgaradi.","a":false,"e":"x₁ — kirish; uni o‘zgartirish inference. Og‘irliklar faqat o‘qitishda o‘zgaradi."},
+   {"s":"Bitta epoxa — barcha o‘qitish misollarini bir marta ko‘rib chiqish.","a":true,"e":"Odatda o‘qitish ko‘plab epoxalardan iborat."},
+   {"s":"GPT-3 da 175 mlrd parametr bor edi.","a":true,"e":"2020-yilda e’lon qilingan raqam."},
+   {"s":"Modelni o‘qitish ma’lumotida baholash eng xolis usul.","a":false,"e":"Xolis baho uchun model ko‘rmagan test to‘plami kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="3-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Mashinali o‘qitishning klassik dasturlashdan asosiy farqi nima?","o":["Qoidalar (model) ma’lumot va javoblardan avtomatik topiladi","Dastur tezroq ishlaydi","Faqat Python’da yoziladi","Internetsiz ishlamaydi"],"a":0,"e":"Klassikda qoida — kirish, ML’da — chiqish."},
+   {"q":"«Talabaning davomati, oraliq ballari» — ML masalasida bular nima?","o":["Belgilar (features)","Natija (label)","Parametrlar","Epoxalar"],"a":0,"e":"Misolni tavsiflovchi o‘lchovlar — belgilar."},
+   {"q":"Har bir rasmga «mushuk» yoki «it» degan to‘g‘ri javob berilgan. Bu qaysi o‘qitish turi?","o":["O‘qituvchili (supervised)","O‘qituvchisiz (unsupervised)","Mustahkamlovchi (reinforcement)","Hech biri"],"a":0,"e":"Javoblar (yorliqlar) mavjud."},
+   {"q":"Neyron: w₁=2, w₂=−1, b=−1, x₁=1, x₂=0. z nechaga teng?","o":["1","2","0","−2"],"a":0,"e":"2·1 + (−1)·0 + (−1) = 1."},
+   {"q":"Pog‘ona funksiyasida yuqoridagi z=1 uchun chiqish qanday?","o":["1","0","0.5","−1"],"a":0,"e":"z > 0 → 1."},
+   {"q":"Bitta neyronning asosiy cheklovi nima?","o":["U faqat to‘g‘ri chiziq bilan ajrata oladi","U faqat ikki kirish qabul qiladi","U o‘qitilmaydi","U faqat rasm bilan ishlaydi"],"a":0,"e":"Murakkab chegaralar uchun ko‘p qatlam kerak."},
+   {"q":"Modelning «parametrlari» nima?","o":["O‘qitishda sozlanadigan og‘irliklar va siljishlar","Foydalanuvchi yozgan savollar","Kompyuterning protsessori","Ma’lumotlar bazasidagi jadvallar"],"a":0,"e":"Parametrlar — model ichidagi o‘qitiladigan sonlar."},
+   {"q":"Siz Claude’ga savol yozdingiz va javob oldingiz. Bu qaysi bosqich?","o":["Xulosa chiqarish (inference)","O‘qitish (training)","Ma’lumot yig‘ish","Epoxa"],"a":0,"e":"Tayyor model yangi kirishga javob berdi; parametrlar o‘zgarmadi."},
+   {"q":"Haddan tashqari moslashish (overfitting) nima?","o":["Model o‘qitish ma’lumotini yodlab olib, yangi ma’lumotda yomon ishlashi","Model juda tez o‘qitilishi","Model juda kichik bo‘lishi","Ma’lumotning juda ko‘pligi"],"a":0,"e":"Mashq javoblarini yodlab, yangi savolda yiqilgan talaba kabi."},
+   {"q":"Gradient tushish usulining mohiyati nima?","o":["Har bir parametrni xatoni kamaytiradigan tomonga biroz surish","Barcha parametrlarni nolga tenglash","Ma’lumotni tasodifiy aralashtirish","Modelni o‘chirib qayta yoqish"],"a":0,"e":"Tumanli tog‘dan har qadamda eng tik pastlik tomonga tushish kabi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Klassik dasturlash va mashinali o‘qitishning farqini sxema bilan tushuntiring.</summary><p>Klassik: qoidalar + ma’lumot → dastur → javob. ML: ma’lumot + javoblar → o‘qitish → model (qoidalar); keyin model yangi ma’lumotga javob beradi.</p></details>
+    <details class="qa"><summary>ML masalasidagi ma’lumot, belgi va natijaga o‘z sohangizdan misol keltiring.</summary><p>Masalan, qishloq xo‘jaligi: ma’lumot — barg rasmlari; belgilar — rang, dog‘lar shakli; natija — sog‘lom yoki kasallik turi.</p></details>
+    <details class="qa"><summary>O‘qitishning uch turini misollar bilan ayting.</summary><p>O‘qituvchili — spam filtr (javoblar bor); o‘qituvchisiz — xaridorlarni guruhlash (javoblar yo‘q); mustahkamlovchi — AlphaGo (mukofot va jarima orqali).</p></details>
+    <details class="qa"><summary>Sun’iy neyron qanday hisoblaydi?</summary><p>Har bir kirishni o‘z og‘irligiga ko‘paytiradi, natijalarni qo‘shadi, siljishni qo‘shadi (z = Σwx + b) va z ni faollashtirish funksiyasidan o‘tkazib chiqish beradi.</p></details>
+    <details class="qa"><summary>Og‘irlik va siljishning roli nimada?</summary><p>Og‘irlik — har bir kirishning ahamiyati va yo‘nalishi (musbat — «tarafdor», manfiy — «qarshi»). Siljish — neyron qanchalik oson «yonishini» belgilaydigan chegara.</p></details>
+    <details class="qa"><summary>Nega bitta neyron yetarli emas va qatlamlar nima beradi?</summary><p>Bitta neyron faqat to‘g‘ri chiziq bilan ajratadi. Ko‘p qatlamli tarmoq oddiy belgilardan murakkab tushunchalarni bosqichma-bosqich yasaydi va murakkab chegaralarni o‘rgana oladi.</p></details>
+    <details class="qa"><summary>O‘qitish va inference o‘rtasidagi farqni imtihon analogiyasi bilan tushuntiring.</summary><p>O‘qitish — imtihonga tayyorlanish: ko‘p misol, xatolarni tuzatish, uzoq va qimmat, parametrlar o‘zgaradi. Inference — imtihon: yangi savolga mavjud bilim bilan tez javob, parametrlar o‘zgarmaydi.</p></details>
+    <details class="qa"><summary>Haddan tashqari moslashish nima va undan qanday saqlanish mumkin?</summary><p>Model o‘qitish ma’lumotini yodlab olib, yangi ma’lumotda yomon ishlashi. Ma’lumotni o‘qitish, tekshiruv va test to‘plamlariga bo‘lish, yetarlicha xilma-xil ma’lumot to‘plash yordam beradi.</p></details>
+    <details class="qa"><summary>«Garbage in, garbage out» tamoyilini misol bilan tushuntiring.</summary><p>Agar model faqat shahar bemorlari ma’lumotida o‘qitilsa, qishloq bemorlarida xato qilishi mumkin; xolis ma’lumotdan o‘rgangan model xolislikni takrorlaydi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Kurs dasturidagi mustaqil ta’lim mavzusi: <b>«O‘z sohangizdagi bitta vazifa uchun mashinali o‘qitish masalasini tavsiflash (ma’lumot, belgi, natija)»</b> (4 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi vazifani o‘z yo‘nalishingizga moslang (yoki o‘qituvchi bilan kelishib, o‘zingiz taklif qiling).</li>
+    <li>Tavsifni quyidagi tuzilishda yozing: <b>1) muammo</b> — nima bashorat qilinadi va kimga foydali; <b>2) ma’lumot</b> — qayerdan, qancha, kim belgilaydi; <b>3) belgilar</b> — kamida 5 ta; <b>4) natija</b> — qanday ko‘rinishda; <b>5) o‘qitish turi</b>; <b>6) qanday baholanadi</b> (test to‘plami); <b>7) xavflar</b> — xolislik, maxfiylik, xato narxi.</li>
+    <li>Jadval yoki sxema (3.1-rasm kabi) chizing. Hajmi — 1–2 sahifa.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq (vazifa)"><script type="application/json">
+  ["Talabaning semestr oxirida qarzdor bo‘lib qolish xavfini oldindan aniqlash","Paxta yoki bug‘doy hosildorligini bashorat qilish","Bog‘dagi daraxt barglari rasmidan kasallikni aniqlash","Andijon bozorida keyingi haftadagi meva-sabzavot narxini bashorat qilish","Kutubxonada talabaga kitob tavsiya qilish","Shifoxonada bemorning qayta murojaat qilish ehtimolini baholash","Telegram do‘konga kelgan xabarlarni «buyurtma / savol / shikoyat» toifalariga ajratish","Elektr energiyasi iste’molini kunlik bashorat qilish","Bank kartasidagi shubhali tranzaksiyalarni aniqlash","Qo‘lyozma (talaba yozgan) matnni raqamli matnga aylantirish","Avtobusning bekatga kelish vaqtini bashorat qilish","Sport: futbolchining jarohat olish xavfini mashg‘ulot ma’lumotlaridan baholash"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Ma’lumot, kamida 5 ta belgi va natija aniq va mantiqan to‘g‘ri ko‘rsatilgan</td><td>2</td></tr>
+    <tr><td>O‘qitish turi to‘g‘ri tanlangan, baholash usuli (test to‘plami) tushuntirilgan</td><td>1</td></tr>
+    <tr><td>Xavflar (xolislik, maxfiylik, xato narxi) puxta tahlil qilingan</td><td>1</td></tr>
+    <tr><td>Sxema yoki jadval bor, matn savodli va tushunarli</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>ML g‘oyasi</b>Qoidalarni yozish o‘rniga misollar beramiz — model qoidalarni o‘zi topadi.</div>
+    <div><b>Masala tuzilishi</b>Ma’lumot → belgilar → natija; o‘qituvchili, o‘qituvchisiz, mustahkamlovchi.</div>
+    <div><b>Neyron</b>z = Σ wx + b, chiqish = f(z): og‘irlikli ovoz berish.</div>
+    <div><b>Faollashtirish</b>Pog‘ona, sigmoida, ReLU — yig‘indini chiqishga aylantiradi.</div>
+    <div><b>Tarmoq</b>Ko‘p neyron, ko‘p qatlam — murakkab tushunchalar; chuqur o‘qitish.</div>
+    <div><b>O‘qitish</b>Bashorat → xato → parametrlarni biroz tuzatish → takror (gradient tushish).</div>
+    <div><b>Inference</b>Tayyor modelga savol: tez, parametrlar o‘zgarmaydi.</div>
+    <div><b>Ehtiyot</b>Yodlab olish (overfitting), sifatsiz ma’lumot, «qora quti» — har doim test ma’lumotida tekshiring.</div>
+  </div>
+</section>

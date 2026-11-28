@@ -1,0 +1,508 @@
+<!--meta
+{
+  "lead": "Ertalab telefoningizni yuzingiz bilan ochdingiz, YouTube sizga «aynan kerakli» videoni taklif qildi, Yandex Go narxni oldindan aytdi, Gmail esa firibgar xatni «Spam»ga tashladi. Bularning hammasi — <b>sun’iy intellekt</b>. Bu darsda AI aslida nima ekanini, u qayerda «yashashini», tor AI, AGI va superintellekt farqini hamda AI sizga qanchalik vaqt va imkoniyat bera olishini — vahima va reklamasiz — aniqlaymiz.",
+  "goals": [
+    "sun’iy intellektga sodda va aniq ta’rif bera olasiz hamda uni oddiy dasturdan (avtomatikadan) farqlay olasiz",
+    "kundalik hayotingizdagi kamida 10 ta AI misolini topib, har biri nimani «o‘rganganini» tushuntira olasiz",
+    "tor AI, umumiy AI (AGI) va superintellekt tushunchalarini taqqoslay olasiz va bugungi chatbotlar qayerda turishini ayta olasiz",
+    "AI beradigan uch xil foydani — vaqt, sifat va yangi imkoniyatlarni — misollar bilan izohlay olasiz",
+    "AI tejaydigan vaqtni real baholay olasiz va AI yaramaydigan holatlarni ayta olasiz"
+  ],
+  "z": "AI atrofingizda",
+  "pyto": "Salom! Men kursdagi robot yordamchingizman. Bu darsda bitta qoida: <b>«AI — sehr emas, ma’lumotdan o‘rgangan dastur»</b>. Har bir misolda o‘zingizdan so‘rang: bu tizim <b>nimadan</b> o‘rgangan va <b>qayerda</b> adashishi mumkin?"
+}
+-->
+<div class="hook"><b class="q">Bugun siz AI bilan necha marta uchrashdingiz?</b><p>O‘ylab ko‘ring: telefon qulfini <b>Face ID</b> yoki yuz orqali ochdingiz. <b>YouTube</b> va Instagram sizga keyingi videoni o‘zi tanladi. Inglizcha postni <b>Google Translate</b> bilan o‘qidingiz. Gmail’dagi «Siz 1 000 000 so‘m yutdingiz!» xati o‘z-o‘zidan <b>Spam</b> papkasiga tushdi. <b>Yandex Go</b> taksi narxini va kutish vaqtini oldindan aytdi. Do‘stingizga yuborgan selfi <b>kamera filtri</b> bilan «chiroyli» bo‘ldi. Hali nonushta ham qilmadingiz-u, kamida oltita sun’iy intellekt tizimi siz uchun ishlab bo‘ldi. Ko‘pchilik «AI» deganda faqat ChatGPT’ni tushunadi — aslida u ancha oldin hayotimizga kirib bo‘lgan.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Sun’iy intellekt (artificial intelligence, AI)","d":"Odatda inson aqlini talab qiladigan vazifalarni — ko‘rish, eshitish, tilni tushunish, o‘rganish, qaror qabul qilish — bajara oladigan kompyuter tizimlari va ularni yaratish fani."},
+   {"t":"Algoritm (algorithm)","d":"Masalani yechish uchun aniq qadamlar ketma-ketligi. Har qanday dastur algoritm, lekin har qanday algoritm AI emas."},
+   {"t":"Mashinali o‘qitish (machine learning, ML)","d":"Dasturga qoidalarni qo‘lda yozish o‘rniga, uni ko‘p misollar (ma’lumot) asosida o‘zi qonuniyat topishga o‘rgatish. Zamonaviy AI’ning asosiy usuli."},
+   {"t":"Ma’lumot (data)","d":"AI o‘rganadigan «darslik»: rasmlar, matnlar, ovoz yozuvlari, xaridlar tarixi, bosishlar va h.k. Ma’lumot sifatsiz bo‘lsa, AI ham sifatsiz bo‘ladi."},
+   {"t":"Tor AI (narrow AI)","d":"Faqat bitta yoki bir nechta yaqin vazifani yaxshi bajaradigan AI: yuzni tanish, tarjima, shaxmat. Bugungi barcha AI tizimlari aslida shu turga yaqin."},
+   {"t":"Umumiy AI (artificial general intelligence, AGI)","d":"Inson kabi istalgan aqliy vazifani o‘rganib, bajara oladigan faraziy AI. 2026-yil holatiga ko‘ra mavjud emas; qachon paydo bo‘lishi bo‘yicha olimlar kelisha olmaydi."},
+   {"t":"Superintellekt (artificial superintelligence, ASI)","d":"Deyarli barcha sohalarda eng aqlli insonlardan ham ustun bo‘lgan faraziy AI. Hozircha faqat ilmiy munozara va fantastika mavzusi."},
+   {"t":"Tavsiya tizimi (recommender system)","d":"Sizning oldingi harakatlaringizga qarab keyingi video, mahsulot yoki qo‘shiqni taklif qiluvchi AI: YouTube, Instagram, Uzum, Spotify."},
+   {"t":"Kompyuter ko‘rishi (computer vision)","d":"Rasm va videodagi narsalarni «ko‘ra oladigan» AI yo‘nalishi: Face ID, kamera filtrlari, rentgen tasvirlari tahlili, avtomobil raqamini o‘qish."},
+   {"t":"Generativ AI (generative AI)","d":"Yangi kontent — matn, rasm, ovoz, video, kod — yaratadigan AI: ChatGPT, Claude, Gemini, Copilot, DeepSeek, Midjourney."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="AI tushunchasi va misollar" data-sub="1.1-mavzu">
+  <h2>Sun’iy intellekt tushunchasi va kundalik hayotdagi misollar</h2>
+  <p class="lead-p">«Sun’iy intellekt» atamasini 1956-yilda amerikalik olim <b>John McCarthy</b> taklif qilgan (bu haqda keyingi darsda batafsil). O‘shandan beri ta’rif ko‘p marta o‘zgardi, lekin mohiyati bitta: <b>mashinani «aqlli» ish qilishga o‘rgatish</b>.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Sun’iy intellekt (AI)</strong> — odatda inson aqlini talab qiladigan vazifalarni (ko‘rish, eshitish, tilni tushunish, o‘rganish, rejalashtirish, qaror qabul qilish) bajara oladigan kompyuter tizimlari, shuningdek, bunday tizimlarni yaratish bilan shug‘ullanadigan fan sohasi.</p></div>
+
+  <p>Bu ta’rifda ikkita muhim so‘z bor. Birinchisi — <b>«odatda inson aqlini talab qiladigan»</b>: ikki sonni qo‘shish uchun aql kerak emas, lekin do‘stingizni olomon ichida yuzidan tanish, buzuq yozilgan qo‘lyozmani o‘qish yoki gapning ma’nosini tushunish uchun kerak. Ikkinchisi — <b>«o‘rganish»</b>: zamonaviy AI’ning kuchi shundaki, unga har bir holat uchun qoida yozilmaydi, u <b>misollardan o‘zi o‘rganadi</b>.</p>
+
+  <h3>Oddiy dastur va AI: asosiy farq</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--text-2)">:ik-kalkulyator: Oddiy dastur (avtomatika)</h4><p>Dasturchi <b>barcha qoidalarni oldindan yozadi</b>: «agar harorat 22° dan past bo‘lsa — isitgichni yoq». Dastur hech qachon o‘zgarmaydi, yangi holatni «tushunmaydi». Natija doim bir xil va bashorat qilinadigan.</p><p style="margin:0"><b>Misollar:</b> kalkulyator, budilnik, lift, oddiy termostat, Excel’dagi SUM formulasi.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-miya: Sun’iy intellekt</h4><p>Dasturchi qoidalarni emas, <b>o‘rganish usulini</b> yozadi va tizimga minglab–millionlab misol beradi. Tizim qonuniyatni o‘zi topadi va <b>yangi, ilgari ko‘rmagan holatlarda</b> ham taxmin qila oladi. Lekin u <b>adashishi ham mumkin</b>.</p><p style="margin:0"><b>Misollar:</b> Face ID, spam filtr, tarjimon, YouTube tavsiyalari, ChatGPT.</p></div>
+  </div>
+  <div class="callout tip"><span class="ct">Oddiy test</span><p>Tizim haqida uchta savol bering: <b>1)</b> U ma’lumotdan o‘rganganmi yoki qoidalar qo‘lda yozilganmi? <b>2)</b> U ilgari ko‘rmagan holatda ham ishlay oladimi (masalan, yangi soch turmagingiz bilan ham yuzingizni taniydimi)? <b>3)</b> U ba’zan «ishonch bilan» adashadimi? Uchala javob «ha» bo‘lsa — katta ehtimol bilan bu AI.</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 640 300" role="img" aria-label="AI, mashinali o‘qitish, chuqur o‘qitish va generativ AI ichma-ich doiralar">
+      <g font-family="Inter, Segoe UI, sans-serif" text-anchor="middle">
+        <ellipse cx="320" cy="155" rx="305" ry="140" fill="#A78BFA" fill-opacity=".10" stroke="#A78BFA" stroke-width="2"/>
+        <text x="320" y="40" fill="#A78BFA" font-size="17" font-weight="700">Sun’iy intellekt (AI)</text>
+        <text x="320" y="60" fill="#8F89B8" font-size="12">qoidaga asoslangan tizimlar, qidiruv, rejalashtirish, ML…</text>
+        <ellipse cx="320" cy="172" rx="225" ry="108" fill="#2DD4BF" fill-opacity=".10" stroke="#2DD4BF" stroke-width="2"/>
+        <text x="320" y="96" fill="#2DD4BF" font-size="16" font-weight="700">Mashinali o‘qitish (ML)</text>
+        <text x="320" y="114" fill="#8F89B8" font-size="12">misollardan o‘rganadi: spam filtr, narx bashorati</text>
+        <ellipse cx="320" cy="192" rx="150" ry="78" fill="#60A5FA" fill-opacity=".12" stroke="#60A5FA" stroke-width="2"/>
+        <text x="320" y="142" fill="#60A5FA" font-size="15" font-weight="700">Chuqur o‘qitish</text>
+        <text x="320" y="158" fill="#8F89B8" font-size="11">ko‘p qatlamli neyron tarmoqlar: Face ID</text>
+        <ellipse cx="320" cy="212" rx="88" ry="44" fill="#FBBF24" fill-opacity=".15" stroke="#FBBF24" stroke-width="2"/>
+        <text x="320" y="208" fill="#FBBF24" font-size="14" font-weight="700">Generativ AI</text>
+        <text x="320" y="226" fill="#8F89B8" font-size="11">ChatGPT, Claude…</text>
+      </g>
+    </svg>
+    <figcaption><b>1.1-rasm.</b> AI — eng keng tushuncha. Mashinali o‘qitish uning bir qismi, chuqur o‘qitish — ML’ning bir qismi, generativ AI (jumladan chatbotlar) esa chuqur o‘qitish ichida.</figcaption>
+  </figure>
+
+  <h3>AI kundalik hayotimizda</h3>
+  <p>Quyidagi jadvalda siz har kuni duch keladigan AI tizimlari, ularning vazifasi va <b>nimadan o‘rgangani</b> ko‘rsatilgan. Ichki ishlash usullari kompaniyalarning siri, shuning uchun bu yerda umumiy tamoyil berilgan.</p>
+  <div class="table-wrap"><div class="cap">1.1-jadval. Kundalik hayotdagi AI misollari</div>
+  <table><thead><tr><th>Xizmat</th><th>AI nima qiladi</th><th>Nimadan o‘rganadi</th><th>AI turi</th></tr></thead><tbody>
+    <tr><td>YouTube, Instagram, TikTok tavsiyalari</td><td>Keyingi videoni tanlaydi</td><td>Siz va sizga o‘xshash millionlab odam nimani ko‘rgani, qayerda to‘xtagani, nimani o‘tkazib yuborgani</td><td>Tavsiya tizimi</td></tr>
+    <tr><td>Face ID, yuz orqali qulfni ochish</td><td>Yuzingizni boshqalardan ajratadi</td><td>Juda ko‘p yuz tasvirlari (umumiy model) + sizning yuzingiz namunasi</td><td>Kompyuter ko‘rishi</td></tr>
+    <tr><td>Google Translate, Telegram’dagi xabar tarjimasi</td><td>Matnni bir tildan boshqasiga o‘giradi</td><td>Ikki tilda parallel yozilgan ulkan matnlar</td><td>Tabiiy tilni qayta ishlash (NLP)</td></tr>
+    <tr><td>Gmail spam filtri</td><td>Firibgar va reklama xatlarni ajratadi</td><td>Foydalanuvchilar «Spam» deb belgilagan milliardlab xatlar</td><td>Klassifikatsiya (ML)</td></tr>
+    <tr><td>Yandex Go narxi va kutish vaqti</td><td>Talab, tirbandlik va yo‘lni hisobga olib narx va vaqtni taxmin qiladi</td><td>Oldingi safarlar, vaqt, ob-havo, tirbandlik ma’lumotlari</td><td>Bashorat (ML)</td></tr>
+    <tr><td>Kamera filtrlari, portret rejimi</td><td>Yuzni, ko‘zni, fonni topib, effekt qo‘yadi</td><td>Belgilangan millionlab rasmlar</td><td>Kompyuter ko‘rishi</td></tr>
+    <tr><td>Uzum Market’dagi «Sizga yoqishi mumkin»</td><td>Mahsulot taklif qiladi</td><td>Ko‘rilgan va sotib olingan tovarlar tarixi</td><td>Tavsiya tizimi</td></tr>
+    <tr><td>Bank va to‘lov ilovalarida firibgarlikni aniqlash</td><td>G‘alati tranzaksiyani to‘xtatib, tasdiq so‘raydi</td><td>Odatiy va firibgarlik tranzaksiyalari tarixi</td><td>Anomaliyani aniqlash</td></tr>
+    <tr><td>Ovozli yordamchilar (Siri, Alisa, Google Assistant)</td><td>Nutqni matnga aylantiradi va buyruqni bajaradi</td><td>Minglab soatlik ovoz yozuvlari</td><td>Nutqni tanish</td></tr>
+    <tr><td><span class="ai-logo" role="img" aria-label="ChatGPT (OpenAI)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span> ChatGPT, <span class="ai-logo" role="img" aria-label="Claude"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D97757" fill-rule="evenodd" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span> Claude, <span class="ai-logo" role="img" aria-label="Google Gemini"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4285F4" fill-rule="evenodd" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span> Gemini, <span class="ai-logo" role="img" aria-label="Microsoft Copilot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0EA5E9" fill-rule="evenodd" aria-hidden="true"><path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"></path></svg></span> Copilot, <span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span> DeepSeek</td><td>Savolga javob beradi, matn, kod, reja yozadi</td><td>Internet, kitoblar va boshqa ulkan matnlar</td><td>Generativ AI (katta til modeli)</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Ehtiyot bo‘ling</span><p>Bir xizmat ichida AI va oddiy dastur aralash ishlaydi. Masalan, Uzum’da <b>narx bo‘yicha saralash</b> — oddiy saralash algoritmi (AI emas), <b>«Sizga yoqishi mumkin»</b> bloki esa — AI. Har bir funksiyani alohida baholang.</p></div>
+
+  <h3>Interaktiv: sizning kuningiz va AI</h3>
+  <p>Kecha nimalar qilganingizni belgilang — hisoblagich sizning kuningizda AI qancha ishlaganini ko‘rsatadi.</p>
+  <div class="card" id="m01-kun">
+    <style>
+      #m01-kun .m01-kl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:8px;margin:10px 0}
+      #m01-kun label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;line-height:1.35}
+      #m01-kun label.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+      #m01-kun input{margin-top:3px;accent-color:var(--accent)}
+      #m01-kun .m01-son{font:700 2.2rem var(--f-mono);color:var(--accent);line-height:1}
+      #m01-kun .m01-iz{color:var(--text-2);font-size:.95rem}
+    </style>
+    <h4 style="margin-top:0">:ik-soat: Kechagi kuningiz</h4>
+    <div class="m01-kl"></div>
+    <div class="row" style="align-items:center;gap:14px"><span class="m01-son">0</span><span class="m01-iz">ta AI tizimi bilan uchrashdingiz. Belgilab boring…</span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-kun'); if(!w) return;
+    var d=[
+      ["Telefonni yuz yoki barmoq izi bilan ochdim","Yuz/barmoq izini tanish — biometrik AI."],
+      ["YouTube, Instagram yoki TikTok’da video ko‘rdim","Lenta va tavsiyalarni tavsiya tizimi tuzadi."],
+      ["Telegram’da do‘stlarimga yozdim","Klaviaturadagi keyingi so‘z taklifi va avtotuzatish — kichik til modellari."],
+      ["Google yoki Yandex’da biror narsa qidirdim","Qidiruv natijalarini saralashda AI keng ishlatiladi."],
+      ["Taksi chaqirdim yoki xaritada yo‘l qidirdim","Narx, kutish vaqti va tirbandlik bashorati — ML."],
+      ["Telefon kamerasida rasm oldim","Portret rejimi, tungi rejim, yuzga fokus — kompyuter ko‘rishi."],
+      ["Uzum yoki boshqa onlayn do‘konni ko‘rdim","«Sizga yoqishi mumkin» — tavsiya tizimi."],
+      ["Musiqa tingladim (Spotify, YouTube Music, Yandex Musiqa)","Kayfiyatga mos pleylist — tavsiya tizimi."],
+      ["Pochtamni ochdim","Spam filtri yaramas xatlarni ajratdi."],
+      ["Bank/to‘lov ilovasida to‘lov qildim","Shubhali tranzaksiyani aniqlash tizimi orqa fonda ishlagan bo‘lishi mumkin."],
+      ["Matnni tarjima qildim","Mashinali tarjima — neyron tarmoq."],
+      ["ChatGPT, Claude, Gemini, Copilot yoki DeepSeek’dan savol so‘radim","Generativ AI — katta til modeli."]
+    ];
+    var box=w.querySelector('.m01-kl'), son=w.querySelector('.m01-son'), iz=w.querySelector('.m01-iz');
+    d.forEach(function(x,i){
+      var l=document.createElement('label'); l.innerHTML='<input type="checkbox"><span><b>'+x[0]+'</b><br><small style="color:var(--text-2)">'+x[1]+'</small></span>';
+      box.appendChild(l);
+      l.querySelector('input').addEventListener('change',function(){ l.classList.toggle('on',this.checked); upd(); });
+    });
+    function upd(){
+      var n=w.querySelectorAll('input:checked').length; son.textContent=n;
+      iz.textContent = n===0?'ta AI tizimi bilan uchrashdingiz. Belgilab boring…':
+        n<4?'ta AI tizimi. Siz AI’dan kam foydalanasiz — yoki uni sezmaysiz.':
+        n<8?'ta AI tizimi. Odatiy raqamli talaba kuni: AI ko‘rinmas yordamchi sifatida ishlayapti.':
+        'ta AI tizimi! Kuningizning deyarli har bir raqamli qadamida AI bor. Endi uni ongli ishlatishni o‘rganamiz.';
+    }
+  })();
+  </script>
+
+  <h3>Asosiy mashq: «AI yoki AI emas?»</h3>
+  <p>20 ta kartochka. Har birida bitta qurilma yoki xizmat. Uni <b>AI</b> yoki <b>AI emas</b> (oddiy dastur/avtomatika) deb belgilang — har javobdan keyin izoh chiqadi. Oxirida xatolaringiz ro‘yxati ko‘rsatiladi.</p>
+  <div class="card" id="m01-sort">
+    <style>
+      #m01-sort .m01-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+      #m01-sort .m01-bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin:10px 0 14px}
+      #m01-sort .m01-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .3s}
+      #m01-sort .m01-kart{border:1px solid var(--line-2);border-radius:16px;padding:22px 18px;text-align:center;background:var(--surface);min-height:120px;display:flex;flex-direction:column;justify-content:center}
+      #m01-sort .m01-kart b{font-size:1.2rem;font-family:var(--f-display)}
+      #m01-sort .m01-kart small{color:var(--text-2);margin-top:6px}
+      #m01-sort .m01-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+      #m01-sort .m01-btns button{padding:14px 10px;font-size:1rem}
+      #m01-sort .m01-iz{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surface-2);display:none;line-height:1.5}
+      #m01-sort .m01-iz.ok{display:block;border-left:4px solid var(--ok)}
+      #m01-sort .m01-iz.no{display:block;border-left:4px solid var(--bad)}
+      #m01-sort .m01-ball{font:700 1rem var(--f-mono);color:var(--accent)}
+      #m01-sort .m01-yak li{margin:6px 0}
+    </style>
+    <div class="m01-top"><h4 style="margin:0">:ik-oyin: AI yoki AI emas?</h4><span class="m01-ball">0 / 0</span></div>
+    <div class="m01-bar"><i></i></div>
+    <div class="m01-ish">
+      <div class="m01-kart"><b class="m01-nom">…</b><small class="m01-tav"></small></div>
+      <div class="m01-btns"><button class="btn primary m01-ai" type="button">:ik-robot: AI</button><button class="btn m01-emas" type="button">:ik-asbob: AI emas</button></div>
+      <div class="m01-iz"></div>
+      <div class="row" style="margin-top:10px;justify-content:flex-end"><button class="btn sm m01-keyingi" type="button" style="display:none">Keyingi →</button></div>
+    </div>
+    <div class="m01-yak" style="display:none"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-sort'); if(!w) return;
+    var K=[
+      ["Kalkulyator","telefoningizdagi oddiy kalkulyator",0,"Kalkulyator qat’iy matematik qoidalar bilan ishlaydi: 2+2 har doim 4. U hech narsa o‘rganmaydi va «taxmin» qilmaydi."],
+      ["Oddiy termostat","harorat 22° dan tushsa isitgichni yoqadi",0,"Bu bitta «agar… bo‘lsa…» qoidasi. Agar termostat oila odatlarini o‘zi o‘rganib, jadval tuzsa — unda AI elementi paydo bo‘ladi."],
+      ["Telegram’dagi xabar tarjimasi","bir bosishda xabarni o‘zbekchaga o‘giradi",1,"Zamonaviy mashinali tarjima — neyron tarmoq. U ikki tildagi ulkan matnlardan o‘rgangan va ba’zan kulgili xato qiladi."],
+      ["ChatGPT","savolga javob beradigan chatbot",1,"Katta til modeli — generativ AI. Internet va kitoblardagi matnlardan o‘rgangan."],
+      ["Svetofor taymeri","har 60 soniyada rangni almashtiradi",0,"Qat’iy taymer — oddiy avtomatika. Kamera bilan mashinalar oqimini ko‘rib, vaqtni o‘zi moslaydigan «aqlli svetofor» esa AI ishlatishi mumkin."],
+      ["YouTube tavsiyalari","«Siz uchun» bo‘limidagi videolar",1,"Tavsiya tizimi millionlab foydalanuvchining xatti-harakatidan o‘rganadi va sizga moslashadi."],
+      ["Face ID","telefonni yuz bilan ochish",1,"Kompyuter ko‘rishi: yuzning o‘ziga xos belgilarini taniydi, ko‘zoynak yoki soqol bilan ham ishlaydi — bu o‘rganish natijasi."],
+      ["Gmail spam filtri","firibgar xatlarni ajratadi",1,"ML klassifikator: «spam» deb belgilangan ko‘p xatlardan o‘rgangan. Firibgarlar usulini o‘zgartirsa, filtr ham qayta o‘rganadi."],
+      ["Excel’dagi SUM formulasi","ustundagi sonlarni qo‘shadi",0,"Aniq formula — oddiy dastur. Excel’ning o‘zida AI yordamchi bo‘lishi mumkin, lekin SUM — AI emas."],
+      ["Budilnik","soat 7:00 da jiringlaydi",0,"Vaqt kelsa — signal. Hech qanday o‘rganish yo‘q."],
+      ["Kamera portret rejimi","odamni aniq, fonni xira qiladi",1,"Odam qayerda, fon qayerda ekanini neyron tarmoq aniqlaydi. Soch tolalari atrofida ba’zan xato qilishi ham shundan."],
+      ["Lift tugmalari","bosilgan qavatga olib boradi",0,"Oddiy boshqaruv mantiqi. Ko‘p liftli binolarda navbatni optimallashtiruvchi «aqlli» tizimlar bo‘lishi mumkin, lekin tugmaning o‘zi AI emas."],
+      ["Yandex Go narxi","safar narxi va kutish vaqti bashorati",1,"Talab, tirbandlik va vaqtga qarab narx va vaqtni taxmin qilishda mashinali o‘qitish modellari ishlatiladi."],
+      ["Avtomatik eshik","odam yaqinlashsa ochiladi",0,"Harakat datchigi signal beradi — eshik ochiladi. Bu sensor + qoida, AI emas."],
+      ["Klaviaturadagi so‘z taklifi","yozayotganda keyingi so‘zni taklif qiladi",1,"Zamonaviy klaviaturalar sizning yozish uslubingizni o‘rganadigan kichik til modellaridan foydalanadi."],
+      ["Uzum’da «arzonroq avval» saralash","mahsulotlarni narx bo‘yicha tartiblaydi",0,"Oddiy saralash algoritmi. Lekin «Sizga yoqishi mumkin» bloki — AI. Bitta ilova ichida ikkalasi ham bor!"],
+      ["Rentgen tasvirini tahlil qiluvchi dastur","shifokorga shubhali joyni ko‘rsatadi",1,"Belgilangan minglab tasvirlardan o‘rgangan kompyuter ko‘rishi. Yakuniy qarorni shifokor qabul qiladi."],
+      ["Bankomatdagi PIN tekshiruvi","4 xonali kodni solishtiradi",0,"Kiritilgan kod saqlangan kod bilan solishtiriladi — oddiy tekshiruv. (Bank orqa fonda firibgarlikni aniqlash uchun AI ishlatishi mumkin, lekin PIN tekshiruvi emas.)"],
+      ["Ovozli yordamchi (Siri, Alisa)","«Ertaga ob-havo qanday?» savolini tushunadi",1,"Nutqni matnga aylantirish va ma’noni tushunish — AI. Shevada gapirsangiz adashishi ham shundan."],
+      ["Xaritadagi tirbandlik bashorati","«20 daqiqada yetib borasiz»",1,"Ko‘plab foydalanuvchilarning harakat ma’lumotidan o‘rganadigan bashorat modeli."]
+    ];
+    var tartib, i, ball, xatolar, javobBerildi;
+    var nom=w.querySelector('.m01-nom'), tav=w.querySelector('.m01-tav'), iz=w.querySelector('.m01-iz'), kb=w.querySelector('.m01-keyingi'),
+        bl=w.querySelector('.m01-ball'), bar=w.querySelector('.m01-bar i'), ish=w.querySelector('.m01-ish'), yak=w.querySelector('.m01-yak');
+    function boshla(){
+      tartib=K.map(function(_,j){return j;}); for(var a=tartib.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1)),t=tartib[a];tartib[a]=tartib[b];tartib[b]=t;}
+      i=0; ball=0; xatolar=[]; ish.style.display=''; yak.style.display='none'; korsat();
+    }
+    function korsat(){
+      var k=K[tartib[i]]; nom.textContent=k[0]; tav.textContent=k[1]; iz.className='m01-iz'; iz.innerHTML=''; kb.style.display='none'; javobBerildi=false;
+      bl.textContent=ball+' / '+i; bar.style.width=(i/K.length*100)+'%';
+    }
+    function javob(v){
+      if(javobBerildi) return; javobBerildi=true;
+      var k=K[tartib[i]], tog=(v===k[2]);
+      if(tog) ball++; else xatolar.push(k);
+      iz.className='m01-iz '+(tog?'ok':'no');
+      iz.innerHTML=(tog?':ik-ok: <b>To‘g‘ri!</b> ':':ik-xato: <b>Aslida — '+(k[2]?'AI':'AI emas')+'.</b> ')+k[3];
+      kb.style.display=''; kb.textContent=(i===K.length-1)?'Natijani ko‘rish →':'Keyingi →';
+      bl.textContent=ball+' / '+(i+1);
+    }
+    w.querySelector('.m01-ai').addEventListener('click',function(){javob(1);});
+    w.querySelector('.m01-emas').addEventListener('click',function(){javob(0);});
+    kb.addEventListener('click',function(){
+      i++; if(i<K.length){korsat();return;}
+      bar.style.width='100%'; ish.style.display='none'; yak.style.display='';
+      var baho=ball>=18?'A’lo! Siz AI’ni oddiy avtomatikadan ishonchli ajratasiz.':ball>=14?'Yaxshi. Bir nechta «chegaraviy» holatda adashdingiz — izohlarni qayta o‘qing.':'Qayta urinib ko‘ring: avval «tizim o‘rganadimi?» degan savolni bering.';
+      var h='<h4 style="margin-top:0">:ik-kubok: Natija: '+ball+' / '+K.length+'</h4><p>'+baho+'</p>';
+      if(xatolar.length){ h+='<p><b>Adashgan kartochkalaringiz:</b></p><ul>'; xatolar.forEach(function(k){h+='<li><b>'+k[0]+'</b> — '+(k[2]?'AI':'AI emas')+'. '+k[3]+'</li>';}); h+='</ul>'; }
+      h+='<button class="btn sm primary m01-qayta" type="button">:ik-takror: Qayta boshlash</button>';
+      yak.innerHTML=h; yak.querySelector('.m01-qayta').addEventListener('click',boshla);
+    });
+    boshla();
+  })();
+  </script>
+
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>AI tadqiqotchilari orasida hazil bor: <b>«Ishlay boshlagan zahoti uni AI deb atashni to‘xtatishadi»</b>. Bir paytlar shaxmat o‘ynaydigan dastur ham, pochta indeksini o‘qiydigan mashina ham «sun’iy intellekt mo‘jizasi» edi. Bugun ular oddiy texnologiya bo‘lib qoldi. Ehtimol, 10 yildan keyin chatbotlar ham shunday «oddiy» tuyuladi.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 1.1-mavzu"><script type="application/json">
+  [{"s":"Har qanday kompyuter dasturi sun’iy intellektdir.","a":false,"e":"Kalkulyator, budilnik, oddiy termostat — dastur, lekin AI emas: ular o‘rganmaydi va qat’iy qoidalar bilan ishlaydi."},
+   {"s":"Zamonaviy AI’ning asosiy xususiyati — misollardan (ma’lumotdan) o‘rganish.","a":true,"e":"Mashinali o‘qitishda qoidalar qo‘lda yozilmaydi, tizim ularni ma’lumotdan o‘zi topadi."},
+   {"s":"Bitta ilovada AI va oddiy algoritmlar birga ishlashi mumkin.","a":true,"e":"Uzum’da narx bo‘yicha saralash — oddiy algoritm, tavsiyalar — AI."},
+   {"s":"AI faqat ChatGPT paydo bo‘lgandan keyin hayotimizga kirdi.","a":false,"e":"Spam filtrlari, tavsiyalar, tarjimonlar, yuzni tanish — chatbotlardan ancha oldin keng tarqalgan edi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tor AI, AGI, ASI" data-sub="1.2-mavzu">
+  <h2>Tor sun’iy intellekt, umumiy sun’iy intellekt (AGI) va superintellekt</h2>
+  <p class="lead-p">Shaxmat bo‘yicha jahon chempionini yutgan dastur shashka o‘ynay olmaydi. Siz esa ikkalasini ham o‘rganishingiz mumkin. Aynan shu farq AI’ning uch darajasini ajratadi.</p>
+
+  <div class="table-wrap"><div class="cap">1.2-jadval. AI’ning uch darajasi</div>
+  <table><thead><tr><th></th><th>Tor AI (narrow AI)</th><th>Umumiy AI (AGI)</th><th>Superintellekt (ASI)</th></tr></thead><tbody>
+    <tr><td><b>Nima qila oladi</b></td><td>Bitta yoki bir nechta yaqin vazifa</td><td>Inson qila oladigan istalgan aqliy vazifani o‘rganadi</td><td>Deyarli barcha sohada eng aqlli insonlardan ustun</td></tr>
+    <tr><td><b>Misollar</b></td><td>Face ID, spam filtr, tarjimon, shaxmat dasturi, tavsiyalar</td><td>Hali yo‘q (fantastikada: «Interstellar»dagi robotlar)</td><td>Hali yo‘q (fantastikada: «Terminator»dagi Skynet)</td></tr>
+    <tr><td><b>Holati (2026-yil)</b></td><td>Mavjud, hamma joyda</td><td>Mavjud emas; qachon bo‘lishi munozarali</td><td>Faraz; ilmiy va falsafiy munozara mavzusi</td></tr>
+    <tr><td><b>Asosiy savol</b></td><td>Qanchalik aniq ishlaydi?</td><td>Umuman mumkinmi va qachon?</td><td>Uni nazorat qilib bo‘ladimi?</td></tr>
+  </tbody></table></div>
+
+  <div class="callout def"><span class="ct">Ta’riflar</span><p><strong>Tor AI</strong> — aniq bitta sohada ishlaydigan AI. <strong>AGI</strong> — inson kabi moslashuvchan, istalgan yangi vazifani o‘rgana oladigan «umumiy» aql. <strong>Superintellekt</strong> — insondan deyarli barcha jihatdan ustun bo‘lgan faraziy aql. Muhim: AGI va superintellekt ta’riflari bo‘yicha ham olimlar orasida yagona fikr yo‘q.</p></div>
+
+  <h3>Interaktiv narvon: bugungi AI qayerda turibdi?</h3>
+  <p>Narvonning har bir pog‘onasini bosing. E’tibor bering: bugungi chatbotlar alohida, <b>munozarali</b> pog‘onada turibdi.</p>
+  <div class="card" id="m01-narvon">
+    <style>
+      #m01-narvon .m01-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}
+      @media (max-width:700px){#m01-narvon .m01-g{grid-template-columns:minmax(0,1fr)}}
+      #m01-narvon .m01-pog{display:flex;flex-direction:column-reverse;gap:8px;position:relative;padding-left:16px;border-left:4px solid var(--line-2)}
+      #m01-narvon .m01-pog button{all:unset;cursor:pointer;display:block;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:600;position:relative;line-height:1.3}
+      #m01-narvon .m01-pog button:before{content:"";position:absolute;left:-22px;top:50%;width:18px;border-top:4px solid var(--line-2)}
+      #m01-narvon .m01-pog button small{display:block;font-weight:400;color:var(--text-2);margin-top:2px}
+      #m01-narvon .m01-pog button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.14)}
+      #m01-narvon .m01-pog button:focus-visible{outline:2px solid var(--accent)}
+      #m01-narvon .m01-tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:2px;font-weight:600}
+      #m01-narvon .t-bor{background:rgba(52,211,153,.18);color:var(--ok)}
+      #m01-narvon .t-mun{background:rgba(251,191,36,.18);color:var(--warn)}
+      #m01-narvon .t-yoq{background:rgba(251,113,133,.16);color:var(--bad)}
+      #m01-narvon .m01-pan{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surface-2);line-height:1.55}
+      #m01-narvon .m01-pan h4{margin-top:0}
+    </style>
+    <div class="m01-g">
+      <div class="m01-pog"></div>
+      <div class="m01-pan"></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-narvon'); if(!w) return;
+    var P=[
+      {n:"0. Oddiy avtomatika",s:"AI emas",t:"t-bor",tl:"mavjud",
+       h:"<p><b>Nima:</b> oldindan yozilgan qoidalar asosida ishlovchi qurilma va dasturlar.</p><p><b>Misol:</b> budilnik, lift, svetofor taymeri, kalkulyator.</p><p><b>Nega muhim:</b> ko‘p reklamalar oddiy avtomatikani ham «AI» deb sotadi. «Aqlli choynak» aslida bitta harorat datchigi bo‘lishi mumkin.</p>"},
+      {n:"1. Tor AI",s:"bitta vazifa ustasi",t:"t-bor",tl:"mavjud",
+       h:"<p><b>Nima:</b> bitta vazifani juda yaxshi, ba’zan insondan ham yaxshi bajaradigan AI.</p><p><b>Misol:</b> 1997-yilda IBM Deep Blue Garri Kasparovni shaxmatda yutdi; 2016-yilda AlphaGo Go o‘yinida Li Sedolni 4:1 hisobida yengdi. Lekin Deep Blue boshqa o‘yinni o‘ynay olmasdi.</p><p><b>Bugun:</b> Face ID, tarjimon, spam filtr, tavsiyalar, rentgen tahlili.</p>"},
+      {n:"2. Ko‘p vazifali generativ modellar",s:"bugungi chatbotlar",t:"t-mun",tl:"munozarali",
+       h:"<p><b>Nima:</b> ChatGPT, Claude, Gemini, Copilot, DeepSeek kabi katta til modellari. Ular she’r ham, kod ham, biznes-reja ham yoza oladi — bu tor AI’dan ancha keng.</p><p><b>Lekin:</b> ular hali ham ishonch bilan xato qiladi (gallyutsinatsiya), haqiqiy dunyoda tajriba orttirmaydi, uzoq muddatli mustaqil ishni ko‘pincha uddalay olmaydi.</p><p><b>Munozara:</b> ba’zi tadqiqotchilar bu AGI’ga muhim qadam deydi, boshqalari esa bu yo‘l bilan AGI’ga yetib bo‘lmaydi, deb hisoblaydi. Ikkala tomonning ham jiddiy dalillari bor.</p>"},
+      {n:"3. Umumiy AI (AGI)",s:"inson darajasidagi moslashuvchanlik",t:"t-yoq",tl:"hali yo‘q",
+       h:"<p><b>Nima:</b> yangi kasbni, yangi tilni, yangi o‘yinni inson kabi tez o‘rganib, istalgan aqliy ishni bajara oladigan tizim.</p><p><b>Holati:</b> 2026-yil holatiga ko‘ra mavjud emas. Yirik AI kompaniyalari uni o‘z maqsadi deb e’lon qilgan, lekin qachon erishilishi haqidagi bashoratlar bir necha yildan bir necha o‘n yilgacha, ba’zilari esa «hech qachon» deydi.</p><p><b>Maslahat:</b> «AGI ertaga keladi» yoki «hech qachon kelmaydi» degan qat’iy gaplarga shubha bilan qarang.</p>"},
+      {n:"4. Superintellekt (ASI)",s:"insondan ustun aql",t:"t-yoq",tl:"faraz",
+       h:"<p><b>Nima:</b> ilm, ijod, strategiya — deyarli barcha sohada eng aqlli insonlardan ustun bo‘lgan faraziy tizim.</p><p><b>Nega gapiriladi:</b> agar u paydo bo‘lsa, uni qanday nazorat qilish — eng jiddiy savol. Bu mavzu (AI xavfsizligi) 10-ma’ruzada batafsil ko‘riladi.</p><p><b>Muvozanat:</b> bu na aniq kelajak, na bema’ni fantastika — jiddiy olimlar o‘rganayotgan ochiq savol.</p>"}
+    ];
+    var pog=w.querySelector('.m01-pog'), pan=w.querySelector('.m01-pan'), bt=[];
+    P.forEach(function(p,i){
+      var b=document.createElement('button'); b.type='button';
+      b.innerHTML=p.n+'<span class="m01-tag '+p.t+'">'+p.tl+'</span><small>'+p.s+'</small>';
+      b.addEventListener('click',function(){tanla(i);}); pog.appendChild(b); bt.push(b);
+    });
+    function tanla(i){ bt.forEach(function(b,j){b.classList.toggle('on',i===j);}); pan.innerHTML='<h4>'+P[i].n+'</h4>'+P[i].h; }
+    tanla(2);
+  })();
+  </script>
+
+  <h3>Nega «tor» AI ham juda kuchli?</h3>
+  <p>Tor AI «faqat bitta ish qiladi» degani uni zaif degani emas. AlphaFold oqsillar shaklini bashorat qilishda shu qadar katta yutuqqa erishdiki, uning mualliflari Demis Hassabis va John Jumper 2024-yilda kimyo bo‘yicha Nobel mukofotiga sazovor bo‘lishdi (David Baker bilan birga). Bu — bitta tor vazifa, lekin butun biologiya va tibbiyotga ta’sir qildi.</p>
+  <div class="callout note"><span class="ct">Moravek paradoksi</span><p>AI uchun «qiyin» va «oson» narsalar inson uchun teskari bo‘lishi mumkin. Murakkab hisob-kitob, shaxmat, test savollari kompyuterga nisbatan oson; dasturxondan piyolani olish, bozorda yurish, bolaning hazilini tushunish esa ancha qiyin. Robotlashtirish shuning uchun chatbotlardan sekinroq rivojlanmoqda.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 1.2-mavzu"><script type="application/json">
+  [{"s":"2026-yil holatiga ko‘ra AGI allaqachon yaratilgan va keng qo‘llanilmoqda.","a":false,"e":"Bunday tizim yo‘q. Bugungi chatbotlar keng qamrovli, lekin AGI emas."},
+   {"s":"Shaxmatda chempionni yutgan dastur — tor AI misoli.","a":true,"e":"U faqat bitta o‘yinda kuchli; boshqa vazifaga o‘z-o‘zidan o‘tolmaydi."},
+   {"s":"Bugungi chatbotlarning AGI’ga yaqinligi haqida olimlar bir fikrda.","a":false,"e":"Bu — faol munozara. Turli mutaxassislar turlicha baholaydi."},
+   {"s":"Superintellekt — hozircha faraziy tushuncha.","a":true,"e":"U mavjud emas; uning xavf va imkoniyatlari nazariy jihatdan o‘rganiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nima uchun AI kerak" data-sub="1.3-mavzu">
+  <h2>Nima uchun AI kerak: vaqt, sifat va yangi imkoniyatlar</h2>
+  <p class="lead-p">Har qanday texnologiyani baholashning oddiy usuli: u bizga nima beradi va buning uchun nima to‘laymiz? AI beradigan foydani uch guruhga ajratish mumkin.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-vaqt:</div><h4>Vaqt</h4><p>Qoralama, tarjima, konspekt, xat — ko‘p vaqt oladigan zerikarli ishlarni tezlashtiradi. Siz tekshirish va fikrlashga ko‘proq vaqt ajratasiz.</p></div>
+    <div class="feature"><div class="ic">:ik-yulduz:</div><h4>Sifat</h4><p>Imloni tekshiradi, matnni aniqroq qiladi, «ikkinchi fikr» beradi: shifokorga rentgendagi shubhali joyni, dasturchiga koddagi xatoni ko‘rsatadi.</p></div>
+    <div class="feature"><div class="ic">:ik-raketa:</div><h4>Yangi imkoniyatlar</h4><p>Ilgari imkonsiz yoki juda qimmat ishlar: AlphaFold oqsillar tuzilishini bashorat qildi, dasturchi bo‘lmagan talaba oddiy sayt yoki Telegram bot yasay oladi.</p></div>
+  </div>
+
+  <h3>Turli kasblarda bitta kun</h3>
+  <div class="table-wrap"><div class="cap">1.3-jadval. AI qanday yordam beradi — va qayerda inson kerak</div>
+  <table><thead><tr><th>Kim</th><th>AI yordami</th><th>Inson nimaga javob beradi</th></tr></thead><tbody>
+    <tr><td>Talaba</td><td>Murakkab mavzuni sodda tushuntirish, test savollari tuzish, inshoning imlosini tekshirish</td><td>Mavzuni o‘zi tushunishi, mustaqil fikr, akademik halollik</td></tr>
+    <tr><td>Shifokor</td><td>Tasvirlarda shubhali joylarni belgilash, tibbiy hujjatlarni qisqacha bayon qilish</td><td>Tashxis va davolash qarori, bemor bilan muloqot</td></tr>
+    <tr><td>Fermer (paxta, bog‘dorchilik)</td><td>Barg rasmidan kasallikni taxmin qilish, ob-havoga qarab sug‘orish rejasi</td><td>Daladagi real holatni ko‘rish, agronom bilan maslahat</td></tr>
+    <tr><td>Tadbirkor (Telegram do‘kon)</td><td>Mahsulot tavsifi, mijozlarga javob shablonlari, reklama matni</td><td>Narx siyosati, mijoz bilan ishonch, mahsulot sifati</td></tr>
+    <tr><td>O‘qituvchi</td><td>Dars rejasi qoralamasi, turli darajadagi topshiriqlar, test variantlari</td><td>Talabani bilish, tarbiya, adolatli baholash</td></tr>
+  </tbody></table></div>
+
+  <h3>Kalkulyator: AI sizga yiliga qancha vaqt tejaydi?</h3>
+  <p>AI reklamalarida «10 barobar tezroq» kabi gaplar ko‘p. Keling, <b>o‘zingizning</b> vazifalaringiz bilan real hisoblaymiz. Har bir vazifa uchun bir marta necha daqiqa ketishini, haftada necha marta qilishingizni va AI qancha foiz tejashini kiriting. Eng muhimi — <b>AI natijasini tekshirishga</b> ketadigan vaqtni unutmang.</p>
+  <div class="card" id="m01-vaqt">
+    <style>
+      #m01-vaqt .m01-tw{overflow-x:auto}
+      #m01-vaqt table{width:100%;border-collapse:collapse;min-width:560px}
+      #m01-vaqt th,#m01-vaqt td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:.93rem;vertical-align:middle}
+      #m01-vaqt th{color:var(--text-2);font-weight:600}
+      #m01-vaqt input[type=number]{width:64px;padding:5px 6px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #m01-vaqt input[type=range]{width:100%;accent-color:var(--accent)}
+      #m01-vaqt .m01-p{font-family:var(--f-mono);min-width:3.2em;display:inline-block;text-align:right}
+      #m01-vaqt .m01-nat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+      #m01-vaqt .m01-nat div{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface-2)}
+      #m01-vaqt .m01-nat b{display:block;font:700 1.5rem var(--f-mono);color:var(--accent)}
+      #m01-vaqt .m01-nat small{color:var(--text-2)}
+      #m01-vaqt .m01-ogoh{margin-top:12px;padding:10px 14px;border-radius:12px;border-left:4px solid var(--warn);background:var(--surface-2);display:none}
+      #m01-vaqt .m01-gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin-top:12px}
+      #m01-vaqt .m01-gl label{display:block;min-width:0}
+      #m01-vaqt .m01-gl input[type=range]{display:block;box-sizing:border-box;margin:6px 0}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: Vaqt tejash kalkulyatori</h4>
+    <div class="m01-tw"><table><thead><tr><th>Vazifa</th><th>Daqiqa (1 marta)</th><th>Haftasiga</th><th>AI tejaydi</th></tr></thead><tbody class="m01-tb"></tbody></table></div>
+    <div class="m01-gl">
+      <label>Tekshirish va tuzatishga qaytadigan ulush: <b class="m01-tk">25%</b><input type="range" class="m01-tek" min="0" max="60" value="25"><small style="color:var(--text-2)">AI tejagan vaqtning bir qismi uning javobini o‘qish, tekshirish va tuzatishga ketadi.</small></label>
+      <label>Yiliga o‘quv/ish haftalari: <input type="number" class="m01-hafta" min="1" max="52" value="36"><br><small style="color:var(--text-2)">O‘quv yili uchun taxminan 30–40 hafta.</small></label>
+    </div>
+    <div class="m01-nat">
+      <div><small>Haftasiga sof tejash</small><b class="m01-r1">0</b><small>daqiqa</small></div>
+      <div><small>Yiliga sof tejash</small><b class="m01-r2">0</b><small>soat</small></div>
+      <div><small>Bu taxminan</small><b class="m01-r3">0</b><small>ta 8 soatlik ish kuni</small></div>
+    </div>
+    <div class="m01-ogoh"></div>
+    <p style="margin:10px 0 0;color:var(--text-2);font-size:.9rem">Boshlang‘ich foizlar taxminiy va ehtiyotkor; haqiqiy tejash vazifa turiga, sizning tajribangizga va AI vositasiga bog‘liq. O‘zingiz bir hafta o‘lchab ko‘ring.</p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-vaqt'); if(!w) return;
+    var V=[["Ma’ruza konspektini tartibga solish",40,3,30],["Rasmiy xat yoki e-mail yozish",20,2,50],["Matnni tarjima qilish (rus/ingliz → o‘zbek)",30,2,45],["Ma’lumot qidirish va umumlashtirish",45,2,30],["Taqdimot rejasi va slayd matni",60,1,35],["Imlo va uslubni tekshirish",15,3,55]];
+    var tb=w.querySelector('.m01-tb');
+    V.forEach(function(v){
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td>'+v[0]+'</td><td><input type="number" min="0" max="600" value="'+v[1]+'" aria-label="daqiqa"></td><td><input type="number" min="0" max="50" value="'+v[2]+'" aria-label="haftasiga"></td><td style="min-width:150px"><input type="range" min="0" max="90" value="'+v[3]+'" aria-label="tejash foizi"> <span class="m01-p">'+v[3]+'%</span></td>';
+      tb.appendChild(tr);
+    });
+    function son(el){var x=parseFloat(el.value);return isNaN(x)||x<0?0:x;}
+    function hisob(){
+      var tek=son(w.querySelector('.m01-tek'))/100, haf=son(w.querySelector('.m01-hafta')), jami=0, yuqori=false;
+      w.querySelector('.m01-tk').textContent=Math.round(tek*100)+'%';
+      tb.querySelectorAll('tr').forEach(function(tr){
+        var inp=tr.querySelectorAll('input'), m=son(inp[0]), k=son(inp[1]), p=son(inp[2])/100;
+        tr.querySelector('.m01-p').textContent=Math.round(p*100)+'%';
+        if(p>0.7) yuqori=true;
+        jami+=m*k*p*(1-tek);
+      });
+      var yil=jami*haf/60;
+      w.querySelector('.m01-r1').textContent=Math.round(jami);
+      w.querySelector('.m01-r2').textContent=Math.round(yil);
+      w.querySelector('.m01-r3').textContent=(yil/8).toFixed(1);
+      var o=[], og=w.querySelector('.m01-ogoh');
+      if(yuqori) o.push(':ik-ogoh: 70% dan yuqori tejash kamdan-kam real: AI natijasini o‘qish, tushunish va moslashtirish baribir vaqt oladi.');
+      if(tek<0.1) o.push(':ik-ogoh: Tekshirish ulushi juda past. AI ishonch bilan xato qilishi mumkin (gallyutsinatsiya) — har bir muhim javobni tekshiring.');
+      if(yil>300) o.push(':ik-info: Natija juda katta chiqdi. Haqiqatda tejalgan vaqtning bir qismi yangi vazifalarga ketadi — bu ham normal.');
+      og.style.display=o.length?'block':'none'; og.innerHTML=o.join('<br>');
+    }
+    w.addEventListener('input',hisob); hisob();
+  })();
+  </script>
+
+  <div class="callout warn"><span class="ct">Muvozanat: AI qachon yordam bermaydi</span><p><b>1) O‘rganish kerak bo‘lganda.</b> Agar vazifaning maqsadi — sizning o‘rganishingiz (masalan, insho yozish ko‘nikmasi), AI uni siz uchun bajarsa, vaqt «tejaladi», lekin bilim yo‘qoladi. <b>2) Aniqlik hayotiy bo‘lganda.</b> Dori dozasi, huquqiy hujjat, moliyaviy qaror — AI javobi faqat qoralama, mutaxassis tekshiruvi shart. <b>3) Shaxsiy ma’lumot bilan.</b> Pasport, karta raqami, parolni AI’ga yozmang. <b>4) Yangi faktlar.</b> AI’ning bilimi ma’lum sanagacha cheklangan bo‘lishi mumkin. Bular haqida 5- va 12-ma’ruzalarda batafsil gaplashamiz.</p></div>
+
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Talaba</b>«Menga fotosintezni misollar bilan tushuntir, keyin 5 ta test savoli tuz» — o‘rganishni tezlashtiradi, lekin o‘rniga o‘qimaydi.</div>
+    <div><span class="e">:ik-daraxt:</span><b>Fermer</b>Barg rasmidan kasallikni taxmin qiluvchi ilovalar — agronom bilan maslahatlashish uchun birinchi signal.</div>
+    <div><span class="e">:ik-sumka:</span><b>Tadbirkor</b>Telegram do‘kon uchun 20 ta mahsulot tavsifi bir soatda — lekin narx va sifat haqidagi va’dalarni o‘zi tekshiradi.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <p class="lead-p">AI haqidagi eng keng tarqalgan noto‘g‘ri tasavvurlar va ularning to‘g‘risi.</p>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri tasavvur</th><th>Nega noto‘g‘ri</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«AI — bu robot»</td><td>Ko‘pchilik AI tizimlarining tanasi yo‘q: ular serverdagi dasturlar</td><td>Robot — jismoniy mashina; AI uning «miyasi» bo‘lishi mumkin, lekin ko‘pincha AI shunchaki dastur</td></tr>
+    <tr><td>«Har qanday avtomatika — AI»</td><td>Budilnik, lift, oddiy termostat hech narsa o‘rganmaydi</td><td>AI — ma’lumotdan o‘rganadigan va noaniq vaziyatda taxmin qiladigan tizim</td></tr>
+    <tr><td>«AI hech qachon xato qilmaydi»</td><td>AI ehtimollarga tayanadi va ishonch bilan adashadi</td><td>Muhim javoblarni boshqa manbalar bilan tekshiring</td></tr>
+    <tr><td>«ChatGPT — bu AGI»</td><td>U ko‘p ish qiladi, lekin inson kabi istalgan vazifani mustaqil o‘rganmaydi</td><td>Bugungi chatbotlar — keng qamrovli, lekin AGI emas (munozarali hudud)</td></tr>
+    <tr><td>«AI o‘ylaydi va his qiladi»</td><td>U matndagi qonuniyatlarni takrorlaydi; ongi borligiga ilmiy dalil yo‘q</td><td>«AI javob yaratadi» deng, «AI xafa bo‘ldi» emas</td></tr>
+    <tr><td>«AI yaqinda hammani ishsiz qoldiradi» yoki «AI shunchaki moda»</td><td>Ikkala qarash ham haddan tashqari</td><td>AI ko‘p kasblarni o‘zgartiradi; buni xolis baholash 10–11-ma’ruzalarda</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li><b>AI</b> — odatda inson aqlini talab qiladigan vazifalarni bajaruvchi tizimlar; asosiy kuchi — <b>ma’lumotdan o‘rganish</b>.</li>
+    <li>Oddiy dastur qoidalarga, AI esa misollarga tayanadi. Bitta ilovada ikkalasi birga bo‘lishi mumkin.</li>
+    <li>AI ⊃ mashinali o‘qitish ⊃ chuqur o‘qitish ⊃ generativ AI.</li>
+    <li><b>Tor AI</b> — bugun bor; <b>AGI</b> — hali yo‘q; <b>superintellekt</b> — faraz. Chatbotlar — munozarali oraliqda.</li>
+    <li>AI foydasi: <b>vaqt, sifat, yangi imkoniyatlar</b>. Narxi: xato, maxfiylik xavfi, o‘rganmay qolish xavfi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-telefon:</span><b>Telefoningiz</b>Yuzni tanish, kamera, klaviatura, tavsiyalar — cho‘ntagingizda o‘nlab tor AI.</div>
+    <div><span class="e">:ik-mashina:</span><b>Shahar</b>Taksi narxi, xaritadagi tirbandlik, avtomobil raqamini o‘qiydigan kameralar.</div>
+    <div><span class="e">:ik-chat:</span><b>Suhbat</b><span class="ai-logo" role="img" aria-label="ChatGPT (OpenAI)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span> <span class="ai-logo" role="img" aria-label="Claude"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D97757" fill-rule="evenodd" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span> <span class="ai-logo" role="img" aria-label="Google Gemini"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4285F4" fill-rule="evenodd" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span> <span class="ai-logo" role="img" aria-label="Microsoft Copilot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0EA5E9" fill-rule="evenodd" aria-hidden="true"><path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"></path></svg></span> <span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span> ChatGPT, Claude, Gemini, Copilot, DeepSeek — kursda batafsil o‘rganadigan generativ AI.</div>
+  </div>
+  <div class="w-match" data-title="Misol va AI yo‘nalishini moslang"><script type="application/json">
+  [["Face ID telefonni ochadi","Kompyuter ko‘rishi"],["YouTube keyingi videoni taklif qiladi","Tavsiya tizimi"],["Siri «ertaga yomg‘ir yog‘adimi?» savolini tushunadi","Nutqni tanish"],["Gmail firibgar xatni ajratadi","Klassifikatsiya (spam filtr)"],["Claude insho rejasini yozadi","Generativ AI"],["Bank ilovasi g‘alati to‘lovni to‘xtatadi","Anomaliyani aniqlash"]]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Chuqur o‘qitish — mashinali o‘qitishning bir turi.","a":true,"e":"Ko‘p qatlamli neyron tarmoqlarga asoslangan ML usuli."},
+   {"s":"Oddiy svetofor taymeri — AI.","a":false,"e":"Qat’iy vaqt bo‘yicha ishlaydi, hech narsa o‘rganmaydi."},
+   {"s":"AlphaFold — tor AI bo‘lsa ham fanga ulkan ta’sir ko‘rsatdi.","a":true,"e":"Mualliflari 2024-yilda kimyo bo‘yicha Nobel mukofotini olishdi."},
+   {"s":"AI vaqt tejashini hisoblaganda natijani tekshirish vaqtini hisobga olish shart emas.","a":false,"e":"Tekshirish — AI bilan ishlashning majburiy qismi; busiz hisob haddan tashqari optimistik chiqadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="1-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Sun’iy intellektning eng to‘g‘ri ta’rifi qaysi?","o":["Odatda inson aqlini talab qiladigan vazifalarni bajara oladigan kompyuter tizimlari","Har qanday kompyuter dasturi","Faqat odamga o‘xshash robotlar","Internetdagi barcha ma’lumotlar"],"a":0,"e":"AI — ko‘rish, tilni tushunish, o‘rganish, qaror qabul qilish kabi vazifalarni bajaruvchi tizimlar."},
+   {"q":"«Sun’iy intellekt» atamasini kim va qachon taklif qilgan?","o":["John McCarthy, 1956-yil","Alan Turing, 1950-yil","Bill Gates, 1985-yil","Elon Musk, 2015-yil"],"a":0,"e":"1956-yilgi Dartmut konferensiyasi bilan bog‘liq; Turing esa 1950-yilda «mashinalar fikrlay oladimi?» savolini qo‘ygan."},
+   {"q":"Quyidagilardan qaysi biri AI EMAS?","o":["Har 60 soniyada rang almashtiradigan svetofor","Face ID","Gmail spam filtri","YouTube tavsiyalari"],"a":0,"e":"Qat’iy taymer — oddiy avtomatika."},
+   {"q":"Oddiy dastur va mashinali o‘qitishning asosiy farqi nimada?","o":["ML’da qoidalar qo‘lda yozilmaydi, tizim ularni misollardan o‘zi topadi","ML dasturlari internetsiz ishlamaydi","Oddiy dastur har doim sekinroq","ML faqat robotlarda ishlatiladi"],"a":0,"e":"Asosiy farq — qoidalar manbai: dasturchi yoki ma’lumot."},
+   {"q":"Tushunchalarning to‘g‘ri ichma-ichligi qaysi?","o":["AI ⊃ mashinali o‘qitish ⊃ chuqur o‘qitish ⊃ generativ AI","Generativ AI ⊃ AI ⊃ ML","ML ⊃ AI ⊃ chuqur o‘qitish","Ular bir-biriga bog‘liq emas"],"a":0,"e":"AI eng keng tushuncha; generativ AI eng ichkarida."},
+   {"q":"2026-yil holatiga ko‘ra qaysi daraja mavjud va keng qo‘llaniladi?","o":["Tor AI","AGI","Superintellekt","Uchalasi ham"],"a":0,"e":"AGI mavjud emas, superintellekt — faraz."},
+   {"q":"IBM Deep Blue 1997-yilda Kasparovni yutgan, lekin shashka o‘ynay olmagan. Bu nimani ko‘rsatadi?","o":["U tor AI edi","U AGI edi","U superintellekt edi","U AI emas edi"],"a":0,"e":"Bitta vazifada juda kuchli, lekin boshqasiga o‘tolmaydi — tor AI belgisi."},
+   {"q":"Bugungi chatbotlar (ChatGPT, Claude va b.) haqida eng xolis fikr qaysi?","o":["Ular tor AI’dan ancha keng, lekin AGI emas; AGI’ga yaqinligi munozarali","Ular allaqachon AGI","Ular oddiy qidiruv tizimi","Ular hech qachon xato qilmaydi"],"a":0,"e":"Keng qamrovli, lekin gallyutsinatsiya va boshqa cheklovlari bor."},
+   {"q":"AI beradigan uch asosiy foyda guruhi qaysi?","o":["Vaqt, sifat, yangi imkoniyatlar","Pul, shon-shuhrat, kuch","Tezlik, xotira, elektr","Faqat ko‘ngilochar"],"a":0,"e":"Darsda shu uch guruh ko‘rildi."},
+   {"q":"AI vaqt tejashini real baholashda nimani albatta hisobga olish kerak?","o":["AI javobini tekshirish va tuzatishga ketadigan vaqtni","Faqat AI tezligini","Internet tezligini","Kompyuter narxini"],"a":0,"e":"Tekshirish vaqtisiz hisob haddan tashqari optimistik bo‘ladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Sun’iy intellektga ta’rif bering.</summary><p>AI — odatda inson aqlini talab qiladigan vazifalarni (ko‘rish, eshitish, tilni tushunish, o‘rganish, qaror qabul qilish) bajara oladigan kompyuter tizimlari va ularni yaratish fani.</p></details>
+    <details class="qa"><summary>Oddiy dastur (avtomatika) AI’dan nimasi bilan farq qiladi? Ikkita misol keltiring.</summary><p>Oddiy dastur oldindan yozilgan qat’iy qoidalarga amal qiladi va o‘rganmaydi (kalkulyator, budilnik). AI esa ma’lumotdan qonuniyat topadi va yangi holatlarda taxmin qiladi (Face ID, spam filtr).</p></details>
+    <details class="qa"><summary>Kundalik hayotdan 5 ta AI misolini va ularning nimadan o‘rganganini ayting.</summary><p>YouTube tavsiyalari — ko‘rishlar tarixidan; Face ID — yuz tasvirlaridan; Google Translate — parallel matnlardan; Gmail spam filtri — «spam» belgilangan xatlardan; Yandex Go narxi — oldingi safarlar va tirbandlik ma’lumotlaridan.</p></details>
+    <details class="qa"><summary>AI, mashinali o‘qitish, chuqur o‘qitish va generativ AI qanday bog‘langan?</summary><p>Ular ichma-ich: AI eng keng soha, ML — uning misollardan o‘rganadigan qismi, chuqur o‘qitish — ko‘p qatlamli neyron tarmoqlarga asoslangan ML, generativ AI — yangi kontent yaratuvchi chuqur o‘qitish modellari.</p></details>
+    <details class="qa"><summary>Tor AI, AGI va superintellektni taqqoslang.</summary><p>Tor AI — bitta vazifani bajaradi, bugun mavjud. AGI — inson kabi istalgan aqliy vazifani o‘rganadi, hali mavjud emas. Superintellekt — insondan deyarli barcha jihatdan ustun, faraziy.</p></details>
+    <details class="qa"><summary>Nega bugungi chatbotlarni AGI deb bo‘lmaydi?</summary><p>Ular ko‘p vazifani bajaradi, lekin ishonch bilan xato qiladi, haqiqiy dunyoda tajriba orttirmaydi va uzoq muddatli mustaqil ishni ko‘pincha uddalay olmaydi. Ularning AGI’ga yaqinligi — munozarali masala.</p></details>
+    <details class="qa"><summary>Moravek paradoksi nima?</summary><p>Inson uchun qiyin narsalar (murakkab hisob, shaxmat) AI uchun nisbatan oson, inson uchun oson narsalar (yurish, narsani qo‘lga olish) esa AI va robotlar uchun qiyin bo‘lishi.</p></details>
+    <details class="qa"><summary>AI beradigan uch xil foydani misollar bilan tushuntiring.</summary><p>Vaqt — tarjima va xat qoralamasi tezlashadi; sifat — imlo tekshiruvi, rentgendagi shubhali joyni ko‘rsatish; yangi imkoniyatlar — AlphaFold oqsil tuzilishini bashorat qildi, dasturchi bo‘lmagan odam oddiy bot yasay oladi.</p></details>
+    <details class="qa"><summary>Qanday hollarda AI’dan foydalanish foydasiz yoki xavfli?</summary><p>Vazifaning maqsadi — o‘zingiz o‘rganish bo‘lsa; aniqlik hayotiy muhim bo‘lsa (dori, huquq, moliya) — mutaxassis tekshiruvisiz; shaxsiy ma’lumotlar bilan; eng yangi faktlar kerak bo‘lganda.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Kurs dasturidagi mustaqil ta’lim mavzusi: <b>«Kundalik hayotingizdagi 10 ta AI misolini topib, har biri qanday ishlashini qisqa izohlash»</b> (4 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi soha bo‘yicha <b>10 ta</b> AI misolini toping (o‘zingiz foydalanadigan yoki atrofingizda ko‘rgan).</li>
+    <li>Har biri uchun jadval tuzing: <b>xizmat nomi</b> · <b>AI nima qiladi</b> · <b>nimadan o‘rganadi</b> · <b>AI turi</b> (tavsiya, kompyuter ko‘rishi, nutq, NLP, generativ…) · <b>qayerda adashishi mumkin</b>.</li>
+    <li>Ro‘yxatga kamida 2 ta «AI deb reklama qilinadigan, lekin aslida oddiy avtomatika» misolini alohida qo‘shing va nega shunday deb o‘ylashingizni yozing.</li>
+    <li>Oxirida 5–7 gaplik xulosa: shu sohada AI eng ko‘p nimaga yordam beradi va qayerda inson nazorati shart.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq (soha)"><script type="application/json">
+  ["Smartfon va undagi ilovalar (kamera, klaviatura, galereya, ovozli yordamchi…)","Ijtimoiy tarmoqlar va messenjerlar (Telegram, Instagram, TikTok, YouTube)","Transport va shahar (taksi, xarita, kameralar, metro, avtobus ilovalari)","Bank va to‘lovlar (Payme, Click, bank ilovalari, kartalar)","Onlayn xaridlar (Uzum Market, Wildberries, OLX va boshqalar)","Ta’lim (universitet tizimlari, til o‘rganish ilovalari, onlayn kurslar)","Tibbiyot va sog‘liq (klinikalar, fitnes-bilaguzuklar, sog‘liq ilovalari)","Qishloq xo‘jaligi (paxta, bog‘dorchilik, ob-havo, dronlar, issiqxonalar)","O‘yin-kulgi (o‘yinlar, musiqa va film servislari, strimlar)","Davlat xizmatlari va hujjatlar (my.gov.uz, yuzni tasdiqlash, elektron navbatlar)","Uy va maishiy texnika (aqlli televizor, robot changyutgich, kameralar, karnaylar)","Ish va biznes (CRM, reklama, kadrlar tanlash, buxgalteriya dasturlari)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>10 ta misol topilgan va ularning hammasi haqiqatan AI (yoki AI funksiyasi) ekanligi to‘g‘ri asoslangan</td><td>2</td></tr>
+    <tr><td>Har bir misol uchun «nimadan o‘rganadi» va «AI turi» to‘g‘ri ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>«AI deb reklama qilinadigan avtomatika» va «qayerda adashadi» ustunlari puxta yozilgan</td><td>1</td></tr>
+    <tr><td>Xulosa mustaqil, xolis (na vahima, na reklama), savodli yozilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>AI nima</b>Inson aqlini talab qiladigan vazifalarni bajaruvchi tizimlar; atama 1956-yilda John McCarthy tomonidan kiritilgan.</div>
+    <div><b>Asosiy farq</b>Oddiy dastur qoidaga, AI ma’lumotga tayanadi va yangi holatlarda taxmin qiladi.</div>
+    <div><b>Ichma-ichlik</b>AI ⊃ ML ⊃ chuqur o‘qitish ⊃ generativ AI.</div>
+    <div><b>Atrofimizda</b>Face ID, tavsiyalar, tarjimon, spam filtr, taksi narxi, kamera — biz AI’ni ko‘pincha sezmaymiz.</div>
+    <div><b>Uch daraja</b>Tor AI — bor; AGI — yo‘q; superintellekt — faraz. Chatbotlar — munozarali oraliqda.</div>
+    <div><b>Foyda</b>Vaqt, sifat, yangi imkoniyatlar (AlphaFold — Nobel mukofoti, 2024).</div>
+    <div><b>Narx</b>Xato, maxfiylik, o‘rganmay qolish xavfi — tekshirish vaqtini doim hisoblang.</div>
+    <div><b>Keyingi dars</b>AI qanday paydo bo‘ldi: Turing testidan bugungi chatbotlargacha.</div>
+  </div>
+</section>

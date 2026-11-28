@@ -1,0 +1,535 @@
+<!--meta
+{
+  "lead": "ChatGPT 2022-yilda «birdan» paydo bo‘lgandek tuyuladi. Aslida uning ortida 80 yillik tarix bor: Alan Turingning «Mashinalar fikrlay oladimi?» degan savoli, katta umidlar, ikki marta «muzlab qolgan» AI qishlari, shaxmat va Go o‘yinidagi g‘alabalar, 2017-yilgi Transformer va nihoyat katta til modellari. Bu darsda shu yo‘lni interaktiv vaqt chizig‘i, Turing testi o‘yini va 1966-yildagi ELIZA chatbotining ishlaydigan nusxasi orqali bosib o‘tasiz.",
+  "goals": [
+    "AI tarixining asosiy bosqichlarini (1943–2026) to‘g‘ri xronologik tartibda ayta olasiz",
+    "Turing testi g‘oyasini va uning bugungi kundagi cheklovlarini tushuntira olasiz",
+    "1966-yildagi qoidaga asoslangan chatbot (ELIZA) bilan bugungi katta til modellarining farqini misolda ko‘rsata olasiz",
+    "AI «qish»lari nima uchun bo‘lganini va ulardan qanday saboq olish mumkinligini izohlay olasiz",
+    "chuqur o‘qitish inqilobining uch omilini (ma’lumot, hisoblash quvvati, algoritmlar) va ImageNet, AlphaGo, Transformer ahamiyatini ayta olasiz",
+    "ChatGPT’dan bugungi kungacha bo‘lgan katta til modellari davrini xolis baholay olasiz"
+  ],
+  "z": "80 yillik yo‘l",
+  "pyto": "Tarixni sanalar ro‘yxati deb emas, <b>umid → ko‘tarilish → hafsala → yangi g‘oya</b> to‘lqinlari deb o‘qing. Bugungi AI shov-shuvi ham shu to‘lqinlardan biri: undan nima qolishini aynan tarix o‘rgatadi."
+}
+-->
+<div class="hook"><b class="q">Agar 1966-yilda yashaganingizda, «aqlli» chatbot bilan gaplashgan bo‘larmidingiz?</b><p>Ha! 1966-yilda MIT olimi Joseph Weizenbaum <b>ELIZA</b> nomli dastur yaratdi. U psixoterapevt kabi «suhbatlashardi»: siz «Onam meni tushunmaydi» desangiz, u «Oilangiz haqida ko‘proq gapirib bering» deb javob berardi. Ba’zi odamlar dastur ularni chindan tushunadi, deb ishonib qolishgan. Holbuki ELIZA hech narsani tushunmasdi — u bor-yo‘g‘i bir necha o‘nlab qoidadan iborat edi. Bugun siz uning ishlaydigan nusxasini shu sahifada sinab ko‘rasiz va 60 yilda nima o‘zgarganini o‘z ko‘zingiz bilan ko‘rasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Turing testi (taqlid o‘yini, imitation game)","d":"Alan Turing 1950-yilda taklif qilgan sinov: agar hakam yozma suhbatda mashinani insondan ajrata olmasa, mashinani «fikrlaydi» deb hisoblash mumkinmi?"},
+   {"t":"Dartmut konferensiyasi (1956)","d":"AI’ni alohida fan sifatida boshlab bergan yozgi seminar. John McCarthy «artificial intelligence» atamasini aynan shu munosabat bilan kiritgan."},
+   {"t":"Perseptron (perceptron)","d":"Frank Rosenblatt 1958-yilda yaratgan eng oddiy o‘rganuvchi sun’iy neyron modeli. Bugungi neyron tarmoqlarning «bobosi»."},
+   {"t":"ELIZA","d":"1966-yilda Joseph Weizenbaum yaratgan ilk mashhur chatbot. Kalit so‘zlar va shablonlar asosida javob berardi, ma’noni tushunmasdi."},
+   {"t":"AI qishi (AI winter)","d":"Katta va’dalar bajarilmagani sababli AI’ga qiziqish va moliyalash keskin kamaygan davrlar: taxminan 1974–1980 va 1987–1993."},
+   {"t":"Ekspert tizim (expert system)","d":"1980-yillarda mashhur bo‘lgan AI: mutaxassis bilimini yuzlab «AGAR … U HOLDA …» qoidalariga aylantirgan dastur."},
+   {"t":"Orqaga tarqalish (backpropagation)","d":"Neyron tarmoq xatosini oxiridan boshiga qarab taqsimlab, og‘irliklarni tuzatish usuli. 1986-yilda Rumelhart, Hinton va Williams ishi bilan ommalashdi."},
+   {"t":"Chuqur o‘qitish (deep learning)","d":"Ko‘p qatlamli neyron tarmoqlar bilan o‘qitish. 2012-yilda AlexNet ImageNet tanlovida g‘olib bo‘lgach, inqilob boshlandi."},
+   {"t":"Transformer","d":"2017-yilda Google tadqiqotchilari «Attention Is All You Need» maqolasida taklif qilgan arxitektura. Barcha zamonaviy chatbotlar shunga asoslangan."},
+   {"t":"Katta til modeli (large language model, LLM)","d":"Juda katta matnlarda o‘qitilgan, keyingi tokenni bashorat qiluvchi Transformer modeli: GPT, Claude, Gemini, Llama, DeepSeek."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Interaktiv vaqt chizig‘i" data-sub="Xarita">
+  <h2>AI tarixi: interaktiv vaqt chizig‘i</h2>
+  <p class="lead-p">Dars davomida shu xaritaga qaytib turasiz. Davrni tanlang, keyin voqeani bosing. Filtrlar bilan faqat <b>yutuqlar</b>ni yoki faqat <b>qishlar va inqirozlar</b>ni ko‘rishingiz mumkin.</p>
+  <div class="card" id="m02-tl">
+    <style>
+      #m02-tl .m02-f{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+      #m02-tl .m02-f button{all:unset;cursor:pointer;padding:6px 12px;border-radius:99px;border:1px solid var(--line-2);font-size:.88rem;background:var(--surface)}
+      #m02-tl .m02-f button.on{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+      #m02-tl .m02-f button:focus-visible{outline:2px solid var(--accent)}
+      #m02-tl .m02-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;margin-top:10px}
+      @media (max-width:760px){#m02-tl .m02-g{grid-template-columns:minmax(0,1fr)}}
+      #m02-tl .m02-list{max-height:430px;overflow-y:auto;padding-right:4px;border-left:3px solid var(--line-2);margin-left:6px}
+      #m02-tl .m02-ev{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:flex-start;width:100%;padding:8px 10px;margin:3px 0 3px -9px;border-radius:10px;line-height:1.3}
+      #m02-tl .m02-ev:hover{background:var(--surface-2)}
+      #m02-tl .m02-ev.on{background:rgba(var(--accent-rgb),.15)}
+      #m02-tl .m02-ev:focus-visible{outline:2px solid var(--accent)}
+      #m02-tl .m02-dot{flex:0 0 14px;height:14px;border-radius:50%;margin-top:2px;border:2px solid var(--bg)}
+      #m02-tl .d-yutuq{background:var(--ok)} #m02-tl .d-qish{background:var(--info)} #m02-tl .d-voqea{background:var(--warn)}
+      #m02-tl .m02-yil{font:700 .85rem var(--f-mono);color:var(--accent);min-width:4.6em}
+      #m02-tl .m02-pan{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surface-2);line-height:1.55;min-height:200px}
+      #m02-tl .m02-pan h4{margin:0 0 4px}
+      #m02-tl .m02-pan .m02-tg{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:99px;font-weight:600;margin-bottom:8px}
+      #m02-tl .m02-hisob{color:var(--text-2);font-size:.88rem;margin-top:6px}
+    </style>
+    <h4 style="margin-top:0">:ik-xarita: 1943 → 2026</h4>
+    <div class="m02-f m02-era"></div>
+    <div class="m02-f m02-tur"></div>
+    <div class="m02-g"><div class="m02-list" role="list"></div><div class="m02-pan"></div></div>
+    <div class="m02-hisob"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m02-tl'); if(!w) return;
+    var ERA=[["all","Hammasi"],["e1","1943–1956 · Tug‘ilish"],["e2","1956–1974 · Katta umidlar"],["e3","1974–1993 · Qishlar va ekspert tizimlar"],["e4","1993–2011 · ML qaytishi"],["e5","2012–2017 · Chuqur o‘qitish"],["e6","2018–2026 · LLM davri"]];
+    var TUR=[["all","Barcha turlar"],["yutuq","Yutuqlar"],["qish","Qishlar va inqirozlar"],["voqea","Kompaniya va jamiyat"]];
+    var TN={yutuq:["Yutuq","rgba(52,211,153,.18)","var(--ok)"],qish:["Qish / inqiroz","rgba(96,165,250,.18)","var(--info)"],voqea:["Jamiyat / bozor","rgba(251,191,36,.18)","var(--warn)"]};
+    var E=[
+      ["1943","e1","yutuq","McCulloch–Pitts sun’iy neyroni","Uorren MakKallok va Uolter Pitts miyadagi neyronning oddiy matematik modelini taklif qilishdi: neyron kirishlarni qo‘shadi va chegaradan oshsa «yonadi».","Bugungi neyron tarmoqlarning eng birinchi g‘ishti shu modeldan boshlanadi (3-ma’ruza)."],
+      ["1950","e1","yutuq","Turing: «Mashinalar fikrlay oladimi?»","Alan Turing «Computing Machinery and Intelligence» maqolasida «taqlid o‘yini»ni — keyinchalik Turing testi deb atalgan sinovni taklif qildi.","Savolni falsafiy bahsdan amaliy sinovga aylantirdi. Bugun ham chatbotlar haqida gapirganda Turing testi tilga olinadi."],
+      ["1956","e2","yutuq","Dartmut konferensiyasi","John McCarthy, Marvin Minsky, Claude Shannon va boshqalar ishtirokidagi yozgi seminar. McCarthy «artificial intelligence» atamasini kiritdi.","AI alohida ilmiy soha sifatida tug‘ildi. Ishtirokchilar katta muammolarni bir necha yilda hal qilamiz, deb o‘ylashgan — bu haddan tashqari nekbinlik edi."],
+      ["1958","e2","yutuq","Rosenblatt perseptroni","Frank Rosenblatt misollardan o‘rganadigan perseptron modelini yaratdi. Matbuot uni «yaqinda yuradigan, gapiradigan mashina» deb ko‘klarga ko‘tardi.","Birinchi «o‘rganuvchi mashina». Shu bilan birga — birinchi katta AI shov-shuvi."],
+      ["1966","e2","yutuq","ELIZA — birinchi mashhur chatbot","Joseph Weizenbaum kalit so‘z va shablonlar bilan ishlaydigan «psixoterapevt» dasturini yozdi. Odamlar unga shaxsiy sirlarini aytishgan.","«ELIZA effekti» — odamlar oddiy dasturga ham inson xususiyatlarini berib yuborishi — bugungi chatbotlarda yanada kuchli."],
+      ["1969","e2","qish","«Perceptrons» kitobi","Marvin Minsky va Seymour Papert bir qatlamli perseptronning jiddiy cheklovlarini matematik ko‘rsatib berishdi.","Neyron tarmoqlarga qiziqish ko‘p yillarga sustlashdi. Kitob birinchi AI qishiga yo‘l ochgan omillardan biri hisoblanadi."],
+      ["~1974–1980","e3","qish","Birinchi AI qishi","Va’da qilingan «aqlli mashinalar» paydo bo‘lmadi: kompyuterlar sekin, xotira kam, ma’lumot yo‘q edi. Hukumatlar moliyalashni keskin qisqartirdi.","Saboq: ortiqcha va’da — qishning asosiy sababi. Bugungi «AGI ertaga keladi» degan gaplarni ham shu nuqtai nazardan baholang."],
+      ["1980-yillar","e3","yutuq","Ekspert tizimlar davri","Kompaniyalar mutaxassis bilimini yuzlab «AGAR … U HOLDA …» qoidalariga aylantirgan dasturlarga katta sarmoya kiritdi.","AI ilk bor tijoratda pul topa boshladi. Lekin qoidalarni yozish va yangilash juda qimmat, tizimlar esa «mo‘rt» edi."],
+      ["1986","e3","yutuq","Orqaga tarqalish (backpropagation) ommalashdi","Rumelhart, Hinton va Williams ko‘p qatlamli neyron tarmoqlarni o‘qitish usulini ommalashtirgan ishni chop etishdi.","Ko‘p qatlamli tarmoqlarni o‘qitish mumkin bo‘ldi. Lekin uning haqiqiy kuchi uchun yana 25 yil — ma’lumot va hisoblash quvvati kerak bo‘ldi."],
+      ["~1987–1993","e3","qish","Ikkinchi AI qishi","Ekspert tizimlar bozori qulab tushdi: ular qimmat, yangilash qiyin va oddiy kompyuterlar ularning ko‘p vazifasini arzonroq bajara boshladi.","Saboq: qo‘lda yozilgan qoidalar bilan haqiqiy dunyoning murakkabligini qamrab bo‘lmaydi. Kelajak — ma’lumotdan o‘rganishda."],
+      ["1997","e4","yutuq","Deep Blue Kasparovni yutdi","IBM’ning Deep Blue kompyuteri shaxmat bo‘yicha jahon chempioni Garri Kasparovni o‘yinlar seriyasida mag‘lub etdi.","Ramziy g‘alaba. Lekin Deep Blue asosan ulkan hisoblash va qo‘lda sozlangan baholash bilan yutgan — bu tor AI edi."],
+      ["2011","e4","yutuq","IBM Watson va Apple Siri","Watson «Jeopardy!» viktorinasida insonlarni yutdi; Siri ovozli yordamchisi millionlab telefonlarga keldi.","AI viktorina sahnasidan cho‘ntakka ko‘chdi: oddiy odamlar u bilan har kuni gaplasha boshladi."],
+      ["2012","e5","yutuq","AlexNet va ImageNet","Geoffrey Hinton shogirdlari yaratgan AlexNet chuqur neyron tarmog‘i ImageNet rasm tanish tanlovida raqiblarini katta farq bilan ortda qoldirdi. Videokartalar (GPU) da o‘qitilgan.","Chuqur o‘qitish inqilobining boshlanishi. Ma’lumot + GPU + neyron tarmoq = yangi davr."],
+      ["2016","e5","yutuq","AlphaGo — Li Sedol: 4:1","Google DeepMind’ning AlphaGo dasturi Go o‘yini ustasi Li Sedolni 4:1 hisobida yutdi. Ikkinchi o‘yindagi mashhur «37-yurish» mutaxassislarni hayratga solgan.","Go — shaxmatdan ancha murakkab, uni «hisoblab» yutib bo‘lmaydi. AI intuitsiyaga o‘xshash narsani o‘rgandi."],
+      ["2017","e5","yutuq","Transformer: «Attention Is All You Need»","Google tadqiqotchilari diqqat (attention) mexanizmiga asoslangan Transformer arxitekturasini taklif qilishdi.","GPT, Claude, Gemini, Llama, DeepSeek — barchasi Transformer. Bu maqola zamonaviy chatbotlarning poydevori."],
+      ["2018","e6","yutuq","GPT-1 va BERT","OpenAI GPT-1, Google esa BERT modelini e’lon qildi — ikkalasi ham Transformer asosida, ulkan matnlarda oldindan o‘qitilgan.","«Avval ko‘p matnda o‘qit, keyin vazifaga moslashtir» g‘oyasi asosiy usulga aylandi."],
+      ["2020","e6","yutuq","GPT-3 va AlphaFold 2","GPT-3 175 mlrd parametrga ega bo‘lib, bir necha misol bilan yangi vazifani bajarishi hammani hayratga soldi. AlphaFold 2 esa oqsil tuzilishini bashorat qilish tanlovida (CASP) inqilobiy natija ko‘rsatdi.","Model kattalashgani sari yangi qobiliyatlar paydo bo‘lishi ko‘rindi; AI fanning o‘zini tezlashtira boshladi."],
+      ["2021","e6","voqea","Anthropic tashkil topdi","Sobiq OpenAI xodimlari Dario va Daniela Amodei AI xavfsizligiga urg‘u beruvchi Anthropic kompaniyasiga asos solishdi (keyinroq Claude’ni yaratdi).","AI poygasida yangi yirik o‘yinchi paydo bo‘ldi."],
+      ["2022","e6","yutuq","Rasm generatorlari va ChatGPT","DALL·E 2, Midjourney, Stable Diffusion matndan rasm yasashni ommaga ochdi. 30-noyabrda ChatGPT chiqdi va taxminan 2 oyda 100 mln foydalanuvchiga yetdi — o‘sha paytdagi eng tez o‘sgan ilova.","Generativ AI laboratoriyadan har bir odamning telefoniga keldi. Shu kundan «AI davri» haqida keng gapirila boshlandi."],
+      ["2023","e6","yutuq","GPT-4, Claude, Bard, Llama","OpenAI GPT-4 ni, Anthropic Claude’ni, Google Bard’ni, Meta esa ochiq Llama modellarini chiqardi. DeepSeek kompaniyasi ham shu yili tashkil topdi.","Raqobat boshlandi: bitta chatbot emas, butun bozor shakllandi."],
+      ["2024","e6","voqea","Gemini, AI Act, fikrlovchi modellar, Nobel","Fevralda Bard Gemini deb qayta nomlandi; 1-avgustda Yevropa Ittifoqining AI Act qonuni kuchga kirdi; sentyabrda OpenAI o1 — birinchi keng tanilgan «fikrlovchi» model chiqdi; oktyabrda O‘zbekistonda AI strategiyasi tasdiqlandi. Nobel mukofotlari: fizika — John Hopfield va Geoffrey Hinton, kimyo — Demis Hassabis, John Jumper va David Baker.","AI fan, siyosat va qonunchilikning markaziy mavzusiga aylandi."],
+      ["2025","e6","voqea","DeepSeek-R1 va AI agentlar","Yanvarda Xitoyning DeepSeek kompaniyasi kuchli fikrlovchi R1 modelini bepul va ochiq chiqardi; 27-yanvarda Nvidia aksiyalari bir kunda ~17% tushdi. Yil davomida kompyuterni boshqaradigan va kod yozadigan AI agentlar ommalashdi.","Kuchli AI faqat bir-ikki AQSh kompaniyasiniki emasligi ko‘rindi; AI «javob beruvchi»dan «ish bajaruvchi»ga aylana boshladi."],
+      ["2026","e6","voqea","Raqobat kuchaydi","Sensor Tower baholariga ko‘ra, 2026-yil mayida ChatGPT’ning chatbotlar bozoridagi ulushi birinchi marta 50% dan pastga (~46%) tushdi; Gemini, Claude va boshqalar o‘sdi.","Bozor bitta yetakchidan ko‘p o‘yinchili raqobatga o‘tmoqda (raqamlar taxminiy va tez o‘zgaradi)."]
+    ];
+    var era='all', tur='all', sel=0;
+    var eB=w.querySelector('.m02-era'), tB=w.querySelector('.m02-tur'), list=w.querySelector('.m02-list'), pan=w.querySelector('.m02-pan'), his=w.querySelector('.m02-hisob');
+    function tug(box,arr,get,set){
+      arr.forEach(function(a){ var b=document.createElement('button'); b.type='button'; b.textContent=a[1]; b.dataset.k=a[0];
+        b.addEventListener('click',function(){ set(a[0]); chiz(); }); box.appendChild(b); });
+    }
+    tug(eB,ERA,null,function(k){era=k;}); tug(tB,TUR,null,function(k){tur=k;});
+    function chiz(){
+      eB.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.k===era);});
+      tB.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.k===tur);});
+      list.innerHTML=''; var kor=[];
+      E.forEach(function(e,i){ if((era==='all'||e[1]===era)&&(tur==='all'||e[2]===tur)) kor.push(i); });
+      if(kor.indexOf(sel)<0) sel=kor.length?kor[0]:-1;
+      kor.forEach(function(i){ var e=E[i], b=document.createElement('button'); b.type='button'; b.className='m02-ev'+(i===sel?' on':'');
+        b.innerHTML='<span class="m02-dot d-'+e[2]+'"></span><span class="m02-yil">'+e[0]+'</span><span>'+e[3]+'</span>';
+        b.addEventListener('click',function(){ sel=i; chiz(); }); list.appendChild(b); });
+      if(sel<0){ pan.innerHTML='<p>Bu filtrga mos voqea yo‘q. Boshqa davr yoki tur tanlang.</p>'; }
+      else { var e=E[sel], t=TN[e[2]];
+        pan.innerHTML='<span class="m02-tg" style="background:'+t[1]+';color:'+t[2]+'">'+t[0]+'</span><h4>'+e[0]+' — '+e[3]+'</h4><p>'+e[4]+'</p><p><b>:ik-maqsad: Nega muhim:</b> '+e[5]+'</p>'; }
+      his.textContent='Ko‘rsatilmoqda: '+kor.length+' / '+E.length+' voqea · yashil — yutuq, ko‘k — qish yoki inqiroz, sariq — jamiyat va bozor.';
+    }
+    chiz();
+  })();
+  </script>
+</section>
+
+<section class="sec" data-toc="Turing, Dartmut, ilk dasturlar" data-sub="2.1-mavzu">
+  <h2>Ilk g‘oyalar: Alan Turing, Dartmut konferensiyasi va birinchi dasturlar</h2>
+  <p class="lead-p">AI tarixi kompyuterlarning o‘zi bilan deyarli bir vaqtda boshlangan. Ilk kompyuterlar xonani egallaydigan, hozirgi kalkulyatordan ham sekin mashinalar edi, lekin olimlar allaqachon «ular fikrlay oladimi?» deb so‘rashardi.</p>
+
+  <h3>1943: birinchi sun’iy neyron</h3>
+  <p>Neyrofiziolog Uorren MakKallok (Warren McCulloch) va matematik Uolter Pitts (Walter Pitts) miyadagi nerv hujayrasining juda soddalashtirilgan modelini taklif qilishdi: neyron bir nechta signal oladi, ularni qo‘shadi va yig‘indi chegaradan oshsa «yonadi» (1 chiqaradi). Bu model bugun ham neyron tarmoqlarning asosida turibdi — 3-ma’ruzada uni o‘z qo‘lingiz bilan «o‘qitasiz».</p>
+
+  <h3>1950: Alan Turing va «taqlid o‘yini»</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-odam: Alan Turing kim?</h4><p>Ingliz matematigi, kompyuter fanining asoschilaridan biri. Ikkinchi jahon urushi yillarida nemis «Enigma» shifrini buzishda muhim rol o‘ynagan. Uning nomidagi «Turing mukofoti» bugun informatika sohasidagi eng nufuzli mukofot hisoblanadi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-hujjat: 1950-yilgi maqola</h4><p>«Computing Machinery and Intelligence» maqolasi «Mashinalar fikrlay oladimi?» savoli bilan boshlanadi. Turing «fikrlash»ni ta’riflash o‘rniga <b>amaliy sinov</b> taklif qiladi — «taqlid o‘yini» (imitation game).</p></div>
+  </div>
+  <div class="callout def"><span class="ct">Turing testi</span><p>Hakam ikki suhbatdosh bilan <b>faqat yozma</b> muloqot qiladi: biri — inson, biri — mashina. Hakam ularni ko‘rmaydi va eshitmaydi. Agar u muloqot oxirida qaysi biri mashina ekanini ishonchli ajrata olmasa, mashina testdan «o‘tgan» hisoblanadi.</p></div>
+  <figure class="fig">
+    <svg viewBox="0 0 640 200" role="img" aria-label="Turing testi sxemasi: hakam, inson va mashina">
+      <g font-family="Inter, Segoe UI, sans-serif" font-size="14" text-anchor="middle">
+        <rect x="250" y="20" width="140" height="160" rx="14" fill="#A78BFA" fill-opacity=".10" stroke="#A78BFA" stroke-width="2"/>
+        <text x="320" y="50" fill="#A78BFA" font-weight="700">Hakam</text>
+        <text x="320" y="72" fill="#8F89B8" font-size="12">faqat matn ko‘radi</text>
+        <circle cx="320" cy="115" r="22" fill="none" stroke="#A78BFA" stroke-width="2"/><path d="M320 102v14l9 6" stroke="#A78BFA" stroke-width="2" fill="none"/>
+        <text x="320" y="165" fill="#8F89B8" font-size="12">«Qaysi biri mashina?»</text>
+        <rect x="20" y="20" width="150" height="70" rx="12" fill="#2DD4BF" fill-opacity=".10" stroke="#2DD4BF" stroke-width="2"/>
+        <text x="95" y="52" fill="#2DD4BF" font-weight="700">A xona</text><text x="95" y="72" fill="#8F89B8" font-size="12">inson yoki mashina?</text>
+        <rect x="20" y="110" width="150" height="70" rx="12" fill="#FBBF24" fill-opacity=".10" stroke="#FBBF24" stroke-width="2"/>
+        <text x="95" y="142" fill="#FBBF24" font-weight="700">B xona</text><text x="95" y="162" fill="#8F89B8" font-size="12">inson yoki mashina?</text>
+        <path d="M172 55 L248 85" stroke="#8F89B8" stroke-width="2" stroke-dasharray="5 4"/><path d="M172 145 L248 115" stroke="#8F89B8" stroke-width="2" stroke-dasharray="5 4"/>
+        <rect x="470" y="40" width="150" height="120" rx="12" fill="none" stroke="#8F89B8" stroke-dasharray="4 4"/>
+        <text x="545" y="75" fill="#8F89B8" font-size="12">yozma savollar</text><text x="545" y="95" fill="#8F89B8" font-size="12">→ yozma javoblar</text>
+        <text x="545" y="125" fill="#8F89B8" font-size="12">ovoz yo‘q, yuz yo‘q</text>
+        <path d="M392 100 L468 100" stroke="#8F89B8" stroke-width="2" stroke-dasharray="5 4"/>
+      </g>
+    </svg>
+    <figcaption><b>2.1-rasm.</b> Turing testi: hakam ikki «xona» bilan faqat yozma muloqot qiladi va qaysi biri mashina ekanini topishi kerak.</figcaption>
+  </figure>
+
+  <h3>O‘yin: siz hakamsiz!</h3>
+  <p>Quyida 5 ta savol va har biriga ikki xil javob bor. Ulardan biri insonniki, biri mashinaniki (bu darslik uchun yozilgan namunalar). Qaysi biri <b>inson</b> ekanini toping va izohni o‘qing — oxirgi savolga alohida e’tibor bering.</p>
+  <div class="card" id="m02-tur">
+    <style>
+      #m02-tur .m02-q{font-weight:600;margin:6px 0 10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+      #m02-tur .m02-jv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      @media (max-width:640px){#m02-tur .m02-jv{grid-template-columns:minmax(0,1fr)}}
+      #m02-tur .m02-j{all:unset;box-sizing:border-box;cursor:pointer;padding:14px;border-radius:14px;border:1px solid var(--line-2);background:var(--surface);line-height:1.5}
+      #m02-tur .m02-j:hover{border-color:var(--accent)}
+      #m02-tur .m02-j:focus-visible{outline:2px solid var(--accent)}
+      #m02-tur .m02-j b{display:block;font-size:.8rem;color:var(--text-2);margin-bottom:4px;letter-spacing:.04em}
+      #m02-tur .m02-j.tog{border-color:var(--ok);background:rgba(52,211,153,.12)}
+      #m02-tur .m02-j.not{border-color:var(--bad);background:rgba(251,113,133,.10)}
+      #m02-tur .m02-iz{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);display:none;line-height:1.5}
+      #m02-tur .m02-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+      #m02-tur .m02-sc{font:700 1rem var(--f-mono);color:var(--accent)}
+    </style>
+    <div class="m02-top"><h4 style="margin:0">:ik-koz: Turing testi hakami</h4><span class="m02-sc"></span></div>
+    <div class="m02-ich"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m02-tur'); if(!w) return;
+    var Q=[
+      {q:"Bugun kayfiyatingiz qanday?",h:"Yomon emas, faqat ertalab avtobusni o‘tkazib yubordim, 20 daqiqa sovuqda turdim. Hali ham qo‘lim muzlab turibdi.",m:"So‘raganingiz uchun rahmat! Men sun’iy intellekt sifatida his-tuyg‘ularga ega emasman, lekin sizga yordam berishga doim tayyorman. O‘zingizning kayfiyatingiz qanday?",e:"Mashinani o‘zi «sotib qo‘ydi»: zamonaviy chatbotlar ko‘pincha o‘zini AI deb ochiq aytadi va haddan tashqari xushmuomala bo‘ladi. Insonning javobida esa aniq, shaxsiy va biroz «ortiqcha» tafsilot bor (avtobus, 20 daqiqa, muzlagan qo‘l)."},
+      {q:"347 × 29 nechaga teng?",h:"Hmm, kalkulyatorsiz-a?.. 10 ming atrofida bo‘lsa kerak. Aniq aytolmayman, hozir telefonda hisoblayman.",m:"347 × 29 = 10 063.",e:"Bir zumda aniq javob — mashina belgisi. Qizig‘i shundaki, Turing 1950-yilgi maqolasida mashina testdan o‘tishi uchun ataylab sekin javob berishi va ba’zan adashishi mumkinligini aytgan edi. Ya’ni «juda aqlli» bo‘lish ham sizni fosh qiladi!"},
+      {q:"Andijonda eng mazali osh qayerda?",h:"Eski shahar tomonda, bozor yonida bitta oshxona bor, nomini eslolmayapman… Lekin rostini aytsam, eng mazasi — onamning oshi.",m:"Andijonda osh tayyorlaydigan ko‘plab oshxonalar mavjud. Eng yaxshisini tanlash uchun mijozlar sharhlarini o‘qish, mahalliy aholidan so‘rash hamda narx va xizmat sifatini solishtirish tavsiya etiladi.",e:"Mashina javobi umumiy, «hamma uchun to‘g‘ri», lekin hech kimniki emas. Insonda shaxsiy xotira, unutish («nomini eslolmayapman») va hazil bor."},
+      {q:"Menga kuz haqida qisqa she’r yozib bering.",h:"Voy, men she’r yozolmayman-ku… Mayli: «Kuz keldi, barglar sariq, / Imtihon yaqin, men qo‘rqib». Bo‘ldi, kulmang!",m:"Kuz shamoli bargni o‘ynar, / Oltin rangga burkangan bog‘. / Har bir tomchi yomg‘ir so‘ylar: / Bahor yana kelur, sog‘-omon.",e:"Mashina bir soniyada silliq, qofiyali to‘rtlik yozadi. Inson esa ikkilanadi, uyaladi va she’rini o‘z hayotiga (imtihon) bog‘laydi. Lekin ehtiyot bo‘ling: mashinadan «sodda va uyatchan yoz» desa, u buni ham qila oladi."},
+      {q:"Kecha nima qildingiz?",h:"Kecha? Hech narsa ham… uyda o‘tirdim, serial ko‘rdim. Nega so‘rayapsiz?",m:"Kechqurun do‘stlar bilan futbol o‘ynadik, keyin choyxonada o‘tirdik. Charchadim, lekin zo‘r bo‘ldi!",e:"Bu eng qiyin juftlik. Mashina — «oddiy yigit» rolini o‘ynashga buyurilgan model — o‘zi uchun «kechagi kun» o‘ylab topdi. Bugungi modellar rol o‘ynashda shunchalik yaxshiki, qisqa yozma suhbatda ularni ajratish ko‘pincha qiyin. Shuning uchun olimlar Turing testini endi «aqlning yetarli o‘lchovi» deb hisoblamaydi — u ko‘proq taqlid qilish qobiliyatini o‘lchaydi."}
+    ];
+    var ich=w.querySelector('.m02-ich'), sc=w.querySelector('.m02-sc'), i=0, ball=0, tartib=[];
+    function aral(){ tartib=Q.map(function(){return Math.random()<.5;}); }
+    function chiz(){
+      if(i>=Q.length){
+        ich.innerHTML='<p style="font-size:1.1rem"><b>:ik-kubok: Natija: '+ball+' / '+Q.length+'</b></p><p>'+(ball===5?'Zo‘r hakamsiz! Lekin real hayotda modellar «AI ekanman» demasligi va xato qilishga buyurilishi mumkin.':'Adashish tabiiy: zamonaviy modellar insonga juda o‘xshab yozadi. Aynan shu sabab internetdagi matn kimniki ekaniga ehtiyot bo‘lish kerak.')+'</p><button class="btn sm primary" type="button">:ik-takror: Qayta o‘ynash</button>';
+        ich.querySelector('button').addEventListener('click',function(){i=0;ball=0;aral();chiz();}); sc.textContent=''; return;
+      }
+      var q=Q[i], chap=tartib[i]?q.h:q.m, ong=tartib[i]?q.m:q.h;
+      sc.textContent=(i+1)+' / '+Q.length+' · ball: '+ball;
+      ich.innerHTML='<div class="m02-q">:ik-savol: Hakam savoli: «'+q.q+'»</div><div class="m02-jv"><button class="m02-j" type="button" data-h="'+(tartib[i]?1:0)+'"><b>A JAVOB</b>'+chap+'</button><button class="m02-j" type="button" data-h="'+(tartib[i]?0:1)+'"><b>B JAVOB</b>'+ong+'</button></div><p style="margin:8px 0 0;color:var(--text-2);font-size:.9rem">Qaysi javob <b>insonniki</b>? Ustiga bosing.</p><div class="m02-iz"></div><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn sm m02-k" type="button" style="display:none">Keyingi →</button></div>';
+      var bs=ich.querySelectorAll('.m02-j'), done=false;
+      bs.forEach(function(b){ b.addEventListener('click',function(){
+        if(done) return; done=true; var t=b.dataset.h==='1'; if(t) ball++;
+        bs.forEach(function(x){ x.classList.add(x.dataset.h==='1'?'tog':'not'); x.querySelector('b').textContent+= x.dataset.h==='1'?' · INSON':' · MASHINA'; });
+        var iz=ich.querySelector('.m02-iz'); iz.style.display='block'; iz.style.borderLeft='4px solid '+(t?'var(--ok)':'var(--bad)');
+        iz.innerHTML=(t?':ik-ok: <b>To‘g‘ri topdingiz.</b> ':':ik-xato: <b>Bu safar mashina sizni aldadi.</b> ')+q.e;
+        sc.textContent=(i+1)+' / '+Q.length+' · ball: '+ball;
+        var k=ich.querySelector('.m02-k'); k.style.display=''; k.addEventListener('click',function(){i++;chiz();});
+      }); });
+    }
+    aral(); chiz();
+  })();
+  </script>
+
+  <h3>1956: Dartmut — AI fan sifatida tug‘iladi</h3>
+  <p>1956-yil yozida AQShning Dartmut kollejida bir guruh olimlar yig‘ildi: <b>John McCarthy</b>, <b>Marvin Minsky</b>, axborot nazariyasining otasi <b>Claude Shannon</b> va boshqalar. Seminar taklifnomasida «o‘rganishning har bir jihatini mashina taqlid qila oladigan darajada aniq tasvirlash mumkin» degan g‘oya ilgari surilgan edi. Aynan shu munosabat bilan McCarthy <b>«artificial intelligence»</b> atamasini kiritdi.</p>
+  <div class="callout note"><span class="ct">Birinchi saboq</span><p>Dartmut ishtirokchilari tilni tushunish, abstrakt fikrlash kabi muammolarni bir necha yil ichida asosan hal qilish mumkin, deb o‘ylashgan. Bu vazifalar keyingi 60 yildan ortiq vaqt talab qildi. AI tarixidagi eng doimiy xato — <b>muddatlarni haddan tashqari qisqa baholash</b>.</p></div>
+
+  <h3>Birinchi dasturlar: perseptron va ELIZA</h3>
+  <p><b>1958-yilda</b> psixolog Frank Rosenblatt <b>perseptron</b>ni yaratdi — misollardan o‘rgana oladigan birinchi sun’iy neyron mashinasi. U oddiy shakllarni farqlashni o‘rgana olardi. Gazetalar uni yaqinda «yuradigan, gapiradigan va o‘zini anglaydigan» mashina deb yozdi — AI tarixidagi birinchi katta shov-shuv.</p>
+  <p><b>1966-yilda</b> Joseph Weizenbaum <b>ELIZA</b>ni yaratdi. Uning eng mashhur «DOCTOR» ssenariysi psixoterapevtga taqlid qilardi: foydalanuvchi gapidan kalit so‘z topib, oldindan yozilgan shablon bilan javob qaytarardi. Weizenbaum o‘zining kotibasi ham dastur bilan «yolg‘iz qolishni» so‘raganidan hayratga tushgan — odamlar oddiy dasturga ham his-tuyg‘u bog‘lab qo‘yishgan. Bu hodisa <b>ELIZA effekti</b> deb ataladi.</p>
+
+  <h3>Laboratoriya: 1966-yilgi chatbot bilan suhbatlashing</h3>
+  <p>Quyida ELIZA g‘oyasi asosida yozilgan o‘zbekcha mini-chatbot. U <b>hech narsani tushunmaydi</b>: gapingizdan kalit so‘z qidiradi va mos shablonni qaytaradi. Har bir javob ostida <b>qaysi qoida ishlaganini</b> ko‘rasiz. Tayyor tugmalarni bosing yoki o‘zingiz yozing — keyin o‘ngdagi panelda xuddi shu gapga zamonaviy til modeli qanday javob berishi mumkinligini (namuna) solishtiring.</p>
+  <div class="card" id="m02-eliza">
+    <style>
+      #m02-eliza .m02-eg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+      @media (max-width:760px){#m02-eliza .m02-eg{grid-template-columns:minmax(0,1fr)}}
+      #m02-eliza .m02-log{height:320px;overflow-y:auto;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);display:flex;flex-direction:column;gap:8px}
+      #m02-eliza .m02-b{max-width:88%;padding:9px 13px;border-radius:14px;line-height:1.45;font-size:.95rem}
+      #m02-eliza .m02-u{align-self:flex-end;background:var(--accent);color:var(--bg);border-bottom-right-radius:4px}
+      #m02-eliza .m02-e{align-self:flex-start;background:var(--surface);border:1px solid var(--line-2);border-bottom-left-radius:4px;font-family:var(--f-mono);font-size:.9rem}
+      #m02-eliza .m02-qd{display:block;margin-top:5px;font-size:.75rem;color:var(--text-2);font-family:var(--f-mono)}
+      #m02-eliza .m02-in{display:flex;gap:8px;margin-top:10px}
+      #m02-eliza .m02-in input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #m02-eliza .m02-pre{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+      #m02-eliza .m02-pre button{all:unset;cursor:pointer;padding:5px 11px;border-radius:99px;border:1px dashed var(--line-2);font-size:.85rem}
+      #m02-eliza .m02-pre button:hover{border-color:var(--accent);color:var(--accent)}
+      #m02-eliza .m02-llm{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface);line-height:1.5;font-size:.95rem}
+      #m02-eliza .m02-llm h5{margin:0 0 6px;font-size:.95rem;color:var(--accent-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-chat: ELIZA-1966 (o‘zbekcha qayta tiklangan nusxa)</h4>
+    <div class="m02-pre"></div>
+    <div class="m02-eg">
+      <div>
+        <div class="m02-log" aria-live="polite"></div>
+        <div class="m02-in"><input type="text" placeholder="Masalan: Men o‘zimni charchagan his qilyapman" aria-label="ELIZA’ga xabar"><button class="btn primary" type="button">:ik-yuborish:</button></div>
+      </div>
+      <div class="m02-llm"><h5>:ik-robot: Zamonaviy LLM qanday javob berardi (namuna)</h5><div class="m02-llm-t">Chap tomonda xabar yuboring — bu yerda solishtirish paydo bo‘ladi.</div></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m02-eliza'); if(!w) return;
+    var log=w.querySelector('.m02-log'), inp=w.querySelector('input'), llm=w.querySelector('.m02-llm-t');
+    var R=[
+      [/\b(salom|assalomu|assalom)\b/,["Salom. Sizni nima bezovta qilyapti?"],"salom"],
+      [/men (?:o‘zimni |o'zimni )?(.+?) his qil/,["Qachondan beri o‘zingizni $1 his qilyapsiz?","Nega o‘zingizni $1 his qilyapsiz deb o‘ylaysiz?"],"men … his qil"],
+      [/(charchadim|charchagan|charchoq)/,["Charchoqqa nima sabab bo‘lyapti deb o‘ylaysiz?"],"charcha-"],
+      [/(onam|otam|oilam|akam|opam|ukam|singlim|ota-onam)/,["Oilangiz haqida ko‘proq gapirib bering.","Oilangizdagi munosabatlar sizga qanday ta’sir qiladi?"],"oila so‘zlari"],
+      [/(imtihon|sessiya|nazorat|test)/,["Imtihon sizda qanday his uyg‘otadi?","Imtihon haqida o‘ylasangiz, xayolingizga birinchi nima keladi?"],"imtihon"],
+      [/chunki (.+)/,["Haqiqiy sabab shumi: «$1»?","Boshqa sabablar ham bo‘lishi mumkinmi?"],"chunki …"],
+      [/(hech kim|hech qachon|hamma)/,["Aniq shundaymi? Biror misol keltira olasizmi?"],"hech kim / hech qachon / hamma"],
+      [/(xafa|yomon|g‘amgin|qayg‘u|yolg‘iz|zerik)/,["Buni eshitib afsuslandim. Bunga nima sabab bo‘ldi deb o‘ylaysiz?","Bu holat sizda qachondan beri bor?"],"salbiy his"],
+      [/(xursand|baxtli|zo‘r|ajoyib)/,["Ajoyib! Sizni nima xursand qildi?"],"ijobiy his"],
+      [/\b(sen|siz) (kim|nima)/,["Biz siz haqingizda gaplashyapmiz, men haqimda emas."],"sen kim"],
+      [/\?\s*$/,["Nega bu savol sizni qiziqtiradi?","Bu savolga o‘zingiz qanday javob bergan bo‘lardingiz?"],"savol belgisi «?»"],
+      [/^(ha|albatta|xo‘p)\b/,["Ishonchingiz komil ekan. Davom eting."],"ha"],
+      [/\byo‘q\b/,["Nega «yo‘q» deyapsiz?"],"yo‘q"]
+    ];
+    var DEF=["Davom eting.","Tushunyapman. Bu haqda ko‘proq gapirib bering.","Bu siz uchun nimani anglatadi?","Qiziq… Nega shunday deb o‘ylaysiz?"], di=0;
+    var PRE=[
+      ["Salom","Salom! Men AI yordamchiman. Bugun sizga qanday yordam bera olaman — darslar, reja tuzish yoki biror savol bo‘yicha?"],
+      ["Men o‘zimni yolg‘iz his qilyapman","Buni aytganingiz yaxshi. Yolg‘izlik ko‘pchilikda, ayniqsa yangi joyga — masalan, universitetga — kelganda bo‘ladi. Xohlasangiz, birga o‘ylab ko‘ramiz: guruhdoshlar bilan tanishish, to‘garaklar… Agar bu his uzoq davom etsa, ishonchli odam yoki psixolog bilan gaplashish ham juda to‘g‘ri qadam."],
+      ["Ertaga imtihonim bor, qo‘rqyapman","Imtihon oldidan hayajon tabiiy. Qaysi fandan? Qolgan vaqtni rejalashtirib beraman: 1) asosiy mavzular ro‘yxati, 2) 25 daqiqalik takrorlash bloklari, 3) o‘zingizni sinash uchun 10 ta savol. Boshlaymizmi?"],
+      ["Onam meni tushunmaydi","Bu og‘ir tuyg‘u. Qanday vaziyatda shunday his qildingiz? Ba’zan ota-ona bilan suhbatni xotirjam vaqtda, «men» gaplari bilan («Men … deb his qildim») boshlash yordam beradi. Xohlasangiz, suhbatni qanday boshlashni birga o‘ylaymiz."],
+      ["O‘zbekistonning poytaxti qayer?","O‘zbekistonning poytaxti — Toshkent shahri. U mamlakatning eng katta shahri va asosiy iqtisodiy-madaniy markazi."],
+      ["Kvant fizikasini tushuntirib ber","Qisqasi: kvant fizikasi juda kichik zarralar (elektron, foton) qanday harakat qilishini o‘rganadi. U yerda kundalik tajribamizga zid narsalar bor: zarra bir vaqtda bir necha holatda bo‘lishi mumkin (superpozitsiya)… Qaysi darajada tushuntiray — maktab o‘quvchisigami yoki talabaga?"]
+    ];
+    function norm(s){ return s.toLowerCase().replace(/[ʻ'`´]/g,'‘').replace(/o‘/g,'o‘'); }
+    function javob(t){
+      var s=norm(t).trim();
+      for(var k=0;k<R.length;k++){
+        var m=s.match(R[k][0]);
+        if(m){ var sh=R[k][1][Math.floor(Math.random()*R[k][1].length)]; return [sh.replace('$1',(m[1]||'').replace(/^men /,'')),'qoida #'+(k+1)+': kalit «'+R[k][2]+'»']; }
+      }
+      var d=DEF[di%DEF.length]; di++; return [d,'mos qoida topilmadi → umumiy javob'];
+    }
+    function qosh(cls,html){ var d=document.createElement('div'); d.className='m02-b '+cls; d.innerHTML=html; log.appendChild(d); log.scrollTop=log.scrollHeight; }
+    function esc(s){ return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+    function yubor(t,l){
+      t=t.trim(); if(!t) return;
+      qosh('m02-u',esc(t)); var j=javob(t);
+      setTimeout(function(){ qosh('m02-e',esc(j[0])+'<span class="m02-qd">'+j[1]+'</span>'); },250);
+      llm.innerHTML= l ? '<p style="margin:0 0 8px">'+l+'</p><p style="margin:0;color:var(--text-2);font-size:.88rem">Farq: LLM gapning <b>ma’nosini</b> hisobga oladi, bilimga tayanadi va aniqlashtiruvchi savol beradi. ELIZA esa faqat kalit so‘zga qaraydi.</p>'
+        : '<p style="margin:0;color:var(--text-2)">O‘z gapingiz uchun tayyor namuna yo‘q. O‘ylab ko‘ring: zamonaviy chatbot bu gapga qanday javob berardi? ELIZA javobi bilan farqi nimada bo‘lardi? Uni haqiqiy AI vositasida sinab ko‘rishingiz mumkin (1-amaliy mashg‘ulot).</p>';
+    }
+    var pb=w.querySelector('.m02-pre');
+    PRE.forEach(function(p){ var b=document.createElement('button'); b.type='button'; b.textContent=p[0]; b.addEventListener('click',function(){ yubor(p[0],p[1]); }); pb.appendChild(b); });
+    w.querySelector('.m02-in button').addEventListener('click',function(){ yubor(inp.value,null); inp.value=''; inp.focus(); });
+    inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ yubor(inp.value,null); inp.value=''; } });
+    qosh('m02-e','Salom, men ELIZA. Sizni nima bezovta qilyapti?<span class="m02-qd">boshlang‘ich xabar</span>');
+  })();
+  </script>
+
+  <div class="table-wrap"><div class="cap">2.1-jadval. ELIZA (1966) va zamonaviy katta til modeli</div>
+  <table><thead><tr><th>Jihat</th><th>ELIZA</th><th>Zamonaviy LLM</th></tr></thead><tbody>
+    <tr><td>Qanday ishlaydi</td><td>Kalit so‘z + qo‘lda yozilgan shablon</td><td>Ulkan matnlardan o‘rganilgan qonuniyatlar asosida keyingi tokenni bashorat qiladi</td></tr>
+    <tr><td>Qoidalar</td><td>Bir necha o‘nlab, dasturchi yozgan</td><td>Qo‘lda yozilgan qoida yo‘q; milliardlab parametrlar o‘qitish jarayonida sozlanadi</td></tr>
+    <tr><td>Bilim</td><td>Yo‘q («Poytaxt qayer?» savoliga javob berolmaydi)</td><td>Ko‘p sohada keng bilim, lekin xato qilishi (gallyutsinatsiya) mumkin</td></tr>
+    <tr><td>Suhbat konteksti</td><td>Har gapni alohida ko‘radi</td><td>Butun suhbatni (kontekst oynasi doirasida) hisobga oladi</td></tr>
+    <tr><td>Xato turi</td><td>Kulgili, mavzudan chetga chiqqan javob</td><td>Ishonarli ko‘rinadigan, lekin noto‘g‘ri javob — bu xavfliroq</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">ELIZA effekti bugun</span><p>Oddiy 1966-yilgi dastur ham odamlarni «tushunadi» degan tuyg‘u uyg‘otgan bo‘lsa, bugungi chatbotlar bu effektni ko‘p barobar kuchaytiradi. Chatbotning iliq so‘zlari uning sizni «his qilayotgani»ni anglatmaydi. Jiddiy ruhiy qiyinchilikda AI emas, ishonchli inson yoki mutaxassis bilan gaplashing.</p></div>
+</section>
+
+<section class="sec" data-toc="AI qishlari va ML qaytishi" data-sub="2.2-mavzu">
+  <h2>AI «qish»lari, ekspert tizimlar va mashinali o‘qitishning qaytishi</h2>
+  <p class="lead-p">AI tarixi to‘g‘ri chiziq emas — u to‘lqinlardan iborat. Har bir to‘lqinda katta umid va moliyalash keladi, va’dalar bajarilmasa — hafsala va «qish».</p>
+  <figure class="fig">
+    <svg viewBox="0 0 680 230" role="img" aria-label="AI’ga qiziqish to‘lqinlari sxemasi">
+      <g font-family="Inter, Segoe UI, sans-serif" font-size="12">
+        <line x1="40" y1="190" x2="660" y2="190" stroke="#8F89B8" stroke-width="1.5"/>
+        <line x1="40" y1="20" x2="40" y2="190" stroke="#8F89B8" stroke-width="1.5"/>
+        <text x="46" y="30" fill="#8F89B8">qiziqish va moliyalash (sxematik)</text>
+        <rect x="160" y="22" width="70" height="168" fill="#60A5FA" fill-opacity=".12"/><text x="195" y="182" fill="#60A5FA" text-anchor="middle">1-qish</text>
+        <rect x="335" y="22" width="65" height="168" fill="#60A5FA" fill-opacity=".12"/><text x="367" y="182" fill="#60A5FA" text-anchor="middle">2-qish</text>
+        <path d="M40 170 C70 150 100 80 135 70 C160 64 175 150 200 160 C225 168 240 120 275 80 C300 55 320 70 335 120 C350 165 380 170 410 150 C450 125 480 115 520 105 C560 90 590 40 650 25" fill="none" stroke="#A78BFA" stroke-width="3"/>
+        <g fill="#EEEBFF" text-anchor="middle" font-size="11">
+          <text x="80" y="206" fill="#8F89B8">1956</text><text x="160" y="206" fill="#8F89B8">~1974</text><text x="230" y="206" fill="#8F89B8">1980</text><text x="300" y="206" fill="#8F89B8">1980-y.</text><text x="337" y="222" fill="#8F89B8">~1987</text><text x="400" y="206" fill="#8F89B8">~1993</text><text x="470" y="206" fill="#8F89B8">1997</text><text x="560" y="206" fill="#8F89B8">2012</text><text x="640" y="206" fill="#8F89B8">2022</text>
+        </g>
+        <text x="135" y="62" fill="#2DD4BF" text-anchor="middle">Dartmut, perseptron</text>
+        <text x="282" y="70" fill="#2DD4BF" text-anchor="middle">ekspert tizimlar</text>
+        <text x="520" y="96" fill="#2DD4BF" text-anchor="middle">ML, chuqur o‘qitish</text>
+        <text x="612" y="45" fill="#FBBF24" text-anchor="end">ChatGPT davri — ?</text>
+      </g>
+    </svg>
+    <figcaption><b>2.2-rasm.</b> AI’ga qiziqish to‘lqinlari (sxematik, aniq raqamlarsiz). Bugungi cho‘qqidan keyin nima bo‘lishini hech kim aniq bilmaydi.</figcaption>
+  </figure>
+
+  <h3>Birinchi qish (taxminan 1974–1980)</h3>
+  <p>1969-yilda Marvin Minsky va Seymour Papert <b>«Perceptrons»</b> kitobida bir qatlamli perseptron ba’zi oddiy masalalarni (masalan, «yoki-yoki» — XOR mantiqini) umuman hal qila olmasligini matematik isbotlashdi. Bunga qo‘shimcha: kompyuterlar sekin, xotira juda kam, raqamli ma’lumot deyarli yo‘q edi. Va’da qilingan mashina tarjimasi va «aqlli robotlar» paydo bo‘lmadi. Natijada hukumatlar va tashkilotlar moliyalashni keskin qisqartirdi — bu davr <b>birinchi AI qishi</b> deb ataladi.</p>
+
+  <h3>1980-yillar: ekspert tizimlar</h3>
+  <p>Keyingi to‘lqin boshqacha g‘oyaga tayandi: «Agar mashina o‘zi o‘rganolmasa, unga mutaxassis bilimini qoidalar ko‘rinishida yozib beramiz». <b>Ekspert tizim</b> — yuzlab, ba’zan minglab «AGAR … U HOLDA …» qoidalaridan iborat dastur.</p>
+  <pre class="code"><span class="code-cap">ekspert tizim qoidalari (soddalashtirilgan misol)</span>AGAR  harorat &gt; 38 VA yo‘tal = bor VA davomiylik &gt; 3 kun
+U HOLDA  tavsiya = "shifokorga murojaat qiling"  (ishonch: 0.8)
+
+AGAR  barg_rangi = sariq VA dog‘lar = jigarrang
+U HOLDA  ehtimoliy_kasallik = "zamburug‘li kasallik"  (ishonch: 0.6)</pre>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">:ik-ok: Kuchli tomoni</h4><p>Tushunarli: har bir xulosaning qaysi qoidadan kelib chiqqanini ko‘rsatish mumkin. AI ilk bor kompaniyalarga real pul ishlab bera boshladi.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">:ik-xato: Zaif tomoni</h4><p>Qoidalarni yozish juda qimmat va sekin; dunyo o‘zgarsa — hammasini qayta yozish kerak; qoidada yo‘q holatda tizim «sinadi» (mo‘rtlik). Bu ikkinchi qishga olib keldi.</p></div>
+  </div>
+
+  <h3>Ikkinchi qish (taxminan 1987–1993) va undan saboq</h3>
+  <p>Ekspert tizimlar bozori qulab tushdi: ular qimmat edi, yangilash qiyin edi, oddiy shaxsiy kompyuterlar esa ko‘p vazifani arzonroq bajara boshladi. AI so‘zi bir muddat «yomon obro‘»ga ega bo‘ldi — tadqiqotchilar o‘z ishlarini «mashinali o‘qitish», «statistik usullar» kabi boshqa nomlar bilan atashni afzal ko‘rishdi.</p>
+
+  <h3>Mashinali o‘qitishning qaytishi</h3>
+  <p>Shu orada jimgina muhim ish qilinayotgan edi. <b>1986-yilda</b> David Rumelhart, Geoffrey Hinton va Ronald Williams ko‘p qatlamli neyron tarmoqlarni <b>orqaga tarqalish</b> (backpropagation) usuli bilan o‘qitishni ommalashtirdi — bu «Perceptrons» kitobidagi cheklovni yengishga imkon berdi. 1990-yillarda internet paydo bo‘lishi bilan <b>ma’lumot</b> ko‘paydi, kompyuterlar tezlashdi va qoidalar o‘rniga <b>ma’lumotdan o‘rganish</b> asosiy yondashuvga aylandi.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-oyin: 1997 — Deep Blue</h4><p>IBM’ning Deep Blue kompyuteri jahon chempioni Garri Kasparovni shaxmatda yutdi. Ramziy g‘alaba — lekin Deep Blue asosan sekundiga juda ko‘p yurishni ko‘rib chiqish va qo‘lda sozlangan baholash bilan yutgan. Bu hali «o‘rganuvchi» AI emas edi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-mikrofon: 2011 — Watson va Siri</h4><p>IBM Watson «Jeopardy!» viktorinasida eng kuchli ishtirokchilarni yutdi; Apple esa Siri ovozli yordamchisini iPhone’ga qo‘shdi. AI millionlab odamning cho‘ntagiga kirdi.</p></div>
+  </div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 2.2-mavzu"><script type="application/json">
+  [{"s":"AI qishlarining asosiy sabablaridan biri — bajarilmagan haddan tashqari va’dalar.","a":true,"e":"Katta kutilmalar → natija yo‘q → moliyalash qisqaradi."},
+   {"s":"Ekspert tizimlar ma’lumotdan o‘zi o‘rganardi.","a":false,"e":"Ular qo‘lda yozilgan «AGAR … U HOLDA …» qoidalariga tayangan."},
+   {"s":"1986-yilda ommalashgan orqaga tarqalish usuli ko‘p qatlamli tarmoqlarni o‘qitishga imkon berdi.","a":true,"e":"Rumelhart, Hinton, Williams ishi."},
+   {"s":"Deep Blue 1997-yilda o‘zi o‘rganib, Go o‘yinida chempionni yutgan.","a":false,"e":"Deep Blue shaxmatda Kasparovni yutgan; Go’da Li Sedolni 2016-yilda AlphaGo yutgan."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Chuqur o‘qitish inqilobi" data-sub="2.3-mavzu">
+  <h2>Chuqur o‘qitish inqilobi: ImageNet, AlphaGo va Transformer</h2>
+  <p class="lead-p">2012-yildan keyin AI sohasida haqiqiy portlash ro‘y berdi. Neyron tarmoq g‘oyasi yangilik emas edi — yangi bo‘lgani uchta ingredientning bir vaqtda yetilishi edi.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-baza:</div><h4>Ma’lumot</h4><p>Internet, smartfonlar va ijtimoiy tarmoqlar milliardlab rasm va matn yaratdi. ImageNet kabi katta belgilangan to‘plamlar paydo bo‘ldi.</p></div>
+    <div class="feature"><div class="ic">:ik-tez:</div><h4>Hisoblash quvvati</h4><p>Kompyuter o‘yinlari uchun yaratilgan videokartalar (GPU) neyron tarmoq hisob-kitoblarini juda tez bajarishi ma’lum bo‘ldi.</p></div>
+    <div class="feature"><div class="ic">:ik-pazl:</div><h4>Algoritmlar</h4><p>Orqaga tarqalish, yangi faollashtirish funksiyalari va o‘qitish usullari chuqur (ko‘p qatlamli) tarmoqlarni barqaror o‘qitishga imkon berdi.</p></div>
+  </div>
+
+  <h3>2012: AlexNet va ImageNet</h3>
+  <p><b>ImageNet</b> — millionlab rasm va minglab toifadan iborat ulkan belgilangan to‘plam (uning tashabbuskori — olim Fei-Fei Li). Har yili unda rasm tanish tanlovi o‘tkazilardi. 2012-yilda Geoffrey Hinton shogirdlari yaratgan <b>AlexNet</b> chuqur neyron tarmog‘i GPU’larda o‘qitilib, raqiblarini katta farq bilan ortda qoldirdi. Shundan keyin deyarli butun soha chuqur o‘qitishga o‘tdi: yuzni tanish, tibbiy tasvirlar, avtomobil kameralari — hammasi tez yaxshilandi.</p>
+
+  <h3>2016: AlphaGo va «37-yurish»</h3>
+  <p>Go — qadimiy Sharq o‘yini. Unda mumkin bo‘lgan holatlar soni shu qadar ko‘pki, Deep Blue kabi «hammasini hisoblab chiqish» imkonsiz. Google DeepMind’ning <b>AlphaGo</b> dasturi inson o‘yinlaridan va o‘zi bilan o‘zi o‘ynab o‘rgandi va 2016-yilda dunyoning eng kuchli o‘yinchilaridan biri <b>Li Sedolni 4:1</b> hisobida yutdi. Ikkinchi o‘yindagi «37-yurish»ni sharhlovchilar avval xato deb o‘ylashgan — keyin uning chuqur strategiya ekani ma’lum bo‘ldi. Li Sedol esa to‘rtinchi o‘yinda AlphaGo’ni yutib, insonning ham «kutilmagan yurish» qila olishini ko‘rsatdi.</p>
+
+  <h3>2017: Transformer — «diqqat — sizga kerak bo‘lgan yagona narsa»</h3>
+  <p>Google tadqiqotchilari «Attention Is All You Need» («Diqqat — sizga kerak bo‘lgan yagona narsa») maqolasida <b>Transformer</b> arxitekturasini taklif qilishdi. Uning asosiy g‘oyasi — <b>diqqat mexanizmi</b> (attention): har bir so‘z gapdagi boshqa barcha so‘zlarga «qaraydi» va qaysi biri o‘zi uchun muhimligini aniqlaydi.</p>
+  <div class="callout info"><span class="ct">Misol: diqqat qanday ishlaydi</span><p>«Talaba kitobni stolga qo‘ydi, chunki <b>u</b> og‘ir edi» — bu yerda «u» kitobmi yoki talabami? Siz bir zumda «kitob» deysiz. Transformer ham «u» so‘zini qayta ishlaganda «kitob» va «og‘ir» so‘zlariga ko‘proq «diqqat» qaratishni o‘rganadi. Eski modellar gapni so‘zma-so‘z ketma-ket o‘qib, uzun gaplarda bunday bog‘lanishlarni «unutib» qo‘yardi; Transformer esa butun matnni bir vaqtda ko‘radi va GPU’larda juda tez o‘qitiladi.</p></div>
+  <p>Chuqur o‘qitishning fandagi eng katta natijalaridan biri — AlphaFold 2 (2020): oqsil tuzilishini bashorat qilishda inqilob qilgan model. 2024-yilda uning mualliflari Demis Hassabis va John Jumper (David Baker bilan birga) kimyo bo‘yicha, neyron tarmoqlar asoschilari John Hopfield va Geoffrey Hinton esa fizika bo‘yicha Nobel mukofotini olishdi.</p>
+
+  <div class="w-match" data-title="Voqea va uning ahamiyati"><script type="application/json">
+  [["AlexNet (2012)","Chuqur o‘qitish inqilobini boshlab berdi"],["AlphaGo (2016)","Go o‘yinida Li Sedolni 4:1 hisobida yutdi"],["Transformer (2017)","Zamonaviy chatbotlar arxitekturasi"],["ImageNet","Millionlab belgilangan rasm to‘plami"],["GPU","Neyron tarmoqlarni tez o‘qitish uchun «o‘yin» videokartalari"],["AlphaFold","Oqsil tuzilishini bashorat qiladi; 2024 Nobel"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="LLM davri" data-sub="2.4-mavzu">
+  <h2>Katta til modellari davri: ChatGPT dan bugungi kungacha</h2>
+  <p class="lead-p">Transformer paydo bo‘lgach, tadqiqotchilar oddiy, lekin kuchli g‘oyani sinab ko‘rishdi: modelni juda katta matnlarda «keyingi so‘zni bashorat qilish»ga o‘rgatsak-chi? Bu g‘oya bugungi chatbotlarga olib keldi.</p>
+
+  <h3>GPT-1 dan GPT-3 gacha: kattalik yangi qobiliyat beradi</h3>
+  <p><b>2018-yilda</b> OpenAI GPT-1, Google esa BERT modelini e’lon qildi. <b>2020-yilda</b> chiqqan <b>GPT-3</b> 175 mlrd parametrga ega edi va hammani hayratga soldi: unga bir nechta misol ko‘rsatilsa, u maxsus o‘qitilmagan yangi vazifani ham bajara olardi. Model kattalashgani sari yangi qobiliyatlar paydo bo‘layotgani ko‘rindi — bu AI kompaniyalarini yanada katta modellar qurishga undadi.</p>
+
+  <h3>2022-yil 30-noyabr: ChatGPT</h3>
+  <p>2022-yilda rasm generatorlari — DALL·E 2, Midjourney, Stable Diffusion — matndan rasm yasashni ommaga ochdi. 30-noyabrda esa OpenAI <b>ChatGPT</b>ni bepul chiqardi. U texnologik jihatdan mutlaqo yangi emas edi, lekin <b>oddiy suhbat oynasi</b> orqali har kim foydalana olardi. Taxminan 2 oyda u 100 mln foydalanuvchiga yetdi — o‘sha paytdagi tarixdagi eng tez o‘sgan ilova.</p>
+
+  <h3>2023–2026: raqobat, fikrlovchi modellar va agentlar</h3>
+  <div class="table-wrap"><div class="cap">2.2-jadval. LLM davrining asosiy voqealari</div>
+  <table><thead><tr><th>Yil</th><th>Voqea</th><th>Nimani o‘zgartirdi</th></tr></thead><tbody>
+    <tr><td>2023</td><td>OpenAI GPT-4, <span class="ai-logo" role="img" aria-label="Claude"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D97757" fill-rule="evenodd" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span> Anthropic Claude (mart), <span class="ai-logo" role="img" aria-label="Google Gemini"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4285F4" fill-rule="evenodd" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span> Google Bard, <span class="ai-logo" role="img" aria-label="Meta AI"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0866FF" fill-rule="evenodd" aria-hidden="true"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg></span> Meta Llama (ochiq model)</td><td>Bitta chatbot emas, raqobatli bozor paydo bo‘ldi; ochiq modellar har kimga yuklab olish imkonini berdi</td></tr>
+    <tr><td>2024</td><td>Bard → <span class="ai-logo" role="img" aria-label="Google Gemini"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4285F4" fill-rule="evenodd" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span> Gemini (fevral); EU AI Act kuchga kirdi (1-avgust); OpenAI o1 — «fikrlovchi» model (sentyabr); AI bo‘yicha Nobel mukofotlari; O‘zbekistonda AI strategiyasi (oktyabr)</td><td>Modellar javobdan oldin «o‘ylay» boshladi; davlatlar AI’ni tartibga sola boshladi</td></tr>
+    <tr><td>2025</td><td><span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span> DeepSeek-R1 bepul va ochiq chiqdi (yanvar); 27-yanvarda Nvidia aksiyalari bir kunda ~17% tushdi; AI agentlar ommalashdi</td><td>Kuchli AI arzonlashdi va tarqaldi; AI «javob beruvchi»dan «ish bajaruvchi»ga aylanmoqda</td></tr>
+    <tr><td>2026</td><td>Bozor ulushi: <span class="ai-logo" role="img" aria-label="ChatGPT (OpenAI)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span> ChatGPT ~46% (may, birinchi marta 50% dan past), <span class="ai-logo" role="img" aria-label="Google Gemini"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4285F4" fill-rule="evenodd" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span> Gemini ~28%, <span class="ai-logo" role="img" aria-label="Claude"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D97757" fill-rule="evenodd" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span> Claude ~10%, <span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span> DeepSeek 5% dan kam</td><td>Ko‘p o‘yinchili raqobat (Sensor Tower baholari; 2026-yil holatiga ko‘ra, raqamlar taxminiy)</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Fikrlovchi modellar (reasoning models)</span><p>2024-yildan boshlab «fikrlovchi» modellar keng tarqaldi: ular javob berishdan oldin ichki «qoralama»da masalani bosqichma-bosqich yechadi. Matematika, dasturlash va mantiq masalalarida natija sezilarli yaxshilandi, lekin javob sekinroq va qimmatroq. Bu mavzu 7-ma’ruza va 8-amaliy mashg‘ulotda batafsil ko‘riladi.</p></div>
+
+  <h3>Bugungi manzara: beshta asosiy vosita</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0"><span style="font-size:1.6rem"><span class="ai-logo" role="img" aria-label="ChatGPT (OpenAI)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span></span> ChatGPT</h4><p>OpenAI, AQSh. 2022-yildan; bozor yetakchisi. Oyiga 1 mlrd dan ortiq foydalanuvchi (2026-yil holatiga ko‘ra, Sensor Tower bahosi).</p></div>
+    <div class="card"><h4 style="margin-top:0"><span style="font-size:1.6rem"><span class="ai-logo" role="img" aria-label="Google Gemini"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4285F4" fill-rule="evenodd" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span></span> Gemini</h4><p>Google DeepMind. 2023-yilda Bard nomi bilan chiqqan; Android, Gmail, Docs bilan integratsiya.</p></div>
+    <div class="card"><h4 style="margin-top:0"><span style="font-size:1.6rem"><span class="ai-logo" role="img" aria-label="Claude"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D97757" fill-rule="evenodd" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span></span> Claude</h4><p>Anthropic, AQSh. 2023-yil martdan; uzun hujjatlar, yozish va dasturlashda kuchli.</p></div>
+    <div class="card"><h4 style="margin-top:0"><span style="font-size:1.6rem"><span class="ai-logo" role="img" aria-label="Microsoft Copilot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0EA5E9" fill-rule="evenodd" aria-hidden="true"><path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"></path></svg></span></span> Microsoft Copilot</h4><p>Windows, Edge va Microsoft 365 (Word, Excel, PowerPoint) ichida; asosan OpenAI modellari asosida.</p></div>
+    <div class="card"><h4 style="margin-top:0"><span style="font-size:1.6rem"><span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span></span> DeepSeek</h4><p>Xitoy, 2023-yildan. 2025-yilda ochiq R1 modeli bilan dunyoni larzaga keltirdi; maxfiylik bo‘yicha savollar bor.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-info: Muhim eslatma</h4><p>Bu raqam va tavsiflar <b>2026-yil holatiga ko‘ra</b> berilgan va juda tez o‘zgaradi. Batafsil taqqoslash — 8-ma’ruzada.</p></div>
+  </div>
+
+  <h3>Tarixdan saboqlar</h3>
+  <ol class="num-list">
+    <li><b>Muddatlarga ehtiyot bo‘ling.</b> 1956-yilda «bir necha yilda» deyilgan ishlar 60 yildan ortiq vaqt oldi. «AGI 2 yilda keladi» kabi gaplarni ham tanqidiy tinglang.</li>
+    <li><b>Shov-shuv va qish almashinadi.</b> Har bir yutuqdan keyin ortiqcha va’da, keyin hafsala keladi. Bugungi texnologiya foydali — lekin har bir va’da ham bajarilmaydi.</li>
+    <li><b>G‘oya + ma’lumot + hisoblash.</b> Neyron tarmoq g‘oyasi 1943-yildan bor edi; u faqat ma’lumot va GPU yetilganda «portladi».</li>
+    <li><b>ELIZA effekti abadiy.</b> Odamlar «gapiradigan» dasturga doim inson xususiyatlarini bog‘laydi — bu sizni ham chalg‘itishi mumkin.</li>
+  </ol>
+
+  <div class="w-order" data-title="Voqealarni xronologik tartibga keltiring" data-desc="Eng eskisidan eng yangisiga qarab tartiblang (sudrang yoki ↑ ↓ bosing)."><script type="application/json">
+  ["Turing «Computing Machinery and Intelligence» maqolasi","Dartmut konferensiyasi, «artificial intelligence» atamasi","ELIZA chatboti","Deep Blue Kasparovni yutdi","AlexNet ImageNet tanlovida g‘olib","AlphaGo Li Sedolni yutdi","Transformer maqolasi","ChatGPT chiqdi","DeepSeek-R1 ochiq model sifatida chiqdi"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri fikr</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«AI 2022-yilda ChatGPT bilan paydo bo‘lgan»</td><td>AI fani 1956-yilda shakllangan, g‘oyalari 1940-yillardan boshlanadi. ChatGPT — uzoq yo‘lning bir bosqichi.</td></tr>
+    <tr><td>«Turing testidan o‘tgan mashina — aqlli»</td><td>Test taqlid qilish qobiliyatini o‘lchaydi. Bugungi modellar qisqa suhbatda insonga o‘xshay oladi, lekin bu ularning tushunishi yoki ongi borligini isbotlamaydi.</td></tr>
+    <tr><td>«Deep Blue AlphaGo kabi o‘zi o‘rgangan»</td><td>Deep Blue asosan ulkan hisoblash va qo‘lda sozlangan baholashga tayangan; AlphaGo esa neyron tarmoqlar bilan o‘rgangan.</td></tr>
+    <tr><td>«AI qishlari AI ilmi butunlay to‘xtagan davrlar»</td><td>Qishda moliyalash va qiziqish kamaygan, lekin ishlar davom etgan: backpropagation (1986) aynan qishlar orasida ommalashgan.</td></tr>
+    <tr><td>«ChatGPT — Transformer’ni ixtiro qilgan»</td><td>Transformer 2017-yilda Google tadqiqotchilari maqolasida taklif qilingan; GPT modellari uni ishlatadi.</td></tr>
+    <tr><td>Sanalarni internetdagi tasodifiy postdan olish</td><td>Tarixiy faktlarni ensiklopediya, rasmiy manba yoki ilmiy maqola bilan tekshiring — AI ham sanalarni chalkashtirishi mumkin.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li><b>1943</b> sun’iy neyron · <b>1950</b> Turing testi · <b>1956</b> Dartmut, «AI» atamasi · <b>1958</b> perseptron · <b>1966</b> ELIZA.</li>
+    <li>AI qishlari: <b>~1974–1980</b> va <b>~1987–1993</b>; sabab — bajarilmagan va’dalar. 1980-yillar — ekspert tizimlar.</li>
+    <li><b>1986</b> backpropagation · <b>1997</b> Deep Blue · <b>2011</b> Watson, Siri.</li>
+    <li><b>2012</b> AlexNet · <b>2016</b> AlphaGo 4:1 · <b>2017</b> Transformer — uch ingredient: ma’lumot, GPU, algoritmlar.</li>
+    <li><b>2018</b> GPT-1, BERT · <b>2020</b> GPT-3 · <b>2022</b> ChatGPT · <b>2023</b> Claude, Bard, Llama · <b>2024</b> fikrlovchi modellar, Nobel · <b>2025</b> DeepSeek-R1, agentlar.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-chat:</span><b>ELIZA → ChatGPT</b>Kalit so‘z va shablondan milliardlab parametrli modelgacha — 56 yil.</div>
+    <div><span class="e">:ik-oyin:</span><b>Shaxmat → Go</b>«Hammasini hisoblash»dan «o‘zi o‘ynab o‘rganish»ga.</div>
+    <div><span class="e">:ik-tarozi:</span><b>Saboq</b>Har bir shov-shuvdan keyin hafsala keladi — xolis bo‘ling.</div>
+  </div>
+  <div class="w-match" data-title="Shaxs va uning hissasi"><script type="application/json">
+  [["Alan Turing","«Mashinalar fikrlay oladimi?» — taqlid o‘yini (1950)"],["John McCarthy","«Artificial intelligence» atamasi (1956)"],["Frank Rosenblatt","Perseptron (1958)"],["Joseph Weizenbaum","ELIZA chatboti (1966)"],["Geoffrey Hinton","Backpropagation’ni ommalashtirish, AlexNet, 2024 Nobel (fizika)"],["Demis Hassabis","DeepMind rahbari, AlphaFold, 2024 Nobel (kimyo)"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="2-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Alan Turing «Computing Machinery and Intelligence» maqolasini qachon chop etgan?","o":["1950-yil","1943-yil","1956-yil","1966-yil"],"a":0,"e":"1950-yil; maqolada «taqlid o‘yini» taklif qilingan."},
+   {"q":"Turing testining mohiyati nima?","o":["Hakam yozma suhbatda mashinani insondan ajrata oladimi — shuni tekshirish","Mashinaning hisoblash tezligini o‘lchash","Robotning yurishini sinash","Mashinaning shaxmat o‘ynashini tekshirish"],"a":0,"e":"Faqat yozma muloqot; agar hakam ajrata olmasa — mashina testdan o‘tgan."},
+   {"q":"«Artificial intelligence» atamasi qaysi voqea bilan bog‘liq?","o":["1956-yilgi Dartmut konferensiyasi","1997-yilgi Deep Blue o‘yini","2022-yilda ChatGPT chiqishi","1966-yilda ELIZA yaratilishi"],"a":0,"e":"John McCarthy Dartmut seminari munosabati bilan kiritgan."},
+   {"q":"ELIZA qanday ishlagan?","o":["Kalit so‘zlarni topib, oldindan yozilgan shablon bilan javob qaytargan","Internetdan javob qidirgan","Neyron tarmoq bilan matn yaratgan","Operator inson javob yozgan"],"a":0,"e":"Qoidaga asoslangan, ma’noni tushunmaydigan dastur."},
+   {"q":"AI qishlarining asosiy sababi nima edi?","o":["Bajarilmagan haddan tashqari va’dalar, sekin kompyuterlar va ma’lumot yetishmasligi tufayli moliyalash qisqarishi","Kompyuterlar taqiqlangani","Olimlar AI’dan qo‘rqib qolgani","Internet o‘chib qolgani"],"a":0,"e":"Umid → hafsala → moliyalash qisqarishi."},
+   {"q":"Ekspert tizimlarning asosiy zaifligi nima edi?","o":["Qoidalarni qo‘lda yozish qimmat, tizim esa qoidada yo‘q holatda «sinardi»","Ular juda ko‘p ma’lumot talab qilgan","Ular faqat rasm bilan ishlagan","Ular juda ijodiy bo‘lgan"],"a":0,"e":"Mo‘rtlik va yangilash qiyinligi."},
+   {"q":"2012-yilda chuqur o‘qitish inqilobini boshlab bergan voqea qaysi?","o":["AlexNet’ning ImageNet tanlovidagi g‘alabasi","ChatGPT chiqishi","Deep Blue g‘alabasi","Transformer maqolasi"],"a":0,"e":"AlexNet GPU’larda o‘qitilgan chuqur tarmoq edi."},
+   {"q":"AlphaGo 2016-yilda Li Sedolni qanday hisobda yutgan?","o":["4:1","5:0","3:2","2:1"],"a":0,"e":"4:1 — Li Sedol bitta o‘yinni yutgan."},
+   {"q":"Zamonaviy chatbotlar asosidagi Transformer arxitekturasi qachon va kim tomonidan taklif qilingan?","o":["2017-yil, Google tadqiqotchilari","2022-yil, OpenAI","1986-yil, Hinton","2012-yil, AlexNet mualliflari"],"a":0,"e":"«Attention Is All You Need» maqolasi."},
+   {"q":"ChatGPT qachon chiqqan va taxminan qancha vaqtda 100 mln foydalanuvchiga yetgan?","o":["2022-yil 30-noyabr; ~2 oy","2020-yil; ~1 yil","2023-yil mart; ~1 hafta","2018-yil; ~5 yil"],"a":0,"e":"O‘sha paytdagi eng tez o‘sgan ilova."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>1943-yilgi McCulloch–Pitts modeli nima edi va u nima uchun muhim?</summary><p>Miyadagi neyronning soddalashtirilgan matematik modeli: kirish signallari yig‘iladi va chegaradan oshsa neyron «yonadi». Bugungi barcha neyron tarmoqlar shu g‘oyaga borib taqaladi.</p></details>
+    <details class="qa"><summary>Turing testini tushuntiring. Uning bugungi cheklovi nimada?</summary><p>Hakam yozma muloqotda mashina va insonni ajratishga harakat qiladi; ajrata olmasa — mashina «o‘tgan». Cheklovi: test taqlidni o‘lchaydi; bugungi modellar qisqa suhbatda insonga o‘xshay oladi, lekin bu tushunish yoki ong borligini isbotlamaydi.</p></details>
+    <details class="qa"><summary>Dartmut konferensiyasi AI tarixida qanday o‘rin tutadi?</summary><p>1956-yilda AI alohida ilmiy soha sifatida shakllandi; John McCarthy «artificial intelligence» atamasini kiritdi. Ishtirokchilarning haddan tashqari nekbin bashoratlari keyingi hafsalalarga sabab bo‘ldi.</p></details>
+    <details class="qa"><summary>ELIZA va zamonaviy LLM o‘rtasidagi uchta asosiy farqni ayting.</summary><p>ELIZA qo‘lda yozilgan qoidalar bilan, LLM o‘rganilgan parametrlar bilan ishlaydi; ELIZA’da bilim yo‘q, LLM’da keng bilim bor; ELIZA har gapni alohida ko‘radi, LLM butun suhbat kontekstini hisobga oladi.</p></details>
+    <details class="qa"><summary>«ELIZA effekti» nima va u bugun nima uchun muhim?</summary><p>Odamlarning oddiy dasturga ham tushunish va his-tuyg‘u bog‘lashi. Bugungi chatbotlar insonga juda o‘xshab yozgani uchun bu effekt kuchli: AI’ning iliq so‘zlari uning «his qilishi»ni anglatmaydi.</p></details>
+    <details class="qa"><summary>AI qishlari qachon bo‘lgan va ularning sabablari nima?</summary><p>Taxminan 1974–1980 va 1987–1993. Sabablari: bajarilmagan va’dalar, sekin kompyuterlar, ma’lumot yetishmasligi, ekspert tizimlarning qimmat va mo‘rtligi — natijada moliyalash qisqardi.</p></details>
+    <details class="qa"><summary>Chuqur o‘qitish inqilobining uchta omili qaysilar?</summary><p>Katta ma’lumot (internet, ImageNet), hisoblash quvvati (GPU) va takomillashgan algoritmlar (backpropagation, yangi o‘qitish usullari).</p></details>
+    <details class="qa"><summary>Transformer’dagi «diqqat» mexanizmini oddiy misol bilan tushuntiring.</summary><p>Har bir so‘z gapdagi boshqa so‘zlarga «qarab», qaysi biri muhimligini aniqlaydi. «Talaba kitobni stolga qo‘ydi, chunki u og‘ir edi» — «u» so‘zi uchun «kitob» va «og‘ir» so‘zlari muhim.</p></details>
+    <details class="qa"><summary>2022–2026-yillardagi LLM davrining asosiy bosqichlarini ayting.</summary><p>2022 — ChatGPT; 2023 — GPT-4, Claude, Bard, Llama; 2024 — Gemini nomi, fikrlovchi modellar, EU AI Act, Nobel mukofotlari; 2025 — DeepSeek-R1, AI agentlar; 2026 — raqobat kuchayishi, ChatGPT ulushi 50% dan pastga tushishi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Kurs dasturidagi mustaqil ta’lim mavzusi: <b>«AI tarixidan bitta voqea yoki shaxs haqida 1 sahifalik ma’lumotnoma tayyorlash»</b> (4 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi voqea yoki shaxs haqida kamida <b>3 ta ishonchli manba</b> toping (ensiklopediya, universitet yoki muzey sayti, ilmiy maqola, rasmiy kompaniya blogi). AI’dan foydalansangiz — undagi har bir sana va faktni manba bilan tekshiring.</li>
+    <li>1 sahifalik ma’lumotnoma yozing: <b>kim/nima</b>, <b>qachon va qayerda</b>, <b>nima qilingan</b>, <b>nega muhim</b>, <b>qanday tanqid yoki cheklovlari bor</b>.</li>
+    <li>Ma’lumotnomaga kichik vaqt chizig‘i (kamida 4 ta sana) va manbalar ro‘yxatini qo‘shing.</li>
+    <li>Oxirida bitta gap: «Bu voqea bugungi AI vositalariga shunday ta’sir qilgan: …»</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq (voqea yoki shaxs)"><script type="application/json">
+  ["Alan Turing va 1950-yilgi «taqlid o‘yini» maqolasi","Dartmut konferensiyasi (1956) va John McCarthy","Frank Rosenblatt va perseptron (1958)","Joseph Weizenbaum, ELIZA (1966) va «ELIZA effekti»","Minsky–Papert «Perceptrons» kitobi va birinchi AI qishi","1980-yillardagi ekspert tizimlar va ikkinchi AI qishi","IBM Deep Blue va Garri Kasparov (1997)","IBM Watson «Jeopardy!»da (2011) va Apple Siri","AlexNet, ImageNet va Fei-Fei Li (2012)","AlphaGo va Li Sedol (2016)","«Attention Is All You Need» — Transformer (2017)","AlphaFold va 2024-yilgi Nobel mukofotlari"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Faktlar va sanalar to‘g‘ri, kamida 3 ta ishonchli manbaga tayangan</td><td>2</td></tr>
+    <tr><td>«Nega muhim» va «cheklovlari» bo‘limlari mustaqil fikr bilan yozilgan</td><td>1</td></tr>
+    <tr><td>Vaqt chizig‘i (4+ sana) va manbalar ro‘yxati bor</td><td>1</td></tr>
+    <tr><td>Hajmi 1 sahifa, savodli va tushunarli; AI’dan foydalanilgan bo‘lsa — bu ochiq ko‘rsatilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Boshlanish</b>1943 — sun’iy neyron, 1950 — Turing testi, 1956 — Dartmut va «AI» atamasi.</div>
+    <div><b>Ilk dasturlar</b>1958 — perseptron, 1966 — ELIZA: tushunmasdan «gaplashadigan» chatbot.</div>
+    <div><b>Qishlar</b>~1974–1980 va ~1987–1993: ortiqcha va’dalar → hafsala → moliyalash qisqarishi.</div>
+    <div><b>Qoidadan ma’lumotga</b>Ekspert tizimlar mo‘rt chiqdi; 1986 backpropagation va internet ma’lumoti ML’ni qaytardi.</div>
+    <div><b>Inqilob</b>2012 AlexNet, 2016 AlphaGo, 2017 Transformer — ma’lumot + GPU + algoritmlar.</div>
+    <div><b>LLM davri</b>2018 GPT-1 → 2020 GPT-3 → 2022 ChatGPT → 2023 raqobat → 2024 fikrlovchi modellar → 2025 DeepSeek-R1 va agentlar.</div>
+    <div><b>Turing testi bugun</b>Taqlid aql emas: qisqa suhbatda insonga o‘xshash yozish — tushunishning isboti emas.</div>
+    <div><b>Keyingi dars</b>Mashinali o‘qitish va neyron tarmoqlar ichkaridan qanday ishlaydi.</div>
+  </div>
+</section>
