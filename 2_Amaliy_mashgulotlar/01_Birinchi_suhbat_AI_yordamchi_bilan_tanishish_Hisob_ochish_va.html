@@ -66,8 +66,8 @@ h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
 p{margin:.7em 0}
 strong{color:var(--text);font-weight:650}
 kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
-code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
-.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px;overflow-wrap:anywhere}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
 
 /* ===== Top bar ===== */
@@ -77,6 +77,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
 .brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
 .topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
 .topbar .actions{display:flex;gap:8px;margin-left:auto}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
 .icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
 .icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
 .icon-btn svg{width:18px;height:18px}
@@ -395,13 +396,16 @@ input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-r
 .final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
 .final .stat b{display:block;font:750 1.7rem var(--f-display)}
 .final .stat span{font-size:.84rem;color:var(--muted)}
-.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
-.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:26px}
+.pager a{display:block;min-width:0;overflow-wrap:anywhere;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
 .pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
 .pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
 .pager a b{font-family:var(--f-display);font-weight:650}
 .pager a.next{text-align:right}
 .pager .ph{visibility:hidden}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.checklist li{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.checklist li>*{min-width:0}.checklist li .pts{min-width:0}.checklist li code{white-space:normal}.checklist li>.ct{flex:1 1 0;min-width:0}
+.pager a b{overflow-wrap:anywhere}
 footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
@@ -445,6 +449,14 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 .tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
 .tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
 .tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* telefon (375px) uchun himoya — vidjet ichidagi flex/grid bolalari toshmasin */
+.sec-head>div{min-width:0}.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}.hook{overflow-wrap:anywhere}
+/* 390px: uzun variant/identifikatorlar katakni kengaytirmasin (tarjima-4 QA) */
+.ord-list{grid-template-columns:minmax(0,1fr)}
+.ord-list li>*{min-width:0}.ord-list li .t{min-width:0;overflow-wrap:anywhere}
+.q-opts{grid-template-columns:minmax(0,1fr)}
+.q-opt{min-width:0;overflow-wrap:anywhere}
 
 :root{--code-bg:#0B1020;--code-line:#1B2440}
 /* --- statik kod bloklari --- */
@@ -562,6 +574,21 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 .web-tab{display:flex;gap:6px;margin-bottom:8px}
 .web-natija{display:block;width:100%;border:1px solid var(--line-2);border-radius:12px;background:#fff}
 .web-t{padding:6px 12px;border-radius:10px;margin:4px 0;font-size:.92rem}.web-t.ok{color:var(--ok);background:rgba(var(--accent-rgb),.06)}.web-t.no{color:var(--bad);background:rgba(255,92,122,.06)}
+/* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
+.minut li{overflow-wrap:anywhere}
+
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
 
 /* «AI laboratoriyasi — chat oynasi va neyron to‘r» mavzusi */
 :root{--accent:#A78BFA;--accent-2:#2DD4BF;--accent-rgb:167,139,250;--bg:#0B0A1A;--bg-2:#131128;--text:#EEEBFF;--text-2:#B9B3DD;--muted:#7F79A6;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
@@ -581,7 +608,28 @@ code{color:var(--accent)}
 .ai-logo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
 .ai-logo svg{width:100%;height:100%;display:block}
 
+/* QA-mobil (2026-11): tor ekranda gorizontal toshishning oldini olish */
+@media (max-width:640px){
+  .sec select,.widget select{max-width:100%!important;min-width:0!important}
+  .sec :not(pre)>code{overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+  .sec pre{max-width:100%!important;overflow-x:auto}
+  .sec svg{max-width:100%;height:auto}
+  .q-opt,.btn{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+  .pager{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pager a{min-width:0;overflow-wrap:anywhere}
+  .checklist li{flex-wrap:wrap}
+  .sec li,.sec p{overflow-wrap:break-word}
+  /* QA-mobil-2 */
+  /* QA-mobil-4 */ .sec div,.sec pre,.sec label,.sec section{min-width:0}
+  /* QA-mobil-3 */ .sec .card>*,.sec .card svg,.sec label,.sec h5,.sec li{max-width:100%;box-sizing:border-box}
+  .sec .card [style*="grid"],.sec .card [class$="-cov"],.sec .card [class$="-pat"]{grid-template-columns:minmax(0,1fr)!important}
+  .sec .card table:not(.table-wrap table){display:block;overflow-x:auto;max-width:100%}
+  .sec [class*="tab"]:not(table):not(tbody):not(tr):not(td){flex-wrap:wrap}
+  .sec .card,.sec .widget{max-width:100%;min-width:0}
+}
+
 </style>
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/01_Birinchi_suhbat_AI_yordamchi_bilan_tanishish_Hisob_ochish_va.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/2_Amaliy_mashgulotlar/01_Birinchi_suhbat_AI_yordamchi_bilan_tanishish_Hisob_ochish_va.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/01_Birinchi_suhbat_AI_yordamchi_bilan_tanishish_Hisob_ochish_va.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/01_Birinchi_suhbat_AI_yordamchi_bilan_tanishish_Hisob_ochish_va.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/01_Birinchi_suhbat_AI_yordamchi_bilan_tanishish_Hisob_ochish_va.html">
 </head>
 <body data-prog="sai">
 <script type="application/json" id="lesson-meta">{"id": "A01", "kind": "amaliy", "num": 1, "prog": "sai", "title": "Birinchi suhbat: AI yordamchi bilan tanishish. Hisob ochish va xavfsiz sozlamalar. Interfeys, suhbatlar va birinchi so‘rovlar", "lead": "Bugun — birinchi amaliy uchrashuv: AI yordamchilardan biri bilan <b>xavfsiz</b> tanishasiz. Rasmiy saytni soxtasidan ajratish, kuchli parol va ikki bosqichli himoya qo‘yish, «ma’lumotlarimdan o‘qitish uchun foydalanmang» sozlamasini topish, interfeysdagi har bir tugmaning vazifasi va birinchi 6 ta so‘rov — hammasi qadam-baqadam. Yo‘riqnoma beshta vositaning istalganiga mos: Claude, ChatGPT, Gemini, Microsoft Copilot yoki DeepSeek.", "duration": "2 akademik soat (80 daqiqa)", "goals": ["AI vositasining rasmiy manzilini soxta sayt, ilova va Telegram botlardan ajrata olasiz", "hisobni kuchli parol va ikki bosqichli autentifikatsiya (2FA) bilan xavfsiz ocha olasiz", "maxfiylik sozlamalarida suhbatlaringizdan model o‘qitishda foydalanishni boshqara olasiz", "chat interfeysining asosiy elementlarini (yangi suhbat, tarix, model tanlash, fayl biriktirish, qayta yaratish, nusxa olish, baholash, ulashish) to‘g‘ri ishlata olasiz", "birinchi 6 ta so‘rovni yozib, javoblarni tekshirib, natijani hujjatlashtira olasiz", "AI’ga nimani yozish mumkin va nimani mumkin emasligini ajrata olasiz"], "plan": ["Birinchi suhbat: AI yordamchi bilan tanishish", "Hisob ochish va xavfsiz sozlamalar", "Interfeys, suhbatlar va birinchi so‘rovlar"], "file": "01_Birinchi_suhbat_AI_yordamchi_bilan_tanishish_Hisob_ochish_va.html"}</script>
@@ -636,7 +684,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
   <h2>Nazariy eslatma</h2>
-  <p class="lead-p">1–3-ma’ruzalardan bilamizki, chatbot — katta til modeli: u ulkan matnlarda <b>o‘qitilgan</b>, siz yozgan har bir xabarga esa <b>xulosa chiqarish (inference)</b> orqali javob beradi. U ishonch bilan xato qilishi mumkin, shuning uchun har bir muhim javobni tekshiramiz. Kursda beshta asosiy vosita bilan ishlaymiz:</p>
+  <p class="lead-p">1–4-ma’ruzalardan bilamizki, chatbot — katta til modeli: u ulkan matnlarda <b>o‘qitilgan</b>, siz yozgan har bir xabarga esa <b>xulosa chiqarish (inference)</b> orqali javob beradi. U ishonch bilan xato qilishi mumkin, shuning uchun har bir muhim javobni tekshiramiz. Kursda beshta asosiy vosita bilan ishlaymiz:</p>
   <div class="table-wrap"><div class="cap">1-jadval. Beshta vosita: rasmiy manzillar (2026-yil holatiga ko‘ra)</div>
   <table><thead><tr><th>Vosita</th><th>Kompaniya</th><th>Rasmiy veb-manzil</th><th>Qanday kiriladi</th></tr></thead><tbody>
     <tr><td><span style="font-size:1.3rem"><span class="ai-logo" role="img" aria-label="Claude"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D97757" fill-rule="evenodd" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span></span> <b>Claude</b></td><td>Anthropic (AQSh)</td><td><code>claude.ai</code></td><td>E-pochta yoki Google hisobi</td></tr>
@@ -1486,10 +1534,15 @@ $$('ul.checklist').forEach(function(ul,ci){
   var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
   var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
   function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' ball'):(n+' / '+items.length+' bajarildi'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
-  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' b</span>'); li.classList.toggle('on',!!st[i]);
+  items.forEach(function(li,i){ /* li matnini bitta flex bandga o‘raymiz: ichidagi <code>/<b> alohida flex bo‘lib qolmasin (telefonda toshib ketadi) */
+    var ct=document.createElement('span'); ct.className='ct'; while(li.firstChild) ct.appendChild(li.firstChild); li.appendChild(ct);
+    li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' b</span>'); li.classList.toggle('on',!!st[i]);
     li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
   upd();
 });
+
+/* ---- JADVALLAR: .table-wrap siz jadvalni o‘rash (telefonda gorizontal aylantiriladi, sahifa toshmaydi) ---- */
+$$('table').forEach(function(t){ if(t.closest('.table-wrap,.widget,.pyw,pre')) return; var w=el('div','table-wrap',''); t.parentNode.insertBefore(w,t); w.appendChild(t); });
 
 /* ---- TIMER ---- */
 $$('.timer').forEach(function(t){
@@ -1563,7 +1616,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
     if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
     if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
     h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
-    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
     h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
     c.innerHTML=h; list.appendChild(c);
     c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };

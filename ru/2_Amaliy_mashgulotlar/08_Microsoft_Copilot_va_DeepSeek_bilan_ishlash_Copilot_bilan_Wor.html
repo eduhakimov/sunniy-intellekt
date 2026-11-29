@@ -1,0 +1,1629 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Практическое занятие 8. Работа с Microsoft Copilot и DeepSeek. Copilot в Word, Excel и PowerPoint. DeepSeek и рассуждающие модели — Искусственный интеллект: использование современных ИИ-инструментов</title>
+<meta name="description" content="Сегодня вы работаете с двумя разными «сильными сторонами»: Microsoft Copilot — помощник, живущий внутри Word, Excel и PowerPoint, и DeepSeek — бесплатная модель, открыто показывающая процесс рассуждения. Вы напишете формулы Excel в стиле Copilot, сравните «быструю» и «рассуждающую» модели на одной задаче и точно узнаете, что нельзя писать в DeepSe">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
+<link rel="canonical" href="https://eduhakimov.github.io/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/08_Microsoft_Copilot_va_DeepSeek_bilan_ishlash_Copilot_bilan_Wor.html">
+<meta name="theme-color" content="#0B0A1A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('si26:theme')||'dark')}catch(e){}</script>
+<script src="../../sayt.js" data-ks-ulangan></script>
+<style>
+/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px;overflow-wrap:anywhere}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:26px}
+.pager a{display:block;min-width:0;overflow-wrap:anywhere;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.checklist li{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.checklist li>*{min-width:0}.checklist li .pts{min-width:0}.checklist li code{white-space:normal}.checklist li>.ct{flex:1 1 0;min-width:0}
+.pager a b{overflow-wrap:anywhere}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* telefon (375px) uchun himoya — vidjet ichidagi flex/grid bolalari toshmasin */
+.sec-head>div{min-width:0}.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}.hook{overflow-wrap:anywhere}
+/* 390px: uzun variant/identifikatorlar katakni kengaytirmasin (tarjima-4 QA) */
+.ord-list{grid-template-columns:minmax(0,1fr)}
+.ord-list li>*{min-width:0}.ord-list li .t{min-width:0;overflow-wrap:anywhere}
+.q-opts{grid-template-columns:minmax(0,1fr)}
+.q-opt{min-width:0;overflow-wrap:anywhere}
+
+:root{--code-bg:#0B1020;--code-line:#1B2440}
+/* --- statik kod bloklari --- */
+pre.code,pre.pe-static{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--code-bg);border:1px solid var(--code-line);color:#E6EAFF;font:14px/1.6 var(--f-mono);overflow:auto;white-space:pre;tab-size:4}
+pre.code .cap,.code-cap{display:block;font:600 11px/1 var(--f-mono);color:#7A84A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tc{color:#6B7699;font-style:italic}.ts{color:#FDE68A}.tk{color:#C4B5FD;font-weight:600}.tb{color:#5EEAD4}.tn{color:#FDBA74}
+/* terminal ko'rinishidagi natija */
+.term{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:#05080F}
+.term .tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0E1426;font:600 12px var(--f-mono);color:#7A84A8}
+.term .tbar i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.term .tbar i:nth-child(2){background:#FEBC2E}.term .tbar i:nth-child(3){background:#28C840}
+.term .tbar span{margin-left:8px}
+.term pre{margin:0;padding:12px 16px;color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap}
+
+/* --- Python vidjeti --- */
+.pyw .pe-wrap{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:var(--code-bg);font:14px/1.55 var(--f-mono)}
+.pe-gut{flex:0 0 auto;padding:.65em .55em;text-align:right;color:#4B5577;background:#080D1C;user-select:none;overflow:hidden;min-width:2.6em}
+.pe-gut span{display:block;line-height:1.55}
+.pe-box{position:relative;flex:1;min-width:0}
+.pe-hl,.pe-ta{position:absolute;inset:0;margin:0;padding:.65em .9em;font:inherit;line-height:1.55;white-space:pre;overflow:auto;tab-size:4;border:0;letter-spacing:0;word-spacing:0}
+.pe-hl{color:#E6EAFF;pointer-events:none}
+.pe-ta{background:transparent;color:transparent;caret-color:var(--accent);resize:none;outline:none;-webkit-text-fill-color:transparent}
+.pe-ta::selection{background:rgba(var(--accent-rgb),.25);-webkit-text-fill-color:#fff}
+.pe-wrap:focus-within{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.12)}
+.pe-stdin{margin-top:10px}
+.pe-stdin label{display:block;font-size:.85rem;color:var(--text-2);margin-bottom:4px}
+.pe-stdin label small{color:var(--muted)}
+.pe-stdin textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:14px/1.5 var(--f-mono);padding:8px 10px;resize:vertical}
+.pe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+.pe-bar .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent));color:var(--bg);border-color:transparent;font-weight:700}
+.py-holat{font-size:.85rem;color:var(--muted);font-family:var(--f-mono)}
+.pe-out{margin:0;min-height:2.6em;max-height:340px;overflow:auto;padding:10px 14px;border-radius:12px;background:#05080F;border:1px solid var(--code-line);color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap;word-break:break-word}
+.pe-out .pe-err{color:#FF8FA3}.pe-out .pe-in{color:#FACC15}.pe-ph{color:#4B5577;font-style:italic}
+.pe-hint{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);font-size:.94rem}
+.pe-hint .pe-q{color:var(--warn);font-weight:600}
+.pe-gui{margin-top:12px}
+.pe-turtle{display:block;margin:12px auto 0;max-width:100%;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.pe-tests{margin-top:10px}
+.pe-tsum{padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:8px}
+.pe-tsum.ok{background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.45);color:var(--ok)}
+.pe-tsum.no{background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.4);color:var(--bad)}
+details.pe-t{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
+details.pe-t summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details.pe-t.ok summary{color:var(--ok)}details.pe-t.no summary{color:var(--bad)}
+details.pe-t div{padding:0 12px 10px;display:grid;gap:4px}
+details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(--text)}
+/* qadamma-qadam */
+.pe-iz{margin-top:14px;border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+.iz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.iz-n{font:600 .85rem var(--f-mono);color:var(--accent)}
+.iz-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.iz-grid{grid-template-columns:1fr}}
+.iz-kod{max-height:320px;overflow:auto;border-radius:10px;background:var(--code-bg);padding:8px 0;font:13.5px/1.6 var(--f-mono);color:#E6EAFF}
+.iz-l{display:flex;gap:10px;padding:0 10px;border-left:3px solid transparent;white-space:pre}
+.iz-l code{background:none;padding:0;color:inherit;font:inherit}
+.iz-l.on{background:rgba(var(--accent-rgb),.14);border-left-color:var(--accent)}
+.iz-l.on .iz-no:before{content:"➜ ";color:var(--accent)}
+.iz-no{color:#4B5577;min-width:2.4em;text-align:right;user-select:none}
+.iz-stek{font-size:.85rem;color:var(--text-2);margin-bottom:6px}
+.iz-var{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+.iz-var th,.iz-var td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.iz-var th{background:var(--surface-2);font-family:var(--f-body);font-size:.8rem}
+.iz-var tr.yangi td{background:rgba(250,204,21,.14);transition:background .3s}
+.iz-var tr.glob td{background:var(--surface-2);color:var(--muted);font-size:.75rem}
+.iz-lab{margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+.iz-out{margin:0;padding:8px 10px;border-radius:8px;background:#05080F;color:#CFFFE3;font:13px/1.5 var(--f-mono);min-height:2em;max-height:140px;overflow:auto;white-space:pre-wrap}
+.iz-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.iz-nav input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+/* tkinter oynasi */
+.tk-oyna{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid #9aa3b5;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#f0f0f0;color:#111;font:14px "Segoe UI",system-ui,sans-serif;margin:0 12px 12px 0;vertical-align:top}
+.tk-sarl{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 10px;background:#fff;border-bottom:1px solid #d5d8de;font-size:12.5px}
+.tk-b{display:flex;gap:12px}.tk-b i{display:block;width:10px;height:10px;border-radius:2px;border:1.5px solid #666}.tk-b i:last-child{border-color:#c33}
+.tk-ich{padding:10px;min-width:220px;min-height:60px;box-sizing:border-box;position:relative}
+.tk-ich.tk-grid,.tk-frame.tk-grid{display:grid;align-items:center;justify-items:start}
+.tkw{box-sizing:border-box;font:inherit;color:inherit}
+.tk-label{padding:2px 4px}
+.tk-btn{padding:5px 14px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer}
+.tk-btn:hover{background:#e5f1fb;border-color:#0078d7}.tk-btn:active{background:#cce4f7}
+.tk-entry,.tk-text,.tk-list,.tk-check input{font:inherit}
+.tk-entry{padding:4px 6px;border:1px solid #7a7a7a;background:#fff;color:#111;border-radius:2px}
+.tk-text{border:1px solid #7a7a7a;background:#fff;color:#111;padding:4px;min-width:30ch}
+.tk-list{border:1px solid #7a7a7a;background:#fff;color:#111;min-width:16ch}
+.tk-frame{display:block;padding:2px}
+.tk-lframe{border:1px solid #c6c6c6;border-radius:4px;padding:14px 8px 8px;position:relative;margin-top:8px}
+.tk-lframe:before{content:attr(data-t);position:absolute;top:-9px;left:8px;background:#f0f0f0;padding:0 4px;font-size:12px}
+.tk-check{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+.tk-canvas{border:1px solid #bbb;background:#fff}
+/* Z-avlod elementlari */
+.hook{position:relative;margin:4px 0 22px;padding:18px 20px 18px 64px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.10),rgba(167,139,250,.12));border:1px solid rgba(var(--accent-rgb),.28)}
+.hook:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;left:18px;top:16px;font-size:28px}
+.hook b.q{display:block;font-family:var(--f-display);font-size:1.08rem;margin-bottom:4px}
+.hook p{margin:.2em 0 0}
+.minut{margin:22px 0;padding:18px 20px;border-radius:18px;border:1px dashed rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.05)}
+.minut h4{margin:0 0 8px;font-family:var(--f-mono);color:var(--accent);font-size:.95rem;letter-spacing:.04em}
+.minut ol{margin:0;padding-left:1.3em}.minut li{margin:4px 0}
+.hayot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.hayot>div{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hayot>div b{display:block;margin-bottom:4px}
+.hayot>div .e{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
+.pyto{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:12px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.pyto:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;font-size:26px;line-height:1}
+.pyto p{margin:0}
+.xp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--warn);font:700 .8rem var(--f-mono)}
+.boss{margin:26px 0;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,rgba(255,92,122,.12),rgba(167,139,250,.14));border:1px solid rgba(255,92,122,.35)}
+.boss h3{margin-top:0}
+.boss h3:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;margin-right:.35em;}
+.xarita{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.xarita a,.xarita div{display:block;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+@media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
+
+/* --- SQL va veb vidjetlari --- */
+.sql-out{margin-top:4px}.sql-nat{margin:0}.sql-nat table{font:13.5px var(--f-mono)}.sql-nat td,.sql-nat th{padding:6px 10px}
+.sql-n{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}.nul{color:var(--muted)}
+.sql-jad{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}
+.web-tab{display:flex;gap:6px;margin-bottom:8px}
+.web-natija{display:block;width:100%;border:1px solid var(--line-2);border-radius:12px;background:#fff}
+.web-t{padding:6px 12px;border-radius:10px;margin:4px 0;font-size:.92rem}.web-t.ok{color:var(--ok);background:rgba(var(--accent-rgb),.06)}.web-t.no{color:var(--bad);background:rgba(255,92,122,.06)}
+/* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
+.minut li{overflow-wrap:anywhere}
+
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
+
+/* «AI laboratoriyasi — chat oynasi va neyron to‘r» mavzusi */
+:root{--accent:#A78BFA;--accent-2:#2DD4BF;--accent-rgb:167,139,250;--bg:#0B0A1A;--bg-2:#131128;--text:#EEEBFF;--text-2:#B9B3DD;--muted:#7F79A6;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
+  --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
+  --f-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;--f-body:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--f-mono:"JetBrains Mono",Consolas,Menlo,monospace}
+[data-theme="light"]{--accent:#6D28D9;--accent-2:#0F766E;--accent-rgb:109,40,217;--bg:#F7F6FD;--bg-2:#EDEAF9;--text:#17132E;--text-2:#463F6B;--muted:#77719A;--code-bg:#0F172A;--code-line:#1B2440;--surface:#FFFFFF;--surface-2:rgba(0,0,0,.035);--line:rgba(20,30,60,.12);--line-2:rgba(20,30,60,.22);
+  --ok:#059669;--bad:#DC2626;--warn:#B45309;--info:#2563EB}
+body{background-image:radial-gradient(1000px 480px at 88% -12%,rgba(167,139,250,.18),transparent 60%),radial-gradient(800px 420px at -10% 25%,rgba(45,212,191,.11),transparent 60%),radial-gradient(rgba(167,139,250,.10) 1px,transparent 1.4px) 0 0/26px 26px;background-attachment:fixed}
+.brand .logo{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:var(--bg)!important;font-weight:800;letter-spacing:-.02em}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+code{color:var(--accent)}
+.pe-bar .btn.primary{color:#fff}
+[data-theme="dark"] .pe-bar .btn.primary{color:var(--bg)}
+.kicker{letter-spacing:.1em!important}
+.pyto:before{content:""!important;flex:0 0 30px;width:30px;height:30px;margin-top:2px;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM12 4v4M12 3.5h.01M9 13v1M15 13v1M2 12v3M22 12v3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM12 4v4M12 3.5h.01M9 13v1M15 13v1M2 12v3M22 12v3'/%3E%3C/svg%3E") center/contain no-repeat}
+.ai-logo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+.ai-logo svg{width:100%;height:100%;display:block}
+
+/* QA-mobil (2026-11): tor ekranda gorizontal toshishning oldini olish */
+@media (max-width:640px){
+  .sec select,.widget select{max-width:100%!important;min-width:0!important}
+  .sec :not(pre)>code{overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+  .sec pre{max-width:100%!important;overflow-x:auto}
+  .sec svg{max-width:100%;height:auto}
+  .q-opt,.btn{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+  .pager{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pager a{min-width:0;overflow-wrap:anywhere}
+  .checklist li{flex-wrap:wrap}
+  .sec li,.sec p{overflow-wrap:break-word}
+  /* QA-mobil-2 */
+  /* QA-mobil-4 */ .sec div,.sec pre,.sec label,.sec section{min-width:0}
+  /* QA-mobil-3 */ .sec .card>*,.sec .card svg,.sec label,.sec h5,.sec li{max-width:100%;box-sizing:border-box}
+  .sec .card [style*="grid"],.sec .card [class$="-cov"],.sec .card [class$="-pat"]{grid-template-columns:minmax(0,1fr)!important}
+  .sec .card table:not(.table-wrap table){display:block;overflow-x:auto;max-width:100%}
+  .sec [class*="tab"]:not(table):not(tbody):not(tr):not(td){flex-wrap:wrap}
+  .sec .card,.sec .widget{max-width:100%;min-width:0}
+}
+
+</style>
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/08_Microsoft_Copilot_va_DeepSeek_bilan_ishlash_Copilot_bilan_Wor.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/2_Amaliy_mashgulotlar/08_Microsoft_Copilot_va_DeepSeek_bilan_ishlash_Copilot_bilan_Wor.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/08_Microsoft_Copilot_va_DeepSeek_bilan_ishlash_Copilot_bilan_Wor.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/08_Microsoft_Copilot_va_DeepSeek_bilan_ishlash_Copilot_bilan_Wor.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/08_Microsoft_Copilot_va_DeepSeek_bilan_ishlash_Copilot_bilan_Wor.html">
+</head>
+<body data-prog="sai">
+<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "sai", "title": "Работа с Microsoft Copilot и DeepSeek. Copilot в Word, Excel и PowerPoint. DeepSeek и рассуждающие модели", "lead": "Сегодня вы работаете с двумя разными «сильными сторонами»: <b>Microsoft Copilot</b> — помощник, живущий внутри Word, Excel и PowerPoint, и <b>DeepSeek</b> — бесплатная модель, открыто показывающая процесс рассуждения. Вы напишете формулы Excel в стиле Copilot, сравните «быструю» и «рассуждающую» модели на одной задаче и точно узнаете, что нельзя писать в DeepSeek.", "duration": "2 академических часа (80 минут)", "goals": ["понимать, где найти Copilot (сайт, Windows, Edge, Microsoft 365) и какие возможности зависят от подписки", "писать чёткий промпт для черновика и сокращения в Word, формулы и анализа в Excel, создания презентации в PowerPoint", "самостоятельно проверять формулу Excel, предложенную ИИ: диапазон, условие, результат", "объяснять, как работают режим DeepThink в DeepSeek и цепочка рассуждений (reasoning)", "знать, что такое открытая модель (open weights), и идею запуска её на собственном компьютере", "обосновывать, какие данные нельзя писать в DeepSeek и другие сервисы ни при каких условиях"], "plan": ["Работа с Microsoft Copilot и DeepSeek", "Copilot в Word, Excel и PowerPoint", "DeepSeek и рассуждающие модели"], "file": "08_Microsoft_Copilot_va_DeepSeek_bilan_ishlash_Copilot_bilan_Wor.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">AI</span><span>Искусственный интеллект: использование современных ИИ-инструментов</span></a>\n  <span class="crumb">/ Практическое занятие / Практическое занятие 8</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить цветовую тему" title="Тёмный / светлый режим"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Содержание">
+  <div class="toc-title">Содержание</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">Усвоение: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Практическое занятие · Искусственный интеллект · промпт-инжиниринг</span>
+  <h1 class="uzun">Работа с Microsoft Copilot и DeepSeek. Copilot в Word, Excel и PowerPoint. DeepSeek и рассуждающие модели</h1>
+  <p class="lead">Сегодня вы работаете с двумя разными «сильными сторонами»: <b>Microsoft Copilot</b> — помощник, живущий внутри Word, Excel и PowerPoint, и <b>DeepSeek</b> — бесплатная модель, открыто показывающая процесс рассуждения. Вы напишете формулы Excel в стиле Copilot, сравните «быструю» и «рассуждающую» модели на одной задаче и точно узнаете, что нельзя писать в DeepSeek.</p>
+  <div class="meta">
+    <span class="chip">:ik-kitob: <b>Практическое занятие 8</b></span>\n    <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>\n    <span class="chip">:ik-robot: <b>Симуляторы ИИ</b> · тренажёры промптов</span>\n    <span class="chip">⚡ Не быстро — а правильно</span>
+  </div>
+  <div class="num">08</div>
+</header>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>понимать, где найти Copilot (сайт, Windows, Edge, Microsoft 365) и какие возможности зависят от подписки</li><li>писать чёткий промпт для черновика и сокращения в Word, формулы и анализа в Excel, создания презентации в PowerPoint</li><li>самостоятельно проверять формулу Excel, предложенную ИИ: диапазон, условие, результат</li><li>объяснять, как работают режим DeepThink в DeepSeek и цепочка рассуждений (reasoning)</li><li>знать, что такое открытая модель (open weights), и идею запуска её на собственном компьютере</li><li>обосновывать, какие данные нельзя писать в DeepSeek и другие сервисы ни при каких условиях</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План</h4><ol class="plan"><li>Работа с Microsoft Copilot и DeepSeek</li><li>Copilot в Word, Excel и PowerPoint</li><li>DeepSeek и рассуждающие модели</li></ol></div></div><div class="pyto"><p>Правило на сегодня: <b>на простой вопрос — быстрый режим, на сложную задачу — режим рассуждения</b>. И всегда: даже если формулу Excel написал ИИ, <b>диапазон вы проверяете сами</b>.</p></div></section>
+<div class="hook"><b class="q">Тетрадь и ручка вместе стоят 11 000 сум. Тетрадь дороже ручки на 10 000 сум. Сколько стоит ручка?</b><p>Большинство за секунду отвечает «1 000 сум» — и ошибается (проверьте: 1 000 + 11 000 = 12 000). Для верного ответа нужна минута <b>размышления</b>. Так и с моделями ИИ: «быстрый» режим часто выдаёт первый пришедший ответ, а режим <b>рассуждения</b> (reasoning) сначала решает задачу в черновике, а потом возвращает ответ. Сегодня вы увидите это на примере режима <b>DeepThink</b> в DeepSeek, а с помощью Copilot ускорите повседневную работу в Word, Excel и PowerPoint.</p></div>
+
+<section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
+  <h2>Ключевые понятия</h2>
+  <div class="w-flip" data-title="8 терминов"><script type="application/json">
+  [
+   {"t":"Microsoft Copilot","d":"ИИ-помощник Microsoft. Работает на сайте copilot.microsoft.com, в приложении Windows, в браузере Edge и на телефоне; внутри Microsoft 365 работает вместе с Word, Excel, PowerPoint и Outlook."},
+   {"t":"Microsoft 365 Copilot","d":"Copilot внутри офисных программ. Его полные возможности зависят от подписки или лицензии организации; условия быстро меняются (по состоянию на 2026 год)."},
+   {"t":"Черновик (draft)","d":"Первый вариант, подготовленный ИИ. Это не готовый документ: человек читает его, исправляет и берёт ответственность на себя."},
+   {"t":"Формула и диапазон (range)","d":"Формула — выражение для вычисления в ячейке Excel: <code>=AVERAGE(B2:B7)</code>. Диапазон — промежуток ячеек: <code>B2:B7</code>. Большинство ошибок ИИ — именно в диапазоне."},
+   {"t":"DeepSeek","d":"Компания из китайского города Ханчжоу (основана в 2023 году) и её ИИ-чат chat.deepseek.com. Бесплатный, силён в математике и коде; есть серьёзные вопросы по конфиденциальности."},
+   {"t":"Рассуждающая модель (reasoning model)","d":"Модель, которая перед ответом ведёт внутренние «черновые рассуждения». Работает медленнее и тратит больше токенов, но точнее в сложных задачах."},
+   {"t":"DeepThink","d":"Кнопка режима рассуждения в интерфейсе DeepSeek. Когда она включена, модель показывает цепочку рассуждений (chain of thought) серым текстом."},
+   {"t":"Открытые веса (open weights)","d":"Параметры (веса) модели опубликованы открыто: её можно скачать и запустить на своём компьютере с помощью программ вроде Ollama или LM Studio."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
+  <p>На Лекции 8 мы сравнили пять инструментов. Сегодня практически работаем с двумя из них — самым «повседневным» и самым «необычным».</p>
+  <div class="table-wrap"><div class="cap">Таблица 8.1. Два инструмента с первого взгляда (по состоянию на 2026 год; проверяйте на официальных сайтах)</div>
+  <table><thead><tr><th>Критерий</th><th><span class="ai-logo" role="img" aria-label="Microsoft Copilot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0EA5E9" fill-rule="evenodd" aria-hidden="true"><path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"></path></svg></span> Microsoft Copilot</th><th><span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span> DeepSeek</th></tr></thead><tbody>
+    <tr><td>Кто создал</td><td>Microsoft (США); в основном на моделях OpenAI, использует и другие модели</td><td>DeepSeek (Китай, Ханчжоу); поддерживается инвестиционным фондом High-Flyer</td></tr>
+    <tr><td>Где работает</td><td>copilot.microsoft.com, Windows 11, Edge, мобильное приложение, внутри Word/Excel/PowerPoint/Outlook</td><td>chat.deepseek.com, мобильное приложение, API; открытые модели можно запускать и на своём компьютере</td></tr>
+    <tr><td>Сильная сторона</td><td>Находится внутри офисных программ, которыми вы пользуетесь каждый день; в ответах часто даёт ссылки на веб-источники</td><td>Бесплатный, силён в математике, логике и коде; открыто показывает процесс рассуждения; открытые веса</td></tr>
+    <tr><td>Слабая сторона</td><td>Полные возможности внутри Office зависят от подписки; интерфейс и названия часто меняются</td><td>Данные хранятся на серверах в Китае; цензура по политическим темам; серверы могут быть перегружены</td></tr>
+    <tr><td>Правило конфиденциальности</td><td>Не загружайте конфиденциальные рабочие документы в личный аккаунт; у аккаунта организации могут быть отдельные условия защиты</td><td>Личные, официальные и служебные данные <b>не пишите вообще</b></td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Внимание: интерфейс меняется</span><p>Названия кнопок на этом занятии (<i>Draft with Copilot</i>, <i>DeepThink</i>, <i>Search</i> и другие) даны по состоянию на 2026 год. Приложения ИИ обновляются за несколько месяцев: если кнопка переехала или переименована — не паникуйте, ищите по смыслу или спросите у самого помощника: «Где находится эта возможность?». Работу сервиса в Узбекистане проверьте по списку стран на официальном сайте.</p></div>
+  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  [{"s":"Чтобы пользоваться бесплатным Copilot, обязательна подписка Microsoft 365.","a":false,"e":"copilot.microsoft.com и приложение Copilot работают бесплатно (с аккаунтом Microsoft). Подписка нужна в основном для полных возможностей внутри Word, Excel, PowerPoint (по состоянию на 2026 год)."},
+   {"s":"Рассуждающая модель всегда лучше быстрой, поэтому её нужно включать на каждый вопрос.","a":false,"e":"На простом вопросе рассуждение лишь тратит время и токены. Оно полезно в сложных задачах на расчёты, логику и планирование."},
+   {"s":"Согласно собственной политике конфиденциальности, DeepSeek хранит данные на серверах в Китае.","a":true,"e":"Поэтому личные, официальные и служебные данные писать в него нельзя."},
+   {"s":"Формулу Excel, написанную ИИ, проверять не обязательно — компьютер не ошибается в вычислениях.","a":false,"e":"Excel не ошибается в вычислениях, но ИИ может предложить <b>неверную формулу</b>: короткий диапазон, перевёрнутое условие, не та ячейка."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Copilot и DeepSeek" data-sub="Тема 8.1">
+  <h2>Работа с Microsoft Copilot и DeepSeek</h2>
+  <p class="lead-p">Сначала откроем оба инструмента, безопасно их настроим и дадим один и тот же промпт обоим. Цель — не «что лучше?», а найти на собственном опыте ответ на вопрос <b>«какой инструмент для какой задачи подходит?»</b></p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0"><span style="font-size:1.6rem"><span class="ai-logo" role="img" aria-label="Microsoft Copilot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0EA5E9" fill-rule="evenodd" aria-hidden="true"><path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"></path></svg></span></span> Где находится Copilot?</h4>
+      <ul>
+        <li><b>В браузере:</b> copilot.microsoft.com — войдите с аккаунтом Microsoft (без аккаунта он тоже может работать в ограниченном режиме).</li>
+        <li><b>Windows 11:</b> приложение Copilot; на некоторых новых ноутбуках на клавиатуре есть отдельная клавиша Copilot.</li>
+        <li><b>Браузер Edge:</b> значок Copilot справа вверху — чтобы сократить открытую страницу или задать вопрос по ней.</li>
+        <li><b>На телефоне:</b> приложение Copilot для Android и iOS.</li>
+        <li><b>Внутри Microsoft 365:</b> кнопка <i>Copilot</i> на ленте Word, Excel, PowerPoint, Outlook (зависит от подписки).</li>
+      </ul></div>
+    <div class="card"><h4 style="margin-top:0"><span style="font-size:1.6rem"><span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span></span> Где находится DeepSeek?</h4>
+      <ul>
+        <li><b>В браузере:</b> chat.deepseek.com — вход через email, телефон или аккаунт Google.</li>
+        <li><b>На телефоне:</b> официальное приложение DeepSeek (только из официального магазина, остерегайтесь поддельных приложений с похожими названиями).</li>
+        <li><b>Кнопки:</b> <i>DeepThink</i> — режим рассуждения; <i>Search</i> — поиск в интернете; значок скрепки — загрузка файла.</li>
+        <li><b>Цена:</b> чат бесплатный; API для разработчиков платный, но известен своей дешевизной.</li>
+        <li><b>Открытые модели:</b> компания публикует многие свои модели с открытыми весами (в пункте 8.3).</li>
+      </ul></div>
+  </div>
+
+  <h3>Пример задания: один промпт — два инструмента</h3>
+  <ol class="steps">
+    <li><div class="st-title">Откройте две вкладки</div><p>Две вкладки в браузере: copilot.microsoft.com и chat.deepseek.com. Войдите в оба. Если у вас есть аккаунт Microsoft от университета, попробуйте войти в Copilot через него — у учебных аккаунтов могут быть дополнительные условия защиты (проверьте).</p></li>
+    <li><div class="st-title">Безопасные настройки</div><p>Copilot: значок профиля → <i>Settings</i> → в разделе <i>Privacy</i> отключите пункты, разрешающие обучать модель на ваших разговорах (<i>Model training</i>). DeepSeek: найдите в настройках раздел управления данными; если есть пункт вроде «улучшение модели» — отключите его. Если такого пункта нет, единственная защита — <b>не писать ничего конфиденциального</b>.</p></li>
+    <li><div class="st-title">Отправьте один и тот же промпт</div><p>Скопируйте приведённый ниже промпт в оба окна без изменений. В DeepSeek сначала отправьте его при <i>выключенном DeepThink</i>.</p>
+    <pre class="code"><span class="code-cap">prompt</span>Перечисли 5 способов защиты от весенних заморозков для фермера,\nвыращивающего абрикосы в Андижанской области. К каждому напиши пояснение\nв 1 предложение, простым языком, на узбекском. В конце скажи, какой способ самый дешёвый.</pre></li>
+    <li><div class="st-title">Сравните ответы в таблице</div><p>Пять критериев: <b>точность</b> (действительно ли способы работают?), <b>качество узбекского языка</b>, <b>формат</b> (5 пунктов, в каждом 1 предложение — соблюдено ли условие?), <b>источники</b> (дал ли ссылки?), <b>скорость</b>. По каждому поставьте от 1 до 5 баллов.</p></li>
+  </ol>
+
+  <div class="card" id="a08-mock">
+    <style>
+      #a08-mock .a08-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      @media (max-width:700px){#a08-mock .a08-two{grid-template-columns:1fr}}
+      #a08-mock .a08-win{border:1px solid var(--line);border-radius:14px;background:var(--surface-2);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+      #a08-mock .a08-hd{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;border-bottom:1px solid var(--line);padding-bottom:6px}
+      #a08-mock .a08-u{align-self:flex-end;max-width:92%;background:var(--accent);color:#fff;padding:8px 12px;border-radius:14px 14px 4px 14px;font-size:.88rem}
+      #a08-mock .a08-b{max-width:96%;background:var(--surface);border:1px solid var(--line);padding:8px 12px;border-radius:14px 14px 14px 4px;font-size:.88rem;line-height:1.5}
+      #a08-mock .a08-b ol{margin:4px 0 4px 18px;padding:0}
+      #a08-mock .a08-src{font-size:.75rem;color:var(--text-2)}
+      #a08-mock .a08-src span{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:1px 6px;margin:2px 2px 0 0}
+      #a08-mock .a08-th{font-size:.8rem;color:var(--text-2);border-left:3px solid var(--line);padding-left:8px}
+      #a08-mock .a08-tg{display:flex;gap:6px;flex-wrap:wrap}
+      #a08-mock .a08-tg span{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--text-2)}
+      #a08-mock .a08-tg span.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+    </style>
+    <h4 style="margin-top:0">:ik-chat: Примерный вид (упрощённый макет, не настоящий интерфейс)</h4>
+    <div class="a08-two">
+      <div class="a08-win">
+        <div class="a08-hd"><span class="ai-logo" role="img" aria-label="Microsoft Copilot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0EA5E9" fill-rule="evenodd" aria-hidden="true"><path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"></path></svg></span> Copilot</div>
+        <div class="a08-u">Перечисли 5 способов защиты от весенних заморозков для фермера, выращивающего абрикосы в Андижанской области…</div>
+        <div class="a08-b">Вот 5 способов, которые фермеры применяют чаще всего:<ol>
+          <li><b>Наблюдение за погодой</b> — подготовка ведётся до ночи, когда ожидаются заморозки.</li>
+          <li><b>Полив</b> — влажная почва лучше удерживает тепло.</li>
+          <li><b>Дымление (окуривание)</b> — дымовая завеса в саду уменьшает потерю тепла.</li>
+          <li><b>Дождевание</b> — при замерзании воды выделяется тепло, и цветки защищены.</li>
+          <li><b>Укрывной материал</b> — молодые деревья накрывают специальной тканью.</li></ol>
+          Самые дешёвые — обычно полив и наблюдение за погодой.
+          <div class="a08-src">Источники: <span>1 агросайт</span><span>2 статья</span></div></div>
+      </div>
+      <div class="a08-win">
+        <div class="a08-hd"><span class="ai-logo" role="img" aria-label="DeepSeek"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4D6BFE" fill-rule="evenodd" aria-hidden="true"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg></span> DeepSeek</div>
+        <div class="a08-tg"><span>DeepThink</span><span>Search</span></div>
+        <div class="a08-u">Перечисли 5 способов защиты от весенних заморозков для фермера, выращивающего абрикосы в Андижанской области…</div>
+        <div class="a08-b">1. <b>Вечерний полив</b> — влажность почвы смягчает заморозок.<br>2. <b>Создание дыма</b> — «тёплая завеса» над садом.<br>3. <b>Дождевание</b> — при замерзании выделяется тепло.<br>4. <b>Сорта позднего цветения</b> — выбираются при посадке новых саженцев.<br>5. <b>Предупреждения о погоде</b> — наблюдение через телефон.<br>Самый дешёвый: вечерний полив.</div>
+      </div>
+    </div>
+    <p style="font-size:.85rem;color:var(--text-2);margin-bottom:0">Обратите внимание: два ответа похожи, но не одинаковы. Copilot добавил ссылки на источники, а DeepSeek написал без ссылок (<i>Search</i> выключен). В обоих «самый дешёвый способ» — <b>мнение</b>, а не доказательство: проверьте у агронома или в официальном агроисточнике.</p>
+  </div>
+
+  <h3>Задание 1. Какой инструмент и где?</h3>
+  <div class="w-quiz" data-title="Задание 1: 4 вопроса"><script type="application/json">
+  [{"q":"Вы читаете длинную статью в браузере Edge и хотите сократить её до 5 предложений. Какой способ самый удобный?","o":["Открыть панель Copilot в Edge и написать «Сократи эту страницу до 5 предложений»","Вручную скопировать статью в Word и открыть в Excel","Дать DeepSeek ссылку на статью при выключенном Search","Распечатать статью и прочитать"],"a":0,"e":"Copilot в боковой панели Edge может работать непосредственно с открытой страницей."},
+   {"q":"Вы хотите решить сложную олимпиадную задачу в DeepSeek. Какую кнопку включите?","o":["DeepThink","Search","Загрузка файла (скрепка)","Никакую — хватит быстрого режима"],"a":0,"e":"DeepThink — режим рассуждения: модель сначала решает пошагово, затем даёт ответ."},
+   {"q":"Возможность Copilot «Draft with Copilot» в Word не работает, вы на бесплатном аккаунте. Какая причина наиболее вероятна?","o":["Возможности Copilot внутри Office зависят от подписки или лицензии","Интернет слишком быстрый","Файл Word слишком короткий","Copilot работает только на английском"],"a":0,"e":"Бесплатный Copilot работает на сайте и в приложении; полные возможности внутри Word/Excel/PowerPoint зависят от подписки (по состоянию на 2026 год, условия меняются)."},
+   {"q":"Друг прислал приложение «DeepSeek» в виде .apk с неизвестного сайта. Как правильно поступить?","o":["Не устанавливать; пользоваться только официальным магазином приложений или chat.deepseek.com","Установить, это же бесплатно","Установить, а потом проверить антивирусом","Главное — не вводить пароль"],"a":0,"e":"От имени популярных ИИ-приложений распространяют поддельные — они могут красть пароли и данные."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Word, Excel, PowerPoint" data-sub="Тема 8.2">
+  <h2>Copilot в Word, Excel и PowerPoint</h2>
+  <p class="lead-p">Три дела, на которые у студента уходит больше всего времени: заявления и рефераты (Word), таблица баллов и расходов (Excel), семинарская презентация (PowerPoint). В каждом из них Copilot даёт <b>черновик</b>, а вы проверяете его и делаете «своим».</p>
+  <div class="callout warn"><span class="ct">Честно о подписке</span><p>Возможности Copilot <b>внутри</b> Word, Excel, PowerPoint связаны с подпиской Microsoft 365 или лицензией организации; что есть на каком тарифе, меняется в зависимости от страны и времени (по состоянию на 2026 год). Даже без подписки все промпты этого раздела можно выполнить <b>в бесплатном чате Copilot</b> и перенести результат в Office. Если университет выдал вам аккаунт Microsoft, проверьте возможности в нём.</p></div>
+
+  <div class="tabs">
+    <div class="tab" data-label="Word">
+      <p><b>Где:</b> в новом документе появляется окно <i>Draft with Copilot</i> (черновик с Copilot); если выделить существующий текст — <i>Rewrite</i> (переписать) и другие предложения; кнопка <i>Copilot</i> на ленте открывает боковую панель: «Сократи документ», «Перечисли основные мысли».</p>
+      <div class="grid c2">
+        <div class="card"><b style="color:var(--bad)">:ik-yoq: Плохой промпт</b><pre class="code">напиши заявление</pre><p style="font-size:.88rem">Кому? О чём? В каком стиле? Copilot всё «придумает» сам — результат будет общим и непригодным.</p></div>
+        <div class="card"><b style="color:var(--ok)">:ik-ok: Хороший промпт</b><pre class="code">Напиши черновик официального заявления на имя декана факультета.\nПричина: по семейным обстоятельствам я не смогу посещать занятия\n12–14 ноября, готов(а) самостоятельно освоить пропущенные темы\nи сдать их.\nСтиль: официальный, короткий (8–10 строк), на узбекском языке.\nВместо ФИО, группы и даты оставь [ ].</pre></div>
+      </div>
+      <p><b>Сокращение (summarize):</b> «Напиши основные идеи этого реферата на 12 страниц в виде 5 пунктов, каждый пункт — 1 предложение. В скобках укажи, с какой страницы взято.» — последнее предложение позволяет проверить, что ИИ ничего не выдумал.</p>
+      <div class="callout tip"><span class="ct">Совет</span><p>Вместо личных данных (паспорт, телефон, адрес) оставляйте скобки <b>[ ]</b> и заполните их сами в конце. Это и безопасно, и удобно для повторного использования черновика.</p></div>
+    </div>
+    <div class="tab" data-label="Excel">
+      <p><b>Где:</b> кнопка <i>Copilot</i> на ленте открывает боковую панель. Copilot часто лучше работает, когда данные <b>оформлены как таблица</b> (<i>Home → Format as Table</i>), а файл лежит в OneDrive с автосохранением (требования зависят от версии).</p>
+      <p><b>Что можно просить:</b> добавить столбец с формулой, сортировать и фильтровать, выделять цветом по условию, строить диаграмму, «какая закономерность в этих данных?» (анализ, <i>insights</i>), объяснить формулу.</p>
+      <div class="grid c2">
+        <div class="card"><b style="color:var(--bad)">:ik-yoq: Плохой промпт</b><pre class="code">улучши таблицу</pre><p style="font-size:.88rem">«Улучшить» — формат? формулы? сортировку? Copilot догадывается или задаёт уточняющий вопрос.</p></div>
+        <div class="card"><b style="color:var(--ok)">:ik-ok: Хороший промпт</b><pre class="code">Добавь новый столбец «Статус»: если балл в столбце B\nниже 55, пиши «Пересдаёт», иначе\n«Сдал». Покажи и формулу.</pre></div>
+      </div>
+    </div>
+    <div class="tab" data-label="PowerPoint">
+      <p><b>Где:</b> кнопка <i>Copilot</i> → «Create a presentation about…» (создать презентацию по теме) или создать презентацию из файла Word; в готовой презентации — «Add a slide about…» (добавить слайд), «Summarize this presentation» (краткое содержание).</p>
+      <div class="grid c2">
+        <div class="card"><b style="color:var(--bad)">:ik-yoq: Плохой промпт</b><pre class="code">презентация про ИИ</pre><p style="font-size:.88rem">Для кого? Сколько слайдов? Какие аспекты? Результат — 15 общих слайдов, на каждом «ИИ — это будущее».</p></div>
+        <div class="card"><b style="color:var(--ok)">:ik-ok: Хороший промпт</b><pre class="code">Создай презентацию из 6 слайдов для студентов 1 курса:\n«Учёба с ИИ: 5 полезных привычек».\nНа каждом слайде заголовок + 3 коротких пункта + заметка\nдля докладчика (speaker notes). Последний слайд — правила\nбезопасности. Стиль: простой, мало картинок.</pre></div>
+      </div>
+      <p>В презентации, созданной Copilot, обязательно проверяйте <b>факты, цифры и изображения</b>: картинка может не соответствовать теме, а статистика — быть устаревшей или выдуманной.</p>
+    </div>
+  </div>
+
+  <h3>Лаборатория: макет Excel + Copilot</h3>
+  <p>Ниже баллы и посещаемость 6 студентов. Нажмите одну из кнопок запросов — макет покажет, какую формулу мог бы предложить Copilot и куда попадёт результат. Обратите внимание на «неточный» запрос на последней кнопке.</p>
+  <div class="card" id="a08-xl">
+    <style>
+      #a08-xl .a08-fx{display:flex;gap:8px;align-items:center;font-family:var(--f-mono);font-size:.85rem;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--surface-2);overflow-x:auto;white-space:nowrap}
+      #a08-xl .a08-fx b{color:var(--accent)}
+      #a08-xl .a08-grid{overflow-x:auto;margin-top:8px}
+      #a08-xl table{border-collapse:collapse;min-width:420px;width:100%;font-size:.86rem}
+      #a08-xl th,#a08-xl td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+      #a08-xl th{background:var(--surface-2);color:var(--text-2);font-weight:600;text-align:center}
+      #a08-xl td.n{text-align:right;font-family:var(--f-mono)}
+      #a08-xl td.rn{background:var(--surface-2);color:var(--text-2);text-align:center;width:32px}
+      #a08-xl td.hit{outline:2px solid var(--accent);outline-offset:-2px;font-weight:700}
+      #a08-xl tr.red td:not(.rn){background:rgba(248,113,113,.18)}
+      #a08-xl .a08-btns{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+      #a08-xl .a08-btns button{font-size:.82rem}
+      #a08-xl .a08-say{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface-2);font-size:.9rem;line-height:1.55;min-height:48px}
+      #a08-xl .a08-say code{font-size:.85rem}
+    </style>
+    <div class="a08-btns">
+      <button class="btn sm" type="button" data-k="0">Посчитай средний балл</button>
+      <button class="btn sm" type="button" data-k="1">Сколько человек набрали 86 и выше?</button>
+      <button class="btn sm" type="button" data-k="2">Добавь столбец «Статус» (порог 55)</button>
+      <button class="btn sm" type="button" data-k="3">Выдели строки с посещаемостью ниже 75%</button>
+      <button class="btn sm" type="button" data-k="4">У кого самый высокий балл?</button>
+      <button class="btn sm" type="button" data-k="5">Улучши таблицу</button>
+      <button class="btn sm primary" type="button" data-k="r">:ik-takror: Очистить</button>
+    </div>
+    <div class="a08-fx"><b>fx</b><span class="a08-f">—</span></div>
+    <div class="a08-grid"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody class="a08-tb"></tbody></table></div>
+    <div class="a08-say" style="margin-top:10px"><span class="ai-logo" role="img" aria-label="Microsoft Copilot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#0EA5E9" fill-rule="evenodd" aria-hidden="true"><path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"></path></svg></span> Выберите запрос…</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a08-xl'); if(!w) return;
+    var D=[["Aziza",92,96],["Bekzod",67,80],["Dilnoza",85,72],["Jasur",48,64],["Madina",76,90],["Sardor",88,85]];
+    var tb=w.querySelector('.a08-tb'), fx=w.querySelector('.a08-f'), say=w.querySelector('.a08-say');
+    var st={col:null,red:false,hit:null,b8:'',d1:'',dname:''};
+    function draw(){
+      var h='<tr><td class="rn">1</td><td><b>Студент</b></td><td><b>Балл</b></td><td><b>Посещаемость, %</b></td><td><b>'+(st.col?'Holat':'')+'</b></td></tr>';
+      for(var i=0;i<D.length;i++){
+        var r=D[i], red=st.red&&r[2]<75, dv=st.col?(r[1]<55?'Пересдаёт':'Сдал'):'';
+        h+='<tr'+(red?' class="red"':'')+'><td class="rn">'+(i+2)+'</td><td>'+r[0]+'</td><td class="n">'+r[1]+'</td><td class="n">'+r[2]+'</td><td'+(st.col?' class="hit"':'')+'>'+dv+'</td></tr>';
+      }
+      h+='<tr><td class="rn">8</td><td></td><td class="n'+(st.hit==='B8'?' hit':'')+'">'+st.b8+'</td><td></td><td class="'+(st.hit==='D8'?'hit':'')+'">'+st.d1+'</td></tr>';
+      tb.innerHTML=h;
+    }
+    var R=[
+      function(){st.b8='76';st.hit='B8';fx.textContent='=AVERAGE(B2:B7)';say.innerHTML='Я добавил в ячейку B8 формулу <code>=AVERAGE(B2:B7)</code>. Средний балл — <b>76</b>.<br><span style="color:var(--text-2)">:ik-koz: Проверьте: диапазон со 2-й по 7-ю строку — вошли ли все 6 студентов? Да: (92+67+85+48+76+88)/6 = 456/6 = 76.</span>';},
+      function(){st.b8='2';st.hit='B8';fx.textContent='=COUNTIF(B2:B7,">=86")';say.innerHTML='<code>=COUNTIF(B2:B7,"&gt;=86")</code> — результат <b>2</b> (Aziza 92, Sardor 88).<br><span style="color:var(--text-2)">:ik-koz: Условие пишется в кавычках. «86 и выше» — <code>&gt;=</code>, а «выше 86» — <code>&gt;</code>. Один символ меняет результат!</span>';},
+      function(){st.col=true;st.hit=null;fx.textContent='=IF(B2<55,"Пересдаёт","Сдал")';say.innerHTML='Я добавил в столбец D «Статус»: <code>=IF(B2&lt;55,"Пересдаёт","Сдал")</code> и протянул вниз. Только Jasur (48) — «Пересдаёт».<br><span style="color:var(--text-2)">:ik-koz: Проверьте порог: студент с 55 баллами должен получить «Сдал» — условие <code>&lt;55</code>, значит, верно.</span>';},
+      function(){st.red=true;st.hit=null;fx.textContent='Условное форматирование: =$C2<75';say.innerHTML='Я выделил красным строки с посещаемостью ниже 75%: <b>Dilnoza (72)</b> и <b>Jasur (64)</b>. Правило: <code>=$C2&lt;75</code>.<br><span style="color:var(--text-2)">:ik-koz: <code>$C</code> — столбец зафиксирован, поэтому правило в каждой строке проверяет столбец C.</span>';},
+      function(){st.d1='Aziza';st.hit='D8';fx.textContent='=INDEX(A2:A7,MATCH(MAX(B2:B7),B2:B7,0))';say.innerHTML='Самый высокий балл — 92, он принадлежит <b>Aziza</b>. Формула: <code>=INDEX(A2:A7,MATCH(MAX(B2:B7),B2:B7,0))</code>.<br><span style="color:var(--text-2)">:ik-koz: Если у двух студентов баллы равны, эта формула покажет только первого — ИИ может об этом не сказать, вы должны знать это сами.</span>';},
+      function(){st.hit=null;fx.textContent='—';say.innerHTML='Как вы хотите улучшить таблицу? Например: <b>(1)</b> сделать заголовки жирными и применить стиль таблицы, <b>(2)</b> отсортировать по баллам, <b>(3)</b> добавить строку со средним и максимальным значением, <b>(4)</b> построить диаграмму.<br><span style="color:var(--warn)">:ik-ogoh: Неточный запрос — неточный ответ. Copilot задал уточняющий вопрос; в другом случае он мог бы сам догадаться и внести неожиданное для вас изменение.</span>';}
+    ];
+    w.querySelectorAll('.a08-btns button').forEach(function(b){
+      b.addEventListener('click',function(){
+        var k=b.getAttribute('data-k');
+        if(k==='r'){st={col:null,red:false,hit:null,b8:'',d1:''};fx.textContent='—';say.innerHTML='Выберите запрос…';draw();return;}
+        R[+k](); draw();
+      });
+    });
+    draw();
+  })();
+  </script>
+
+  <h3>Задание 2. Напишите формулу сами</h3>
+  <p>Теперь роль Copilot выполняете вы. Напишите формулу для таблицы выше (английские названия: SUM, AVERAGE, MIN, MAX, COUNTIF, IF; русские названия функций Excel тоже принимаются). В качестве разделителя можно использовать запятую или точку с запятой.</p>
+  <div class="card" id="a08-fc">
+    <style>
+      #a08-fc .a08-row{display:grid;grid-template-columns:1fr minmax(180px,260px) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+      @media (max-width:640px){#a08-fc .a08-row{grid-template-columns:1fr}}
+      #a08-fc input{width:100%;font-family:var(--f-mono);font-size:.9rem;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text)}
+      #a08-fc .a08-m{grid-column:1/-1;font-size:.86rem;min-height:1px}
+      #a08-fc .a08-m.ok{color:var(--ok)} #a08-fc .a08-m.bad{color:var(--bad)}
+      #a08-fc .a08-sc{font-weight:700;margin-top:10px}
+    </style>
+    <div class="a08-list"></div>
+    <div class="a08-sc">Результат: 0 / 5</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a08-fc'); if(!w) return;
+    var T=[
+      {q:'B8: сумма всех баллов',ok:['=SUM(B2:B7)'],val:'456'},
+      {q:'B9: самый низкий балл',ok:['=MIN(B2:B7)'],val:'48'},
+      {q:'B10: число набравших меньше 55 баллов',ok:['=COUNTIF(B2:B7,"<55")'],val:'1'},
+      {q:'C8: средняя посещаемость',ok:['=AVERAGE(C2:C7)'],val:'81,17'},
+      {q:'E2: если посещаемость (C2) меньше 75 — «Предупреждение», иначе «Хорошо»',ok:['=IF(C2<75,"ПРЕДУПРЕЖДЕНИЕ","ХОРОШО")','=IF(C2>=75,"ХОРОШО","ПРЕДУПРЕЖДЕНИЕ")','=IF(75>C2,"ПРЕДУПРЕЖДЕНИЕ","ХОРОШО")'],val:'Хорошо (Aziza: 96%)'}
+    ];
+    var RU={'СУММ':'SUM','СРЗНАЧ':'AVERAGE','МИН':'MIN','МАКС':'MAX','СЧЁТЕСЛИ':'COUNTIF','СЧЕТЕСЛИ':'COUNTIF','ЕСЛИ':'IF'};
+    function norm(s){
+      s=s.replace(/\s+/g,'').replace(/[“”«»„]/g,'"').replace(/;/g,',').toUpperCase();
+      for(var k in RU){ s=s.split(k+'(').join(RU[k]+'('); }
+      return s;
+    }
+    var L=w.querySelector('.a08-list'), done={};
+    T.forEach(function(t,i){
+      var d=document.createElement('div'); d.className='a08-row';
+      d.innerHTML='<div><b>'+(i+1)+'.</b> '+t.q+'</div><input type="text" placeholder="=..." aria-label="formula '+(i+1)+'"><button class="btn sm" type="button">Проверить</button><div class="a08-m"></div>';
+      L.appendChild(d);
+      var inp=d.querySelector('input'), m=d.querySelector('.a08-m');
+      function chk(){
+        var v=norm(inp.value);
+        if(!v){m.className='a08-m bad';m.textContent='Напишите формулу.';return;}
+        if(v.charAt(0)!=='='){m.className='a08-m bad';m.textContent='Формула Excel начинается со знака «=».';return;}
+        if(t.ok.indexOf(v)>=0){m.className='a08-m ok';m.innerHTML=':ik-ok: Верно! Значение, которое появится в ячейке: <b>'+t.val+'</b>';done[i]=1;}
+        else{
+          var h='Пока неверно.';
+          if(/B2:B6|C2:C6|B3:B7|C3:C7/.test(v)) h+='Проверьте диапазон: данные со 2-й по 7-ю строку.';
+          else if(/COUNTIF/.test(v)&&!/"/.test(v)) h+='Возьмите условие COUNTIF в кавычки: "<55".';
+          else if(/COUNTIF/.test(v)&&/"<=55"/.test(v)) h+='«Ниже 55» — это <55, само число 55 не входит.';
+          else if(/^=IF/.test(v)&&/C2>75|C2<=75/.test(v)) h+='Проверьте порог: «меньше 75» — C2<75.';
+          else if(/^=IF/.test(v)) h+='Tuzilish: =IF(shart,"rost bo‘lsa","yolg‘on bo‘lsa"); matnlar qo‘shtirnoqda. ';
+          else if(/AVERAGE|SUM|MIN|MAX/.test(v)) h+='Проверьте название функции и столбец (балл — B, посещаемость — C).';
+          m.className='a08-m bad'; m.textContent=h; delete done[i];
+        }
+        w.querySelector('.a08-sc').textContent='Результат: '+Object.keys(done).length+' / 5';
+      }
+      d.querySelector('button').addEventListener('click',chk);
+      inp.addEventListener('keydown',function(e){if(e.key==='Enter')chk();});
+    });
+  })();
+  </script>
+
+  <h3>Задание 3. Подберите запрос к приложению</h3>
+  <div class="w-match" data-title="Задание 3: в каком приложении, какая возможность?"><script type="application/json">
+  [["Написать черновик заявления в деканат","Word — Draft with Copilot"],
+   ["Переписать выделенный длинный абзац проще","Word — Rewrite"],
+   ["Добавить в таблицу баллов столбец с формулой «Статус»","Excel — боковая панель Copilot"],
+   ["Выделить цветом строки с низкой посещаемостью","Excel — условное форматирование"],
+   ["Сделать презентацию из 6 слайдов по файлу реферата","PowerPoint — создание презентации из файла"],
+   ["Добавить слайд «Вывод» в готовую презентацию","PowerPoint — Add a slide"]]
+  </script></div>
+
+  <h3>Задание 4. Порядок создания презентации</h3>
+  <div class="w-order" data-title="Задание 4: презентация с Copilot — правильный порядок"><script type="application/json">
+  ["Определить тему, аудиторию и число слайдов",
+   "Написать чёткий промпт: тема, число слайдов, структура каждого слайда, стиль",
+   "Просмотреть черновик, созданный Copilot",
+   "Проверить факты, цифры и изображения, исправить ошибки",
+   "Добавить свои примеры и заметки для докладчика",
+   "На последнем слайде кратко заявить о помощи ИИ"]
+  </script></div>
+
+  <h3>Задание 5. В настоящем инструменте: черновик и сокращение в Word</h3>
+  <p>Если в Word нет Copilot — выполните те же промпты в бесплатном чате Copilot и перенесите результат в Word. <b>Результат — скриншот</b> (в пост занятия в Discord).</p>
+  <ul class="checklist">
+    <li data-pts="2">Получите черновик заявления по «Хорошему промпту» выше; покажите, что вместо личных данных остался <b>[ ]</b></li>
+    <li data-pts="2">Внесите в черновик как минимум 2 исправления (стиль или факт) и отметьте их другим цветом</li>
+    <li data-pts="2">Сократите любой текст на 1–2 страницы (например, свой реферат) до «5 пунктов, каждый — 1 предложение»</li>
+    <li data-pts="2">Сверьте каждый пункт сокращения с исходным текстом: ничего ли не выдумано? Результат — скриншот</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="DeepSeek и рассуждение" data-sub="Тема 8.3">
+  <h2>DeepSeek и рассуждающие модели</h2>
+  <p class="lead-p">В январе 2025 года рассуждающая модель DeepSeek-R1 вышла бесплатно и с открытыми весами и потрясла мир ИИ: 27 января акции Nvidia за один день упали примерно на 17%. Причина — стало видно, что мощную «рассуждающую» модель можно создать намного дешевле. Что такое рассуждающая модель и когда она нужна?</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 640 230" role="img" aria-label="Схема быстрой и рассуждающей моделей" style="max-width:100%;height:auto">
+      <defs><marker id="a08-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-family="Inter, sans-serif" font-size="13" fill="currentColor">
+        <text x="10" y="28" font-weight="700">Быстрый режим</text>
+        <rect x="10" y="40" width="120" height="44" rx="10" fill="none" stroke="currentColor" opacity=".6"/><text x="70" y="67" text-anchor="middle">Вопрос</text>
+        <line x1="130" y1="62" x2="470" y2="62" stroke="currentColor" marker-end="url(#a08-ar)"/>
+        <text x="300" y="54" text-anchor="middle" opacity=".7">мгновенно, ~20 токенов</text>
+        <rect x="475" y="40" width="150" height="44" rx="10" fill="none" stroke="currentColor" opacity=".6"/><text x="550" y="67" text-anchor="middle">Ответ</text>
+        <text x="10" y="128" font-weight="700">Режим рассуждения (DeepThink)</text>
+        <rect x="10" y="140" width="120" height="44" rx="10" fill="none" stroke="currentColor" opacity=".6"/><text x="70" y="167" text-anchor="middle">Вопрос</text>
+        <line x1="130" y1="162" x2="170" y2="162" stroke="currentColor" marker-end="url(#a08-ar)"/>
+        <rect x="175" y="135" width="270" height="54" rx="10" fill="rgba(124,92,255,.15)" stroke="#7C5CFF" stroke-dasharray="5 4"/>
+        <text x="310" y="157" text-anchor="middle">Рассуждение: черновик, проверка,</text><text x="310" y="175" text-anchor="middle">поиск и исправление ошибки (сотни токенов)</text>
+        <line x1="445" y1="162" x2="470" y2="162" stroke="currentColor" marker-end="url(#a08-ar)"/>
+        <rect x="475" y="140" width="150" height="44" rx="10" fill="none" stroke="#39C27F" stroke-width="2"/><text x="550" y="167" text-anchor="middle">Ответ</text>
+        <text x="310" y="215" text-anchor="middle" opacity=".7">медленнее и дороже, но точнее на сложной задаче</text>
+      </g>
+    </svg>
+    <figcaption>Рис. 8.1. Рассуждающая модель перед ответом создаёт «черновые» токены.</figcaption>
+  </figure>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-tez: Когда хватает быстрого режима?</h4><ul><li>Перевод, переписывание текста, черновик письма</li><li>Простой фактический вопрос (но проверять обязательно!)</li><li>Список идей, варианты заголовков</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-miya: Когда нужен режим рассуждения?</h4><ul><li>Многоэтапный расчёт: проценты, кредит, бюджет</li><li>Логическая головоломка, олимпиадная задача, вопрос с «подвохом»</li><li>Поиск ошибки в коде, составление плана, сравнение вариантов</li></ul></div>
+  </div>
+  <p>Режим рассуждения теперь есть не только в DeepSeek: подобные режимы есть и в ChatGPT, Claude, Gemini и Copilot (названия разные и меняются). Особенность DeepSeek — он стал известен тем, что полнее показывает текст рассуждений: над ответом появляется серый блок «думал N секунд», его можно открыть и прочитать черновик модели.</p>
+  <div class="callout info"><span class="ct">Важный нюанс</span><p>Видимая цепочка рассуждений может не быть полным и точным слепком «настоящего внутреннего процесса» модели. Она полезна: вы видите, где модель ошиблась. Но даже красивое рассуждение может привести <b>к неверному ответу</b> — итоговый результат всё равно проверяйте.</p></div>
+
+  <h3>Симулятор: поединок быстрой и рассуждающей моделей</h3>
+  <p>Выберите задачу, <b>сначала напишите свой ответ</b>, затем отправьте в оба режима. Это макет: ответы подготовлены заранее, но они отражают ошибки, которые часто встречаются у настоящих моделей.</p>
+  <div class="card" id="a08-think">
+    <style>
+      #a08-think .a08-ps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #a08-think .a08-ps button{font-size:.8rem}
+      #a08-think .a08-ps button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+      #a08-think .a08-q{font-size:1rem;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+      #a08-think .a08-in{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+      #a08-think .a08-in input{flex:1 1 180px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-size:.95rem}
+      #a08-think .a08-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      @media (max-width:700px){#a08-think .a08-two{grid-template-columns:1fr}}
+      #a08-think .a08-pn{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface);min-height:120px}
+      #a08-think .a08-pn h5{margin:0 0 8px;font-size:.92rem;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+      #a08-think .a08-pn h5 small{font-weight:400;color:var(--text-2)}
+      #a08-think .a08-thk{border-left:3px solid #7C5CFF;padding:4px 0 4px 10px;margin:6px 0;color:var(--text-2);font-size:.86rem}
+      #a08-think .a08-thk summary{cursor:pointer;font-weight:600;color:var(--text-2)}
+      #a08-think .a08-thk ol{margin:6px 0 0 16px;padding:0}
+      #a08-think .a08-thk li{margin:3px 0;animation:a08f .35s ease}
+      @keyframes a08f{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+      #a08-think .a08-ans{font-weight:700;margin-top:6px}
+      #a08-think .a08-ans.ok{color:var(--ok)} #a08-think .a08-ans.bad{color:var(--bad)}
+      #a08-think .a08-v{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:.92rem;line-height:1.55;display:none}
+      #a08-think .a08-cnt{font-size:.85rem;color:var(--text-2);margin-top:6px}
+    </style>
+    <div class="a08-ps"></div>
+    <div class="a08-q"></div>
+    <div class="a08-in"><input type="text" placeholder="Ваш ответ (например: 500)" aria-label="Ваш ответ"><button class="btn sm primary a08-go" type="button">:ik-yuborish: Отправить в оба режима</button></div>
+    <div class="a08-two">
+      <div class="a08-pn a08-fast"><h5><span>:ik-tez: Быстрый режим (DeepThink выключен)</span><small class="a08-st"></small></h5><div class="a08-body" style="color:var(--text-2);font-size:.88rem">Ответ появится здесь.</div></div>
+      <div class="a08-pn a08-slow"><h5><span>:ik-miya: DeepThink включён</span><small class="a08-st"></small></h5><div class="a08-body" style="color:var(--text-2);font-size:.88rem">Цепочка рассуждений появится здесь.</div></div>
+    </div>
+    <div class="a08-v"></div>
+    <div class="a08-cnt"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a08-think'); if(!w) return;
+    var P=[
+      {n:'Тетрадь и ручка',q:'Тетрадь и ручка вместе стоят 11 000 сум. Тетрадь дороже ручки на 10 000 сум. Сколько стоит ручка?',acc:['500'],
+       fa:'Ручка стоит 1 000 сум.',ft:'0,9 s',fk:18,ok:false,
+       st:['Обозначу цену ручки за x. Тогда тетрадь — x + 10 000.','Вместе: x + (x + 10 000) = 11 000.','2x = 1 000, значит x = 500.','Проверка: ручка 500, тетрадь 10 500, всего 11 000 ✓. Ответ «1 000» проверку не проходит: 1 000 + 11 000 = 12 000.'],
+       sa:'Ручка стоит 500 сум.',stt:'7 s',sk:310,
+       tr:'«11 000 − 10 000» — быстрый ответ, подсказанный интуицией. В условии сказано, что тетрадь <b>дороже</b> на 10 000, а не что она «стоит 10 000». Режим рассуждения составил уравнение и проверил результат.'},
+      {n:'5 станков',q:'5 станков за 5 минут делают 5 деталей. За сколько минут 100 станков сделают 100 деталей?',acc:['5'],
+       fa:'за 100 минут.',ft:'0,8 s',fk:12,ok:false,
+       st:['5 станков, 5 минут, 5 деталей → каждый станок делает 1 деталь за 5 минут.','100 станков работают одновременно: каждый делает по одной детали за 5 минут.','Значит, за 5 минут готово 100 деталей.','Проверка: скорость пропорциональна числу станков, время не меняется ✓.'],
+       sa:'за 5 минут.',stt:'6 s',sk:240,
+       tr:'Шаблон «все числа стали 100 — и ответ 100». Найти скорость каждого станка — значит раскрыть подвох.'},
+      {n:'Процент стипендии',q:'Стипендия сначала выросла на 20%, потом снизилась на 20%. Равна ли она в конце первоначальной сумме?',acc:['нет','yoq','kam','4','kamaydi'],
+       fa:'Да, +20% и −20% компенсируют друг друга, стипендия не меняется.',ft:'1,1 s',fk:22,ok:false,
+       st:['Например, возьму первоначальную сумму 1 000 000 сум.','+20%: 1 000 000 × 1,2 = 1 200 000.','−20% теперь считается от 1 200 000: 1 200 000 × 0,8 = 960 000.','960 000 < 1 000 000: результат на 4% меньше. В целом: 1,2 × 0,8 = 0,96.'],
+       sa:'Нет, в конце на 4% меньше (например, 1 000 000 → 960 000).',stt:'8 s',sk:280,
+       tr:'Проценты каждый раз считаются от <b>новой</b> суммы. Этот подвох встречается и в магазинных скидках.'},
+      {n:'Nilufar',q:'Кувшинки на озере каждый день удваиваются и за 48 дней полностью покрывают озеро. За сколько дней они покроют половину озера?',acc:['47'],
+       fa:'24 kunda.',ft:'0,7 s',fk:10,ok:false,
+       st:['Каждый день площадь удваивается.','Если на 48-й день озеро покрыто полностью, то днём раньше она была вдвое меньше — то есть покрывала половину.','Значит, половина — на 47-й день.','Проверка: на 47-й день половина, на 48-й 2 × половина = полностью ✓.'],
+       sa:'47-kuni.',stt:'6 s',sk:200,
+       tr:'Линейное мышление («половина — половина времени») не работает при экспоненциальном росте.'},
+      {n:'Подсчёт букв',q:'Сколько букв «r» в слове «strawberry»?',acc:['3'],
+       fa:'В слове «strawberry» 2 буквы «r».',ft:'0,6 s',fk:14,ok:false,
+       st:['Запишу слово по буквам: s, t, r, a, w, b, e, r, r, y.','Считаю буквы «r»: позиция 3 (1), позиция 8 (2), позиция 9 (3).','Всего 3.'],
+       sa:'3.',stt:'5 s',sk:150,
+       tr:'Модель видит текст не буквами, а <b>токенами</b> (вспомните Лекцию 4). Считать буквы внутри фрагментов вроде «straw» + «berry» ей трудно; при рассуждении помогло то, что слово записали по буквам.'},
+      {n:'День недели',q:'Сегодня среда. Каким днём недели будет через 100 дней?',acc:['juma'],
+       fa:'Через 100 дней будет понедельник.',ft:'0,8 s',fk:15,ok:false,
+       st:['Каждые 7 дней день недели повторяется.','100 = 14 × 7 + 2, значит остаток 2.','Через 2 дня после среды: четверг (1), пятница (2).','Ответ: пятница.'],
+       sa:'Juma.',stt:'6 s',sk:190,
+       tr:'Деление с остатком «на глаз» не сделать — если записывать каждый шаг, ошибок меньше.'},
+      {n:'Простой вопрос',q:'Сколько будет 2 + 2?',acc:['4'],
+       fa:'4.',ft:'0,4 s',fk:3,ok:true,
+       st:['Это простое сложение.','2 + 2 = 4.','Проверять не нужно, но всё же: 4 − 2 = 2 ✓.'],
+       sa:'4.',stt:'4 s',sk:90,
+       tr:'Оба режима верны. Но режим рассуждения потратил в 10 раз больше времени и токенов. <b>Вывод:</b> на простой вопрос DeepThink не нужен.'}
+    ];
+    var cur=0, timers=[], stat={you:0,fast:0,slow:0,n:0}, seen={};
+    var ps=w.querySelector('.a08-ps'), qd=w.querySelector('.a08-q'), inp=w.querySelector('.a08-in input'), vd=w.querySelector('.a08-v');
+    var fB=w.querySelector('.a08-fast .a08-body'), sB=w.querySelector('.a08-slow .a08-body'), fS=w.querySelector('.a08-fast .a08-st'), sS=w.querySelector('.a08-slow .a08-st');
+    function clr(){ timers.forEach(clearTimeout); timers=[]; }
+    function norm(s){ return (s||'').toLowerCase().replace(/[‘’'`ʻ]/g,'‘').replace(/\s+/g,' ').trim(); }
+    function hit(v,acc){ v=norm(v); if(!v) return false; for(var i=0;i<acc.length;i++){ var a=norm(acc[i]); if(/^\d+$/.test(a)){ var m=v.replace(/\s/g,'').match(/\d+/g); if(m&&m.indexOf(a)>=0&&m.length<=2) return true; } else if(v.indexOf(a)>=0) return true; } return false; }
+    P.forEach(function(p,i){ var b=document.createElement('button'); b.className='btn sm'; b.type='button'; b.textContent=(i+1)+'. '+p.n; b.addEventListener('click',function(){sel(i);}); ps.appendChild(b); });
+    function sel(i){ clr(); cur=i; var bs=ps.querySelectorAll('button'); for(var k=0;k<bs.length;k++) bs[k].className='btn sm'+(k===i?' on':'');
+      qd.textContent=P[i].q; inp.value=''; vd.style.display='none';
+      fB.innerHTML='<span style="color:var(--text-2);font-size:.88rem">Ответ появится здесь.</span>'; sB.innerHTML='<span style="color:var(--text-2);font-size:.88rem">Цепочка рассуждений появится здесь.</span>'; fS.textContent=''; sS.textContent=''; }
+    function run(){
+      var p=P[cur]; clr();
+      if(!inp.value.trim()){ inp.focus(); inp.placeholder='Сначала напишите свой ответ!'; return; }
+      fB.innerHTML='<span style="color:var(--text-2)">печатает…</span>'; fS.textContent='';
+      timers.push(setTimeout(function(){ fB.innerHTML='<div>'+p.fa+'</div><div class="a08-ans '+(p.ok?'ok':'bad')+'">'+(p.ok?':ik-ok: Верно':':ik-yoq: Неверно')+'</div>'; fS.textContent=p.ft+' · ~'+p.fk+' token'; },700));
+      sB.innerHTML='<details class="a08-thk" open><summary>Рассуждает…</summary><ol></ol></details><div class="a08-fin"></div>'; sS.textContent='';
+      var ol=sB.querySelector('ol'), sm=sB.querySelector('summary');
+      p.st.forEach(function(s,k){ timers.push(setTimeout(function(){ var li=document.createElement('li'); li.textContent=s; ol.appendChild(li); },900+k*900)); });
+      timers.push(setTimeout(function(){
+        sm.textContent=p.stt+' — время рассуждения (нажмите, чтобы свернуть/развернуть)';
+        sB.querySelector('.a08-fin').innerHTML='<div>'+p.sa+'</div><div class="a08-ans ok">:ik-ok: Верно</div>'; sS.textContent=p.stt+' · ~'+p.sk+' token';
+        var you=hit(inp.value,p.acc);
+        vd.style.display='block';
+        vd.innerHTML='<b>Ваш ответ:</b> «'+inp.value.replace(/</g,'&lt;')+'» — '+(you?'<span style="color:var(--ok)">:ik-ok: верно</span>':'<span style="color:var(--bad)">:ik-yoq: неверно или не удалось определить</span>')+'<br><b>Подвох:</b>'+p.tr;
+        if(!seen[cur]){ seen[cur]=1; stat.n++; if(you)stat.you++; if(p.ok)stat.fast++; stat.slow++; }
+        w.querySelector('.a08-cnt').textContent='Счёт ('+stat.n+' / '+P.length+' задач): вы —'+stat.you+', быстрый режим —'+stat.fast+', режим рассуждения —'+stat.slow+'.';
+      },900+p.st.length*900+500));
+    }
+    w.querySelector('.a08-go').addEventListener('click',run);
+    inp.addEventListener('keydown',function(e){ if(e.key==='Enter') run(); });
+    sel(0);
+  })();
+  </script>
+
+  <h3>Проверочные случаи: какой режим что делает?</h3>
+  <div class="w-trials" data-title="Сначала предскажите, потом объяснение"><script type="application/json">
+  [{"t":"Tarjima","task":"<p>Вы включили в DeepSeek DeepThink и попросили перевести письмо из 3 предложений на английский.</p>","predict":{"q":"Что произойдёт?","o":["Перевод среднего качества, но получается в несколько раз медленнее, чем в быстром режиме","Перевод получится абсолютно безошибочным","Модель откажется переводить","Ответ придёт быстрее, чем в быстром режиме"],"a":0},"result":"Перевод похож на тот, что в быстром режиме, но модель сначала тратит время на рассуждение вроде «Пользователь просит перевод…».","why":"В обычной языковой задаче рассуждение почти не помогает.","more":"Правило: перевод, переписывание, письма — быстрый режим; расчёты и логика — режим рассуждения."},
+   {"t":"Рассуждение тоже ошибается","task":"<p>DeepThink рассуждал 40 секунд и написал красивое решение из 12 шагов. На 7-м шаге он посчитал 15 × 12 = 170.</p>","predict":{"q":"Что можно сказать об итоговом ответе?","o":["Скорее всего неверный — ошибка переходит в следующие шаги","Точно верный, ведь модель долго думала","Ошибка на ответ не влияет","Модель всегда сама исправляет ошибки"],"a":0},"result":"15 × 12 = 180. Промежуточная ошибка портит итоговый результат.","why":"Долгое рассуждение — не гарантия. Каждый шаг цепочки можно проверить, поэтому её полезно читать.","more":"Важные расчёты перепроверяйте на калькуляторе или в Excel."},
+   {"t":"Кнопка Search","task":"<p>Вы спросили у DeepSeek при выключенном <i>Search</i>: «Какой счёт был во вчерашнем футбольном матче?»</p>","predict":{"q":"Наиболее вероятный результат?","o":["Модель скажет, что не знает, или даст устаревший / выдуманный ответ","Назовёт точный и свежий результат","Модель автоматически подключится к интернету","Появится код ошибки"],"a":0},"result":"Без поиска модель знает только данные, на которых её обучали, — о событиях после границы знаний (knowledge cutoff) она не знает.","why":"Для свежих событий включайте Search и проверяйте источники (Практическое занятие 9).","more":"Граница знаний разбиралась на Лекции 5."}]
+  </script></div>
+
+  <h3>Открытая модель (open weights): запуск ИИ на своём компьютере</h3>
+  <p>ChatGPT, Claude и Gemini — в основном <b>закрытые</b> модели (по состоянию на 2026 год): их основные модели работают только на серверах компании (OpenAI и Google выпустили и отдельные небольшие модели с открытыми весами), а вы пользуетесь только чатом или API. DeepSeek же публикует многие модели с <b>открытыми весами</b> (например, R1 вышла с лицензией MIT): «мозг» модели — файл с миллиардами параметров — можно скачать и запустить на своём компьютере. Такие модели выпускают и Meta (Llama), Alibaba (Qwen), Mistral.</p>
+  <div class="table-wrap"><div class="cap">Таблица 8.2. Чат в облаке и локальная модель</div>
+  <table><thead><tr><th>Критерий</th><th>В облаке (chat.deepseek.com)</th><th>На своём компьютере (локально)</th></tr></thead><tbody>
+    <tr><td>Куда уходят данные?</td><td>На серверы компании (в Китае)</td><td>Никуда — остаются на вашем компьютере</td></tr>
+    <tr><td>Нужен ли интернет?</td><td>Да</td><td>Только чтобы скачать модель</td></tr>
+    <tr><td>Качество</td><td>Самая большая, самая мощная модель</td><td>Обычно небольшие («дистиллированные») версии — слабее</td></tr>
+    <tr><td>Скорость</td><td>Сервер мощный — быстро</td><td>Зависит от оперативной памяти и видеокарты компьютера</td></tr>
+    <tr><td>Цена</td><td>Чат бесплатный</td><td>Бесплатно, но нужен мощный компьютер</td></tr>
+  </tbody></table></div>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-terminal: Ollama (через команды)</h4><p style="font-size:.9rem">Устанавливается с сайта ollama.com. В терминале одна команда скачивает модель и запускает чат:</p>
+      <pre class="term">ollama run deepseek-r1:7b\n&gt;&gt;&gt; Привет! Реши 2 уравнения…</pre>
+      <p style="font-size:.85rem;color:var(--text-2)">«7b» — небольшая версия с 7 миллиардами параметров. Версия побольше мощнее, но требует больше памяти.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-kompyuter: LM Studio (программа с окном)</h4><p style="font-size:.9rem">Устанавливается с сайта lmstudio.ai. В её поиске вы находите модель, нажимаете <i>Download</i> и общаетесь в окне, похожем на ChatGPT, — писать команды не нужно.</p>
+      <p style="font-size:.85rem;color:var(--text-2)">Ориентировочно: для небольших моделей (7–8 млрд параметров) рекомендуется не менее 8–16 ГБ оперативной памяти; точные требования указаны на странице модели.</p></div>
+  </div>
+  <div class="callout note"><span class="ct">Для этого занятия</span><p>Установка локальной модели необязательна и требует времени (модели занимают несколько гигабайт). Сегодня достаточно понять идею: <b>открытые веса = модель у вас в руках</b>. Поэтому открытые модели способствуют быстрому распространению технологии (подробнее на Лекции 11). И в локальной модели остаются ограничения и ошибки, привитые при обучении.</p></div>
+
+  <h3>Конфиденциальность: что нельзя писать в DeepSeek</h3>
+  <div class="callout bad"><span class="ct">Строгое правило</span><p>Согласно собственной политике конфиденциальности, DeepSeek хранит данные пользователей <b>на серверах в Китае</b>. Поэтому ряд стран (например, Италия, Южная Корея, Австралия) ограничили его или временно заблокировали на государственных устройствах. Кроме того, сервис не отвечает или удаляет написанный ответ по политически чувствительным для Китая темам (цензура). Итак: <b>личные, официальные, служебные и чужие данные в DeepSeek не пишутся.</b></p></div>
+  <div class="grid c2">
+    <div class="card"><b style="color:var(--bad)">:ik-taqiq: Не пишите</b><ul style="font-size:.92rem"><li>Паспорт, ID-карта, ПИНФЛ (JSHSHIR), номер банковской карты, пароли</li><li>Списки одногруппников, баллы, номера телефонов</li><li>Медицинские анализы и диагнозы (в том числе свои)</li><li>Договор с работы, приказ, официальные письма</li><li>Внутренние документы государственной организации</li></ul></div>
+    <div class="card"><b style="color:var(--ok)">:ik-ok: Можно</b><ul style="font-size:.92rem"><li>Задачи по математике и логике</li><li>Программирование: фрагменты кода без секретных ключей</li><li>Объяснения на общие темы</li><li>Обезличенные примеры: «Студент A, 72 балла»</li><li>Анализ текстов из открытых источников</li></ul></div>
+  </div>
+
+  <h3>Задание 6. Правильно / неправильно по конфиденциальности</h3>
+  <div class="w-tf" data-title="Задание 6: 6 ситуаций"><script type="application/json">
+  [{"s":"Староста группы даёт DeepSeek ФИО и номера телефонов 25 студентов и просит «отсортировать по алфавиту» — это допустимо.","a":false,"e":"Чужие личные данные отправляются на иностранный сервер. Сортировку Excel делает сам одной кнопкой."},
+   {"s":"Решить олимпиадную задачу с DeepThink и проверить шаги решения — допустимое использование.","a":true,"e":"Личных данных нет; а проверка цепочки рассуждений помогает учиться."},
+   {"s":"Открытая модель, запущенная локально (например, через Ollama), не отправляет разговор в интернет.","a":true,"e":"Модель работает на вашем компьютере; но убедитесь, что сама программа и её настройки взяты из надёжного источника."},
+   {"s":"Загрузить в DeepSeek текст договора с работы «только для анализа» безопасно, ведь я никому его не покажу.","a":false,"e":"Текст отправляется на серверы сервиса, и вы не можете это контролировать. Для официальных документов используйте инструменты, разрешённые организацией."},
+   {"s":"Если ответ DeepSeek о политической истории вдруг пропал, это может быть признаком цензуры.","a":true,"e":"В соответствии с законами Китая DeepSeek по некоторым темам не отвечает или удаляет ответ."},
+   {"s":"Если данные — «только имя и оценка», их можно писать в любой ИИ.","a":false,"e":"Имя + оценка — это личные данные. Обезличьте: «Студент A — 72»."}]
+  </script></div>
+
+  <h3>Задание 7. В настоящем инструменте: эксперимент с DeepThink</h3>
+  <p>На chat.deepseek.com (или в другом инструменте с режимом рассуждения — Copilot, ChatGPT, Claude, Gemini) выполните следующее. <b>Результат — скриншот</b> и короткая таблица.</p>
+  <ul class="checklist">
+    <li data-pts="2">Отправьте 3 задачи из симулятора (1, 3, 4) сначала при выключенном <i>DeepThink</i>, затем при включённом; запишите в таблицу правильность ответа и время</li>
+    <li data-pts="2">Откройте блок рассуждений и найдите место, где модель проверила себя или исправила ошибку, — отметьте эту строку на скриншоте</li>
+    <li data-pts="2">Придумайте свою задачу с «подвохом» (проценты, даты, логика) и напишите, какой режим ошибся</li>
+    <li data-pts="2">Вывод (3–4 предложения): на каком типе вопросов режим рассуждения себя оправдал, на каком — нет</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Частые ошибки" data-sub="Предупреждение">
+  <h2>Частые ошибки</h2>
+  <div class="table-wrap"><table><thead><tr><th>Ошибка</th><th>Последствие</th><th>Правильный ответ</th></tr></thead><tbody>
+    <tr><td>Принимать формулу, предложенную Copilot, не проверив её</td><td>Диапазон короче на одну строку — последний студент не учитывается</td><td>Проверить диапазон на глаз и вручную посчитать одну строку</td></tr>
+    <tr><td>Неточный запрос вроде «улучши таблицу», «сделай презентацию»</td><td>Общий, непригодный результат или неожиданные изменения</td><td>Пишите точно: что, какой столбец, какое условие, в каком формате</td></tr>
+    <tr><td>Сдавать презентацию, созданную Copilot, не прочитав её</td><td>Выдуманная статистика, картинка не по теме, не ваш стиль</td><td>Проверьте каждый слайд, добавьте свой пример, заявите о помощи ИИ</td></tr>
+    <tr><td>Включать DeepThink на каждый вопрос</td><td>Время и лимит тратятся впустую, ответ излишне длинный</td><td>Рассуждение — для расчётов, логики, планов; для перевода и писем — быстрый режим</td></tr>
+    <tr><td>При длинной цепочке рассуждений считать ответ обязательно верным</td><td>Промежуточная ошибка портит итоговый результат</td><td>Основные расчёты в цепочке проверьте сами</td></tr>
+    <tr><td>Загружать в DeepSeek личные или официальные документы</td><td>Данные хранятся на иностранных серверах и выходят из-под вашего контроля</td><td>Обезличьте или не пишите вовсе; для конфиденциальной работы — инструмент, разрешённый организацией</td></tr>
+    <tr><td>Установить поддельное приложение «DeepSeek» или «Copilot»</td><td>Кража паролей и данных</td><td>Только с официального сайта и из официальных магазинов приложений</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Проект">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Студенческий бюджет» — два помощника, один проект</h3>
+    <p>Задание: подготовьте мини-презентацию из 5 слайдов для студентов 1 курса на тему <b>«Как планировать стипендию?»</b>. Copilot — для презентации и таблицы, DeepSeek DeepThink (или другой режим рассуждения) — для проверки расчётов. Все цифры <b>условные</b> (придуманные вами), никаких личных данных. <span class="xp">+60 XP</span></p>
+    <ul class="checklist">
+      <li data-pts="2">Условный месячный бюджет в Excel (или Google Sheets): доход и 6 видов расходов; с помощью Copilot — формулы итога, доли в процентах и «остатка» — скриншот, на котором видны формулы</li>
+      <li data-pts="2">Проверка в режиме рассуждения: «Если я буду откладывать 15% каждый месяц, сколько накоплю за 10 месяцев?» — цепочка рассуждений модели и ваша ручная проверка</li>
+      <li data-pts="2">Презентация из 5 слайдов с Copilot (с чётким промптом): проверьте каждый слайд и внесите как минимум 3 исправления</li>
+      <li data-pts="2">Последний слайд: какую часть сделал ИИ, а какую вы — краткое заявление</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Закрепление" data-sub="Упражнения">
+  <h2>Закрепление</h2>
+  <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
+    <li>Copilot — сайт, Windows, Edge, телефон; полные возможности внутри Office зависят от подписки.</li>
+    <li>Word: черновик, переписывание, сокращение. Excel: формула, сортировка, выделение, анализ. PowerPoint: презентация по теме или файлу.</li>
+    <li>Проверяйте формулу ИИ: диапазон, знак условия (&lt; или &lt;=), результат.</li>
+    <li>DeepThink — для сложных расчётов и логики; на простой вопрос не нужен.</li>
+    <li>Открытые веса — возможность запустить модель на своём компьютере (Ollama, LM Studio).</li>
+    <li>В DeepSeek не пишутся личные, официальные и служебные данные.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-kalkulyator:</span><b>Бухгалтерия</b>Copilot в Excel быстро пишет формулу, но за отчёт отвечает бухгалтер. Один неверный диапазон портит налоговый расчёт.</div>
+    <div><span class="e">:ik-talaba:</span><b>Семинар</b>Copilot в PowerPoint делает 6 слайдов за минуту, а вы тратите остальное время на проверку фактов и свой пример.</div>
+    <div><span class="e">:ik-miya:</span><b>Олимпиада</b>Рассуждающая модель показывает цепочку решения: читайте её не как «ключ с ответами», а как «черновик, который нужно проверить».</div>
+  </div>
+  <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
+  [{"q":"Copilot предложил для 6 баллов в столбце B формулу <code>=AVERAGE(B2:B6)</code> (данные в строках 2–7). Что вы сделаете?","o":["Исправите диапазон на B2:B7","Примете — ИИ не ошибается в расчётах","Замените формулу на SUM","Удалите таблицу"],"a":0,"e":"Диапазон не охватывает последнюю строку — среднее получится неверным."},
+   {"q":"В какой задаче режим рассуждения (DeepThink) приносит больше всего пользы?","o":["Многоэтапный расчёт процентов по кредиту","Перевод приветственного сообщения","5 вариантов заголовка","Набор текста жирным шрифтом"],"a":0,"e":"Многоэтапный расчёт — сильная сторона рассуждающей модели."},
+   {"q":"Что означают «открытые веса» (open weights)?","o":["Параметры модели открыты: её можно скачать и запустить у себя","Модель всегда бесплатна и без рекламы","Все данные, на которых обучалась модель, открыты","Модель читает только открытые страницы интернета"],"a":0,"e":"Открытые веса не означают, что данные для обучения тоже открыты."},
+   {"q":"Почему нельзя писать в DeepSeek список ваших одногруппников?","o":["Данные хранятся на иностранных (китайских) серверах, и это чужие личные данные","DeepSeek не умеет сортировать списки","Список слишком длинный","DeepSeek понимает только английский"],"a":0,"e":"Чужие личные данные без их согласия третьим лицам не передаются."},
+   {"q":"Какой промпт для PowerPoint лучший?","o":["«6 слайдов для студентов 1 курса: привычки учёбы с ИИ; на каждом слайде заголовок + 3 пункта + заметка докладчика»","«презентация про ИИ»","«Сделай красивые слайды»","«Нужна презентация, быстро»"],"a":0,"e":"Чётко указаны аудитория, объём, структура и тема."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Контрольные вопросы" data-sub="Вопросы и ответы">
+  <h2>Контрольные вопросы</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Где можно пользоваться Microsoft Copilot?</summary><p>На сайте copilot.microsoft.com, в приложении Windows 11, в боковой панели браузера Edge, в приложении для Android/iOS и внутри программ Microsoft 365 (Word, Excel, PowerPoint, Outlook). Полные возможности внутри Office зависят от подписки или лицензии.</p></details>
+    <details class="qa"><summary>Какие три вида работы можно выполнять с Copilot в Word?</summary><p>Создавать черновик нового документа (<i>Draft with Copilot</i>), переписывать выделенный текст (<i>Rewrite</i>), сокращать документ или перечислять его основные мысли.</p></details>
+    <details class="qa"><summary>Как вы проверяете формулу, предложенную ИИ в Excel?</summary><p>Проверяю, что диапазон охватывает все нужные строки, что знак условия (&lt;, &lt;=, &gt;=) соответствует условию задачи, и считаю одну строку вручную, сравнивая результат.</p></details>
+    <details class="qa"><summary>В каком состоянии таблицы Excel Copilot обычно работает лучше?</summary><p>Когда данные оформлены как таблица (<i>Format as Table</i>), заголовки чёткие, а файл лежит в облаке (OneDrive) с автосохранением. Точные требования зависят от версии.</p></details>
+    <details class="qa"><summary>Чем рассуждающая модель отличается от быстрой?</summary><p>Перед ответом она создаёт внутренние «черновые» токены, решает задачу пошагово и проверяет себя. В результате работает медленнее и дороже, но точнее в сложных расчётах и логике.</p></details>
+    <details class="qa"><summary>Когда DeepThink не нужен?</summary><p>В таких задачах, как перевод, переписывание текста, черновик письма, простой фактический вопрос, — рассуждение почти не помогает, лишь тратит время и лимит.</p></details>
+    <details class="qa"><summary>Что такое модель с открытыми весами и в чём её польза?</summary><p>Модель, параметры которой опубликованы открыто. Её можно скачать (Ollama, LM Studio) и запустить на своём компьютере: данные не уходят наружу, интернет не нужен. Недостаток — небольшие версии слабее, нужен мощный компьютер.</p></details>
+    <details class="qa"><summary>Какие риски для конфиденциальности есть при использовании DeepSeek?</summary><p>По политике конфиденциальности данные хранятся на серверах в Китае; некоторые страны ограничили его на государственных устройствах; по политическим темам есть цензура. Поэтому личные, официальные и служебные данные в него не пишутся.</p></details>
+    <details class="qa"><summary>Можно ли полностью доверять видимой цепочке рассуждений?</summary><p>Нет. Она полезна — помогает найти ошибку, но может не быть точным отражением внутреннего процесса модели и содержать промежуточные ошибки. Итоговый результат нужно проверять.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Самостоятельная работа" data-sub="Задание">
+  <h2>Самостоятельная работа</h2>
+  <p>Тема самостоятельной работы из программы курса: <b>«Выполнить одно задание с помощью 5 ИИ-инструментов и составить таблицу сравнения результатов»</b> (4 часа).</p>
+  <p>Выполните задание своего варианта с одним и тем же промптом в <b>Claude, ChatGPT, Gemini, Microsoft Copilot и DeepSeek</b>. В таблице сравнения должно быть не менее 6 критериев: точность (после проверки фактов), качество узбекского языка, соблюдение условий (формат, объём), полезность, скорость, риск для конфиденциальности. В отчёт включите промпт, скриншоты 5 ответов, таблицу и свой вывод «какой инструмент для какой задачи». Личные данные не используйте.</p>
+  <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
+  ["Черновик официального заявления на имя декана факультета (причина и даты условные, вместо личных данных [ ])",
+   "Формула Excel: столбец «отлично / хорошо / удовлетворительно / неудовлетворительно» по баллам 30 студентов (IF или IFS) и её объяснение",
+   "Логическая головоломка (выберите сами, ответ известен) — с включённым и выключенным режимом рассуждения",
+   "План презентации из 6 слайдов на тему «Садоводство Андижанской области» (заголовок + 3 пункта + заметка докладчика)",
+   "Перевести на узбекский аннотацию научной статьи на английском (1 страница) и сократить её до 5 предложений",
+   "Структура таблицы для условного месячного бюджета студента и 3 совета по экономии",
+   "Функция на Python, находящая второе по величине число в списке, и тесты к ней",
+   "Задача по кредиту: на 12 месяцев, месячный процент условный — пошагово рассчитать общую выплату",
+   "Черновик мотивационного письма (cover letter) работодателю — на узбекском и английском",
+   "10 идей на тему «Экономия энергии в студенческом общежитии» и их ранжирование по эффективности",
+   "Объяснить студенту 1 курса одно сложное понятие из химии или физики с примерами",
+   "План из 5 постов для Telegram-канала на тему «Учёба с ИИ» и полный текст одного из них"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
+  <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
+    <tr><td>Выполнено с одним и тем же промптом в 5 инструментах, скриншоты имеются</td><td>1</td></tr>
+    <tr><td>Таблица сравнения: не менее 6 критериев, по каждому балл и комментарий</td><td>1</td></tr>
+    <tr><td>Факты и расчёты проверены самостоятельно (описано, как проверялось)</td><td>1</td></tr>
+    <tr><td>Учтены ограничения конфиденциальности и подписки, личных данных нет</td><td>1</td></tr>
+    <tr><td>Обоснованный вывод: какой инструмент для какой задачи и почему</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Итоги" data-sub="Завершение">
+  <h2>Итоги</h2>
+  <div class="takeaways">
+    <div><b>Copilot — внутри офиса</b>Работает вместе с Word, Excel, PowerPoint, Outlook; полные возможности зависят от подписки, а бесплатный чат открыт всем.</div>
+    <div><b>Точный запрос</b>Не «улучши таблицу», а чёткое условие вроде «если в столбце B ниже 55 — “Пересдаёт”».</div>
+    <div><b>Проверяйте формулу</b>Диапазон, знак условия и ручной подсчёт одной строки — привычка на 30 секунд спасает от большой ошибки.</div>
+    <div><b>Рассуждающая модель</b>Точнее в сложных расчётах и логике, но медленная и дорогая; на простой вопрос не нужна.</div>
+    <div><b>Цепочка — это черновик</b>Рассуждение, которое показывает DeepThink, полезно, но не гарантия: проверяйте итоговый ответ.</div>
+    <div><b>Открытые веса</b>Модель можно запустить на своём компьютере — данные остаются у вас, но качество и скорость зависят от компьютера.</div>
+    <div><b>DeepSeek и конфиденциальность</b>Данные на серверах в Китае; личные, официальные и служебные данные не пишутся.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Ваши результаты за урок</h2>
+  <p style="color:var(--text-2);margin:0">Результаты сохраняются в этом браузере. Прочитайте все разделы, выполните упражнения и задания.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Мои заметки</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
+</section>
+<nav class="pager"><a class="prev" href="07_Gemini_va_Google_ekotizimi_Gmail_Docs_va_Drive_bilan_ishlash.html"><small>← Предыдущее занятие</small><b>Практическое занятие 7. Gemini и экосистема Google. Работа с Gmail, Docs и Drive. Обучение по источникам с NotebookLM</b></a><a class="next" href="09_Gallyutsinatsiyani_aniqlash_va_faktlarni_tekshirish_Manbalarn.html"><small>Следующее занятие →</small><b>Практическое занятие 9. Выявление галлюцинаций и проверка фактов. Методы проверки источников. Perplexity и ИИ с поиском</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · авторский курс · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>
+<script>
+/* ===== Dasturlash asoslari — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'si26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'si26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('si26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('si26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Раздел'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' разд.'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Вкладка '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Тест','Проверьте свои знания');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Вопрос '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>Верно!</b> ':'<b>Неверно.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Назад'); var nextBtn=el('button','btn sm primary','Далее →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Результат':'Далее →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Тест'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'Отлично! Вы хорошо усвоили тему.':p>=71?'Хороший результат. Просмотрите вопросы, в которых вы ошиблись.':p>=56?'Удовлетворительно. Прочитайте тему ещё раз.':'Перечитайте тему и пройдите тест ещё раз.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' правильных ответов (из '+data.length+')</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Пройти заново</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Предыдущий результат: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Верно / Неверно','Верно ли утверждение?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">Верно</button><button class="btn sm" type="button" data-v="0">Неверно</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'Верно':'Неверно')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Верно/Неверно'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Ещё раз'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Сопоставление','Найдите пару');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Нажмите элемент в левом столбце, затем подходящий к нему элемент в правом.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Сначала выберите в левом столбце'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Отлично!</b> Всё сопоставлено. Ошибок: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Сопоставление'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Последовательность','Расставьте в правильном порядке');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Перетащите элементы или используйте кнопки ↑ ↓, чтобы расставить их в правильном порядке, затем нажмите «Проверить».'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Проверить'), rs=el('button','btn sm','↻ Перемешать'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>Правильный порядок!</b> Отлично.':'<b>'+got+' / '+data.length+'</b> эл. стоят на своём месте. Переставьте отмеченные красным.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Последовательность'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Какая клавиша?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>Верно: <b>'+right+'</b> / '+total+'</span><span>Подряд: <b>'+streak+'</b></span><span>Рекорд: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Горячие клавиши'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Карта интерфейса','Нажимайте на точки, чтобы изучить');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Выберите точку</b><p>Нажимайте на пронумерованные точки на изображении — здесь появится назначение каждого элемента.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' изучено'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Индивидуальное задание','Найдите свой вариант');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Ваш номер в журнале:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="например, 7"><button class="btn primary sm" type="button">Показать</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Введите число');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Ваш вариант — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' — при повторении списка этот номер соответствует варианту '+(k+1)+'.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Выполнено'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Выполнено':'Выполнено'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' балл.'):(n+' / '+items.length+' выполнено'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ /* li matnini bitta flex bandga o‘raymiz: ichidagi <code>/<b> alohida flex bo‘lib qolmasin (telefonda toshib ketadi) */
+    var ct=document.createElement('span'); ct.className='ct'; while(li.firstChild) ct.appendChild(li.firstChild); li.appendChild(ct);
+    li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' б.</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- JADVALLAR: .table-wrap siz jadvalni o‘rash (telefonda gorizontal aylantiriladi, sahifa toshmaydi) ---- */
+$$('table').forEach(function(t){ if(t.closest('.table-wrap,.widget,.pyw,pre')) return; var w=el('div','table-wrap',''); t.parentNode.insertBefore(w,t); w.appendChild(t); });
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Начать</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Продолжить';return;} bs[0].textContent='Пауза'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Начать';toast('⏰ Время вышло!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Начать'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Сохранение…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Сохранено'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length+$$('.w-py').filter(function(w){return w.querySelector('script.testlar');}).length+$$('.w-sql').filter(function(w){return w.querySelector('script.yechim');}).length+$$('.w-web').filter(function(w){return w.querySelector('script.talablar');}).length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>прочитанные разделы</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>выполненные упражнения</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>общий результат по упражнениям</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>выполненные практические шаги</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd,.w-py,.w-sql,.w-web').forEach(function(w){ if(!w.id) return; var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Удалить все результаты и отметки этого урока?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Выполнено: <b>'+d+' / '+data.length+'</b>'+(p?' · Верных прогнозов: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Прогнозы к опытам'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Свернуть все':'Развернуть все'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Опыт '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Задание — выполните</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Наблюдайте</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Сначала сделайте прогноз</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Результат</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Почему так? — пояснение</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Попробуйте ещё раз</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: Мои наблюдения и вывод</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Показать результат и пояснение</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Выполнено':'Выполнено')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Если сначала сделать прогноз, учиться эффективнее. Всё равно открыть пояснение?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Выполнено':'Выполнено'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+
+</script>
+
+</body>
+</html>
