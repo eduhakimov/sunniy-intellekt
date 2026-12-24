@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>讲座 3. 机器学习与神经网络是如何工作的 — 人工智能：使用现代 AI 工具</title>
+<title>讲座 3. 机器学习和神经网络如何工作 — 人工智能：使用现代 AI 工具</title>
 <meta name="description" content="垃圾邮件过滤器该怎么写？第一种办法是手工列出一份词表，比如“你中奖了”“免费”“点击链接”。第二种办法是给计算机看成千上万封垃圾邮件和正常邮件，让它自己找出区别。第二种办法就是机器学习。这节课不用公式，你将亲手看到它是如何工作的：用两种方式构建垃圾邮件过滤器，用滑块控制一个人工神经元，并用一个按钮“训练”它。 ">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/sunniy-intellekt/zh/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html">
@@ -633,10 +633,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "sai", "title": "机器学习与神经网络是如何工作的", "lead": "垃圾邮件过滤器该怎么写？第一种办法是手工列出一份词表，比如“你中奖了”“免费”“点击链接”。第二种办法是给计算机看成千上万封垃圾邮件和正常邮件，让它<b>自己找出</b>区别。第二种办法就是机器学习。这节课不用公式，你将亲手看到它是如何工作的：用两种方式构建垃圾邮件过滤器，用滑块控制一个人工神经元，并用一个按钮“训练”它。", "duration": "2 个学时（80 分钟）", "goals": ["你能通过例子说明经典编程与机器学习的区别", "你能把一个 ML 问题描述为“数据—特征—结果”，并区分学习的类型（监督学习、无监督学习、强化学习）", "你能解释人工神经元如何工作（输入、权重、偏置、激活），并观察它的训练过程", "你能说出神经网络的层和“深度”学习是什么", "你能区分模型、参数、训练和推理（inference）这些概念", "你能说明过拟合（死记硬背）的风险以及数据质量的重要性"], "plan": ["机器学习：不是编写程序，而是从数据中学习", "神经元与神经网络：权重、层、激活", "模型、参数、训练（training）与推理（inference）"], "file": "03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "sai", "title": "机器学习和神经网络如何工作", "lead": "垃圾邮件过滤器该怎么写？第一种办法是手工列出一份词表，比如“你中奖了”“免费”“点击链接”。第二种办法是给计算机看成千上万封垃圾邮件和正常邮件，让它<b>自己找出</b>区别。第二种办法就是机器学习。这节课不用公式，你将亲手看到它是如何工作的：用两种方式构建垃圾邮件过滤器，用滑块控制一个人工神经元，并用一个按钮“训练”它。", "duration": "2 个学时（80 分钟）", "goals": ["你能通过例子说明经典编程与机器学习的区别", "你能把一个 ML 问题描述为“数据—特征—结果”，并区分学习的类型（监督学习、无监督学习、强化学习）", "你能解释人工神经元如何工作（输入、权重、偏置、激活），并观察它的训练过程", "你能说出神经网络的层和“深度”学习是什么", "你能区分模型、参数、训练和推理（inference）这些概念", "你能说明过拟合（死记硬背）的风险以及数据质量的重要性"], "plan": ["机器学习：不是编写程序，而是从数据中学习", "神经元与神经网络：权重、层、激活", "模型、参数、训练（training）与推理（inference）"], "file": "03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">AI</span><span>人工智能：使用现代 AI 工具</span></a>\n  <span class="crumb">/ 讲座 / 讲座 3</span>
+  <a class="brand" href="../index.html"><span class="logo">AI</span><span>人工智能：使用现代 AI 工具</span></a>
+  <span class="crumb">/ 讲座 / 讲座 3</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -653,10 +654,13 @@ code{color:var(--accent)}
 <main>
 <header class="hero">
   <span class="kicker">讲座 · 人工智能 · 提示词工程</span>
-  <h1>机器学习与神经网络是如何工作的</h1>
+  <h1>机器学习和神经网络如何工作</h1>
   <p class="lead">垃圾邮件过滤器该怎么写？第一种办法是手工列出一份词表，比如“你中奖了”“免费”“点击链接”。第二种办法是给计算机看成千上万封垃圾邮件和正常邮件，让它<b>自己找出</b>区别。第二种办法就是机器学习。这节课不用公式，你将亲手看到它是如何工作的：用两种方式构建垃圾邮件过滤器，用滑块控制一个人工神经元，并用一个按钮“训练”它。</p>
   <div class="meta">
-    <span class="chip">:ik-kitob: <b>讲座 3</b></span>\n    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>\n    <span class="chip">:ik-robot: <b>AI 模拟器</b> · 提示词训练器</span>\n    <span class="chip">⚡ 从数据中学习</span>
+    <span class="chip">:ik-kitob: <b>讲座 3</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">:ik-robot: <b>AI模拟器</b> · 提示词练习器</span>
+    <span class="chip">⚡ 从数据中学习</span>
   </div>
   <div class="num">03</div>
 </header>
@@ -666,7 +670,7 @@ code{color:var(--accent)}
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回忆术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10 个核心术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"机器学习（machine learning，ML）","d":"不手工为程序编写规则，而是让它从例子（数据）中找出规律。"},
    {"t":"特征（feature）","d":"描述每个例子的测量值或属性：水果的重量和颜色、消息中的词、学生的出勤情况。"},
@@ -697,7 +701,7 @@ code{color:var(--accent)}
         <text x="495" y="22" fill="#8F89B8" font-weight="700">机器学习</text>
         <rect x="345" y="40" width="120" height="44" rx="10" fill="#2DD4BF" fill-opacity=".14" stroke="#2DD4BF"/><text x="405" y="67" fill="#2DD4BF">数据</text>
         <rect x="345" y="100" width="120" height="44" rx="10" fill="#2DD4BF" fill-opacity=".14" stroke="#2DD4BF"/><text x="405" y="127" fill="#2DD4BF">答案</text>
-        <rect x="495" y="70" width="90" height="44" rx="10" fill="#A78BFA" fill-opacity=".18" stroke="#A78BFA"/><text x="540" y="97" fill="#A78BFA">训练</text>
+        <rect x="495" y="70" width="90" height="44" rx="10" fill="#A78BFA" fill-opacity=".18" stroke="#A78BFA"/><text x="540" y="97" fill="#A78BFA">培训</text>
         <text x="630" y="97" fill="#FBBF24" font-weight="700">模型</text>
         <path d="M465 62 L493 85 M465 122 L493 100 M585 92 L605 92" stroke="#8F89B8" stroke-width="2"/>
         <text x="495" y="180" fill="#8F89B8" font-size="13">模型 = 找到的“规则”。之后它去回答新数据的问题。</text>
@@ -846,7 +850,9 @@ code{color:var(--accent)}
 
   <h3>生活中的例子：你要去听音乐会吗？</h3>
   <p>周六朋友邀请你去听音乐会。决定取决于三件事：<b>x₁</b>——你最好的朋友去不去（1 或 0），<b>x₂</b>——票便不便宜，<b>x₃</b>——周一有没有考试。对你来说朋友非常重要（权重 <b>w₁ = 3</b>），价格重要性一般（<b>w₂ = 1</b>），而考试非常重要（<b>w₃ = 2</b>）。你有点喜欢待在家里——这个“阈值”由偏置 <b>b = −3</b> 表示。</p>
-  <pre class="code"><span class="code-cap">神经元计算</span>z = w₁·x₁ + w₂·x₂ + w₃·x₃ + b\n  = 3·1  + 1·0  + 2·1  + (−3)  = 2        <span class="tc"># 朋友去，票贵，没有考试</span>\n输出 = 阶跃(z) = 1，因为 z &gt; 0    <span class="tc"># → “我去！”</span></pre>
+  <pre class="code"><span class="code-cap">神经元计算</span>z = w₁·x₁ + w₂·x₂ + w₃·x₃ + b
+  = 3·1  + 1·0  + 2·1  + (−3)  = 2        <span class="tc"># do‘st boradi, chipta qimmat, imtihon yo‘q</span>
+chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!»</span></pre>
   <figure class="fig">
     <svg viewBox="0 0 640 230" role="img" aria-label="人工神经元示意图">
       <g font-family="Inter, Segoe UI, sans-serif" font-size="14" text-anchor="middle">
@@ -992,7 +998,7 @@ code{color:var(--accent)}
       </g>
       <g font-family="Inter, Segoe UI, sans-serif" font-size="13" text-anchor="middle" fill="#8F89B8">
         <text x="90" y="250">输入层</text><text x="330" y="250">隐藏层</text><text x="560" y="230">输出</text>
-        <text x="600" y="104" text-anchor="start" fill="#34D399">垃圾邮件</text><text x="600" y="174" text-anchor="start" fill="#34D399">oddiy</text>
+        <text x="600" y="104" text-anchor="start" fill="#34D399">垃圾邮件</text><text x="600" y="174" text-anchor="start" fill="#34D399">普通</text>
       </g>
     </svg>
     <figcaption><b>图 3.3。</b>一个小型神经网络：3 个输入，两个隐藏层（4 个和 3 个神经元），2 个输出。每条连线就是一个权重（参数）。</figcaption>
@@ -1035,7 +1041,7 @@ code{color:var(--accent)}
     <li><div class="st-title">预测（前向计算）</div><p>模型看一个例子，用当前的参数作答。起初参数是随机的——所以答案也是随机的。</p></li>
     <li><div class="st-title">衡量误差（loss）</div><p>把答案与正确结果比较，算出一个表示“错得有多离谱”的数——<b>损失函数</b>（loss function）。</p></li>
     <li><div class="st-title">调整参数</div><p>每个参数朝着减小误差的方向<b>稍微</b>移动一点。这种方法叫<b>梯度下降</b>（gradient descent）：在雾中下山的人，每一步都朝脚下最陡的下坡方向走。计算每个参数该负多大责任，就是第 2 讲中的<b>反向传播</b>。</p></li>
-    <li><div class="st-title">重复</div><p>这个循环在所有例子上一遍遍重复。把所有例子过一遍，就是一个<b>轮次</b>（epoch）。</p></li>
+    <li><div class="st-title">复习</div><p>这个循环在所有例子上一遍遍重复。把所有例子过一遍，就是一个<b>轮次</b>（epoch）。</p></li>
   </ol>
 
   <h3>死记硬背的风险：过拟合</h3>
@@ -1142,8 +1148,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="检测">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="第 3 讲结业测试"><script type="application/json">
   [{"q":"机器学习与经典编程的主要区别是什么？","o":["规则（模型）是从数据和答案中自动找出的","程序运行得更快","只能用 Python 编写","没有网络就无法工作"],"a":0,"e":"在经典编程中规则是输入，在 ML 中规则是输出。"},
    {"q":"“学生的出勤和期中成绩”——它们在 ML 问题中是什么？","o":["特征（features）","结果（label）","参数","Epoxalar"],"a":0,"e":"描述例子的测量值就是特征。"},
@@ -1215,8 +1221,8 @@ code{color:var(--accent)}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="02_Suniy_intellekt_tarixi_Turing_testidan_bugungi_chatbotlargach.html"><small>← 上一讲</small><b>讲座 2. 人工智能的历史：从图灵测试到当今的聊天机器人</b></a><a class="next" href="04_Katta_til_modellari_LLM_va_tokenlar.html"><small>下一讲 →</small><b>讲座 4. 大语言模型（LLM）与 token</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 作者课程 · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="02_Suniy_intellekt_tarixi_Turing_testidan_bugungi_chatbotlargach.html"><small>← 上一课</small><b>讲座 2. 人工智能的历史：从图灵测试到今天的聊天机器人</b></a><a class="next" href="04_Katta_til_modellari_LLM_va_tokenlar.html"><small>下一课 →</small><b>讲座 4. 大语言模型（LLM）与 token</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 原创课程 · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

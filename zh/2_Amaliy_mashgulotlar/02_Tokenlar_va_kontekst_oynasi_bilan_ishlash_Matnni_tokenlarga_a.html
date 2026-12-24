@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 2. 使用 token 与上下文窗口。把文本拆分成 token。计算上下文窗口与费用 — 人工智能：使用现代 AI 工具</title>
+<title>实践课 2. 使用 token 和上下文窗口。把文本拆分成 token。计算上下文窗口与费用 — 人工智能：使用现代 AI 工具</title>
 <meta name="description" content="在讲座中你已经了解了什么是 token。今天是计算日：我们把文本拆分成 token，比较乌兹别克语、俄语和英语，算一算一份 200 页的文档能否放进模型，并算出一个院系的 AI 机器人每月要花多少钱。所有计算都会自动检查。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html">
@@ -633,10 +633,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "sai", "title": "使用 token 与上下文窗口。把文本拆分成 token。计算上下文窗口与费用", "lead": "在讲座中你已经了解了什么是 token。今天是计算日：我们把文本拆分成 token，比较乌兹别克语、俄语和英语，算一算一份 200 页的文档能否放进模型，并算出一个院系的 AI 机器人每月要花多少钱。所有计算都会自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["在教学用分词器和真实分词器中数出文本的 token 数，并算出“字符/token”和“token/词”的比值", "比较同一段文本在乌兹别克语（拉丁字母和西里尔字母）、俄语和英语中的 token 数，并解释差异的原因", "估算文档的大小（页 → 词 → token），并计算它能否放进给定的上下文窗口", "按示例价格，算出通过 API 运行的 AI 服务的日费用和月费用", "用数字论证降低费用的办法（精简提示词、RAG、限制输出）"], "plan": ["使用 token 与上下文窗口", "把文本拆分成 token", "计算上下文窗口与费用"], "file": "02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "sai", "title": "使用 token 和上下文窗口。把文本拆分成 token。计算上下文窗口与费用", "lead": "在讲座中你已经了解了什么是 token。今天是计算日：我们把文本拆分成 token，比较乌兹别克语、俄语和英语，算一算一份 200 页的文档能否放进模型，并算出一个院系的 AI 机器人每月要花多少钱。所有计算都会自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["在教学用分词器和真实分词器中数出文本的 token 数，并算出“字符/token”和“token/词”的比值", "比较同一段文本在乌兹别克语（拉丁字母和西里尔字母）、俄语和英语中的 token 数，并解释差异的原因", "估算文档的大小（页 → 词 → token），并计算它能否放进给定的上下文窗口", "按示例价格，算出通过 API 运行的 AI 服务的日费用和月费用", "用数字论证降低费用的办法（精简提示词、RAG、限制输出）"], "plan": ["使用 token 与上下文窗口", "把文本拆分成 token", "计算上下文窗口与费用"], "file": "02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">AI</span><span>人工智能：使用现代 AI 工具</span></a>\n  <span class="crumb">/ 实践课 / 实践课 2</span>
+  <a class="brand" href="../index.html"><span class="logo">AI</span><span>人工智能：使用现代 AI 工具</span></a>
+  <span class="crumb">/ 实践课 / 实践课 2</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -653,10 +654,13 @@ code{color:var(--accent)}
 <main>
 <header class="hero">
   <span class="kicker">实践课 · 人工智能 · 提示词工程</span>
-  <h1 class="uzun">使用 token 与上下文窗口。把文本拆分成 token。计算上下文窗口与费用</h1>
+  <h1 class="uzun">使用 token 和上下文窗口。把文本拆分成 token。计算上下文窗口与费用</h1>
   <p class="lead">在讲座中你已经了解了什么是 token。今天是计算日：我们把文本拆分成 token，比较乌兹别克语、俄语和英语，算一算一份 200 页的文档能否放进模型，并算出一个院系的 AI 机器人每月要花多少钱。所有计算都会自动检查。</p>
   <div class="meta">
-    <span class="chip">:ik-kitob: <b>实践课 2</b></span>\n    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>\n    <span class="chip">:ik-robot: <b>AI 模拟器</b> · 提示词训练器</span>\n    <span class="chip">⚡ 每个 token 都要花钱</span>
+    <span class="chip">:ik-kitob: <b>实践课 2</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">:ik-robot: <b>AI模拟器</b> · 提示词练习器</span>
+    <span class="chip">⚡ 每个token都要花钱</span>
   </div>
   <div class="num">02</div>
 </header>
@@ -665,7 +669,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"Token","d":"模型处理的文本片段。在英语中约 4 个字符 ≈ 0.75 个词。"},
    {"t":"字符/token 比","d":"文本中的字符数除以 token 数。数值越大，这种语言对这个分词器来说就越“便宜”。"},
@@ -679,7 +683,7 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="理论提示" data-sub="重复">
+<section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
   <div class="table-wrap"><div class="cap">表 2.1. 今天要用到的公式</div>
   <table><thead><tr><th>内容</th><th>公式</th><th>示例</th></tr></thead><tbody>
@@ -1051,7 +1055,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"一份 20 页的英语文本（300 词/页，1.3 token/词）有多少个 token？","o":["7 800","6 000","4 615","78 000"],"a":0,"e":"20 × 300 × 1.3 = 7 800."},
    {"q":"计算上下文窗口时要把哪些内容加起来？","o":["System prompt + 文档 + 问题 + 回答","只有文档","只有问题和回答","只有系统提示词"],"a":0,"e":"单次请求中的所有 token 都必须放进窗口。"},
    {"q":"示例价格：输入 2 $ / 100 万。250 000 个输入 token 要花多少钱？","o":["0.5 $","5 $","500 $","0.05 $"],"a":0,"e":"250 000 × 2 / 1 000 000 = 0.5 $."},
@@ -1086,7 +1090,7 @@ code{color:var(--accent)}
   <div class="w-variant" data-title="个人任务：文本与情景"><script type="application/json">
   ["文本：大学图书馆的规则。情景：每天回答 300 个问题的图书馆机器人。","文本：通过 Payme 付款的说明。情景：每天 5 000 个客户问题。","文本：棉花种植建议。情景：农民每天提出 800 个问题。","文本：医院预约挂号的流程。情景：每天 1 500 次咨询。","文本：Uzum Market 的退货规则。情景：每天 10 000 个问题。","文本：在 my.gov.uz 上办理证明。情景：每天 3 000 个问题。","文本：宿舍规定。情景：每天 200 个问题。","文本：安集延的旅游景点。情景：游客每天提出 600 个问题。","文本：考试规定。情景：考试周期间每天 4 000 个问题。","文本：英语课程的招生通知。情景：每天 400 个问题。","文本：在地铁和公交车上支付车费。情景：每天 7 000 个问题。","文本：园艺：杏树的养护。情景：每天 900 个问题。"]
   </script></div>
-  <div class="table-wrap"><div class="cap">评分标准（自主学习）</div>
+  <div class="table-wrap"><div class="cap">评分标准（自主作业）</div>
   <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>四种写法的文本意思一致，两个分词器中的 token 计数都正确</td><td>2</td></tr>
     <tr><td>月费用的计算正确，输入/输出已分开，并标明是“示例价格”</td><td>1</td></tr>
@@ -1117,8 +1121,8 @@ code{color:var(--accent)}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="01_Birinchi_suhbat_AI_yordamchi_bilan_tanishish_Hisob_ochish_va.html"><small>← 上一课</small><b>实践课 1. 第一次对话：认识 AI 助手。注册账号与安全设置。界面、对话与第一批请求</b></a><a class="next" href="03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><small>下一课 →</small><b>实践课 3. 温度与采样实验。概率与下一个 token 的选择。适用于创造性任务与精确任务的设置</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 作者课程 · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="01_Birinchi_suhbat_AI_yordamchi_bilan_tanishish_Hisob_ochish_va.html"><small>← 上一课</small><b>实践课 1. 第一次对话：认识 AI 助手。创建账号与安全设置。界面、对话与最初的提问</b></a><a class="next" href="03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><small>下一课 →</small><b>实践课 3. 温度与采样实验。概率与下一个 token 的选择。适用于创意任务和精确任务的设置</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 原创课程 · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

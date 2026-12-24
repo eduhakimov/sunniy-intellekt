@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 3. 温度与采样实验。概率与选择下一个 token。适用于创意任务与精确任务的设置 — 人工智能：使用现代 AI 工具</title>
+<title>实践课 3. 温度与采样实验。概率与下一个 token 的选择。适用于创意任务和精确任务的设置 — 人工智能：使用现代 AI 工具</title>
 <meta name="description" content="今天你要掌握语言模型的“方向盘”。在模拟器里调整 temperature（温度）、top-p 和 top-k，对同一个请求各生成 10 个回答：你会亲眼看到什么时候回答完全一样，什么时候丰富多样，什么时候变得荒唐。然后你会手工计算概率，并">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html">
@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "sai", "title": "温度与采样实验。概率与选择下一个 token。适用于创意任务与精确任务的设置", "lead": "今天你要掌握语言模型的“方向盘”。在模拟器里调整 temperature（温度）、top-p 和 top-k，对同一个请求各生成 10 个回答：你会亲眼看到什么时候回答完全一样，什么时候丰富多样，什么时候变得荒唐。然后你会手工计算概率，并学会为不同任务选择合适的设置。", "duration": "2 个学时（80 分钟）", "goals": ["你能通过实验展示 temperature、top-p 和 top-k 如何影响回答的多样性与质量", "你能解释从概率分布中随机选择 token（“轮盘赌”）是如何工作的", "你能用简单的计算求出 top-k 和 top-p 过滤之后剩下的概率，以及温度的影响", "你能为精确任务（计算、代码、事实）和创意任务（诗歌、口号、点子）有理有据地选择合适的设置", "当聊天应用没有设置项时，你能用提示词的措辞来控制“创造力”"], "plan": ["温度与采样实验", "概率与选择下一个 token", "适用于创意任务与精确任务的设置"], "file": "03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "sai", "title": "温度与采样实验。概率与下一个 token 的选择。适用于创意任务和精确任务的设置", "lead": "今天你要掌握语言模型的“方向盘”。在模拟器里调整 temperature（温度）、top-p 和 top-k，对同一个请求各生成 10 个回答：你会亲眼看到什么时候回答完全一样，什么时候丰富多样，什么时候变得荒唐。然后你会手工计算概率，并学会为不同任务选择合适的设置。", "duration": "2 个学时（80 分钟）", "goals": ["你能通过实验展示 temperature、top-p 和 top-k 如何影响回答的多样性与质量", "你能解释从概率分布中随机选择 token（“轮盘赌”）是如何工作的", "你能用简单的计算求出 top-k 和 top-p 过滤之后剩下的概率，以及温度的影响", "你能为精确任务（计算、代码、事实）和创意任务（诗歌、口号、点子）有理有据地选择合适的设置", "当聊天应用没有设置项时，你能用提示词的措辞来控制“创造力”"], "plan": ["温度与采样实验", "概率与选择下一个 token", "适用于创意任务与精确任务的设置"], "file": "03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AI</span><span>人工智能：使用现代 AI 工具</span></a>
@@ -654,12 +654,12 @@ code{color:var(--accent)}
 <main>
 <header class="hero">
   <span class="kicker">实践课 · 人工智能 · 提示词工程</span>
-  <h1 class="uzun">温度与采样实验。概率与选择下一个 token。适用于创意任务与精确任务的设置</h1>
+  <h1 class="uzun">温度与采样实验。概率与下一个 token 的选择。适用于创意任务和精确任务的设置</h1>
   <p class="lead">今天你要掌握语言模型的“方向盘”。在模拟器里调整 temperature（温度）、top-p 和 top-k，对同一个请求各生成 10 个回答：你会亲眼看到什么时候回答完全一样，什么时候丰富多样，什么时候变得荒唐。然后你会手工计算概率，并学会为不同任务选择合适的设置。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 3</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
-    <span class="chip">:ik-robot: <b>AI 模拟器</b> · 提示词训练器</span>
+    <span class="chip">:ik-robot: <b>AI模拟器</b> · 提示词练习器</span>
     <span class="chip">⚡ 握住方向盘</span>
   </div>
   <div class="num">03</div>
@@ -669,7 +669,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"采样（sampling）","d":"按概率随机选择下一个 token。概率为 30% 的 token，大约每 10 次尝试会出现 3 次。"},
    {"t":"温度（temperature）","d":"使分布更尖锐（T &lt; 1）或更平坦（T &gt; 1）。T = 0——始终选概率最高的 token。"},
@@ -683,10 +683,10 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="重复">
-  <h2>理论回顾</h2>
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
   <div class="table-wrap"><div class="cap">表 3.1. 三个“旋钮”及其影响</div>
-  <table><thead><tr><th>设置</th><th>较小的值</th><th>较大的值</th><th>常见范围</th></tr></thead><tbody>
+  <table><thead><tr><th>配置</th><th>较小的值</th><th>较大的值</th><th>常见范围</th></tr></thead><tbody>
     <tr><td>温度</td><td>稳定、重复、“无聊”</td><td>多样、出人意料、容易出错</td><td>0 – 1 或 0 – 2（取决于服务）</td></tr>
     <tr><td>Top-p</td><td>只保留一两个最强的选项</td><td>几乎所有选项都被允许</td><td>0 – 1（通常 0.9–1）</td></tr>
     <tr><td>Top-k</td><td>k = 1——贪心</td><td>允许许多选项</td><td>1 – 数百（有些服务没有）</td></tr>
@@ -1038,7 +1038,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"Top-k = 1 等同于哪种方式？","o":["贪心——始终选概率最高的 token","高温度","Top-p = 1","随机选择"],"a":0,"e":"只剩下一个 token——没有选择余地。"},
    {"q":"概率为 0.5 / 0.3 / 0.2。top-k = 2 之后，第一个 token 的概率是多少？","o":["0.625","0.5","0.8","0.375"],"a":0,"e":"0.5 / (0.5 + 0.3) = 0.625."},
    {"q":"温度升高时会发生什么？","o":["分布变平，低概率的 token 出现得更多","分布变得更尖锐","模型变快","上下文窗口变大"],"a":0,"e":"p^(1/T)：T 越大，差距越小。"},
@@ -1073,7 +1073,7 @@ code{color:var(--accent)}
   <div class="w-variant" data-title="个人作业：3 个任务"><script type="application/json">
   ["1）贷款：1200 万苏姆，24 个月，年利率 24%——大致计算每月还款额；2）从文本中提取 10 个日期（JSON）；3）逻辑谜题：3 个朋友和 3 种职业。","1）奖学金预算：每月开支表；2）把评论分为正面/负面/中性（6 条评论）；3）火车与公共汽车的时间问题。","1）棉花单产：3 块田的平均值和百分比变化；2）把申请书文本改写成正式文体；3）“谁在说谎”的谜题。","1）咖啡馆成本：由 5 种产品的价格求利润率；2）把 8 个问题按主题分组；3）钟表指针夹角的问题。","1）比较手机资费（3 种资费，2 种使用情形）；2）把地址拆分为“街道、门牌、城市”；3）关于年龄的逻辑题。","1）装修预算：房间面积和涂料用量；2）把消息标记为“垃圾信息 / 非垃圾信息”；3）排队问题（5 个人，若干条件）。","1）百分比问题：打折之后再打折；2）把 5 个英语句子正式翻译成乌兹别克语；3）数列的下一项。","1）路程问题：安集延—塔什干，速度与停靠时间；2）找出表格中最大的 3 个值并加以解释；3）棋盘上棋子的谜题。","1）水电燃气费：由用电和用气量计算每月金额；2）按小组对学生名单排序；3）“黑白帽子”逻辑题。","1）运动：跑步速度与卡路里；2）从简历中提取技能；3）过河问题（狼、羊、白菜）。","1）货币兑换（用示例汇率）与手续费；2）从新闻文本中提取 5W（谁、什么、哪里、何时、为什么）；3）日历问题（星期几）。","1）花园的树苗数量与间距；2）从 6 条商品评论中提取主要投诉；3）用天平在 9 枚硬币中找出假币。"]
   </script></div>
-  <div class="table-wrap"><div class="cap">Baholash mezonlari (mustaqil ish)</div>
+  <div class="table-wrap"><div class="cap">评分标准（自主作业）</div>
   <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>每个任务的普通提示词和增强提示词（few-shot + 逐步）都构造正确</td><td>2</td></tr>
     <tr><td>每条提示词都运行了 3 次，结果放在表格中，并独立核实了正确性</td><td>1</td></tr>
@@ -1104,8 +1104,8 @@ code{color:var(--accent)}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><small>← 上一讲</small><b>实践课 2. 使用 token 与上下文窗口。把文本拆分成 token。计算上下文窗口与费用</b></a><a class="next" href="04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><small>下一讲 →</small><b>实践课 4. 提示词构建器：角色、任务、上下文、格式。修正糟糕的提示词。评估提示词质量</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 作者课程 · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><small>← 上一课</small><b>实践课 2. 使用 token 和上下文窗口。把文本拆分成 token。计算上下文窗口与费用</b></a><a class="next" href="04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><small>下一课 →</small><b>实践课 4. 提示词构建器：角色、任务、上下文、格式。修改糟糕的提示词。评估提示词质量</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 原创课程 · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

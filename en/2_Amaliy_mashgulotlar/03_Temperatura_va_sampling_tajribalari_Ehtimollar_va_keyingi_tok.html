@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 3. Temperature and Sampling Experiments. Probabilities and Choosing the Next Token. Settings for Creative and Precise Tasks — Artificial Intelligence: Using Modern AI Tools</title>
+<title>Practical class 3. Temperature and sampling experiments. Probabilities and choosing the next token. Settings for creative and precise tasks — Artificial Intelligence: Using Modern AI Tools</title>
 <meta name="description" content="Today you take the “steering wheel” of a language model. In the simulator you change temperature, top-p and top-k and create 10 answers to the same request: you will see with your own eyes when the answers are identical, when they are varied, and when they turn into nonsense. Then you calculate probabilities by hand and">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/sunniy-intellekt/en/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html">
@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "sai", "title": "Temperature and Sampling Experiments. Probabilities and Choosing the Next Token. Settings for Creative and Precise Tasks", "lead": "Today you take the “steering wheel” of a language model. In the simulator you change temperature, top-p and top-k and create 10 answers to the same request: you will see with your own eyes when the answers are identical, when they are varied, and when they turn into nonsense. Then you calculate probabilities by hand and learn to choose the right setting for different tasks.", "duration": "2 academic hours (80 minutes)", "goals": ["you can show in an experiment how temperature, top-p and top-k affect the diversity and quality of answers", "you can explain how random token selection from a probability distribution (the “roulette”) works", "you can use simple calculations to find the probabilities left after a top-k and top-p filter and the effect of temperature", "you can justify the right setting for precise tasks (calculation, code, facts) and creative tasks (poem, slogan, idea)", "you can steer “creativity” with the wording of a prompt when a chat app has no settings"], "plan": ["Temperature and Sampling Experiments", "Probabilities and Choosing the Next Token", "Settings for Creative and Precise Tasks"], "file": "03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "sai", "title": "Temperature and sampling experiments. Probabilities and choosing the next token. Settings for creative and precise tasks", "lead": "Today you take the “steering wheel” of a language model. In the simulator you change temperature, top-p and top-k and create 10 answers to the same request: you will see with your own eyes when the answers are identical, when they are varied, and when they turn into nonsense. Then you calculate probabilities by hand and learn to choose the right setting for different tasks.", "duration": "2 academic hours (80 minutes)", "goals": ["you can show in an experiment how temperature, top-p and top-k affect the diversity and quality of answers", "you can explain how random token selection from a probability distribution (the “roulette”) works", "you can use simple calculations to find the probabilities left after a top-k and top-p filter and the effect of temperature", "you can justify the right setting for precise tasks (calculation, code, facts) and creative tasks (poem, slogan, idea)", "you can steer “creativity” with the wording of a prompt when a chat app has no settings"], "plan": ["Temperature and Sampling Experiments", "Probabilities and Choosing the Next Token", "Settings for Creative and Precise Tasks"], "file": "03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AI</span><span>Artificial Intelligence: Using Modern AI Tools</span></a>
@@ -653,14 +653,14 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Artificial Intelligence · prompt engineering</span>
-  <h1 class="uzun">Temperature and Sampling Experiments. Probabilities and Choosing the Next Token. Settings for Creative and Precise Tasks</h1>
+  <span class="kicker">Practical class · Artificial intelligence · prompt engineering</span>
+  <h1 class="uzun">Temperature and sampling experiments. Probabilities and choosing the next token. Settings for creative and precise tasks</h1>
   <p class="lead">Today you take the “steering wheel” of a language model. In the simulator you change temperature, top-p and top-k and create 10 answers to the same request: you will see with your own eyes when the answers are identical, when they are varied, and when they turn into nonsense. Then you calculate probabilities by hand and learn to choose the right setting for different tasks.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 3</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">:ik-robot: <b>AI simulators</b> · prompt trainers</span>
-    <span class="chip">⚡ Take hold of the wheel</span>
+    <span class="chip">⚡ Take the wheel</span>
   </div>
   <div class="num">03</div>
 </header>
@@ -683,10 +683,10 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory recap" data-sub="Repeating">
-  <h2>Theory recap</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <div class="table-wrap"><div class="cap">Table 3.1. The three “knobs” and their effect</div>
-  <table><thead><tr><th>Setting</th><th>Small value</th><th>Large value</th><th>Typical range</th></tr></thead><tbody>
+  <table><thead><tr><th>Settings</th><th>Small value</th><th>Large value</th><th>Typical range</th></tr></thead><tbody>
     <tr><td>Temperature</td><td>Stable, repetitive, “boring”</td><td>Varied, unexpected, error-prone</td><td>0 – 1 or 0 – 2 (depending on the service)</td></tr>
     <tr><td>Top-p</td><td>Only the one or two strongest options</td><td>Almost every option is allowed</td><td>0 – 1 (often 0.9–1)</td></tr>
     <tr><td>Top-k</td><td>k = 1 — greedy</td><td>Many options allowed</td><td>1 – hundreds (not available in some services)</td></tr>
@@ -1073,7 +1073,7 @@ If the text has no date, write “none”.</pre><p style="margin:0">A strict for
   <div class="w-variant" data-title="Individual assignment: 3 tasks"><script type="application/json">
   ["1) Loan: 12 million soum, 24 months, 24% a year — roughly calculate the monthly payment; 2) extract 10 dates from a text (JSON); 3) a logic puzzle: 3 friends and 3 professions.","1) Scholarship budget: a table of monthly expenses; 2) classify reviews as positive/negative/neutral (6 reviews); 3) a train-and-bus time problem.","1) Cotton yield: the average and percentage change across 3 fields; 2) rewrite an application text in a formal style; 3) the “who is lying” puzzle.","1) Cafe cost price: profit percentage from the prices of 5 products; 2) group 8 questions by topic; 3) the angle between clock hands problem.","1) Comparing phone plans (3 plans, 2 kinds of usage); 2) split addresses into “street, house, city”; 3) a logic problem about ages.","1) Repair estimate: room area and amount of paint; 2) label messages as “spam / not spam”; 3) a queue problem (5 people, conditions).","1) A percentage problem: a second discount after a discount; 2) a formal translation of 5 English sentences into Uzbek; 3) the next term of a sequence.","1) A road problem: Andijan–Tashkent, speed and stop times; 2) find and interpret the 3 largest values in a table; 3) a puzzle about pieces on a chessboard.","1) Utility bills: the monthly sum from electricity and gas use; 2) sort a list of students by group; 3) the “white and black hats” logic problem.","1) Sport: running speed and calories; 2) extract skills from a résumé; 3) the river-crossing problem (wolf, goat, cabbage).","1) Currency exchange (with sample rates) and commission; 2) extract the 5 W’s (who, what, where, when, why) from a news text; 3) a calendar problem (day of the week).","1) The number of saplings for a garden and the spacing; 2) extract the main complaints from 6 product reviews; 3) finding the fake among 9 coins with a balance scale."]
   </script></div>
-  <div class="table-wrap"><div class="cap">Baholash mezonlari (mustaqil ish)</div>
+  <div class="table-wrap"><div class="cap">Assessment criteria (independent work)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
     <tr><td>The simple and enhanced (few-shot + step-by-step) prompts for each task are built correctly</td><td>2</td></tr>
     <tr><td>Each prompt was run 3 times, the results are in a table, and the correctness was checked independently</td><td>1</td></tr>
@@ -1104,8 +1104,8 @@ If the text has no date, write “none”.</pre><p style="margin:0">A strict for
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><small>← Previous lesson</small><b>Practical class 2. Working with Tokens and the Context Window. Splitting Text into Tokens. Calculating the Context Window and Cost</b></a><a class="next" href="04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><small>Next lesson →</small><b>Practical class 4. Prompt Builder: Role, Task, Context, Format. Fixing Bad Prompts. Evaluating Prompt Quality</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · authored course · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><small>← Previous lesson</small><b>Practical class 2. Working with tokens and the context window. Splitting text into tokens. Calculating the context window and cost</b></a><a class="next" href="04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><small>Next lesson →</small><b>Practical class 4. Prompt builder: role, task, context, format. Fixing bad prompts. Evaluating prompt quality</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · author’s course · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

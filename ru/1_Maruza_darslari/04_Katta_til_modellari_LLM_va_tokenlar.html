@@ -636,7 +636,8 @@ code{color:var(--accent)}
 <script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "sai", "title": "Большие языковые модели (LLM) и токены", "lead": "ChatGPT, Claude или Gemini мгновенно напишут вам сочинение — будто бы думая и понимая. На самом деле внутри у них одно простое, но выполняемое в огромном масштабе действие: <b>угадывание следующего кусочка (токена)</b>. На этом занятии вы на симуляторах сами попробуете, как большая языковая модель «говорит», как текст делится на токены, почему узбекский текст обходится дороже, что модель «запоминает» и что забывает и почему на один и тот же вопрос она каждый раз отвечает по-разному.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете своими словами объяснить, что большая языковая модель (LLM) создаёт текст, выбирая следующий токен на основе вероятностей", "вы сможете на примерах показать, что такое токен и токенизация, и чем различаются слово, слог и токен", "вы сможете объяснить, почему узбекский текст занимает больше токенов, чем английский, и как это влияет на цену, скорость и качество", "вы сможете объяснить, что такое контекстное окно и почему в длинном разговоре модель «забывает» прежние фразы", "вы сможете предсказать, как настройки температуры, top-p и top-k влияют на точность и разнообразие ответа", "вы сможете фактами опровергнуть распространённые мифы о LLM (что она «знает», «помнит», «читает интернет»)"], "plan": ["Что такое LLM: модель, предсказывающая следующий токен", "Токен и токенизация: почему узбекский текст занимает больше токенов", "Контекстное окно и «память» модели", "Температура и сэмплирование: почему ответ каждый раз разный"], "file": "04_Katta_til_modellari_LLM_va_tokenlar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">AI</span><span>Искусственный интеллект: использование современных ИИ-инструментов</span></a>\n  <span class="crumb">/ Лекция / Лекция 4</span>
+  <a class="brand" href="../index.html"><span class="logo">AI</span><span>Искусственный интеллект: использование современных ИИ-инструментов</span></a>
+  <span class="crumb">/ Лекция / Лекция 4</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить цветовую тему" title="Тёмный / светлый режим"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -656,7 +657,10 @@ code{color:var(--accent)}
   <h1>Большие языковые модели (LLM) и токены</h1>
   <p class="lead">ChatGPT, Claude или Gemini мгновенно напишут вам сочинение — будто бы думая и понимая. На самом деле внутри у них одно простое, но выполняемое в огромном масштабе действие: <b>угадывание следующего кусочка (токена)</b>. На этом занятии вы на симуляторах сами попробуете, как большая языковая модель «говорит», как текст делится на токены, почему узбекский текст обходится дороже, что модель «запоминает» и что забывает и почему на один и тот же вопрос она каждый раз отвечает по-разному.</p>
   <div class="meta">
-    <span class="chip">:ik-kitob: <b>Лекция 4</b></span>\n    <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>\n    <span class="chip">:ik-robot: <b>Симуляторы ИИ</b> · тренажёры промптов</span>\n    <span class="chip">⚡ Угадай следующее слово</span>
+    <span class="chip">:ik-kitob: <b>Лекция 4</b></span>
+    <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
+    <span class="chip">:ik-robot: <b>ИИ-симуляторы</b> · тренажёры промптов</span>
+    <span class="chip">⚡ Угадай следующее слово</span>
   </div>
   <div class="num">04</div>
 </header>
@@ -666,7 +670,7 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
   <p class="lead-p">Сначала сами вспомните значение термина, затем нажмите на карточку, чтобы проверить.</p>
-  <div class="w-flip" data-title="10 основных понятий"><script type="application/json">
+  <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
    {"t":"Большая языковая модель (LLM, large language model)","d":"Нейронная сеть, обученная на очень большом объёме текста. Её главная задача — предсказать, какой токен идёт после заданного текста. ChatGPT, Claude, Gemini, Copilot, DeepSeek построены на таких моделях."},
    {"t":"Токен (token)","d":"Наименьший кусочек текста, с которым работает модель: целое слово, часть слова, символ или знак препинания. В английском в среднем 1 токен ≈ 4 буквы ≈ 0,75 слова."},
@@ -836,7 +840,7 @@ code{color:var(--accent)}
 
   <p>Почему не по словам? Если бы каждое слово было отдельным токеном, миллионы форм вроде «kitob, kitoblar, kitoblarimiz, kitoblarimizdagi…» в узбекском языке не поместились бы в словарь. Если бы каждая буква была токеном — текст стал бы очень длинным, а модель работала бы медленно. Поэтому выбран средний путь:</p>
   <div class="table-wrap"><div class="cap">Таблица 4.1. Три способа разбиения текста</div>
-  <table><thead><tr><th>Способ</th><th>Как делится «kitoblarimizdagi»</th><th>Преимущество</th><th>Недостаток</th></tr></thead><tbody>
+  <table><thead><tr><th>Метод</th><th>Как делится «kitoblarimizdagi»</th><th>Преимущество</th><th>Недостаток</th></tr></thead><tbody>
     <tr><td>По словам</td><td><code>kitoblarimizdagi</code> (1)</td><td>коротко</td><td>словарь бесконечно велик; новое слово не распознаётся вовсе</td></tr>
     <tr><td>По буквам</td><td><code>k·i·t·o·b·l·a·r·i·m·i·z·d·a·g·i</code> (16)</td><td>словарь мал, можно записать любой текст</td><td>очень длинная последовательность, медленно и дорого</td></tr>
     <tr><td>Части слов (subword) — современный способ</td><td><code>kit·ob·lar·im·iz·da·gi</code> (≈ 5–8)</td><td>баланс: часто встречающиеся кусочки остаются целыми</td><td>редкие языки делятся на больше кусочков</td></tr>
@@ -879,7 +883,7 @@ code{color:var(--accent)}
       <button class="btn sm m04-ex" type="button" data-t="Ertaga imtihon topshirish uchun universitetga boraman.">Фраза UZ</button>
       <button class="btn sm m04-ex" type="button" data-t="O‘zbekiston — go‘zal o‘lka. Bog‘larimizda o‘rik va shaftoli gullaydi.">с o‘ и g‘</button>
       <button class="btn sm m04-ex" type="button" data-t="Kitob, kitoblar, kitoblarimiz, kitoblarimizdagi.">суффиксы</button>
-      <button class="btn sm m04-ex" type="button" data-t="Narxi 125000 so‘m, 2026-yil 28-noyabr.">числа</button>
+      <button class="btn sm m04-ex" type="button" data-t="Narxi 125000 so‘m, 2026-yil 28-noyabr.">цифры</button>
     </div>
     <div class="m04-chips" aria-live="polite"></div>
     <div class="m04-st">
@@ -1082,7 +1086,7 @@ code{color:var(--accent)}
   <div class="grid c3">
     <div class="card"><h4 style="margin-top:0">:ik-axlat: Обрезка</h4><p>Самые старые сообщения отбрасываются (как в симуляторе). Модель «забывает» условия из начала.</p></div>
     <div class="card"><h4 style="margin-top:0">:ik-hujjat: Сжатие</h4><p>Некоторые приложения превращают старую часть в краткое резюме. Детали могут потеряться.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-toxta: Остановка</h4><p>Появляется сообщение «Разговор слишком длинный, начните новый». Поведение зависит от приложения.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-toxta: Остановить</h4><p>Появляется сообщение «Разговор слишком длинный, начните новый». Поведение зависит от приложения.</p></div>
   </div>
   <div class="callout warn"><span class="ct">Большое окно не значит, что видно всё</span><p>Исследования показывают, что в очень длинном контексте модели иногда хуже учитывают информацию <b>в середине</b>, чем в начале и в конце (в английской литературе это называют «lost in the middle»). Поэтому самую важную инструкцию пишите в начале или в конце промпта.</p></div>
 
@@ -1103,7 +1107,7 @@ code{color:var(--accent)}
 
   <div class="grid c3">
     <div class="feature"><div class="ic">T≈0</div><h4>Низкая температура</h4><p>Почти всегда выбирается самый вероятный токен (этот способ называют «жадным» — greedy). Ответ стабильный, повторяющийся, но может быть скучным.</p></div>
-    <div class="feature"><div class="ic">T≈0.7–1</div><h4>Средняя</h4><p>Баланс: в основном вероятные токены, но иногда и неожиданный выбор. Большинство чат-ботов работает около этих значений.</p></div>
+    <div class="feature"><div class="ic">T≈0.7–1</div><h4>Среднее</h4><p>Баланс: в основном вероятные токены, но иногда и неожиданный выбор. Большинство чат-ботов работает около этих значений.</p></div>
     <div class="feature"><div class="ic">T&gt;1</div><h4>Высокая температура</h4><p>Часто выпадают и маловероятные токены: творчески, неожиданно, но растёт риск нелогичных и ошибочных ответов.</p></div>
   </div>
 
@@ -1211,7 +1215,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Плохой промпт</h4><pre class="code">Напиши мне про фотосинтез.</pre><p style="margin:0">Посреди длинного разговора, для кого, какого объёма — неизвестно. Модель напишет общий текст на 3 страницы и заполнит окно.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Хороший промпт</h4><pre class="code">Я студент 1-го курса биологии. Завтра на\nсеминаре буду выступать 2 минуты. Объясни\nфотосинтез в 5 коротких предложениях\nпростым языком. В конце добавь 1 интересный факт.</pre><p style="margin:0">Контекст, объём и формат ясны — мало токенов, полезный ответ.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Хороший промпт</h4><pre class="code">Я студент 1-го курса биологии. Завтра на
+семинаре буду выступать 2 минуты. Объясни
+фотосинтез в 5 коротких предложениях
+простым языком. В конце добавь 1 интересный факт.</pre><p style="margin:0">Контекст, объём и формат ясны — мало токенов, полезный ответ.</p></div>
   </div>
 </section>
 
@@ -1318,7 +1325,7 @@ code{color:var(--accent)}
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><small>← Предыдущее занятие</small><b>Лекция 3. Как работают машинное обучение и нейронные сети</b></a><a class="next" href="05_AI_atamalari_va_tushunchalari_prompt_gallyutsinatsiya_agent_R.html"><small>Следующее занятие →</small><b>Лекция 5. Термины и понятия ИИ: промпт, галлюцинация, агент, RAG</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · авторский курс · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Хакимов Бахтиёржон Музаффар угли · авторский курс · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

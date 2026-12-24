@@ -659,8 +659,8 @@ code{color:var(--accent)}
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 7</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
-    <span class="chip">:ik-robot: <b>AI 模拟器</b> · 提示词训练器</span>
-    <span class="chip">⚡ 示例、步骤、链</span>
+    <span class="chip">:ik-robot: <b>AI模拟器</b> · 提示词练习器</span>
+    <span class="chip">⚡ 示例、步骤、链条</span>
   </div>
   <div class="num">07</div>
 </header>
@@ -687,7 +687,7 @@ code{color:var(--accent)}
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">今天这一讲的 10 个关键术语。其中许多以英文名称著称——在 AI 工具和文章里正是这样出现的。</p>
-  <div class="w-flip" data-title="10 个关键术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"Zero-shot","d":"不带示例的请求：只把任务交给 AI。“把这条评价分类为正面或负面。”"},
    {"t":"Few-shot（少量示例）","d":"在提示词里加入 2–5 个“输入 → 期望结果”的样例，AI 会照着样例的样子来做。只有一个示例时就是 one-shot。"},
@@ -773,7 +773,7 @@ code{color:var(--accent)}
   <ol class="num-list">
     <li><b>每个类别至少一个。</b>如果只给正面示例，模型就倾向于把所有东西都判为正面。</li>
     <li><b>加入边界情形。</b>带“但是”的混合评价最容易出错，一定要把它展示出来。</li>
-    <li><b>格式一致。</b>让所有示例都写成 <code>评价：…… → 类别</code> 的形式。格式混杂，回答也会混杂。</li>
+    <li><b>格式一致。</b>让所有示例都写成 <code>Sharh: … → TOIFA</code> 的形式。格式混杂，回答也会混杂。</li>
     <li><b>示例要正确。</b>示例里的错误答案，模型也会“学”进去。</li>
     <li><b>要有多样性。</b>如果所有示例都是关于衣服的，遇到手机评价时就可能出错。模型还可能过度照搬示例里的词。</li>
     <li><b>宁精勿多。</b>通常 2–5 个就够了；示例太多会让提示词变长、成本升高（实践课 2）。</li>
@@ -854,7 +854,7 @@ code{color:var(--accent)}
     <figcaption><b>图 7.1。</b>以学年论文为例的提示词链。请注意第 3 步和第 4 步——资料来源要核实，正文由学生自己来写</figcaption>
   </figure>
   <div class="grid c3">
-    <div class="feature"><div class="ic">:ik-qadam:</div><h4>把控</h4><p>每一步之后你都查看结果，必要时加以修正——错误不会传到后面的步骤。</p></div>
+    <div class="feature"><div class="ic">:ik-qadam:</div><h4>考核</h4><p>每一步之后你都查看结果，必要时加以修正——错误不会传到后面的步骤。</p></div>
     <div class="feature"><div class="ic">:ik-maqsad:</div><h4>质量</h4><p>任务小而明确——回答更深入、更准确。</p></div>
     <div class="feature"><div class="ic">:ik-takror:</div><h4>重复利用</h4><p>一条好用的链，下一篇学年论文你还能接着用。</p></div>
   </div>
@@ -952,11 +952,11 @@ code{color:var(--accent)}
   <p class="lead-p">如果你一周要写五次同一类提示词，就不必每次都从头写起。创建一个模板，把好用的保存下来，再把 AI 调整得适合你。但同时别忘了，AI 读取的文本里可能混有<b>别人的命令</b>。</p>
 
   <h3>1. 提示词模板</h3>
-  <div class="callout def"><span class="ct">定义</span><p><strong>提示词模板</strong>是一条现成的提示词，其中可变的部分写在<code>{花括号}</code>里。例如：<i>“你是一位{学科}老师。请面向{水平}，用{字数}个词讲解“{主题}”这个主题”</i>。每次你只需填写占位符——结构、格式和限制则保持经过检验的样子。</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>提示词模板</strong>是一条现成的提示词，其中可变的部分写在<code>{figurali qavs}</code>里。例如：<i>“你是一位{学科}老师。请面向{水平}，用{字数}个词讲解“{主题}”这个主题”</i>。每次你只需填写占位符——结构、格式和限制则保持经过检验的样子。</p></div>
   <p>模板可以方便地保存在普通文本文件里、Telegram 的“Saved Messages”（收藏消息）中，或者 Google Keep / Notion 这样的笔记应用里。如果和同组同学分享，整个小组都能省时间。</p>
 
   <h3>模板填写器</h3>
-  <p>选择一个现成的模板，或在上方的输入框里写你自己的——每个<code>{占位符}</code>都会自动出现一个填写框。全部填好后，你可以复制做好的提示词，粘贴到任何 AI 工具中。</p>
+  <p>选择一个现成的模板，或在上方的输入框里写你自己的——每个<code>{o‘rinbosar}</code>都会自动出现一个填写框。全部填好后，你可以复制做好的提示词，粘贴到任何 AI 工具中。</p>
   <div class="card" id="m07-tp">
     <style>
       #m07-tp select,#m07-tp input,#m07-tp textarea{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:400 .93rem/1.5 var(--f-body)}
@@ -1011,7 +1011,7 @@ code{color:var(--accent)}
     load(0);
   })();
   </script>
-  <div class="callout tip"><span class="ct">好模板的特征</span><p>1) 占位符名称清楚易懂：<code>{主题}</code>、<code>{水平}</code>，而不是 <code>{x}</code>。2) 固定部分里已经包含角色、格式和限制。3) 经过检验：至少用 3 组不同的值试过。4) 个人信息处用 [姓名] 之类的空白代替。在实践课 4 的“boss”任务中，你将编写一个同组同学也能重复使用的模板。</p></div>
+  <div class="callout tip"><span class="ct">好模板的特征</span><p>1) 占位符名称清楚易懂：<code>{mavzu}</code>、<code>{daraja}</code>，而不是 <code>{x}</code>。2) 固定部分里已经包含角色、格式和限制。3) 经过检验：至少用 3 组不同的值试过。4) 个人信息处用 [姓名] 之类的空白代替。在实践课 4 的“boss”任务中，你将编写一个同组同学也能重复使用的模板。</p></div>
 
   <h3>2. 你自己的 AI 助手：长期指令</h3>
   <p>每次都写“我是大一学生，请用乌兹别克语简短回答”很烦人。大多数 AI 工具都允许你把这类长期信息只输入一次。从技术上说，这就是<b>system prompt</b>（讲座 5）中向用户开放的那一部分：AI 会在每次对话开始时“过一遍”它。</p>
@@ -1117,7 +1117,7 @@ code{color:var(--accent)}
     <tr><td>在推理模式下写很长的“该怎么思考”指引</td><td>多余，有时还会让结果变差</td><td>给出目标、条件和检验标准</td></tr>
     <tr><td>把第一个回答当作最终版本</td><td>它仍然只是“草稿”</td><td>2–4 条澄清消息</td></tr>
     <tr><td>用一条提示词“让它写”完整篇学年论文</td><td>内容肤浅、编造来源、抄袭</td><td>用链条：提纲、检索方向、对你自己草稿的批注</td></tr>
-    <tr><td>模板里出现 <code>{x}</code>、<code>{1}</code> 之类看不懂的名称</td><td>之后你和同组同学都会搞混</td><td><code>{主题}</code>、<code>{水平}</code>、<code>{字数}</code></td></tr>
+    <tr><td>模板里出现 <code>{x}</code>、<code>{1}</code> 之类看不懂的名称</td><td>之后你和同组同学都会搞混</td><td><code>{mavzu}</code>、<code>{daraja}</code>、<code>{hajm}</code></td></tr>
     <tr><td>把个人信息写进长期指令</td><td>隐私风险</td><td>只写一般性上下文：年级、专业方向、风格</td></tr>
     <tr><td>盲目相信 AI 对别人文档做出的摘要</td><td>成为提示词注入的受害者</td><td>结果奇怪时，自己去读原始文档</td></tr>
   </tbody></table></div>
@@ -1131,7 +1131,7 @@ code{color:var(--accent)}
     <li>多步问题——逐步来；推理模式下——给出目标和检验标准。</li>
     <li>第一个回答是草稿：用迭代把它打磨好。</li>
     <li>大任务 → 提示词链：检查每一步的结果，再传给下一步。</li>
-    <li>模板：带 <code>{占位符}</code>；长期指令——不含个人信息。</li>
+    <li>模板：带 <code>{o‘rinbosar}</code>；长期指令——不含个人信息。</li>
     <li>提示词注入：别人文本里的隐藏命令。防范——隔离、最小权限、人工把关。</li>
   </ol></div>
   <div class="hayot">
@@ -1149,8 +1149,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="把控">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 7 结业测试"><script type="application/json">
   [{"q":"什么是 few-shot 提示词？","o":["在任务之外还给出 2–5 个“输入 → 结果”样例的提示词","非常短的提示词","重新训练模型的一种方法","只有一个词的提示词"],"a":0,"e":"通过样例进行的上下文学习。"},
    {"q":"在 few-shot 过程中，模型的参数会怎样？","o":["不会改变——示例只留在上下文里","会永久改变","会被清除","会翻倍"],"a":0,"e":"这是上下文学习；永久性的改变是 fine-tuning。"},
@@ -1193,7 +1193,7 @@ code{color:var(--accent)}
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["(a) 把学生的提问分为“组织类 / 学业类 / 技术类”；(b) 奖学金与开支的月度结余；(c) 准备研讨课的链条。","(a) 把 Uzum 的评价分为“正面 / 负面 / 混合”；(b) 分期付款的月供和多付金额；(c) 商品卡片链条。","(a) 按语法时态给英语句子分类；(b) 根据列车时刻表求最短路线的问题；(c) 备考 IELTS 写作的链条。","(a) 把患者的主诉标为“紧急 / 择期 / 咨询”（用教学示例）；(b) 服药时间表的时间计算；(c) 患者提醒链条。","(a) 把农户的提问分为“灌溉 / 肥料 / 害虫”；(b) 计算 1 公顷果园的肥料用量；(c) 季节性农活计划的链条。","(a) 把 Telegram 频道的帖子分为“新闻 / 广告 / 科普”；(b) 在 3 个频道之间分配广告预算；(c) 每周内容链条。","(a) 按主题（百分比、方程、几何）给数学题分类；(b) 复利存款的计算；(c) 为期一周备考的链条。","(a) 按世纪给历史事件分类；(b) 关于日期之间相隔年数及事件先后顺序的逻辑题；(c) 历史论文提纲的链条。","(a) 把客户咨询分为“付款 / 配送 / 质量”；(b) 含折扣和返现的最终价格；(c) 客户回复模板的链条。","(a) 把代码错误分为“语法 / 逻辑 / 运行”类型；(b) 计算循环执行了多少次；(c) 编写一个小程序的链条。","(a) 按领域（劳动、家庭、消费者权益）给法律问题分类；(b) 计算工资和休假天数；(c) 准备申请书的链条。","(a) 把设计需求分为“标志 / 横幅 / 演示文稿”；(b) 印刷订单的价格（印数、规格、色彩）；(c) 制作品牌手册的链条。"]
   </script></div>
-  <div class="table-wrap"><div class="cap">评分标准（自主学习）</div>
+  <div class="table-wrap"><div class="cap">评分标准（自主作业）</div>
   <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>Few-shot：示例质量好，与 zero-shot 做诚实的对比（至少 8 个输入）</td><td>1.5</td></tr>
     <tr><td>逐步思考：试了两种做法，计算已手工核对</td><td>1</td></tr>
@@ -1224,8 +1224,8 @@ code{color:var(--accent)}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="06_Prompt_injiniring_asoslari.html"><small>← 上一讲</small><b>讲座 6. 提示词工程基础</b></a><a class="next" href="08_Eng_ommabop_5_ta_AI_vositasi_sharh_taqqoslash_va_tanlash.html"><small>下一讲 →</small><b>讲座 8. 最受欢迎的 5 款 AI 工具：评测、比较与选择</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 作者课程 · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="06_Prompt_injiniring_asoslari.html"><small>← 上一课</small><b>讲座 6. 提示词工程基础</b></a><a class="next" href="08_Eng_ommabop_5_ta_AI_vositasi_sharh_taqqoslash_va_tanlash.html"><small>下一课 →</small><b>讲座 8. 最流行的 5 款 AI 工具：介绍、对比与选择</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 原创课程 · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

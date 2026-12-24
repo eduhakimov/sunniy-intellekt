@@ -659,8 +659,8 @@ code{color:var(--accent)}
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 6</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
-    <span class="chip">:ik-robot: <b>AI 模拟器</b> · 提示词训练器</span>
-    <span class="chip">⚡ 问得准，得到的就准</span>
+    <span class="chip">:ik-robot: <b>AI模拟器</b> · 提示词练习器</span>
+    <span class="chip">⚡ 问得精准，答得精准</span>
   </div>
   <div class="num">06</div>
 </header>
@@ -702,7 +702,7 @@ code{color:var(--accent)}
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回想一下术语的含义，再点击卡片核对。“提示词”和“系统提示词”这两个术语你在讲座 5 中已经学过——现在我们把它们用起来。</p>
-  <div class="w-flip" data-title="10 个核心术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"提示词（prompt）","d":"写给 AI 的请求或指令：问题、任务、文本、示例——模型看到的一切。"},
    {"t":"提示词工程（prompt engineering）","d":"为了从 AI 得到想要的结果，有意识地撰写、试用并改进提问的技能。"},
@@ -860,7 +860,7 @@ code{color:var(--accent)}
     <li><b>一条提示词只放一个主要任务。</b>“写报告、做演示文稿、出试卷再翻译成英语”——太多了。请分阶段进行（讲座 7 中的提示词链）。</li>
     <li><b>在上下文里说明“为什么”。</b>“我在准备期中测验”和“我在写学年论文”，即使主题相同，需要的回答也完全不同。</li>
     <li><b>用数字给出篇幅。</b>“简短”对每个人意味着不同的长度；“80–100 字”或“5 点”才是精确的。</li>
-    <li><b>把数据和指令分开。</b>如果你给出一段文字让它分析，就用标记把它包起来：<code>"""…"""</code>、<code>###</code> 或 <code>&lt;text&gt;…&lt;/text&gt;</code>。这样 AI 就不会搞混指令在哪里结束、数据从哪里开始。</li>
+    <li><b>把数据和指令分开。</b>如果你给出一段文字让它分析，就用标记把它包起来：<code>"""…"""</code>、<code>###</code> 或 <code>&lt;matn&gt;…&lt;/matn&gt;</code>。这样 AI 就不会搞混指令在哪里结束、数据从哪里开始。</li>
     <li><b>说“该做什么”，而不是“不要做什么”。</b>与其说“不要写得复杂”，不如说“用九年级学生能看懂的简单句子来写”。</li>
     <li><b>允许 AI 说“我不知道”。</b>“如果不确定，不要猜——如实说出来。”这样能减少幻觉（但不能消除）。</li>
   </ol>
@@ -1131,8 +1131,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="检测">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 6 结业测试"><script type="application/json">
   [{"q":"什么是提示词工程？","o":["为了从 AI 得到想要的结果，有意识地撰写、试用并改进提问的技能","从零开始训练神经网络","编写 AI 程序的代码","只用英语提问"],"a":0,"e":"这是一种用日常语言书写、但思考精确的技能。"},
    {"q":"提示词的哪个部分是必需的？","o":["任务","Rol","示例","Ohang"],"a":0,"e":"没有任务，AI 就不知道该做什么。"},
@@ -1175,7 +1175,7 @@ code{color:var(--accent)}
   <div class="w-variant" data-title="个人任务：10 条提示词中有一条要用下面这个主题"><script type="application/json">
   ["数学：用于理解导数这一主题的提示词——用你自己做过的例子逐步核对。","历史：为浩罕汗国研讨课准备的 6 点笔记和 3 个讨论题。","英语：用于学习 20 个新单词的表格和小测验，附例句。","物理：用日常例子（公共汽车、足球）讲解牛顿定律。","生物：细胞分裂（有丝分裂与减数分裂）差异表，以及 5 道复习题。","经济学：以家庭预算为例讲解通货膨胀的概念，并附自测题。","信息学：以你自己的表格为例，学习 Excel 中的 VLOOKUP 函数。","母语：编写作文提纲，并找出成文作文中的文体错误（AI 不代写——只做点评）。","教育学：适用于 15 分钟课段的互动方法清单及其优点。","化学：逐步学习配平氧化还原反应。","法学：用通俗语言讲解宪法中与学生有关的条款，并给出 5 个问题。","农业：比较滴灌系统优缺点的表格。"]
   </script></div>
-  <div class="table-wrap"><div class="cap">评分标准（自主学习）</div>
+  <div class="table-wrap"><div class="cap">评分标准（自主作业）</div>
   <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>10 对提示词（差 → 好），完整且贴合你的领域</td><td>2</td></tr>
     <tr><td>每条好提示词至少包含任务、上下文、格式和受众；没有含糊的词</td><td>1</td></tr>
@@ -1206,8 +1206,8 @@ code{color:var(--accent)}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="05_AI_atamalari_va_tushunchalari_prompt_gallyutsinatsiya_agent_R.html"><small>← 上一讲</small><b>讲座 5. AI 术语与概念：提示词、幻觉、智能体、RAG</b></a><a class="next" href="07_Prompt_injiniringning_ilgor_usullari.html"><small>下一讲 →</small><b>讲座 7. 提示词工程的进阶技巧</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 作者课程 · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="05_AI_atamalari_va_tushunchalari_prompt_gallyutsinatsiya_agent_R.html"><small>← 上一课</small><b>讲座 5. AI 术语与概念：提示词、幻觉、智能体、RAG</b></a><a class="next" href="07_Prompt_injiniringning_ilgor_usullari.html"><small>下一课 →</small><b>讲座 7. 提示词工程的进阶技巧</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 原创课程 · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

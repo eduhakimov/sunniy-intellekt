@@ -659,7 +659,7 @@ code{color:var(--accent)}
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Лекция 5</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
-    <span class="chip">:ik-robot: <b>Симуляторы ИИ</b> · тренажёры промптов</span>
+    <span class="chip">:ik-robot: <b>ИИ-симуляторы</b> · тренажёры промптов</span>
     <span class="chip">⚡ Говорим на языке ИИ</span>
   </div>
   <div class="num">05</div>
@@ -998,12 +998,12 @@ code{color:var(--accent)}
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">Пример</h4><p>Telegram-бот факультета отправляет вопрос студента ИИ-модели через API и возвращает ответ в чат.</p></div>
   </div>
   <p><b>API-ключ</b> (API key) — секретный ключ, длинная строка символов, для доступа к вашему API-аккаунту. Он как пароль: если кто-то его получит, то будет отправлять запросы от вашего имени и тратить ваши деньги. Поэтому никогда не оставляйте API-ключ открыто в коде, не загружайте его на GitHub и не пишите в чат.</p>
-  <pre class="code"><span class="code-cap">Общий вид API-запроса (упрощённо)</span>POST  https://api.&lt;company&gt;.com/…/messages
-Заголовок:Authorization: &lt;API-КЛЮЧ — секретный!&gt;
-Тело:
-{ <span class="ts">"model"</span>: <span class="ts">"&lt;название модели&gt;"</span>,
+  <pre class="code"><span class="code-cap">Общий вид запроса к API (упрощённо)</span>POST  https://api.&lt;kompaniya&gt;.com/…/messages
+Sarlavha:  Authorization: &lt;API KALIT — maxfiy!&gt;
+Tana:
+{ <span class="ts">"model"</span>: <span class="ts">"&lt;model nomi&gt;"</span>,
   <span class="ts">"temperature"</span>: <span class="tn">0.2</span>,
-  <span class="ts">"messages"</span>: [ { <span class="ts">"role"</span>: <span class="ts">"user"</span>, <span class="ts">"content"</span>: <span class="ts">"Привет!"</span> } ] }</pre>
+  <span class="ts">"messages"</span>: [ { <span class="ts">"role"</span>: <span class="ts">"user"</span>, <span class="ts">"content"</span>: <span class="ts">"Salom!"</span> } ] }</pre>
   <div class="callout info"><span class="ct">Связанные термины</span><p><b>Tool use</b> (вызов инструментов) — вместо ответа модель возвращает запрос вроде «запусти калькулятор с этими числами»; программа выполняет его и передаёт результат модели. <b>MCP</b> (Model Context Protocol) — открытый стандарт, представленный Anthropic в конце 2024 года: «универсальный разъём» (вроде USB-C) для единообразного подключения ИИ-приложений к файлам, базам данных и другим сервисам.</p></div>
 
   <div class="w-quiz" data-title="Какая технология нужна?"><script type="application/json">
@@ -1175,7 +1175,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
-  <div class="w-quiz" data-title="Итоговый тест по Лекции 5"><script type="application/json">
+  <div class="w-quiz" data-title="Итоговый тест по лекции 5"><script type="application/json">
   [{"q":"Что такое системный промпт?","o":["Общая инструкция, которую дают в начале диалога и которая действует на весь диалог","Последний вопрос пользователя","Первый ответ модели","Настройка операционной системы компьютера"],"a":0,"e":"Она задаёт роль, стиль и ограничения модели."},
    {"q":"Что означает роль «assistant» в диалоге?","o":["Ответы модели","Разработчика приложения","Вопросы пользователя","Внешний инструмент"],"a":0,"e":"Ответы модели тоже попадают в контекст на следующих шагах."},
    {"q":"Модель привела несуществующую статью с автором и журналом. Что это?","o":["Gallyutsinatsiya","Bias","Fine-tuning","Embedding"],"a":0,"e":"Выдумка в убедительной форме."},
@@ -1217,7 +1217,7 @@ code{color:var(--accent)}
   <div class="w-variant" data-title="Индивидуальное задание: область для примеров"><script type="application/json">
   ["Медицина и здравоохранение (больница, поликлиника, аптека)","Сельское хозяйство (хлопок, садоводство, животноводство)","Школа и преподавание","Банки и финансы (Payme, Click, кредиты)","Онлайн-торговля (Uzum, Telegram-магазины)","Госуслуги (my.gov.uz, хокимият)","Спорт и фитнес","Туризм и гостиницы (Самарканд, Бухара, Хива)","Журналистика и социальные сети","Строительство и архитектура","Транспорт и логистика (метро, поезд, грузоперевозки)","Право и адвокатура"]
   </script></div>
-  <div class="table-wrap"><div class="cap">Критерии оценки (самостоятельная работа)</div>
+  <div class="table-wrap"><div class="cap">Критерии оценивания (самостоятельная работа)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
     <tr><td>30 терминов, охвачены все категории, определения верны</td><td>2</td></tr>
     <tr><td>Определения и аналогии составлены своими словами, а не скопированы</td><td>1</td></tr>
@@ -1249,7 +1249,7 @@ code{color:var(--accent)}
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="04_Katta_til_modellari_LLM_va_tokenlar.html"><small>← Предыдущее занятие</small><b>Лекция 4. Большие языковые модели (LLM) и токены</b></a><a class="next" href="06_Prompt_injiniring_asoslari.html"><small>Следующее занятие →</small><b>Лекция 6. Основы промпт-инжиниринга</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · авторский курс · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Хакимов Бахтиёржон Музаффар угли · авторский курс · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

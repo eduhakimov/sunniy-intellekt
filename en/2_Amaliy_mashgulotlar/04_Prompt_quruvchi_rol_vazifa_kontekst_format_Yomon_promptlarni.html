@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 4. Prompt Builder: Role, Task, Context, Format. Fixing Bad Prompts. Evaluating Prompt Quality — Artificial Intelligence: Using Modern AI Tools</title>
+<title>Practical class 4. Prompt builder: role, task, context, format. Fixing bad prompts. Evaluating prompt quality — Artificial Intelligence: Using Modern AI Tools</title>
 <meta name="description" content="Today is the main trainer of the course. In the prompt builder you write the role, task, context, format, examples, constraints and tone into separate fields and assemble a finished prompt; the prompt checker scores it from 0 to 100 and gives precise advice. Then you fix 6 real “bad” prompts — each one is checked automa">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/sunniy-intellekt/en/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html">
@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "sai", "title": "Prompt Builder: Role, Task, Context, Format. Fixing Bad Prompts. Evaluating Prompt Quality", "lead": "Today is the main trainer of the course. In the <b>prompt builder</b> you write the role, task, context, format, examples, constraints and tone into separate fields and assemble a finished prompt; the <b>prompt checker</b> scores it from 0 to 100 and gives precise advice. Then you fix 6 real “bad” prompts — each one is checked automatically — and finally write a <b>prompt template</b> that your groupmate can reuse.", "duration": "2 academic hours (80 minutes)", "goals": ["you can assemble a complete 7-part prompt with the prompt builder and copy it into any AI tool", "you can quickly spot what a bad prompt lacks (context, audience, format, length, vague words)", "you can fix bad prompts from 6 different fields so that the checker gives at least 70 points and all required elements are present", "you can evaluate prompt quality and AI answer quality separately, using a rubric", "you can compare two prompts by A/B testing and justify which one is better", "you can write a prompt template with {placeholder}s that others can reuse"], "plan": ["Prompt Builder: Role, Task, Context, Format", "Fixing Bad Prompts", "Evaluating Prompt Quality"], "file": "04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "sai", "title": "Prompt builder: role, task, context, format. Fixing bad prompts. Evaluating prompt quality", "lead": "Today is the main trainer of the course. In the <b>prompt builder</b> you write the role, task, context, format, examples, constraints and tone into separate fields and assemble a finished prompt; the <b>prompt checker</b> scores it from 0 to 100 and gives precise advice. Then you fix 6 real “bad” prompts — each one is checked automatically — and finally write a <b>prompt template</b> that your groupmate can reuse.", "duration": "2 academic hours (80 minutes)", "goals": ["you can assemble a complete 7-part prompt with the prompt builder and copy it into any AI tool", "you can quickly spot what a bad prompt lacks (context, audience, format, length, vague words)", "you can fix bad prompts from 6 different fields so that the checker gives at least 70 points and all required elements are present", "you can evaluate prompt quality and AI answer quality separately, using a rubric", "you can compare two prompts by A/B testing and justify which one is better", "you can write a prompt template with {placeholder}s that others can reuse"], "plan": ["Prompt Builder: Role, Task, Context, Format", "Fixing Bad Prompts", "Evaluating Prompt Quality"], "file": "04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AI</span><span>Artificial Intelligence: Using Modern AI Tools</span></a>
@@ -653,14 +653,14 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical class · Artificial Intelligence · prompt engineering</span>
-  <h1 class="uzun">Prompt Builder: Role, Task, Context, Format. Fixing Bad Prompts. Evaluating Prompt Quality</h1>
+  <span class="kicker">Practical class · Artificial intelligence · prompt engineering</span>
+  <h1 class="uzun">Prompt builder: role, task, context, format. Fixing bad prompts. Evaluating prompt quality</h1>
   <p class="lead">Today is the main trainer of the course. In the <b>prompt builder</b> you write the role, task, context, format, examples, constraints and tone into separate fields and assemble a finished prompt; the <b>prompt checker</b> scores it from 0 to 100 and gives precise advice. Then you fix 6 real “bad” prompts — each one is checked automatically — and finally write a <b>prompt template</b> that your groupmate can reuse.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 4</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">:ik-robot: <b>AI simulators</b> · prompt trainers</span>
-    <span class="chip">⚡ Build, check, improve</span>
+    <span class="chip">⚡ Build, test, improve</span>
   </div>
   <div class="num">04</div>
 </header>
@@ -710,8 +710,8 @@ textarea.a04-in{min-height:70px}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory recap" data-sub="Repeating">
-  <h2>Theory recap</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p class="lead-p">Recall from Lecture 6: a prompt has 5 main parts and 3 additional parts. Today’s checker looks for exactly these.</p>
   <div class="table-wrap"><div class="cap">Table 4.1. What the checker checks and how many points it gives</div>
   <table><thead><tr><th>Check</th><th>Question</th><th>Points</th></tr></thead><tbody>
@@ -728,7 +728,7 @@ textarea.a04-in{min-height:70px}
     <tr><td>Penalty</td><td>Each vague word: “good”, “great”, “something”…</td><td>−5 (at most −20)</td></tr>
   </tbody></table></div>
   <div class="callout info"><span class="ct">Where does the verb go?</span><p>English guides say “start the task with a verb” (Explain…, Write…). In Uzbek the verb usually comes at the end of the sentence: “Explain the organelles of the cell” has the verb <b>“explain”</b> last. So the checker accepts the imperative verb both at the start and at the end of a sentence. What matters is that the verb expresses <b>a specific action</b>: not “about”, but “explain”, “compare”, “compose”.</p></div>
-  <div class="w-tf" data-title="Warm-up: 4 statements"><script type="application/json">
+  <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"A prompt that gets 100 points from the checker always gives the best answer.","a":false,"e":"The checker sees only that the parts are present. Only a real test shows meaning, facts and the quality of the result."},
    {"s":"“About physics” is not a task — it is a topic.","a":true,"e":"It has no action (verb): the AI does not know what to do."},
    {"s":"Leaving a placeholder like [FULL NAME] instead of personal data is a useful habit.","a":true,"e":"Privacy is preserved, and you fill in the text yourself later."},
@@ -1070,8 +1070,8 @@ do not invent site names you are not sure about. The tone is friendly and motiva
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level: a prompt template for your groupmate</h3>
-    <p>Write a prompt so good that your groupmate can use it for their own subject by replacing only the <code>{placeholder}</code>s. Template requirements: at least <b>3</b> different <code>{placeholder}s</code>; a checker score of <b>80+</b>; a role, a task (with a verb), a format, a length and an audience are required. <span class="xp">+50 XP</span></p>
-    <p><b>Hint:</b> recall the templates from Lecture 7. Make the placeholder names clear: <code>{subject}</code>, <code>{topic}</code>, <code>{level}</code>, <code>{length}</code>.</p>
+    <p>Write a prompt so good that your groupmate can use it for their own subject by replacing only the <code>{o‘rinbosar}</code>s. Template requirements: at least <b>3</b> different <code>{o‘rinbosar}</code>; a checker score of <b>80+</b>; a role, a task (with a verb), a format, a length and an audience are required. <span class="xp">+50 XP</span></p>
+    <p><b>Hint:</b> recall the templates from Lecture 7. Make the placeholder names clear: <code>{fan}</code>, <code>{mavzu}</code>, <code>{daraja}</code>, <code>{hajm}</code>.</p>
     <div class="card" id="a04-boss" style="margin-top:12px">
       <style>
         #a04-boss textarea{min-height:150px;font-family:var(--f-mono);font-size:.88rem}
@@ -1181,8 +1181,8 @@ do not invent site names you are not sure about. The tone is friendly and motiva
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><small>← Previous lesson</small><b>Practical class 3. Temperature and Sampling Experiments. Probabilities and Choosing the Next Token. Settings for Creative and Precise Tasks</b></a><a class="next" href="05_Claude_bilan_ishlash_Matn_hujjat_va_katta_fayllar_tahlili_Art.html"><small>Next lesson →</small><b>Practical class 5. Working with Claude. Analyzing Text, Documents and Large Files. Artifacts and Projects</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · authored course · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><small>← Previous lesson</small><b>Practical class 3. Temperature and sampling experiments. Probabilities and choosing the next token. Settings for creative and precise tasks</b></a><a class="next" href="05_Claude_bilan_ishlash_Matn_hujjat_va_katta_fayllar_tahlili_Art.html"><small>Next lesson →</small><b>Practical class 5. Working with Claude. Analyzing text, documents and large files. Artifacts and Projects</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · author’s course · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
