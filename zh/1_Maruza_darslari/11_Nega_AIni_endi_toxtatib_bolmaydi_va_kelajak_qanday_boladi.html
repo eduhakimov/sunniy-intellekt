@@ -940,7 +940,7 @@ code{color:var(--accent)}
     var w=document.getElementById('m11-sim'); if(!w) return;
     var ins=w.querySelectorAll('input[type=range]'), ind=w.querySelector('.m11-ind'), nar=w.querySelector('.m11-nar');
     function c(x){return Math.max(3,Math.min(97,Math.round(x)));}
-    function lvl(v){return v<34?'past':(v<67?'中等':'yuqori');}
+    function lvl(v){return v<34?'past':(v<67?'中':'yuqori');}
     function txt(v){return v<20?'很低':(v<40?'past':(v<60?'中等':(v<80?'yuqori':'很高')));}
     function draw(){
       var r=+ins[0].value, o=+ins[1].value, e=+ins[2].value;
