@@ -18,6 +18,8 @@
     ilmiy: "https://eduhakimov.github.io/",
     // Dars raqami -> YouTube video ID. Yangi video chiqqanda shu yerga bitta qator qo'shiladi.
     videolar: {},
+    // Ustoz ovozidagi darslar (faqat o'zbekcha): audio/<kalit>.mp3 va .json bo'lsa, shu yerga qo'shiladi
+    audiolar: { m1: 1 },
     // ===== Kurs tuzilishi (boshqa kursga ko'chirilganda faqat shu qism o'zgaradi) =====
     forum: "sunniy-intellekt-vazifalari",
     rolNomi: "Sun’iy intellekt: zamonaviy AI vositalaridan foydalanish",
@@ -279,6 +281,12 @@
       return;
     }
 
+
+    var hr = document.querySelector("main header.hero");
+    if (hr && DARS && TIL === "uz" && SAYT.audiolar[DARS.kalit]) {
+      hr.parentNode.insertBefore(el("div", { "data-ovoz": ildiz + "audio/" + DARS.kalit }), hr.nextSibling);
+      var os = el("script", { src: "/ovoz-dars.js" }); os.async = true; document.head.appendChild(os);
+    }
 
     var p = el("nav", { "class": "ks-panel", "aria-label": t("panel") });
     var vid = DARS && SAYT.videolar[DARS.kalit];

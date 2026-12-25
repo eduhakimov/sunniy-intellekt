@@ -13,9 +13,13 @@ CC BY 4.0 bo'yicha materiallarni istalgan maqsadda, shu jumladan tijorat maqsadi
 
 > “Sun’iy intellekt: zamonaviy AI vositalaridan foydalanish”, Hakimov B.M., 2026, CC BY 4.0. Manba: https://github.com/eduhakimov/sunniy-intellekt
 
+**Ovoz.** `audio/` papkasidagi ovozli darslar bu litsenziyalarga kirmaydi: © 2026 Hakimov Bahtiyorjon Muzaffar o'g'li, barcha huquqlar himoyalangan. Ularni faqat shu saytda tinglash mumkin; ko'chirish, tarqatish, o'zgartirish, ovozdan nusxa yasash yoki model o'rgatish uchun muallifning yozma ruxsati kerak.
+
 **Istisno.** Boshqa mualliflarga tegishli materiallar (dastur va kompaniya logotiplari, uchinchi tomon rasmlari, 3D modellari, shriftlari, kutubxonalari, iqtiboslar va boshqalar) ushbu litsenziyalarga kirmaydi va o'z egalarining shartlarida qoladi.
 
 ## English
+
+**Audio.** The voice recordings in `audio/` are not covered by these licenses: © 2026 Hakimov Bahtiyorjon Muzaffar o'g'li, all rights reserved. They may only be listened to on this site; copying, redistribution, modification, voice cloning or model training requires the author's written permission.
 
 This repository is dual-licensed:
 
