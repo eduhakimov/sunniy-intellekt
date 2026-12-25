@@ -676,8 +676,8 @@ code{color:var(--accent)}
    {"t":"Greedy selection","d":"Taking only the most probable token at every step. Equivalent to T = 0."},
    {"t":"Top-k","d":"Only the k most probable tokens are kept and the rest are discarded; then the probabilities are renormalized."},
    {"t":"Top-p (nucleus sampling)","d":"Tokens are taken, from the most probable down, until their total reaches p; the “tail” is discarded."},
-   {"t":"Normallash","d":"Dividing the probabilities left after the filter by their sum, to bring them back to 100%."},
-   {"t":"Determinizm","d":"Always giving the same output for the same input. Important for tests, calculations and data extraction."},
+   {"t":"Normalization","d":"Dividing the probabilities left after the filter by their sum, to bring them back to 100%."},
+   {"t":"Determinism","d":"Always giving the same output for the same input. Important for tests, calculations and data extraction."},
    {"t":"Playground","d":"A web page where you can change a model’s settings by hand and try them out (for example, Google AI Studio)."}
   ]
   </script></div>
@@ -895,9 +895,9 @@ code{color:var(--accent)}
     <p>In the same distribution A — 0.8, B — 0.2, if <b>T = 0.5</b> (the probabilities are squared and normalized), what is the new probability of A, in percent?</p>
   </div>
   <div class="w-quiz" data-title="Task 5. Understanding the roulette"><script type="application/json">
-  [{"q":"Probabilities: plov 0.5, tea 0.3, samsa 0.15, shashlik 0.05. The random number r = 0.62 came up. Which token is chosen?","o":["choy","osh","somsa","shashlik"],"a":0,"e":"plov: 0–0.5, tea: 0.5–0.8. 0.62 falls into the tea interval."},
-   {"q":"And in the same distribution, if r = 0.97?","o":["shashlik","somsa","osh","choy"],"a":0,"e":"samsa 0.8–0.95, shashlik 0.95–1.0."},
-   {"q":"If the temperature is 0, which token is chosen whatever r turns out to be?","o":["osh","choy","tasodifiy","shashlik"],"a":0,"e":"T = 0 — greedy: always the most probable token."}]
+  [{"q":"Probabilities: plov 0.5, tea 0.3, samsa 0.15, shashlik 0.05. The random number r = 0.62 came up. Which token is chosen?","o":["choy","osh","samsa","shashlik"],"a":0,"e":"plov: 0–0.5, tea: 0.5–0.8. 0.62 falls into the tea interval."},
+   {"q":"And in the same distribution, if r = 0.97?","o":["shashlik","samsa","osh","choy"],"a":0,"e":"samsa 0.8–0.95, shashlik 0.95–1.0."},
+   {"q":"If the temperature is 0, which token is chosen whatever r turns out to be?","o":["osh","choy","random","shashlik"],"a":0,"e":"T = 0 — greedy: always the most probable token."}]
   </script></div>
   <div class="row" style="margin:8px 0 0"><span class="chip a03-prog">:ik-tekshir: Checked automatically: 0 / 4</span></div>
 </section>
@@ -1415,7 +1415,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

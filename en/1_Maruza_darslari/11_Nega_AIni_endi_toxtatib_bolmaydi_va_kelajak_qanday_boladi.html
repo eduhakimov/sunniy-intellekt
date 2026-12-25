@@ -964,9 +964,9 @@ code{color:var(--accent)}
       if(e>=65) p.push('<b>Large investment has been made in education.</b> AI literacy is compulsory in schools and universities, and teachers have been retrained. Dilnoza, a graduate from Andijan, knows her field deeply and works with AI agents; people in changed professions have moved into new jobs through retraining programs.');
       else if(e>=35) p.push('<b>Education has adapted only partly.</b> AI skills are good in big cities, but rural areas lag noticeably behind. A new “digital divide” has appeared between those who can use AI and those who cannot.');
       else p.push('<b>Little attention to education.</b> Mostly a small group benefits from AI. Most people fall for fraud more easily, workers who do repetitive jobs face the risk of unemployment, and inequality has grown.');
-      if(r>=40&&r<=75&&e>=60) p.push(':ik-info: <b>Observation:</b> moderate rules + strong education give balance on many indicators. But this is a simplified relationship in the model — in real life, culture, the economy and the international situation also play a big role.');
-      else if(e<35) p.push(':ik-info: <b>Observation:</b> whatever rules are chosen, if education is weak, people’s adaptation and safety stay weak. Try analyzing this relationship in your essay.');
-      else p.push(':ik-info: <b>Observation:</b> each slider improves one thing and puts a “price” on another. There is no perfect option — policy is the art of trade-offs.');
+      if(r>=40&&r<=75&&e>=60) p.push(':ik-info: <b>Observation:</b> moderate rules plus strong education give a balance across many indicators. But this is a simplified relationship within the model — in real life culture, the economy and the international situation also play a big role.');
+      else if(e<35) p.push(':ik-info: <b>Observation:</b> whatever rules are chosen, if education is weak, people\'s adaptation and safety remain weak. Try analysing this relationship in your essay.');
+      else p.push(':ik-info: <b>Observation:</b> each slider improves one thing and puts a “price” on another. There is no perfect option — policy is the art of compromise.');
       nar.innerHTML='<p>:ik-kalendar: <b>2030, scenario:</b></p><p>'+p.join('</p><p>')+'</p>';
     }
     ins.forEach(function(i){i.addEventListener('input',draw);});
@@ -1018,7 +1018,7 @@ code{color:var(--accent)}
    {"q":"What main measure has the USA taken against China in AI?","o":["Restricting exports of advanced AI chips and equipment","Cutting off the internet completely","Buying all Chinese apps","Banning Nobel prizes for Chinese scientists"],"a":0,"e":"Export controls have been in place since October 2022 and have been adjusted over time."},
    {"q":"What is an open-weight model?","o":["A model whose parameters are open for anyone to download","Just a free chat website","A website that works without a password","A robot that works only outdoors"],"a":0,"e":"You can download the weights and run and adapt them on your own computer."},
    {"q":"What happened to Meta’s first LLaMA model in 2023?","o":["Although it was given only to researchers, its files soon spread across the internet","It was never released","It worked only in China","All copies were deleted by a court order"],"a":0,"e":"This is a clear example of why an open model cannot be “taken back”."},
-   {"q":"When did the EU AI Act enter into force?","o":["2024-yil 1-avgustda","2020-yil 1-yanvarda","2022-yil 30-noyabrda","It has not entered into force yet"],"a":0,"e":"The law entered into force in August 2024 and applies in stages."},
+   {"q":"When did the EU AI Act enter into force?","o":["On 1 August 2024","On 1 January 2020","On 30 November 2022","It has not entered into force yet"],"a":0,"e":"The law entered into force in August 2024 and applies in stages."},
    {"q":"At which level does the EU AI Act place state social scoring of citizens?","o":["Prohibited","High risk","Limited risk","Minimal risk"],"a":0,"e":"Social scoring is on the list of prohibited practices."},
    {"q":"Which level does screening résumés with AI in hiring fall under?","o":["High risk","Minimal risk","Prohibited","None — the law does not apply"],"a":0,"e":"Hiring is a high-risk area that affects people’s lives."},
    {"q":"What is characteristic of China’s approach to generative AI?","o":["Services must register, follow content rules and label AI content","There are no rules at all","Generative AI is completely banned","Only the EU AI Act applies"],"a":0,"e":"China has adopted separate rules for specific technologies, with strong state oversight."},
@@ -1396,7 +1396,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

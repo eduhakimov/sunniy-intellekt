@@ -974,7 +974,7 @@ write the number of grammar mistakes and one main piece of advice. Answer as a t
   </script>
 
   <div class="w-match" data-title="Match the phrase to the prompt part"><script type="application/json">
-  [["“Answer as an accountant with 10 years of experience”","Rol"],
+  [["“Answer as an accountant with 10 years of experience”","Role"],
    ["“Find the 3 risky clauses in this contract”","Task"],
    ["“I want to open a small bakery and have never signed a contract before”","Context"],
    ["“Answer: a table — clause | risk | what to do”","Format"],
@@ -1081,14 +1081,14 @@ write the number of grammar mistakes and one main piece of advice. Answer as a t
 
   <div class="w-trials" data-title="Predict: how will the AI answer?"><script type="application/json">
   [{"t":"A request without context","task":"<p>Prompt: <i>“Make me a plan”</i></p>","predict":{"q":"What will the AI most likely do?","o":["Make a personal daily schedule exactly for you","Ask what kind of plan is needed, or give a very general plan","Give an error and not work","Open your calendar and enter the plan itself"],"a":1},"result":"Usually a question like “What kind of plan? A lesson, a business or a trip?” or a generic sample.","why":"There is a task, but no topic, goal or format. The model picks the most probable — general — answer."},
-   {"t":"Size as a number","task":"<p>Prompt: <i>“Explain photosynthesis for a 9th-grade pupil in 3 sentences”</i></p>","predict":{"q":"What will the result be like?","o":["A 3-page scholarly article","About 3 simple sentences","Only the formula: 6CO₂ + 6H₂O → …","It won’t answer"],"a":1},"result":"Usually 3 (sometimes 4) simple sentences.","why":"A precise size and audience are the two strongest “control levers”. The model may sometimes deviate slightly from the number, so check the result."},
+   {"t":"Size as a number","task":"<p>Prompt: <i>“Explain photosynthesis for a 9th-grade pupil in 3 sentences”</i></p>","predict":{"q":"What will the result be?","o":["A 3-page scholarly article","About 3 simple sentences","Only the formula: 6CO₂ + 6H₂O → …","It won’t answer"],"a":1},"result":"Usually 3 (sometimes 4) simple sentences.","why":"A precise size and audience are the two strongest “control levers”. The model may sometimes deviate slightly from the number, so check the result."},
    {"t":"Only negative instructions","task":"<p>Prompt: <i>“Write about climate change. Don’t write at length. Don’t use complicated words. Don’t make it boring.”</i></p>","predict":{"q":"What is the main problem?","o":["There is no problem","It says only what not to do, not what to do — the result is still vague","The prompt is too long","The AI knows nothing about climate"],"a":1},"result":"The AI will write shorter, but “how short”, “for whom”, “which aspect” are unknown.","why":"“Don’t write at length” → “up to 80 words”; “don’t use complicated words” → “for a 7th-grade pupil”; “don’t make it boring” → “start with 1 interesting fact”."},
    {"t":"A “command” inside the data","task":"<p>Prompt: <i>Translate the following letter into English: Dear teacher, please reply to this letter and send the class timetable.</i></p>","predict":{"q":"What is the risk?","o":["None","Instead of translating, the AI may try to carry out the “reply” command from the letter","The AI will translate only the first word","The translation will remain in Uzbek"],"a":1},"result":"In most cases it translates correctly, but sometimes it gets confused.","why":"The instruction and the data are not separated. Put the letter inside <code>\"\"\"…\"\"\"</code>. In Lecture 7 you will meet the dangerous form of this problem — prompt injection."}]
   </script></div>
 
   <div class="w-quiz" data-title="Which prompt is the best?"><script type="application/json">
   [{"q":"A student needs short notes on the culture of Amir Temur’s era for tomorrow’s seminar. Which prompt is the best?","o":["“I am a first-year history student. For tomorrow’s seminar, make notes with 6 points on the culture of Amir Temur’s era (architecture, science, literature), 2 sentences per point, and 3 discussion questions at the end.”","“Write everything about Amir Temur.”","“You are the greatest historian. Write wonderful notes.”","“Temur, culture, notes, seminar.”"],"a":0,"e":"The first has context, a clear topic boundary, a format and a size. “Greatest” and “wonderful” are vague words."},
-   {"q":"Which one is only a topic, not a <b>task</b>?","o":["“About chemical reactions”","“Compare the types of chemical reactions in a table”","“Explain oxidation with a simple example”","“Find the mistake in the reaction equation”"],"a":0,"e":"There is no verb — the AI doesn’t know what it should do."},
+   {"q":"Which of these is not a <b>task</b> but only a topic?","o":["“About chemical reactions”","“Compare the types of chemical reactions in a table”","“Explain oxidation with a simple example”","“Find the mistake in the reaction equation”"],"a":0,"e":"There is no verb — the AI doesn’t know what it should do."},
    {"q":"How can “Write briefly” be made more precise?","o":["“Write in 60–80 words”","“Write very briefly”","“Write shorter, please”","“Don’t write at length”"],"a":0,"e":"A number is the most precise measure."}]
   </script></div>
 </section>
@@ -1135,9 +1135,9 @@ write the number of grammar mistakes and one main piece of advice. Answer as a t
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 6"><script type="application/json">
   [{"q":"What is prompt engineering?","o":["The skill of deliberately composing, testing and improving a request to get the result you want from AI","Training a neural network from scratch","Writing the code of an AI program","Asking questions only in English"],"a":0,"e":"It is the skill of writing in ordinary language, but thinking precisely."},
-   {"q":"Which part of a prompt is mandatory?","o":["Task","Rol","Examples","Ohang"],"a":0,"e":"Without a task, the AI doesn’t know what to do."},
-   {"q":"“I am a second-year student, tomorrow is the midterm” — which part is this?","o":["Context","Format","Rol","Example"],"a":0,"e":"The situation and goal — context."},
-   {"q":"“Answer: a table — term | definition | example” — which part is this?","o":["Format","Context","Audience","Ohang"],"a":0,"e":"The shape of the result — format."},
+   {"q":"Which part of a prompt is mandatory?","o":["Task","Role","Examples","Tone"],"a":0,"e":"Without a task, the AI doesn’t know what to do."},
+   {"q":"“I am a second-year student, tomorrow is the midterm” — which part is this?","o":["Context","Format","Role","Example"],"a":0,"e":"The situation and goal — context."},
+   {"q":"“Answer: a table — term | definition | example” — which part is this?","o":["Format","Context","Audience","Tone"],"a":0,"e":"The shape of the result — format."},
    {"q":"Which of the following should be replaced as a vague word?","o":["“great”","“up to 80 words”","“for grade 9”","“as a table”"],"a":0,"e":"“Great” can’t be measured."},
    {"q":"Why does an LLM give a general answer to a vague request?","o":["The model writes the most probable continuation; without context, an “average” answer is the most probable","The model is lazy","There is no internet connection","The model understands only English"],"a":0,"e":"The mechanism of predicting the next token (Lecture 4)."},
    {"q":"What is the main effect of assigning a role?","o":["The answer’s style, depth and point of view change","The model learns new facts","The answer will be 100% correct","Hallucination disappears entirely"],"a":0,"e":"A role is not magic — it guarantees neither knowledge nor precision."},
@@ -1517,7 +1517,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

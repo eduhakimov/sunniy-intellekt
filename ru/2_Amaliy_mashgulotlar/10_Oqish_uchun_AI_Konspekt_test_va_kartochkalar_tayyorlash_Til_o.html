@@ -898,7 +898,7 @@ code{color:var(--accent)}
       #a10-fc .a10-study[hidden]{display:none}
     </style>
     <h4 style="margin-top:0">:ik-kitob: Тренажёр карточек</h4>
-    <textarea id="a10-src" aria-label="Строки карточек" placeholder="Какова функция митохондрии | Производство энергии (АТФ) для клетки&#10;Где идёт фотосинтез? | В хлоропластах"></textarea>
+    <textarea id="a10-src" aria-label="Строки карточек" placeholder="Функция митохондрий | Производство энергии (АТФ) для клетки&#10;Где происходит фотосинтез? | В хлоропластах"></textarea>
     <div class="a10-row">
       <button class="btn primary sm" type="button" id="a10-make">Создать карточки</button>
       <button class="btn sm" type="button" id="a10-demo">Образец набора (термины ИИ)</button>
@@ -1497,7 +1497,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

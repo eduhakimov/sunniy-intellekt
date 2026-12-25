@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "sai", "title": "温度与采样实验。概率与下一个 token 的选择。适用于创意任务和精确任务的设置", "lead": "今天你要掌握语言模型的“方向盘”。在模拟器里调整 temperature（温度）、top-p 和 top-k，对同一个请求各生成 10 个回答：你会亲眼看到什么时候回答完全一样，什么时候丰富多样，什么时候变得荒唐。然后你会手工计算概率，并学会为不同任务选择合适的设置。", "duration": "2 个学时（80 分钟）", "goals": ["通过实验展示 temperature、top-p 和 top-k 如何影响回答的多样性与质量", "解释从概率分布中随机选择 token（“轮盘赌”）是如何工作的", "用简单的计算求出 top-k 和 top-p 过滤之后剩下的概率，以及温度的影响", "为精确任务（计算、代码、事实）和创意任务（诗歌、口号、点子）有理有据地选择合适的设置", "当聊天应用没有设置项时，你能用提示词的措辞来控制“创造力”"], "plan": ["温度与采样实验", "概率与选择下一个 token", "适用于创意任务与精确任务的设置"], "file": "03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "sai", "title": "温度与采样实验。概率与下一个 token 的选择。适用于创意任务和精确任务的设置", "lead": "今天你要掌握语言模型的“方向盘”。在模拟器里调整 temperature（温度）、top-p 和 top-k，对同一个请求各生成 10 个回答：你会亲眼看到什么时候回答完全一样，什么时候丰富多样，什么时候变得荒唐。然后你会手工计算概率，并学会为不同任务选择合适的设置。", "duration": "2课时（80分钟）", "goals": ["通过实验展示 temperature、top-p 和 top-k 如何影响回答的多样性与质量", "解释从概率分布中随机选择 token（“轮盘赌”）是如何工作的", "用简单的计算求出 top-k 和 top-p 过滤之后剩下的概率，以及温度的影响", "为精确任务（计算、代码、事实）和创意任务（诗歌、口号、点子）有理有据地选择合适的设置", "当聊天应用没有设置项时，你能用提示词的措辞来控制“创造力”"], "plan": ["温度与采样实验", "概率与选择下一个 token", "适用于创意任务与精确任务的设置"], "file": "03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AI</span><span>人工智能：使用现代 AI 工具</span></a>
@@ -676,8 +676,8 @@ code{color:var(--accent)}
    {"t":"贪心（greedy）选择","d":"每一步只取概率最高的 token。等同于 T = 0。"},
    {"t":"Top-k","d":"只保留概率最高的 k 个 token，其余丢弃；然后重新归一化概率。"},
    {"t":"Top-p（nucleus sampling，核采样）","d":"从概率最高的 token 开始依次选取，直到总和达到 p；“尾巴”被丢弃。"},
-   {"t":"Normallash","d":"把过滤后剩下的概率除以它们的总和，使其重新回到 100%。"},
-   {"t":"Determinizm","d":"相同的输入总是得到相同的输出。对测试、计算和数据提取很重要。"},
+   {"t":"归一化","d":"把过滤后剩下的概率除以它们的总和，使其重新回到 100%。"},
+   {"t":"确定性","d":"相同的输入总是得到相同的输出。对测试、计算和数据提取很重要。"},
    {"t":"Playground","d":"一个可以手动调整并尝试模型设置的网页（例如 Google AI Studio）。"}
   ]
   </script></div>
@@ -772,7 +772,7 @@ code{color:var(--accent)}
       {pre:'安集延， ',o:[['你的花园',.30,0,[['被鲜花环绕……',.5],['在春天里繁盛……',.35],['总是召唤着我……',.15]]],['ey',.18,0,[['我的故乡，我的心……',.6],['我古老的家乡……',.4]]],['seni',.16,0,[['我每个清晨都想念你……',.55],['我要在歌中把你歌唱……',.45]]],['tonglaring',.12,0,[['洒下金色的光辉……',.6],['沾着露水，清澈……',.4]]],['qadim',.10,0,[['巴布尔的故土，可爱的地方……',.7],['你的历史是一部永恒的史诗……',.3]]],['kechalaring',.07,0,[['布满了星星……',1]]],['muzqaymoq',.04,1,[['多少钱？',1]]],['Excel',.03,1,[['我来打开表格。',1]]]]},
       {pre:'2 + 2 = ',o:[['4',.93,0,[['.',.7],['。这只是简单的加法。',.3]]],['四',.04,0,[['.',1]]],['5',.015,1,[['.',1]]],['22',.01,1,[['（错误）。',1]]],['baliq',.005,1,[['.',1]]]]},
       {pre:'',o:[['尊敬的',.62,0,[['院长先生，',.55],['阿齐兹·卡里莫维奇，',.3],['hamkasblar,',.15]]],['Assalomu',.20,0,[['alaykum，尊敬的领导！',.7],['alaykum，尊敬的老师！',.3]]],['Muhtaram',.10,0,[['校长先生，',.6],['各位委员，',.4]]],['嗨，',.05,1,[['最近咋样，哥们？',1]]],['喂，',.03,1,[['怎么样？',1]]]]},
-      {pre:'咖啡馆名字：«',o:[['Choyxona',.25,0,[['Navro‘z»',.4],['Bobur»',.35],['24/7»',.25]]],['Somsa',.15,0,[['宫»',.6],['之家»',.4]]],['Qahva',.14,0,[['与书»',.5],['安集延»',.5]]],['Lagan',.10,0,[['休闲厅»',1]]],['Dasturxon',.10,0,[['Plus»',1]]],['Non',.09,0,[['与茶»',1]]],['Kosmik',.07,0,[['抓饭»',1]]],['云',.06,0,[['萨莫萨»',1]]],['Xatolik',.04,1,[['404»',1]]]]}
+      {pre:'咖啡馆名字：«',o:[['Choyxona',.25,0,[['纳吾鲁孜节»',.4],['Bobur»',.35],['24/7»',.25]]],['Somsa',.15,0,[['宫»',.6],['之家»',.4]]],['Qahva',.14,0,[['与书»',.5],['安集延»',.5]]],['Lagan',.10,0,[['休闲厅»',1]]],['Dasturxon',.10,0,[['Plus»',1]]],['Non',.09,0,[['与茶»',1]]],['Kosmik',.07,0,[['抓饭»',1]]],['云',.06,0,[['萨莫萨»',1]]],['Xatolik',.04,1,[['404»',1]]]]}
     ];
     var sel=w.querySelector('.a03-p'), tS=w.querySelector('.a03-t'), pS=w.querySelector('.a03-tp'), kS=w.querySelector('.a03-k');
     function apply(list){ // list: [[label,p,...]] -> array of probs after T, top-k, top-p
@@ -859,7 +859,7 @@ code{color:var(--accent)}
         var lo=0; for(var k=0;k<i;k++) lo+=D[k][1];
         w.querySelector('.a03-msg').innerHTML='随机数 <b>'+r.toFixed(3)+'</b> → 它落入 <b>'+lo.toFixed(2)+' – '+(lo+D[i][1]).toFixed(2)+'</b> 区间 → 选中的 token：<b>«'+D[i][0]+'»</b>.'; } }
     w.querySelector('.a03-one').addEventListener('click',function(){ one(true); tally(); });
-    w.querySelector('.a03-100').addEventListener('click',function(){ for(var k=0;k<100;k++) one(false); w.querySelector('.a03-msg').innerHTML='共 '+tot+' 次选择。随着尝试次数增多，各比例会逼近对应的概率（大数定律）。'; tally(); });
+    w.querySelector('.a03-100').addEventListener('click',function(){ for(var k=0;k<100;k++) one(false); w.querySelector('.a03-msg').innerHTML='总计 '+tot+' 次选择。随着尝试次数增多，各比例会逼近对应的概率（大数定律）。'; tally(); });
     w.querySelector('.a03-clr').addEventListener('click',function(){ N=[0,0,0,0]; tot=0; w.querySelector('.a03-msg').textContent=''; tally(); });
     tally();
   })();
@@ -895,9 +895,9 @@ code{color:var(--accent)}
     <p>在同样的分布 A——0.8，B——0.2 中，如果 <b>T = 0.5</b>（概率取平方后再归一化），A 的新概率是多少个百分点？</p>
   </div>
   <div class="w-quiz" data-title="任务 5. 理解轮盘"><script type="application/json">
-  [{"q":"概率：抓饭 0.5，茶 0.3，萨莫萨 0.15，烤肉串 0.05。随机数 r = 0.62。选中哪个 token？","o":["choy","osh","somsa","shashlik"],"a":0,"e":"抓饭：0–0.5，茶：0.5–0.8。0.62 落在“茶”的区间内。"},
-   {"q":"在同一分布中，如果 r = 0.97 呢？","o":["shashlik","somsa","osh","choy"],"a":0,"e":"萨莫萨 0.8–0.95，烤肉串 0.95–1.0。"},
-   {"q":"如果温度为 0，无论 r 是多少，选中哪个 token？","o":["osh","choy","tasodifiy","shashlik"],"a":0,"e":"T = 0——贪心：始终选概率最高的 token。"}]
+  [{"q":"概率：抓饭 0.5，茶 0.3，萨莫萨 0.15，烤肉串 0.05。随机数 r = 0.62。选中哪个 token？","o":["choy","osh","烤包子","shashlik"],"a":0,"e":"抓饭：0–0.5，茶：0.5–0.8。0.62 落在“茶”的区间内。"},
+   {"q":"在同一分布中，如果 r = 0.97 呢？","o":["shashlik","烤包子","osh","choy"],"a":0,"e":"萨莫萨 0.8–0.95，烤肉串 0.95–1.0。"},
+   {"q":"如果温度为 0，无论 r 是多少，选中哪个 token？","o":["osh","choy","随机","shashlik"],"a":0,"e":"T = 0——贪心：始终选概率最高的 token。"}]
   </script></div>
   <div class="row" style="margin:8px 0 0"><span class="chip a03-prog">:ik-tekshir: 自动检查：0 / 4</span></div>
 </section>
@@ -1269,7 +1269,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1283,7 +1283,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1292,7 +1292,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已翻开';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1415,7 +1415,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

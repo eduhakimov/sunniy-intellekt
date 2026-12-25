@@ -676,9 +676,9 @@ code{color:var(--accent)}
    {"t":"Генерация изображений (image generation)","d":"Создание нового изображения по текстовому описанию (промпту) в таких инструментах, как ChatGPT, Gemini, Copilot, Midjourney."},
    {"t":"Соотношение сторон (aspect ratio)","d":"Отношение ширины изображения к высоте: 1:1 — квадратный пост, 16:9 — YouTube и слайды, 9:16 — Stories и Reels, 4:5 — портрет для Instagram."},
    {"t":"Негативный промпт (negative prompt)","d":"Список того, чего на изображении <b>быть не должно</b>: «без надписей, логотипов и лишних людей»."},
-   {"t":"Отладка (debug)","d":"Поиск и исправление ошибки в программе. ИИ помогает найти ошибку, но правильность исправления доказывают <b>тесты</b>."},
+   {"t":"Отладка (debug)","d":"Найти и исправить ошибку в программе. AI помогает найти ошибку, но правильность исправления доказывают <b>тесты</b>."},
    {"t":"Тест (проверка)","d":"Входные данные программы и ожидаемый результат. Написанный ИИ код не считается «готовым», пока не пройдёт тесты."},
-   {"t":"SWOT tahlil","d":"Оценка бизнеса или проекта с четырёх сторон: сильные стороны (Strengths), слабые стороны (Weaknesses), возможности (Opportunities), угрозы (Threats)."}
+   {"t":"SWOT-анализ","d":"Оценка бизнеса или проекта с четырёх сторон: сильные стороны (Strengths), слабые стороны (Weaknesses), возможности (Opportunities), угрозы (Threats)."}
   ]
   </script></div>
 </section>
@@ -940,7 +940,7 @@ code{color:var(--accent)}
       svg.innerHTML=h;
     }
     function upd(){
-      var n=0, miss=[], names={obj:'obyekt',sty:'uslub',kom:'kompozitsiya',lig:'освещение',ran:'rang',kam:'kamera',nis:'nisbat'};
+      var n=0, miss=[], names={obj:'obyekt',sty:'uslub',kom:'kompozitsiya',lig:'свет',ran:'rang',kam:'kamera',nis:'nisbat'};
       K.forEach(function(k){ if(el[k].value) n++; else miss.push(names[k]); });
       var d=det.value.trim(), g=neg.value.trim();
       var uz='', en='';
@@ -950,12 +950,12 @@ code{color:var(--accent)}
       if(el.lig.value) uz+=' Освещение: '+lab('lig','uz')+'.';
       if(el.ran.value) uz+=' Цвета: '+lab('ran','uz')+'.';
       if(el.kam.value) uz+=' Камера: '+lab('kam','uz')+'.';
-      if(el.nis.value) uz+=' Соотношение сторон: '+el.nis.value+'.';
+      if(el.nis.value) uz+=' Соотношение: '+el.nis.value+'.';
       if(g) uz+=' Исключить: '+g+'.';
       en=(lab('sty','en')||'Image')+' of '+(lab('obj','en')||'[subject?]')+(d?', '+d+' (translate this detail)':'')+'.';
       var parts=[]; ['kom','lig','ran','kam'].forEach(function(k){ if(el[k].value) parts.push(lab(k,'en')); });
       if(parts.length) en+=' '+parts.join(', ').replace(/^./,function(x){return x.toUpperCase();})+'.';
-      if(el.nis.value) en+=' Aspect ratio '+el.nis.value+'.';
+      if(el.nis.value) en+=' Соотношение сторон '+el.nis.value+'.';
       if(g) en+=' Avoid: '+g+' (translate).';
       w.querySelector('.a11-uz').textContent=uz; w.querySelector('.a11-en').textContent=en;
       w.querySelector('.a11-sc').textContent=n+' / 7'; w.querySelector('.a11-m .bar i').style.width=(100*n/7)+'%';
@@ -1019,7 +1019,7 @@ code{color:var(--accent)}
   <div class="w-trials" data-title="Сначала предскажите, потом объясните"><script type="application/json">
   [{"t":"Функция скидки","task":"<p>ИИ написал код для расчёта скидки:</p><pre class=\"code\">narx = 150000\nchegirma = 10\nprint(narx - narx * chegirma / 100)</pre>","predict":{"q":"Что будет выведено?","o":["135000.0","135000","15000.0","Ошибка"],"a":0},"result":"<code>135000.0</code>","why":"Деление <code>/</code> всегда даёт дробное число (float), поэтому в конце будет <code>.0</code>.","more":"Если в сумах тийины не показываются, прямо попросите ИИ «выводить результат целым числом» или используйте <code>int()</code> / <code>//</code>."},
    {"t":"Пустой список","task":"<pre class=\"code\">ballar = []\nprint(sum(ballar) / len(ballar))</pre>","predict":{"q":"Что произойдёт?","o":["ZeroDivisionError","0","None","0.0"],"a":0},"result":"<b>ZeroDivisionError</b>: division by zero","why":"Если список пуст, <code>len(ballar)</code> = 0, и деление на ноль вызывает ошибку.","more":"Чаще всего в коде ИИ забывают про пустой ввод. Добавьте в промпт: «учти и случай пустого списка»."},
-   {"t":"Граница","task":"<p>Условие: «86 и выше — 5». ИИ написал:</p><pre class=\"code\">ball = 86\nif ball &gt; 86:\n    print(5)\nelse:\n    print(\"5 emas\")</pre>","predict":{"q":"Результат?","o":["5 emas","5","Ошибка","Ничего"],"a":0},"result":"<code>5 emas</code> — неверно!","why":"«86 и выше» означает <code>&gt;=</code>. ИИ написал <code>&gt;</code>, поэтому студент, оказавшийся ровно на границе, остаётся в проигрыше.","more":"Обязательно проверяйте граничные значения (85, 86)."}]
+   {"t":"Граница","task":"<p>Условие: «86 и выше — 5». ИИ написал:</p><pre class=\"code\">ball = 86\nif ball &gt; 86:\n    print(5)\nelse:\n    print(\"5 emas\")</pre>","predict":{"q":"Результат?","o":["Не 5","5","Ошибка","Ничего"],"a":0},"result":"<code>5 emas</code> — неверно!","why":"«86 и выше» означает <code>&gt;=</code>. ИИ написал <code>&gt;</code>, поэтому студент, оказавшийся ровно на границе, остаётся в проигрыше.","more":"Обязательно проверяйте граничные значения (85, 86)."}]
   </script></div>
 
   <h3>Задание 6. Исправьте ошибочный код, написанный ИИ</h3>
@@ -1043,7 +1043,7 @@ else:
 print(f"O‘rtacha: {ortacha:.1f}")
 print("Baho:", baho)
   </script>
-  <script type="application/json" class="testlar">[{"in":"80 90 70","out":"O‘rtacha: 80.0\nBaho: 4","nom":"oddiy holat"},{"in":"86 86","out":"O‘rtacha: 86.0\nBaho: 5","nom":"chegara 86"},{"in":"55","out":"O‘rtacha: 55.0\nBaho: 3","nom":"chegara 55"},{"in":"71 71 71","out":"O‘rtacha: 71.0\nBaho: 4","nom":"chegara 71"},{"in":"100 40","out":"O‘rtacha: 70.0\nBaho: 3"},{"in":"","out":"Ball yo‘q","nom":"bo‘sh kiritish"}]</script>
+  <script type="application/json" class="testlar">[{"in":"80 90 70","out":"O‘rtacha: 80.0\nBaho: 4","nom":"обычный случай"},{"in":"86 86","out":"O‘rtacha: 86.0\nBaho: 5","nom":"граница 86"},{"in":"55","out":"O‘rtacha: 55.0\nBaho: 3","nom":"граница 55"},{"in":"71 71 71","out":"O‘rtacha: 71.0\nBaho: 4","nom":"граница 71"},{"in":"100 40","out":"O‘rtacha: 70.0\nBaho: 3"},{"in":"","out":"Ball yo‘q","nom":"пустой ввод"}]</script>
   <script type="text/plain" class="yechim">
 ballar = list(map(int, input().split()))
 if len(ballar) == 0:
@@ -1079,7 +1079,7 @@ else:
 s = input()
 # faqat raqamlarni ajrating, keyin uzunligini tekshiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"90 123 45 67","out":"+998 90 123 45 67","nom":"9 ta raqam"},{"in":"+998901234567","out":"+998 90 123 45 67","nom":"to‘liq raqam"},{"in":"998-93-555-44-33","out":"+998 93 555 44 33","nom":"chiziqcha bilan"},{"in":"(97) 111-22-33","out":"+998 97 111 22 33","nom":"qavs bilan"},{"in":"12345","out":"Noto‘g‘ri raqam","nom":"qisqa"},{"in":"+7 999 123 45 67","out":"Noto‘g‘ri raqam","nom":"boshqa davlat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"90 123 45 67","out":"+998 90 123 45 67","nom":"9 цифр"},{"in":"+998901234567","out":"+998 90 123 45 67","nom":"полный номер"},{"in":"998-93-555-44-33","out":"+998 93 555 44 33","nom":"с дефисами"},{"in":"(97) 111-22-33","out":"+998 97 111 22 33","nom":"со скобками"},{"in":"12345","out":"Noto‘g‘ri raqam","nom":"короткий"},{"in":"+7 999 123 45 67","out":"Noto‘g‘ri raqam","nom":"другая страна"}]</script>
   <script type="text/plain" class="yechim">
 s = input()
 r = ""
@@ -1188,7 +1188,7 @@ else:
   </div>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
   [{"q":"Какая часть промпта для изображения — самый важный технический параметр для Instagram Stories?","o":["Соотношение сторон 9:16","Цветовая палитра","Ракурс камеры","Негативный промпт"],"a":0,"e":"Stories — вертикальный формат, 9:16. Неверное соотношение сторон обрезает изображение."},
-   {"q":"Написанный ИИ код при вводе «86 86» вывел 4 вместо 5. Какова наиболее вероятная причина?","o":["В условии вместо >= написано >","Python устарел","Ввод неверный","Компьютер медленный"],"a":0,"e":"Ошибка на граничном значении — самая типичная ошибка в коде ИИ."},
+   {"q":"Написанный ИИ код при вводе «86 86» вывел 4 вместо 5. Какова наиболее вероятная причина?","o":["В условии вместо >= написано >","Python устарел","Ввод неверный","Компьютер работает медленно"],"a":0,"e":"Ошибка на граничном значении — самая типичная ошибка в коде ИИ."},
    {"q":"Какая задача допустима для обычного ИИ-чат-бота в медицине?","o":["Черновик общей информационной памятки, которую проверит врач","Постановка диагноза пациенту","Выбор дозы лекарства","Загрузка и анализ результатов анализов пациента"],"a":0,"e":"Диагностика и лечение — ответственность врача; данные пациента в ИИ не вводятся."},
    {"q":"Зачем в промпт для SWOT добавляют фразу «используй только данную информацию»?","o":["Чтобы ИИ не добавлял выдуманные факты о бизнесе","Чтобы ответ был короче","Чтобы он отвечал на английском","Чтобы SWOT был в виде таблицы"],"a":0,"e":"Модель склонна заполнять пробел правдоподобной выдумкой."},
    {"q":"Результат изображения почти хорош, только слишком тёмный. Какая итерация правильна?","o":["Изменить только одну часть: «то же изображение, но при мягком дневном свете»","Полностью переписать промпт","Перейти в другой инструмент","Удалить изображение и ждать"],"a":0,"e":"Изменение одной части делает результат управляемым."}]
@@ -1570,7 +1570,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

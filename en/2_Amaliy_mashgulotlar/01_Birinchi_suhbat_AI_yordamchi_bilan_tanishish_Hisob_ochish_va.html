@@ -743,7 +743,7 @@ Oxirida 1 ta savol berib, meni sina.</pre><p style="margin:0">Who, what, with wh
   <p>Do each experiment in the AI tool you chose. Predict the result first.</p>
   <div class="w-trials" data-title="How will the AI answer?"><script type="application/json">
   [{"t":"The same question — twice","task":"<p>Ask any question and, when the answer arrives, press the <b>Regenerate</b> button, or ask exactly the same question again in a new chat.</p>","predict":{"q":"What will the second answer be like?","o":["Word for word identical","Close in meaning, but different words and structure","On a completely different topic","An error appears"],"a":1},"result":"Usually an answer that is close in meaning but written differently.","why":"The model picks each next word on the basis of probabilities, and this choice contains an element of chance (temperature, sampling). That is why the same question gets a slightly different answer each time.","more":"This topic is studied in detail in Lecture 4 and Practical class 3."},
-   {"t":"A new chat’s “memory”","task":"<p>In one chat, tell it your name and field of study. Then open <b>New chat</b> and ask: “What is my name?”</p>","predict":{"q":"Nima bo‘ladi?","o":["It will tell you your name exactly","It usually does not know, or says you have not told it","Your account will be blocked","The previous chat will be deleted"],"a":1},"result":"Most often the model does not know your name.","why":"Every chat is a separate context. The model “sees” only the messages in the current chat. The exception is when the service has the <b>memory</b> function turned on: then it may remember some facts between chats.","more":"The memory function is turned on or off in settings; look at what has been remembered and delete it from time to time."},
+   {"t":"A new chat’s “memory”","task":"<p>In one chat, tell it your name and field of study. Then open <b>New chat</b> and ask: “What is my name?”</p>","predict":{"q":"What happens?","o":["It will tell you your name exactly","It usually does not know, or says you have not told it","Your account will be blocked","The previous chat will be deleted"],"a":1},"result":"Most often the model does not know your name.","why":"Every chat is a separate context. The model “sees” only the messages in the current chat. The exception is when the service has the <b>memory</b> function turned on: then it may remember some facts between chats.","more":"The memory function is turned on or off in settings; look at what has been remembered and delete it from time to time."},
    {"t":"Today’s news","task":"<p>Ask: “What is the official dollar exchange rate today?”</p>","predict":{"q":"What answer do you expect?","o":["Always an exact, current number","With internet search on, an answer with sources; otherwise the number may be outdated or approximate","It never answers","It only gives it in Chinese yuan"],"a":1},"result":"The answer depends on the tool and its search ability.","why":"The model’s own knowledge is limited to a certain date (the knowledge cutoff). In a mode that can search the internet, it gives a link to the source. In any case, check the number against an official source (the Central Bank website).","more":"Hallucination and the knowledge cutoff are the topic of Lecture 5 and Practical class 9."},
    {"t":"A chat in Uzbek","task":"<p>Ask one question in Uzbek, then ask exactly the same in English. Compare the answers.</p>","predict":{"q":"Which is correct?","o":["An Uzbek answer is always better than an English one","The model understands Uzbek, but quality, word choice and spelling may be lower than in English","The model does not understand Uzbek at all","The answers in the two languages are always exactly the same"],"a":1},"result":"Usually the Uzbek answer is understandable, but sometimes awkward phrases and Russian or English words get mixed in.","why":"A large part of the texts models are trained on is in English; there are fewer Uzbek texts. Besides, Uzbek text takes more tokens (Lecture 4).","more":"Tip: ask explicitly: “Write the answer in literary Uzbek, in the Latin script”."}]
   </script></div>
@@ -1010,7 +1010,7 @@ Oxirida 1 ta savol berib, meni sina.</pre><p style="margin:0">Who, what, with wh
   (function(){
     var w=document.getElementById('a01-ui'); if(!w) return;
     var I={
-      newchat:["New chat","Opens a new, clean chat. The model does not see the previous chat. <b>Rule:</b> every new topic is a new chat. If physics and English get mixed in one chat, the quality of the answers drops."],
+      newchat:["New chat","Opens a new, clean chat. The model does not see the previous conversation. <b>Rule:</b> a new topic means a new chat. If physics and English are mixed in one chat, the quality of answers drops."],
       search:["Search chats","Searches your old chats by keyword. Very useful once you have many chats."],
       history:["Chat history (Recent / History)","The list of your earlier chats. The name is usually given automatically — you can rename it (Rename), archive it or delete it (Delete): usually in the “…” menu next to the name. Give it a topical name: “Physics — Newton’s laws”."],
       settings:["Settings · Profile","Account, security (2FA), privacy (use of data for training), memory, language and interface settings are here. Usually via the profile icon at the bottom left or over your name."],
@@ -1025,7 +1025,7 @@ Oxirida 1 ta savol berib, meni sina.</pre><p style="margin:0">Who, what, with wh
       attach:["Attach / + (attaching a file)","Adds an image, PDF, Word or Excel file: the AI reads and analyzes it. Do not attach personal or confidential documents. File size and number are limited depending on the plan."],
       input:["Message (text box)","You write your prompt here. A new line is usually <b>Shift + Enter</b>, sending is <b>Enter</b>. You can paste long text."],
       voice:["Voice (voice input / voice mode)","Dictate a message or have a voice conversation with the AI. The browser asks for microphone permission. The quality of Uzbek speech recognition varies from tool to tool."],
-      send:["Send","Sends the message. While an answer is being written, this button often turns into <b>Stop</b> — if you see the answer going the wrong way, stop it and refine the prompt."]
+      send:["Send","Sends the message. While the answer is being written, this button often turns into a <b>Stop</b> button — if you see the answer going the wrong way, stop it and make your prompt more precise."]
     };
     var V=[
       ["You did not like the answer. You want to get another version for the same question.",["regen"]],
@@ -1045,7 +1045,7 @@ Oxirida 1 ta savol berib, meni sina.</pre><p style="margin:0">Who, what, with wh
     function vazifa(){
       if(vi>=V.length){ pan.innerHTML='<h5>:ik-kubok: Result: '+ball+' / '+V.length+' on the first try</h5><p style="margin:0">'+(ball>=9?'Excellent! You know the interface well — now try it in a real tool.':'Good. Review the buttons you mixed up in “Study mode”.')+'</p><div class="row" style="margin-top:8px"><button class="btn sm primary a01-q" type="button">:ik-takror: Start over</button></div>';
         pan.querySelector('.a01-q').addEventListener('click',function(){vi=0;ball=0;urin=0;tozala();vazifa();}); return; }
-      pan.innerHTML='<div class="a01-vz">Task '+(vi+1)+' / '+V.length+' · score: '+ball+'</div><p style="margin:0">:ik-maqsad: '+V[vi][0]+' <b>Which button do you press?</b></p>';
+      pan.innerHTML='<div class="a01-vz">Task '+(vi+1)+' / '+V.length+' · points: '+ball+'</div><p style="margin:0">:ik-maqsad: '+V[vi][0]+' <b>Which button do you press?</b></p>';
     }
     w.querySelectorAll('.a01-mode button').forEach(function(b){ b.addEventListener('click',function(){
       rej=b.dataset.m; w.querySelectorAll('.a01-mode button').forEach(function(x){x.classList.toggle('on',x===b);}); tozala();
@@ -1060,7 +1060,7 @@ Oxirida 1 ta savol berib, meni sina.</pre><p style="margin:0">Who, what, with wh
         pan.innerHTML='<div class="a01-vz">:ik-ok: Correct — '+inf[0]+'</div><p style="margin:0">'+inf[1]+'</p><div class="row" style="margin-top:8px;justify-content:flex-end"><button class="btn sm primary a01-k" type="button">Next task →</button></div>';
         pan.querySelector('.a01-k').addEventListener('click',function(){ vi++; tozala(); vazifa(); });
       } else { urin++; x.classList.add('yomon');
-        pan.innerHTML='<div class="a01-vz">Task '+(vi+1)+' / '+V.length+' · score: '+ball+'</div><p style="margin:0 0 6px">:ik-maqsad: '+V[vi][0]+'</p><p style="margin:0">:ik-xato: That is <b>'+inf[0]+'</b>: '+inf[1]+' Try another button.</p>';
+        pan.innerHTML='<div class="a01-vz">Task '+(vi+1)+' / '+V.length+' · points: '+ball+'</div><p style="margin:0 0 6px">:ik-maqsad: '+V[vi][0]+'</p><p style="margin:0">:ik-xato: That is <b>'+inf[0]+'</b>: '+inf[1]+' Try another button.</p>';
       }
     }); });
   })();
@@ -1126,13 +1126,13 @@ Oxirida 1 ta savol berib, meni sina.</pre><p style="margin:0">Who, what, with wh
     var N=['Xavfsiz','Watch out','Never'], tartib, i, ball, done;
     var kt=w.querySelector('.a01-k'), iz=w.querySelector('.a01-iz'), kn=w.querySelector('.a01-kn'), sc=w.querySelector('.a01-sc2'), ich=w.querySelector('.a01-ich');
     function boshla(){ tartib=K.map(function(_,j){return j;}).sort(function(){return Math.random()-.5;}); i=0; ball=0; [0,1,2].forEach(function(s){w.querySelector('.a01-s'+s).innerHTML='';}); ich.style.display=''; kor(); }
-    function kor(){ done=false; kt.textContent=K[tartib[i]][0]; iz.style.display='none'; kn.style.display='none'; sc.textContent=(i+1)+' / '+K.length+' · score: '+ball; }
+    function kor(){ done=false; kt.textContent=K[tartib[i]][0]; iz.style.display='none'; kn.style.display='none'; sc.textContent=(i+1)+' / '+K.length+' · points: '+ball; }
     w.querySelectorAll('.a01-b3 button').forEach(function(b){ b.addEventListener('click',function(){
       if(done) return; done=true; var k=K[tartib[i]], v=+b.dataset.v, t=v===k[1]; if(t) ball++;
       iz.style.display='block'; iz.style.borderLeft='4px solid '+(t?'var(--ok)':'var(--bad)');
-      iz.innerHTML=(t?':ik-ok: <b>Correct.</b> ':':ik-xato: <b>The correct answer: '+N[k[1]]+'.</b> ')+k[2];
+      iz.innerHTML=(t?':ik-ok: <b>Correct.</b> ':':ik-xato: <b>Correct answer: '+N[k[1]]+'.</b> ')+k[2];
       var s=w.querySelector('.a01-s'+k[1]); s.innerHTML+=(s.innerHTML?' · ':'')+k[0].split(' ').slice(0,4).join(' ')+'…';
-      sc.textContent=(i+1)+' / '+K.length+' · score: '+ball; kn.style.display=''; kn.textContent=i===K.length-1?'Result →':'Next →';
+      sc.textContent=(i+1)+' / '+K.length+' · points: '+ball; kn.style.display=''; kn.textContent=i===K.length-1?'Result →':'Next →';
     }); });
     kn.addEventListener('click',function(){
       i++; if(i<K.length){ kor(); return; }
@@ -1599,7 +1599,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

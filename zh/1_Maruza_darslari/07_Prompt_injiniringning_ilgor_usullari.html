@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/07_Prompt_injiniringning_ilgor_usullari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/1_Maruza_darslari/07_Prompt_injiniringning_ilgor_usullari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/1_Maruza_darslari/07_Prompt_injiniringning_ilgor_usullari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/1_Maruza_darslari/07_Prompt_injiniringning_ilgor_usullari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/07_Prompt_injiniringning_ilgor_usullari.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "sai", "title": "提示词工程的进阶技巧", "lead": "在讲座 6 中你学了好提示词的“积木”。现在是高手的技巧：<b>用 3 个示例</b>教 AI 学会新任务（few-shot）、让 AI <b>逐步</b>解决复杂问题、把大工作拆成<b>提示词链</b>、可复用的<b>模板</b>，以及设置你自己的 AI 助手。最后，你会亲眼找出最重要的安全话题——<b>提示词注入</b>攻击：藏在文档里的一条命令就可能“劫持”AI。", "duration": "2 个学时（80 分钟）", "goals": ["区分 zero-shot、one-shot 和 few-shot，并为 few-shot 提示词挑选优质示例", "在复杂问题上运用逐步思考，并说明使用“推理型”模型时的区别", "通过后续消息的迭代来改进回答", "把一项大任务拆成 4–5 个步骤的提示词链", "编写带有 {占位符} 的可复用提示词模板，以及供个人 AI 助手使用的指令（system prompt）", "识别提示词注入攻击，并运用防范它的规则"], "plan": ["Zero-shot、few-shot 与用示例教学", "逐步思考、迭代与提示词链", "提示词模板、你自己的 AI 助手与提示词注入风险"], "file": "07_Prompt_injiniringning_ilgor_usullari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "sai", "title": "提示词工程的进阶技巧", "lead": "在讲座 6 中你学了好提示词的“积木”。现在是高手的技巧：<b>用 3 个示例</b>教 AI 学会新任务（few-shot）、让 AI <b>逐步</b>解决复杂问题、把大工作拆成<b>提示词链</b>、可复用的<b>模板</b>，以及设置你自己的 AI 助手。最后，你会亲眼找出最重要的安全话题——<b>提示词注入</b>攻击：藏在文档里的一条命令就可能“劫持”AI。", "duration": "2课时（80分钟）", "goals": ["区分 zero-shot、one-shot 和 few-shot，并为 few-shot 提示词挑选优质示例", "在复杂问题上运用逐步思考，并说明使用“推理型”模型时的区别", "通过后续消息的迭代来改进回答", "把一项大任务拆成 4–5 个步骤的提示词链", "编写带有 {占位符} 的可复用提示词模板，以及供个人 AI 助手使用的指令（system prompt）", "识别提示词注入攻击，并运用防范它的规则"], "plan": ["Zero-shot、few-shot 与用示例教学", "逐步思考、迭代与提示词链", "提示词模板、你自己的 AI 助手与提示词注入风险"], "file": "07_Prompt_injiniringning_ilgor_usullari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AI</span><span>人工智能：使用现代 AI 工具</span></a>
@@ -689,7 +689,7 @@ code{color:var(--accent)}
   <p class="lead-p">今天这一讲的 10 个关键术语。其中许多以英文名称著称——在 AI 工具和文章里正是这样出现的。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"Zero-shot","d":"不带示例的请求：只把任务交给 AI。“把这条评价分类为正面或负面。”"},
+   {"t":"零样本（Zero-shot）","d":"不带示例的请求：只把任务交给 AI。“把这条评价分类为正面或负面。”"},
    {"t":"Few-shot（少量示例）","d":"在提示词里加入 2–5 个“输入 → 期望结果”的样例，AI 会照着样例的样子来做。只有一个示例时就是 one-shot。"},
    {"t":"上下文学习（in-context learning）","d":"只靠提示词里的示例“学习”来工作，模型权重不会改变。对话一结束，这份“知识”就消失了。"},
    {"t":"逐步思考（chain-of-thought）","d":"要求 AI 在给出最终答案之前先写出中间步骤。能减少复杂计算和逻辑题中的错误。"},
@@ -721,7 +721,7 @@ code{color:var(--accent)}
 
 评价：“送货很快，但尺码偏小。” →</p></div>
   </div>
-  <p>对于零样本（zero-shot）提示词，AI 通常会写几句话的说明：“这条评价可以认为是中性或略偏负面的，因为……”。类别名称每次也可能不同：“中性”“混合”“一般”。如果想把 200 条评价汇总成表格，这就成了问题。而在少样本（few-shot）提示词中，AI 能从示例里看到<b>类别集合</b>、<b>书写形式</b>（一个大写的词）和<b>划分界限</b>（出现“但是”就算混合），回答因此简短而统一：<code>ARALASH</code>。</p>
+  <p>对于零样本（zero-shot）提示词，AI 通常会写几句话的说明：“这条评价可以认为是中性或略偏负面的，因为……”。类别名称每次也可能不同：“中性”“混合”“一般”。如果想把 200 条评价汇总成表格，这就成了问题。而在少样本（few-shot）提示词中，AI 能从示例里看到<b>类别集合</b>、<b>书写形式</b>（一个大写的词）和<b>划分界限</b>（出现“但是”就算混合），回答因此简短而统一：<code>混合</code>。</p>
 
   <h3>模拟器：示例数量如何影响结果？</h3>
   <p>下面是 6 条评价以及 AI 回答的示例（模拟）版本。改变示例数量，观察回答的<b>一致性</b>和<b>简洁度</b>如何变化。</p>
@@ -746,8 +746,8 @@ code{color:var(--accent)}
     var w=document.getElementById('m07-fs'); if(!w) return;
     var R=['“质量非常好，我儿子很喜欢。”','“颜色完全不一样，我退货了。”','“到得很快，但包装被压坏了。”','“物有所值。”','“快递员没打电话就走了。”','“质量不错，但尺码偏大。”'];
     var O={0:['这条评价是正面的。可以看出顾客对商品很满意。','负面评价：顾客对颜色不满意，并把商品退了。','这条评价可以算作中性，因为里面既有正面也有负面。','正面（可能是中等偏正面）。','这不是针对商品，而是对配送服务的投诉。负面。','意见混合：质量得到称赞，尺码受到批评。'],
-           1:['IJOBIY','SALBIY','Neytral','IJOBIY','SALBIY — 关于快递员','ARALASH'],
-           3:['IJOBIY','SALBIY','ARALASH','IJOBIY','SALBIY','ARALASH']};
+           1:['IJOBIY','SALBIY','Neytral','IJOBIY','SALBIY — 关于快递员','混合'],
+           3:['IJOBIY','SALBIY','混合','IJOBIY','SALBIY','混合']};
     var S={0:'回答又长又五花八门：“中性”“中等偏正面”“意见混合”……要汇总成表格，得手工清理。',1:'形式改善了不少，但一个示例并不能展示所有类别：出现了“Neutral”这样的新类别，还留有多余的说明。',3:'所有回答都是一个词，且只来自 3 个类别。带“但是 / 然而”的评价判断正确——ARALASH。结果可以直接放进表格。'};
     function lab(s){ var c=/^IJOBIY$/.test(s)?'ij':/^SALBIY$/.test(s)?'sa':/^ARALASH$/.test(s)?'ar':''; return c?'<span class="lab '+c+'">'+s+'</span>':s; }
     function show(n){ var b=document.getElementById('m07-fsb'); b.innerHTML=R.map(function(r,i){ return '<tr><td>'+r+'</td><td class="o">'+lab(O[n][i])+'</td></tr>'; }).join('');
@@ -1142,7 +1142,7 @@ code{color:var(--accent)}
   <div class="w-match" data-title="把情境与方法配对"><script type="application/json">
   [["把 200 条评价按统一格式分到 3 个类别","Few-shot"],
    ["分多步计算折扣、贷款利息和找零","逐步思考"],
-   ["你不喜欢帖子的语气——需要更正式、更简短","Iteratsiya"],
+   ["你不喜欢帖子的语气——需要更正式、更简短","迭代"],
    ["按选题、提纲、资料来源、修改这几个阶段完成学年论文","提示词链"],
    ["每周就不同主题编制同一类型的测验","提示词模板"],
    ["不必在每次对话中都写“用乌兹别克语简短回答”","长期指令"]]
@@ -1389,7 +1389,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1403,7 +1403,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1412,7 +1412,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已翻开';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1535,7 +1535,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

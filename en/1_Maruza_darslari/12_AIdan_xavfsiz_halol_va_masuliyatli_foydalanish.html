@@ -818,13 +818,13 @@ be checked. If you are not confident, say so openly.</pre><p style="margin:0">Th
       p:["Why isn’t my payment going through? My card",["8600 1234 5678 9012,","CARD"],"expiry date",["09/28,","EXPIRY"],"the SMS code that just arrived",["4521.","SMS-CODE"],"Payme shows an error."],
       v:"n",e:"The card number, the expiry date and above all the SMS code are never typed to anyone (AI, a “bank employee”, a friend). For a payment problem, contact the official support service of the bank or payment app. A general question (“what are the usual reasons a payment fails?”) is safe."},
      {n:"Medical question",c:"A student wants to understand her sister’s test results:",
-      p:["Opam",["Nodira Karimova","NAME"],["(Andijan, 15 Bobur Street)","ADDRESS"],"is 34 years old, yesterday",["at the regional multi-profile medical center","INSTITUTION"],"she was diagnosed with type 2 diabetes. Her sugar level is 9.1 mmol/l. What does this mean?"],
+      p:["My sister",["Nodira Karimova","NAME"],["(Andijan, 15 Bobur Street)","ADDRESS"],"is 34 years old, yesterday",["at the regional multi-profile medical center","INSTITUTION"],"she was diagnosed with type 2 diabetes. Her sugar level is 9.1 mmol/l. What does this mean?"],
       v:"t",e:"Once the name, address and institution are removed, a question such as “a 34-year-old woman, type 2 diabetes, sugar 9.1 mmol/l — what does this reading mean and what should I ask the doctor?” is much safer. The final recommendation comes only from a doctor."},
      {n:"HEMIS password",c:"A student wants to ask AI to analyze their grades:",
-      p:["Log in to HEMIS, look at my grades and analyze them. Login:",["s2025123,","LOGIN"],"parol:",["Malika2007!","PASSWORD"],"Tell me which subject I have a debt in."],
+      p:["Log in to HEMIS, look at my grades and analyze them. Login:",["s2025123,","LOGIN"],"password:",["Malika2007!","PASSWORD"],"Tell me which subject I have a debt in."],
       v:"n",e:"Never give a password to AI (or to anyone). The chatbot cannot log in to the site anyway, while your password stays in the chat history. The right way: copy the grades table yourself (without your name) and ask for an analysis. If you have already typed the password — change it immediately."},
      {n:"Work document",c:"An intern wants to upload a document given by their supervisor to AI:",
-      p:["Mana",["“Vodiy Agro Eksport” LLC","COMPANY"],"’s internal report. Our clients:",["“Samarqand Fruit” (price 1.15 $ per kg)","MIJOZ-NARX"],"va",["“Baltic Food” (price 1.08 $).","MIJOZ-NARX"],"Write a conclusion for the manager based on these figures."],
+      p:["Here is the",["“Vodiy Agro Eksport” LLC","COMPANY"],"’s internal report. Our clients:",["“Samarqand Fruit” (price 1.15 $ per kg)","MIJOZ-NARX"],"and",["“Baltic Food” (price 1.08 $).","MIJOZ-NARX"],"Write a conclusion for the manager based on these figures."],
       v:"n",e:"Trade secrets (clients and agreed prices) belong to the company. Do not upload them without the manager’s permission or outside an AI tool approved by the company. Alternative: generalize the data (“client A”, “client B”, example prices) or use the company’s internal/corporate AI tool."},
      {n:"List of groupmates",c:"A group leader wants to have an attendance table analyzed:",
       p:["Analyze our group’s attendance:",["Aliyev Sardor — missed 6 classes,","NAME"],["Tursunova Dildora — 2 classes,","NAME"],["Qodirov Bekzod — 9 classes, his father is ill,","NAME+PERSONAL"],"everyone else attended fully. Who is in the at-risk group?"],
@@ -856,7 +856,7 @@ be checked. If you are not confident, say so openly.</pre><p style="margin:0">Th
       m.done=true; m.ok=(miss===0&&fp<=1);
       var clean=s.u.map(function(u){return u.s?('['+u.s+']'+(/[.,]$/.test(u.t)?u.t.slice(-1):'')):u.t;}).join(' ');
       var vt=VT[s.v];
-      var h='<p><b>Result:</b> found <b>'+hit+'</b> / '+tot+' · missed <b>'+miss+'</b> · extra marks <b>'+fp+'</b> '+(m.ok?(fp===0?' — :ik-ok: <b>excellent!</b>':' — :ik-ok: <b>good</b> (1 extra mark)'):' — try again')+'</p>';
+      var h='<p><b>Result:</b> found <b>'+hit+'</b> / '+tot+' · missed <b>'+miss+'</b> · extra marks <b>'+fp+'</b> '+(m.ok?(fp===0?' — :ik-ok: <b>excellent!</b>':' — :ik-ok: <b>good</b> (1 extra sign)'):' — try again')+'</p>';
       if(tot>0) h+='<p style="margin-bottom:4px"><b>Cleaned version:</b></p><pre class="code">'+esc(clean)+'</pre>';
       h+='<div class="m12-verd" style="border-color:'+vt[1]+'">'+vt[2]+' <b style="color:'+vt[1]+'">'+vt[0]+'.</b> '+s.e+'</div>';
       h+='<div class="m12-leg"><span><i style="background:rgba(52,211,153,.5)"></i>found</span><span><i style="background:rgba(251,191,36,.55)"></i>missed</span><span><i style="background:rgba(251,113,133,.35)"></i>extra (not confidential)</span></div>';
@@ -1064,7 +1064,7 @@ are the author’s own; the sources were checked by hand.</pre><p style="margin:
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 12"><script type="application/json">
-  [{"q":"What does the letter “T” in the SIFT method stand for?","o":["Tracing the claim back to the original source (Trace)","Translating the text","Putting it through a test","Spreading it on Telegram"],"a":0,"e":"Trace claims — tracing quotations and statistics back to the primary source."},
+  [{"q":"What does the letter “T” in the SIFT method stand for?","o":["Tracing the claim back to the original source (Trace)","Translating text","Putting it through a test","Spreading it on Telegram"],"a":0,"e":"Trace claims — tracing quotations and statistics back to the primary source."},
    {"q":"Where should you check a law article cited by AI?","o":["On lex.uz","In another chatbot","In a social media group","There is no need to check"],"a":0,"e":"lex.uz is the official database of Uzbekistan’s legislation."},
    {"q":"Which of the following can you type into AI?","o":["“Explain photosynthesis in simple language”","A card number and an SMS code","HEMIS password","The full names and health information of groupmates"],"a":0,"e":"There is no personal or confidential data — it is a safe request."},
    {"q":"What is JSHSHIR (PINFL)?","o":["A 14-digit personal identification number — confidential data","The code on the back of a bank card","A student’s group number","A phone’s serial number"],"a":0,"e":"It identifies a person, so it is not typed into AI."},
@@ -1448,7 +1448,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

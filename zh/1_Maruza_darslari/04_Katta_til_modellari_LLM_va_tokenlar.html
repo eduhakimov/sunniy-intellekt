@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/04_Katta_til_modellari_LLM_va_tokenlar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/1_Maruza_darslari/04_Katta_til_modellari_LLM_va_tokenlar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/1_Maruza_darslari/04_Katta_til_modellari_LLM_va_tokenlar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/1_Maruza_darslari/04_Katta_til_modellari_LLM_va_tokenlar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/04_Katta_til_modellari_LLM_va_tokenlar.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "sai", "title": "大语言模型（LLM）与 token", "lead": "ChatGPT、Claude 或 Gemini 能瞬间为你写出一篇作文——仿佛在思考、在理解。其实在它们内部，只有一件简单、但规模极其庞大的事：<b>猜测下一个片段（token）</b>。在这节课里，你将亲自在模拟器中试验：大语言模型是如何“说话”的，文本是如何被拆分成 token 的，为什么乌兹别克语文本更贵，模型“记住”什么又忘记什么，以及为什么同一个问题每次的回答都不一样。", "duration": "2 个学时（80 分钟）", "goals": ["用自己的话解释：大语言模型（LLM）依据概率选择下一个 token 来生成文本", "通过例子说明什么是 token 和分词（tokenization），以及词、音节和 token 的区别", "解释为什么乌兹别克语文本比英语占用更多 token，以及这对价格、速度和质量有何影响", "解释什么是上下文窗口，以及为什么在长对话中模型会“忘记”之前的话", "预测温度、top-p 和 top-k 设置如何影响回答的准确性和多样性", "用事实驳斥关于 LLM 的常见误解（它“知道”、“记得”、“读互联网”）"], "plan": ["什么是 LLM：预测下一个 token 的模型", "token 与分词：为什么乌兹别克语文本占用更多 token", "上下文窗口与模型的“记忆”", "温度与采样：为什么每次回答都不一样"], "file": "04_Katta_til_modellari_LLM_va_tokenlar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "sai", "title": "大语言模型（LLM）与 token", "lead": "ChatGPT、Claude 或 Gemini 能瞬间为你写出一篇作文——仿佛在思考、在理解。其实在它们内部，只有一件简单、但规模极其庞大的事：<b>猜测下一个片段（token）</b>。在这节课里，你将亲自在模拟器中试验：大语言模型是如何“说话”的，文本是如何被拆分成 token 的，为什么乌兹别克语文本更贵，模型“记住”什么又忘记什么，以及为什么同一个问题每次的回答都不一样。", "duration": "2课时（80分钟）", "goals": ["用自己的话解释：大语言模型（LLM）依据概率选择下一个 token 来生成文本", "通过例子说明什么是 token 和分词（tokenization），以及词、音节和 token 的区别", "解释为什么乌兹别克语文本比英语占用更多 token，以及这对价格、速度和质量有何影响", "解释什么是上下文窗口，以及为什么在长对话中模型会“忘记”之前的话", "预测温度、top-p 和 top-k 设置如何影响回答的准确性和多样性", "用事实驳斥关于 LLM 的常见误解（它“知道”、“记得”、“读互联网”）"], "plan": ["什么是 LLM：预测下一个 token 的模型", "token 与分词：为什么乌兹别克语文本占用更多 token", "上下文窗口与模型的“记忆”", "温度与采样：为什么每次回答都不一样"], "file": "04_Katta_til_modellari_LLM_va_tokenlar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AI</span><span>人工智能：使用现代 AI 工具</span></a>
@@ -788,7 +788,7 @@ code{color:var(--accent)}
       B.innerHTML=rows.map(function(x){ return '<div class="m04-bar'+(x[0]===word?' me':'')+'"><span>'+x[0]+(x[0]===word?' ← 你':'')+'</span><span class="tr"><i data-w="'+x[1]+'"></i></span><span class="p">'+x[1]+'%</span></div>'; }).join('');
       B.style.display='block';
       setTimeout(function(){ B.querySelectorAll('i').forEach(function(e){ e.style.width=e.getAttribute('data-w')+'%'; }); },30);
-      N.innerHTML=(rank===0?':ik-ok: <b>你选中了模型概率最高的选择（+3）。</b> ':':ik-info: <b>你的选择也有可能（+'+pts+').</b> ')+d.n;
+      N.innerHTML=(rank===0?':ik-ok: <b>你选中了模型概率最高的选择（+3）。</b> ':':ik-info: <b>你的选择也是可行的（+'+pts+').</b> ')+d.n;
       N.style.display='block';
       O.querySelectorAll('button').forEach(function(b){ b.disabled=true; if(b.textContent===word) b.classList.add('primary'); });
       nx.disabled=false; if(i===D.length-1) nx.textContent='结果';
@@ -983,7 +983,7 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="token 小测验"><script type="application/json">
   [{"q":"在英语文本中，1 个 token 平均对应多少个字母？","o":["≈ 4 个字母","≈ 1 个字母","≈ 20 个字母","总是 1 个词"],"a":0,"e":"粗略规则：1 个 token ≈ 4 个字符 ≈ 0.75 个词（针对英语）。"},
    {"q":"为什么“kitoblarimizdagi”这个词会被拆成多个 token？","o":["词表中没有这个形式，它被拆成常见的片段","模型根本不懂乌兹别克语","长单词被禁止","每个字母都成为单独的 token"],"a":0,"e":"子词分词器用词表中的片段来拼出一个词。"},
-   {"q":"含义相同的乌兹别克语文本和英语文本，通过 API 使用时通常哪一个更贵？","o":["乌兹别克语的","Inglizchasi","总是一样","只有短的那个"],"a":0,"e":"乌兹别克语文本通常占用更多 token，而价格取决于 token 数。"}]
+   {"q":"含义相同的乌兹别克语文本和英语文本，通过 API 使用时通常哪一个更贵？","o":["乌兹别克语的","英文版本","总是一样","只有短的那个"],"a":0,"e":"乌兹别克语文本通常占用更多 token，而价格取决于 token 数。"}]
   </script></div>
 </section>
 
@@ -1197,7 +1197,7 @@ code{color:var(--accent)}
   <div class="callout warn"><span class="ct">T = 0 也不是 100% 的保证</span><p>即使温度为 0，在某些服务中回答也可能偶尔略有不同（由于计算系统的技术特性）。最重要的是：T = 0 并不会让回答<b>正确</b>——只是让它<b>稳定</b>。如果模型想错了，它每次都会把同样的错误重复一遍。</p></div>
 
   <div class="w-trials" data-title="先预测，再在模拟器里验证"><script type="application/json">
-  [{"t":"温度等于零","task":"<p>在模拟器中，<b>点击“精确（T=0）”按钮</b>，生成 10 个回答。</p>","predict":{"q":"会出现几种不同的开头？","o":["1 个","3–4 种","10 个","每次都不同"],"a":0},"result":"10 个回答全都以“gullaydi”开头。","why":"在 T ≈ 0 时总是选概率最高的 token——采样实际上被关闭了。","more":"所以 T = 0 适合测试和计算类任务。"},
+  [{"t":"温度等于零","task":"<p>在模拟器中点击<b>精确（T=0）</b>按钮，生成 10 个回答。</p>","predict":{"q":"会出现几种不同的开头？","o":["1 个","3–4 种","10 个","每次都不同"],"a":0},"result":"10 个回答全都以“gullaydi”开头。","why":"在 T ≈ 0 时总是选概率最高的 token——采样实际上被关闭了。","more":"所以 T = 0 适合测试和计算类任务。"},
    {"t":"非常高的温度","task":"<p>把温度设为 1.8–2，top-p 设为 1，并多次生成 10 个回答。</p>","predict":{"q":"“kosmosga”（进入太空）、“kalkulyator”（计算器）这样荒唐的续写是如何出现的？","o":["开始频繁出现","从不出现","只在 T=0 时出现","总是 10 个里有 10 个"],"a":0},"result":"荒唐的 token 出现得明显更频繁。","why":"高 T 会使分布变平：概率较低的 token 所占的份额上升。","more":"创意与胡言乱语的界线就在这里。"},
    {"t":"用 top-p 来防护","task":"<p>让温度保持 1.6，把 top-p 降到 0.8。</p>","predict":{"q":"会发生什么？","o":["荒唐的“尾巴”被截掉，但回答仍然多样","所有回答都变得一样","什么也不会变","模型停止工作"],"a":0},"result":"下方的柱条被标为“已截断”，在其余的里面做选择。","why":"Top-p 只保留累计概率达到 80% 的最强 token。","more":"在实践中，T 和 top-p 常常一起设置。"}]
   </script></div>
@@ -1238,7 +1238,7 @@ code{color:var(--accent)}
     <div><span class="e">:ik-qalam:</span><b>诗歌与记账</b>写诗用高温度，做会计账目用低温度。</div>
   </div>
   <div class="w-match" data-title="术语及其含义"><script type="application/json">
-  [["Token","模型处理的文本片段"],["上下文窗口","同时可见的 token 的上限"],["Temperatura","让分布变尖锐或变平"],["Top-p","在累计概率达到 p 的 token 中选择"],["Tokenizator","把文本拆成 token 并赋予 ID 的程序"],["贪心选择","始终选取概率最高的 token"]]
+  [["记号（Token）","模型处理的文本片段"],["上下文窗口","同时可见的 token 的上限"],["温度","让分布变尖锐或变平"],["Top-p","在累计概率达到 p 的 token 中选择"],["分词器","把文本拆成 token 并赋予 ID 的程序"],["贪心选择","始终选取概率最高的 token"]]
   </script></div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
   [{"s":"上下文窗口也包括模型正在写的回答。","a":true,"e":"回答的 token 同样会占用窗口的位置——所以在一份特别长的文档之后，可能没有地方留给回答了。"},
@@ -1489,7 +1489,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1503,7 +1503,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1512,7 +1512,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已翻开';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1635,7 +1635,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

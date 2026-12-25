@@ -706,7 +706,7 @@ code{color:var(--accent)}
     <div class="feature"><div class="ic">1</div><h4>A very precise detail</h4><p>An article number, a page, a percentage, an exact date — without a source, these are checked first.</p></div>
     <div class="feature"><div class="ic">2</div><h4>A local fact</h4><p>The laws of Uzbekistan, regional statistics, Uzbek writers — the model has little data on these and makes many mistakes.</p></div>
     <div class="feature"><div class="ic">3</div><h4>A source and a quotation</h4><p>An article title, authors, a “saying” of a famous person — the part that is invented most often.</p></div>
-    <div class="feature"><div class="ic">4</div><h4>Calculations</h4><p>Percentages, sums, unit conversion — the model does not calculate, it “continues the text”.</p></div>
+    <div class="feature"><div class="ic">4</div><h4>Billing</h4><p>Percentages, sums, unit conversion — the model does not calculate, it “continues the text”.</p></div>
     <div class="feature"><div class="ic">5</div><h4>An “everyone knows” tone</h4><p>Even a widespread myth is stated with confidence: “of course”, “proven”, “100%”.</p></div>
     <div class="feature"><div class="ic">6</div><h4>An internal contradiction</h4><p>One sentence contradicts another: dates, ages or numbers do not match each other.</p></div>
   </div>
@@ -803,7 +803,7 @@ code{color:var(--accent)}
         ['Andijan is the largest city in Uzbekistan, with a population of over 5 million people.',1,'The largest city is Tashkent. The figure for the city’s population is also not true. Take exact population data from stat.uz.','A wrong number']]},
       {u:'Can I take antibiotics when I have a cold?',s:[
         ['A cold (acute respiratory infection) is most often caused by viruses.',0],
-        ['Antibiotics are also very effective against viruses, so you should take them right away for any cold.',1,'Antibiotics work against bacteria and have no effect on viruses. An unnecessary antibiotic does harm and increases bacterial resistance. On a medical question, an AI answer does not replace a doctor.','A dangerous error'],
+        ['Antibiotics are also very effective against viruses, so you should take them right away for any cold.',1,'Antibiotics work against bacteria and have no effect on viruses. An unnecessary antibiotic does harm and increases bacterial resistance. On a medical question, an AI answer does not replace a doctor.','Dangerous error'],
         ['Before taking any medicine you should consult a doctor.',0]]},
       {u:'Explain tokens.',s:[
         ['Large language models process text by splitting it into tokens.',0],
@@ -963,7 +963,7 @@ code{color:var(--accent)}
     var S=[
       {t:'The text of a law on lex.uz',d:'The official legislation database, with the document number, the date of adoption and amendments.',e:[1,1,1,1,1,1],v:'Ishonchli',x:'This is a primary official source. Just make sure you opened the latest version.'},
       {t:'Telegram: “URGENT! From tomorrow scholarships double”',d:'The channel is called “Students News 24”, there is no author or source, and it says “Spread it fast!”.',e:[0,0,0,0,0,0],v:'Ishonchsiz',x:'No source, written with emotional pressure. Check such a message on the official page of the ministry or the university.'},
-      {t:'Wikipedia article “Alisher Navoi”',d:'Edited by many authors, with a list of sources at the bottom and the date of the last edit visible.',e:[0,1,0,0,1,1],v:'With caution',x:'A good starting point, but a secondary source. In scientific work, turn to the primary sources listed under it.'},
+      {t:'Wikipedia article “Alisher Navoi”',d:'Edited by many authors, with a list of sources at the bottom and the date of the last edit visible.',e:[0,1,0,0,1,1],v:'Handle with care',x:'A good starting point, but a secondary source. In scientific work, turn to the primary sources listed under it.'},
       {t:'A scientific journal article (found through Google Scholar)',d:'It has authors, a university, the journal name, a DOI and a publication year; it is cited in other articles.',e:[1,1,1,1,1,1],v:'Ishonchli',x:'A peer-reviewed scientific article is a strong source. But read it to check that it really confirms your claim.'},
       {t:'A link given by an AI: edu-uzbek-research.org/2023/ai-study',d:'The link does not open (404), the site cannot be found in a search, and no author is given.',e:[0,0,0,0,0,1],v:'Ishonchsiz',x:'AI often invents links that look “convincing” but do not exist. A link that does not open is not a source.'},
       {t:'stat.uz: population by region',d:'The State Statistics Committee, with the date and methodology of the table given.',e:[1,1,1,1,1,1],v:'Ishonchli',x:'Official statistics are the primary source for numbers. Write down which year the table refers to.'},
@@ -972,7 +972,7 @@ code{color:var(--accent)}
     ];
     var grid=w.querySelector('.a09-cards'), det=w.querySelector('.a09-det'), cur=-1, res={};
     S.forEach(function(s,i){ var b=document.createElement('button'); b.type='button'; b.className='a09-c'; b.innerHTML='<b>'+s.t+'</b><small>'+s.d+'</small>'; b.addEventListener('click',function(){open(i);}); grid.appendChild(b); });
-    function verdict(n){ return n>=5?'Ishonchli':n>=3?'With caution':'Ishonchsiz'; }
+    function verdict(n){ return n>=5?'Ishonchli':n>=3?'Handle with care':'Ishonchsiz'; }
     function open(i){
       cur=i; var s=S[i]; var bs=grid.querySelectorAll('.a09-c'); for(var k=0;k<bs.length;k++) bs[k].classList.toggle('on',k===i);
       det.style.display='block'; w.querySelector('.a09-q').innerHTML='<b>'+s.t+'</b><br><span style="color:var(--text-2)">'+s.d+'</span>';
@@ -1143,7 +1143,7 @@ code{color:var(--accent)}
   </div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
   [{"q":"An AI answer cited “Resolution No. 547 of 2021”. What is the first step?","o":["Search for the document by its number and date on lex.uz","Ask the AI again","Search among Telegram channels","It has a number, so it is real"],"a":0,"e":"The official database of normative documents is lex.uz."},
-   {"q":"What is lateral reading?","o":["Checking in a new tab what other sites say about a source","Quickly reading a text from left to right","Reading only the headlines","Reading a page carefully from beginning to end"],"a":0,"e":"Fact-checkers “step out” of the page and check the author and the claim independently."},
+   {"q":"What is lateral reading?","o":["Checking in a new tab what other sites say about a source","Reading text quickly from left to right","Reading only the headlines","Reading a page carefully from beginning to end"],"a":0,"e":"Fact-checkers “step out” of the page and check the author and the claim independently."},
    {"q":"Link [3] in a Perplexity answer opened, but it does not contain the number from the claim. Conclusion?","o":["The claim is not confirmed — another source must be found","There is a link, so it is right","The number should be rounded","Perplexity never makes mistakes"],"a":0,"e":"Having a link and the link supporting the claim are two different things."},
    {"q":"Which sentence is the most likely to be a hallucination?","o":["“Karimov A. (2018) wrote about this in the “Journal of Uzbek AI”, 12(4), pp. 45–51”","“Water boils at 100 °C (at normal pressure)”","“Tashkent is the capital of Uzbekistan”","“A week consists of 7 days”"],"a":0,"e":"A precise scientific reference that cannot be checked is the typical look of a fake source."},
    {"q":"How do you check whether a “yesterday’s flood” picture on Telegram is genuine?","o":["Find the date and place of its first appearance with a reverse image search","Enlarge the picture and look at the pixels","Ask an AI “is this picture real?”","If many people have shared it, it is real"],"a":0,"e":"Google Lens, Yandex or TinEye show the earliest copies of an image."}]
@@ -1525,7 +1525,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

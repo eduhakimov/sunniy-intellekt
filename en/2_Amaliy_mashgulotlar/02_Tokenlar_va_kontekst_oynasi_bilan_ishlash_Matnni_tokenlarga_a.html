@@ -832,7 +832,7 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-quiz" data-title="Task 4. Reasoning about tokens"><script type="application/json">
-  [{"q":"Which of the following texts of the same meaning usually gets the fewest tokens?","o":["English","Uzbek (Latin)","Uzbek (Cyrillic)","Ruscha"],"a":0,"e":"Because tokenizer vocabularies are built mainly from English texts."},
+  [{"q":"Which of the following texts of the same meaning usually gets the fewest tokens?","o":["English","Uzbek (Latin)","Uzbek (Cyrillic)","Russian"],"a":0,"e":"Because tokenizer vocabularies are built mainly from English texts."},
    {"q":"Of a text with a “characters/token” ratio of 4.0 and one with 2.0, which is “cheaper” for the tokenizer?","o":["The one with 4.0","The one with 2.0","Equal","The ratio does not affect the price"],"a":0,"e":"Each token covers more characters — fewer tokens for the same text."},
    {"q":"A student copied a 30-page PDF and pasted it into a chat; the text has extra line breaks and spaces after every line. What should be done?","o":["Clean the text up first — extra characters are tokens too","Nothing — spaces are free","Turning the PDF into images is always cheaper","Converting the text to capital letters"],"a":0,"e":"Removing unneeded characters saves tokens and window space."},
    {"q":"If Uzbek text gets more tokens, which action is NOT right?","o":["Spoiling the spelling and removing the apostrophes","Sending only the part that is needed","Limiting the length of the answer","Asking for a short summary first"],"a":0,"e":"You must not spoil literacy to save a little — the difference is small and the harm is big."}]
@@ -1059,7 +1059,7 @@ code{color:var(--accent)}
   [{"q":"How many tokens is a 20-page English text (300 words/page, 1.3 tokens/word)?","o":["7 800","6 000","4 615","78 000"],"a":0,"e":"20 × 300 × 1.3 = 7 800."},
    {"q":"What is added up when calculating the context window?","o":["System prompt + document + question + answer","Only the document","Only the question and the answer","Only the system prompt"],"a":0,"e":"All the tokens in one request must fit in the window."},
    {"q":"Example price: input $2 / 1M. How much do 250 000 input tokens cost?","o":["0.5 $","5 $","500 $","0.05 $"],"a":0,"e":"250 000 × 2 / 1 000 000 = 0.5 $."},
-   {"q":"The bot’s monthly cost came out much bigger than expected. What do you check first?","o":["How many input tokens go into each request (history, document, system prompt)","The name of the bot","Reducing the number of students","Temperaturani"],"a":0,"e":"Usually the “hidden” input tokens are the main expense."},
+   {"q":"The bot’s monthly cost came out much bigger than expected. What do you check first?","o":["How many input tokens go into each request (history, document, system prompt)","The name of the bot","Reducing the number of students","Temperature"],"a":0,"e":"Usually the “hidden” input tokens are the main expense."},
    {"q":"Why does RAG reduce the cost?","o":["Only the relevant pieces are sent with each question, not the whole document","The model works for free","The answer tokens are not counted","The context window gets bigger"],"a":0,"e":"Input tokens drop sharply."}]
   </script></div>
 </section>
@@ -1432,7 +1432,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/05_Claude_bilan_ishlash_Matn_hujjat_va_katta_fayllar_tahlili_Art.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/2_Amaliy_mashgulotlar/05_Claude_bilan_ishlash_Matn_hujjat_va_katta_fayllar_tahlili_Art.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/05_Claude_bilan_ishlash_Matn_hujjat_va_katta_fayllar_tahlili_Art.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/05_Claude_bilan_ishlash_Matn_hujjat_va_katta_fayllar_tahlili_Art.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/05_Claude_bilan_ishlash_Matn_hujjat_va_katta_fayllar_tahlili_Art.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "sai", "title": "使用 Claude。分析文本、文档和大文件。Artifacts 与 Projects", "lead": "在讲座 8 中，我们把 Claude 介绍为“长文档与优质写作的行家”。今天你将亲手检验这一点：在 <b>claude.ai</b> 上注册账号，调整隐私设置，让它分析一份大型 PDF，用 <b>Artifacts</b> 创建交互式测验页面，并在 <b>Projects</b> 中搭建你自己的学科助手。每个任务的成果都是一张截图。", "duration": "2 个学时（80 分钟）", "goals": ["在 claude.ai 上注册账号，并把个人资料和隐私设置调整到安全状态", "有针对性地使用界面的各个部分（新对话、添加文件、选择模型、风格）", "从 Haiku、Sonnet 和 Opus 模型家族中选出适合任务的模型", "写出明确的提示词来分析长 PDF 和多份文档，并对照来源页码检查回答", "用 Artifacts 创建交互式测验、表格或图表，并通过对话修改它们", "在 Projects 中用文件和指令（instructions）设置长期使用的学科助手"], "plan": ["使用 Claude", "文本、文档与大文件分析", "Artifacts 与 Projects"], "file": "05_Claude_bilan_ishlash_Matn_hujjat_va_katta_fayllar_tahlili_Art.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "sai", "title": "使用 Claude。分析文本、文档和大文件。Artifacts 与 Projects", "lead": "在讲座 8 中，我们把 Claude 介绍为“长文档与优质写作的行家”。今天你将亲手检验这一点：在 <b>claude.ai</b> 上注册账号，调整隐私设置，让它分析一份大型 PDF，用 <b>Artifacts</b> 创建交互式测验页面，并在 <b>Projects</b> 中搭建你自己的学科助手。每个任务的成果都是一张截图。", "duration": "2课时（80分钟）", "goals": ["在 claude.ai 上注册账号，并把个人资料和隐私设置调整到安全状态", "有针对性地使用界面的各个部分（新对话、添加文件、选择模型、风格）", "从 Haiku、Sonnet 和 Opus 模型家族中选出适合任务的模型", "写出明确的提示词来分析长 PDF 和多份文档，并对照来源页码检查回答", "用 Artifacts 创建交互式测验、表格或图表，并通过对话修改它们", "在 Projects 中用文件和指令（instructions）设置长期使用的学科助手"], "plan": ["使用 Claude", "文本、文档与大文件分析", "Artifacts 与 Projects"], "file": "05_Claude_bilan_ishlash_Matn_hujjat_va_katta_fayllar_tahlili_Art.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AI</span><span>人工智能：使用现代 AI 工具</span></a>
@@ -775,12 +775,12 @@ code{color:var(--accent)}
   <h3>糟糕的提示词与好的提示词</h3>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ 糟糕的提示词</h4><pre class="code">把这个文件缩短。</pre><p style="margin:0">给谁看？多长？哪一部分？什么格式？结果只会是一段笼统、无法核查的文字。</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ 好的提示词</h4><pre class="code">Men 1-kurs talabasiman, ertaga seminar.
-3-bobni 150 so‘zda qisqartir: 5 ta band,
-har bandda sahifa raqami. Oxirida
-seminarda berilishi mumkin bo‘lgan
-3 ta savol yoz. Faqat hujjatdagi
-ma’lumotdan foydalan.</pre><p style="margin:0">角色、目标、篇幅、格式、来源限制——样样俱全。</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ 好的提示词</h4><pre class="code">我是一年级学生，明天有研讨课。
+请把第 3 章压缩到 150 词：5 个要点，
+每个要点注明页码。最后
+写出研讨课上可能被问到的
+3 个问题。只使用文档中的
+信息。</pre><p style="margin:0">角色、目标、篇幅、格式、来源限制——样样俱全。</p></div>
   </div>
 
   <h3>处理文档的实用“配方”</h3>
@@ -901,10 +901,10 @@ ma’lumotdan foydalan.</pre><p style="margin:0">角色、目标、篇幅、格�
             ['光合作用的结果是释放出哪种气体？',['Kislorod','Metan','二氧化碳','Ammiak'],0]];
     var Q2=Q1.concat([['叶绿素是什么颜色的色素？',['绿色','红色','蓝色','黑色'],0],['光合作用的能量来源是什么？',['阳光','土壤中的盐','Shamol','月光'],0]]);
     function quizHTML(q){ return q.map(function(x,i){ return '<div class="a05-qz" data-a="'+x[2]+'"><p>'+(i+1)+'. '+x[0]+'</p>'+x[1].map(function(o,j){return '<button type="button" data-j="'+j+'">'+o+'</button>';}).join('')+'</div>'; }).join('')+'<p class="a05-sc" style="font-weight:700;margin:6px 0 0"></p>'; }
-    function quizCode(q){ return '<!DOCTYPE html>\n<html lang="uz">\n<head><meta charset="utf-8"><title>光合作用测验</title></head>\n<body>\n  <h2>光合作用：'+q.length+' 道题的测验</h2>\n  <div id="test"></div>\n  <script>\n    const savollar = [\n'+q.map(function(x){return '      { q: "'+x[0]+'", javob: "'+x[1][0]+'" },';}).join('\n')+'\n    ];\n    // ... 每道题的按钮和得分计算\n  </scr'+'ipt>\n</body>\n</html>'; }
+    function quizCode(q){ return '<!DOCTYPE html>\n<html lang="uz">\n<head><meta charset="utf-8"><title>光合作用测验</title></head>\n<body>\n  <h2>光合作用：'+q.length+' 道题的测验</h2>\n  <div id="test"></div>\n  <script>\n    const savollar = [\n'+q.map(function(x){return '      { q: "'+x[0]+'", 答案："'+x[1][0]+'" },';}).join('\n')+'\n    ];\n    // ... 每道题的按钮和得分计算\n  </scr'+'ipt>\n</body>\n</html>'; }
     var TB='<table class="a05-tb"><thead><tr><th>项目</th><th>苏姆 / 月</th></tr></thead><tbody>'+
       [['奖学金（收入）',0],['Yotoqxona',0],['伙食',0],['传输',0],['网络和电话',0]].map(function(r,i){return '<tr><td>'+r[0]+'</td><td><input type="number" min="0" step="10000" data-i="'+i+'"></td></tr>';}).join('')+
-      '<tr><th>余额</th><th class="a05-q">—</th></tr></tbody></table><p style="font-size:.82rem;color:var(--text-2);margin:8px 0 0">请自己输入数字——余额会自动计算。（artifact 内部的小程序。）</p>';
+      '<tr><th>结余</th><th class="a05-q">—</th></tr></tbody></table><p style="font-size:.82rem;color:var(--text-2);margin:8px 0 0">请自行输入数字——结余会自动计算。（Artifact 中的一个小程序。）</p>';
     var SVG='<svg viewBox="0 0 320 250" style="width:100%;max-width:420px" role="img" aria-label="Ma’ruza rejasi diagrammasi"><g font-family="Inter,sans-serif" font-size="12">'+
       ['引言：生活中的例子','基本概念','示例与练习','小结与测验'].map(function(t,i){var y=10+i*60;return '<rect x="40" y="'+y+'" width="240" height="40" rx="10" fill="none" stroke="#A78BFA" stroke-width="2"/><text x="160" y="'+(y+25)+'" text-anchor="middle" fill="currentColor">'+(i+1)+'. '+t+'</text>'+(i<3?'<path d="M160 '+(y+40)+' v16" stroke="#2DD4BF" stroke-width="2"/><path d="M155 '+(y+51)+' l5 6 l5 -6" fill="none" stroke="#2DD4BF" stroke-width="2"/>':'');}).join('')+'</g></svg>';
     var P={
@@ -926,7 +926,7 @@ ma’lumotdan foydalan.</pre><p style="margin:0">角色、目标、篇幅、格�
     function bindQuiz(){ var n=0, tot=pv.querySelectorAll('.a05-qz').length, sc=pv.querySelector('.a05-sc');
       pv.querySelectorAll('.a05-qz').forEach(function(q){ var a=+q.getAttribute('data-a'), done=false;
         var bs=[].slice.call(q.querySelectorAll('button')); bs.sort(function(){return Math.random()-.5;}).forEach(function(b){ q.appendChild(b); });
-        bs.forEach(function(b){ b.addEventListener('click',function(){ if(done) return; done=true; var j=+b.getAttribute('data-j'); b.classList.add(j===a?'ok':'no'); if(j!==a) q.querySelector('[data-j="'+a+'"]').classList.add('ok'); else n++; sc.textContent='结果：'+n+' / '+tot; }); }); }); }
+        bs.forEach(function(b){ b.addEventListener('click',function(){ if(done) return; done=true; var j=+b.getAttribute('data-j'); b.classList.add(j===a?'ok':'no'); if(j!==a) q.querySelector('[data-j="'+a+'"]').classList.add('ok'); else n++; sc.textContent='结果： '+n+' / '+tot; }); }); }); }
     function bindTable(){ var ins=pv.querySelectorAll('input'), q=pv.querySelector('.a05-q');
       function calc(){ var v=[].map.call(ins,function(i){return +i.value||0;}); var r=v[0]-v[1]-v[2]-v[3]-v[4]; q.textContent=r.toLocaleString('ru-RU')+' 苏姆'; q.style.color=r<0?'var(--bad)':'var(--ok)'; }
       ins.forEach(function(i){ i.addEventListener('input',calc); }); }
@@ -938,7 +938,7 @@ ma’lumotdan foydalan.</pre><p style="margin:0">角色、目标、篇幅、格�
       function finish(){
         var id=p.k+(p.k==='quiz'?(++ver.quiz):''), a={ttl:p.ttl,kind:p.k};
         if(p.k==='quiz'){ var q=ver.quiz>1?Q2:Q1; a.html=quizHTML(q); a.code=quizCode(q); a.v=ver.quiz; a.note='在真正的 Claude 里，artifact 的代码是完整的，并且可以通过 Publish 用链接分享。'; w.querySelector('[data-p=quiz]').disabled=true; w.querySelector('[data-p=quiz2]').disabled=(ver.quiz>1); }
-        if(p.k==='table'){ a.html=TB; a.code='<table>\n  <tr><td>奖学金</td><td><input type="number"></td></tr>\n  ...\n</table>\n<script>\n  // 余额 = 收入 - (宿舍 + 伙食 + 交通 + 网络)\n</scr'+'ipt>'; a.note='表格 artifact 可以通过“加一列”“画一个图表”之类的请求来扩展。'; w.querySelector('[data-p=table]').disabled=true; }
+        if(p.k==='table'){ a.html=TB; a.code='<table>\n  <tr><td>奖学金</td><td><input type="number"></td></tr>\n  ...\n</table>\n<script>\n  // qoldiq = daromad - (yotoqxona + ovqat + transport + internet)\n</scr'+'ipt>'; a.note='表格 artifact 可以通过“加一列”“画一个图表”之类的请求来扩展。'; w.querySelector('[data-p=table]').disabled=true; }
         if(p.k==='svg'){ a.html=SVG; a.code=SVG.replace(/></g,'>\n<'); a.note='SVG 是矢量图：放大后不会损失画质。但它不是照片！'; w.querySelector('[data-p=svg]').disabled=true; }
         arts[id]=a;
         var c=document.createElement('button'); c.type='button'; c.className='a05-card'; c.innerHTML='<span class="a05-ic">'+(p.k==='svg'?'SVG':p.k==='table'?'TBL':'&lt;/&gt;')+'</span><span><b>'+p.ttl+(a.v?' (v'+a.v+')':'')+'</b><small>'+p.typ+' · 点击打开</small></span>';
@@ -1028,7 +1028,7 @@ ma’lumotdan foydalan.</pre><p style="margin:0">角色、目标、篇幅、格�
       var t=ta.value.trim(), n=0; ul.innerHTML='';
       R.forEach(function(r){ var ok=r[1]?r[1].test(t):(t.length>=150&&t.length<=2000); if(ok) n++;
         var li=document.createElement('li'); li.className=ok?'ok':'no'; li.innerHTML=(ok?'✓ ':'✗ ')+'<b>'+r[0]+'</b>'+(ok?'':'<small>'+r[2]+'</small>'); ul.appendChild(li); });
-      ball.textContent='结果：'+n+' / '+R.length+(n===R.length?' ——太好了，现在把它放进真正的 Project 里吧！':n>=5?' ——不错，把标红的项目补上':' ——请把指令写得更充实');
+      ball.textContent='结果： '+n+' / '+R.length+(n===R.length?' ——太好了，现在把它放进真正的 Project 里吧！':n>=5?' ——不错，把标红的项目补上':' ——请把指令写得更充实');
       ball.style.color=n===R.length?'var(--ok)':n>=5?'var(--warn)':'var(--bad)';
     }
     w.querySelector('.a05-go').addEventListener('click',check);
@@ -1112,7 +1112,7 @@ ma’lumotdan foydalan.</pre><p style="margin:0">角色、目标、篇幅、格�
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"Claude 模型家族中，哪个是适合日常使用的均衡型模型？","o":["Sonnet","Haiku","Opus","Flash"],"a":0,"e":"Haiku 快，Sonnet 均衡，Opus 最强。Flash 属于 Gemini 家族。"},
    {"q":"什么是 Artifact？","o":["在对话旁边的面板中生成的独立成果：页面、测验、表格、图表、代码","Claude 的付费套餐","上传的 PDF 文件","对话历史"],"a":0,"e":"Artifact 可以编辑、查看历史版本并分享。"},
-   {"q":"Project 指令（instructions）类似于什么？","o":["长期有效的 system prompt","一次性的提问","Parolga","文件名"],"a":0,"e":"它们会自动应用于项目中的每一次对话。"},
+   {"q":"Project 指令（instructions）类似于什么？","o":["长期有效的 system prompt","一次性的提问","密码","文件名"],"a":0,"e":"它们会自动应用于项目中的每一次对话。"},
    {"q":"提高长 PDF 笔记可靠性的最好办法是什么？","o":["要求每个要点都给出页码和引文，并随机抽查","把笔记写得更长","换一种风格","把文件上传两次"],"a":0,"e":"把内容与来源对应并进行核查，是防范幻觉的主要手段。"},
    {"q":"如果向 Claude 要一张照片级逼真的图片，会发生什么（截至 2026 年）？","o":["它会说明自己不生成图片，并可能提供描述或 SVG/提示词","它会生成图片","生成视频","账号被封"],"a":0,"e":"图片生成功能在 ChatGPT、Gemini、Copilot 等工具中。"}]
   </script></div>
@@ -1340,7 +1340,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1354,7 +1354,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1363,7 +1363,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已翻开';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1486,7 +1486,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

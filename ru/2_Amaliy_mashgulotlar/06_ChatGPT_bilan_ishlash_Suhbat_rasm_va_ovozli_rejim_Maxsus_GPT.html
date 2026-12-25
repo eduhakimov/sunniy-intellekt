@@ -729,13 +729,13 @@ code{color:var(--accent)}
   <p>Чтобы запросить изображение, достаточно написать в обычном чате (или <b>+</b> → инструмент создания изображений). Формула промпта для изображения: <b>объект + действие + место + стиль + композиция + цвет/освещение + формат</b>.</p>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Плохой промпт</h4><pre class="code">Нарисуй картинку с хлопком.</pre><p style="margin:0">Какой стиль? Для кого? Какой размер? Результат случайный, часто похож на «стоковое фото».</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Хороший промпт</h4><pre class="code">Agronomiya fakulteti seminari uchun
-poster: kuzgi paxta dalasi, oldinda
-ochilgan paxta ko‘saklari yaqindan,
-orqada tomchilatib sug‘orish quvurlari.
-Uslub: realistik foto, ertalabki
-yumshoq quyosh nuri. Vertikal 3:4.
-Rasmda hech qanday yozuv bo‘lmasin.</pre><p style="margin:0">Объект, место, стиль, освещение, формат и ограничение заданы чётко.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Хороший промпт</h4><pre class="code">Постер для семинара факультета агрономии:
+осеннее хлопковое поле, на переднем плане
+крупно раскрывшиеся коробочки хлопка,
+на заднем плане трубы капельного полива.
+Стиль: реалистичное фото, мягкий
+утренний солнечный свет. Вертикально 3:4.
+На изображении не должно быть никаких надписей.</pre><p style="margin:0">Объект, место, стиль, освещение, формат и ограничение заданы чётко.</p></div>
   </div>
   <ol class="steps">
     <li><div class="st-title">Создайте</div><p>Отправьте хороший промпт. Изображение может создаваться от нескольких секунд до минуты.</p></li>
@@ -958,7 +958,7 @@ Rasmda hech qanday yozuv bo‘lmasin.</pre><p style="margin:0">Объект, м�
       if(s.en) why.push('ваше требование давать английские термины');
       var MAP={'память: вегетарианец':'vegetarianligingiz','память: аллергия на молочное':'allergiyangiz','память: бюджет':'byudjetingiz','память: Андижан':'shahringiz','память: рано встаёт':'kun tartibingiz','инструкция: медицина':'kasbingiz','инструкция: программирование':'kasbingiz','инструкция: агрономия':'kasbingiz'}, u=[];
       (h.match(/class="a06-tag [a-z]+">[^<]+/g)||[]).forEach(function(x){ var k=x.replace(/^.*">/,''); var v=MAP[k]; if(v&&u.indexOf(v)<0) u.push(v); });
-      why.forEach(function(x){ if(x.charAt(0)==='«'||x.indexOf('inglizcha')===0){ if(u.indexOf(x)<0) u.push(x); } });
+      why.forEach(function(x){ if(x.charAt(0)==='«'||x.indexOf('ваше требование')===0){ if(u.indexOf(x)<0) u.push(x); } });
       h+='<div class="a06-why">'+(s.tmp?'<b>Temporary chat:</b> память не использовалась. ':'')+(u.length?'Учтено: '+u.join(', ')+'.':'Личный контекст не использовался — общий ответ.')+'</div>';
       return h;
     }
@@ -1083,7 +1083,7 @@ Rasmda hech qanday yozuv bo‘lmasin.</pre><p style="margin:0">Объект, м�
    {"q":"Где можно увидеть, что ChatGPT запомнил о вас?","o":["Settings → Personalization → Memory → Manage memories","Library","Каталог GPTs","Canvas"],"a":0,"e":"Там же можно удалять записи."},
    {"q":"Какой раздел нужен, чтобы ваши чаты не использовались для обучения модели?","o":["Data controls","Custom instructions","Voice mode","Search"],"a":0,"e":"Настройка «Improve the model for everyone»."},
    {"q":"Какие элементы самые важные в промпте для изображения?","o":["Объект, место, стиль, освещение, композиция и формат","Только одно слово","Только цвет","Только размер"],"a":0,"e":"Точное описание — ожидаемый результат."},
-   {"q":"На что похоже поле Instructions внутри GPT?","o":["Системный промпт","Parolga","Имя файла","Рекламный текст"],"a":0,"e":"Постоянная инструкция в каждом чате этого GPT."}]
+   {"q":"На что похоже поле Instructions внутри GPT?","o":["Системный промпт","К паролю","Имя файла","Рекламный текст"],"a":0,"e":"Постоянная инструкция в каждом чате этого GPT."}]
   </script></div>
 </section>
 
@@ -1455,7 +1455,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

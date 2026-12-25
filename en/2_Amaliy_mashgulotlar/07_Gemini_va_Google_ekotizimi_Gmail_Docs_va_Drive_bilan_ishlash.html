@@ -955,10 +955,10 @@ Xat topilmasa, «topilmadi» de.</pre><p style="margin:0">It has a period, keywo
   </script>
 
   <div class="w-tf" data-title="Grounding test: can it be answered from the sources (the 3 above)?"><script type="application/json">
-  [{"s":"“What crops is drip irrigation used for?” — can be answered from the sources.","a":true,"e":"[1] manbada: paxta, bog‘ va issiqxona ekinlari."},
-   {"s":"“What color is the pigment chlorophyll?” — can be answered from the sources.","a":true,"e":"[2] manbada: «yashil pigment — xlorofill»."},
+  [{"s":"“What crops is drip irrigation used for?” — can be answered from the sources.","a":true,"e":"In source [1]: cotton, orchard and greenhouse crops."},
+   {"s":"“What color is the pigment chlorophyll?” — can be answered from the sources.","a":true,"e":"In source [2]: “the green pigment is chlorophyll”."},
    {"s":"“From which company should I buy a drip irrigation system?” — can be answered from the sources.","a":false,"e":"The sources contain no company or price — NotebookLM should say so."},
-   {"s":"“What happens to work submitted late?” — can be answered from the sources.","a":true,"e":"[3] manbada: ball kamaytiriladi (lekin qancha ekani yozilmagan!)."},
+   {"s":"“What happens to work submitted late?” — can be answered from the sources.","a":true,"e":"In source [3]: points are deducted (but it does not say how many!)."},
    {"s":"“Does photosynthesis take place at night too?” — can be fully answered from the sources.","a":false,"e":"The sources say only that a lack of light lowers the rate; there is nothing precise about night. Drawing a conclusion would be a guess."}]
   </script></div>
 
@@ -1409,7 +1409,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -955,10 +955,10 @@ Xat topilmasa, «topilmadi» de.</pre><p style="margin:0">Есть период,
   </script>
 
   <div class="w-tf" data-title="Тест на grounding: можно ли ответить по источникам (3 выше)?"><script type="application/json">
-  [{"s":"«Для каких культур применяется капельное орошение?» — по источникам ответить можно.","a":true,"e":"[1] manbada: paxta, bog‘ va issiqxona ekinlari."},
-   {"s":"«Какого цвета пигмент хлорофилл?» — по источникам ответить можно.","a":true,"e":"[2] manbada: «yashil pigment — xlorofill»."},
+  [{"s":"«Для каких культур применяется капельное орошение?» — по источникам ответить можно.","a":true,"e":"В источнике [1]: хлопок, садовые и тепличные культуры."},
+   {"s":"«Какого цвета пигмент хлорофилл?» — по источникам ответить можно.","a":true,"e":"В источнике [2]: «зелёный пигмент — хлорофилл»."},
    {"s":"«У какой компании нужно купить систему капельного орошения?» — по источникам ответить можно.","a":false,"e":"В источниках нет ни компании, ни цены — NotebookLM должен сказать об этом."},
-   {"s":"«Что будет с работой, сданной с опозданием?» — по источникам ответить можно.","a":true,"e":"[3] manbada: ball kamaytiriladi (lekin qancha ekani yozilmagan!)."},
+   {"s":"«Что будет с работой, сданной с опозданием?» — по источникам ответить можно.","a":true,"e":"В источнике [3]: балл снижается (но на сколько, не написано!)."},
    {"s":"«Идёт ли фотосинтез и ночью?» — по источникам можно ответить полностью.","a":false,"e":"В источнике сказано только, что недостаток света снижает скорость; о ночи ничего определённого нет. Делать вывод — значит гадать."}]
   </script></div>
 
@@ -1409,7 +1409,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

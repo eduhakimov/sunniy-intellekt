@@ -898,7 +898,7 @@ Write only the flashcard lines, do not add other text.</pre>
       #a10-fc .a10-study[hidden]{display:none}
     </style>
     <h4 style="margin-top:0">:ik-kitob: The flashcard trainer</h4>
-    <textarea id="a10-src" aria-label="Flashcard lines" placeholder="What is the function of the mitochondrion | Producing energy (ATP) for the cell&#10;Where does photosynthesis take place? | In the chloroplasts"></textarea>
+    <textarea id="a10-src" aria-label="Flashcard lines" placeholder="The function of mitochondria | Producing energy (ATP) for the cell&#10;Where does photosynthesis take place? | In chloroplasts"></textarea>
     <div class="a10-row">
       <button class="btn primary sm" type="button" id="a10-make">Create flashcards</button>
       <button class="btn sm" type="button" id="a10-demo">A sample deck (AI terms)</button>
@@ -1497,7 +1497,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

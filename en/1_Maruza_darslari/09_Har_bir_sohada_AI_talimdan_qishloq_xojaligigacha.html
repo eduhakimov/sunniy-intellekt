@@ -678,7 +678,7 @@ code{color:var(--accent)}
    {"t":"Coding assistant","d":"AI that helps a programmer write code, find errors and understand code: GitHub Copilot, Cursor, Claude Code and the like."},
    {"t":"Generative design","d":"The engineer sets the conditions (weight, strength, material), and AI proposes hundreds of design options."},
    {"t":"Precision agriculture","d":"Treating the field not uniformly but plot by plot: irrigating, fertilizing and spraying each plot according to its own needs. Done with the help of sensors, drones, satellites and AI."},
-   {"t":"NDVI indeksi","d":"An indicator that estimates the “greenness” and health of vegetation from a satellite or drone image. A low value may mean the plant is weak or diseased."},
+   {"t":"NDVI index","d":"An indicator that estimates the “greenness” and health of vegetation from a satellite or drone image. A low value may mean the plant is weak or diseased."},
    {"t":"Human in the loop","d":"AI makes a suggestion, but a qualified person makes the final decision and takes responsibility."},
    {"t":"Augmentation","d":"AI raising an employee’s productivity without eliminating the profession: more and better work in the same time."},
    {"t":"Workflow","d":"The sequence of stages for completing a task. When working with AI: split → hand over → check → edit → responsibility."}
@@ -998,13 +998,13 @@ I should ask. Don’t recommend medicines.</pre></div>
       pr:["You are an experienced methodologist. Make a 45-minute lesson plan for the 7th-grade topic “Adding fractions”: goal, a motivating start (with a market example), 3 activities, a 5-question mini-test. In table form.","Sort the following 5 test questions into 3 levels (easy/medium/hard) and add 1 similar new question for each: [questions]"],
       xv:["A factual error in the questions and answers — spreading it without checking","Uploading students’ work to AI with their names (privacy)","The same template tasks for all students"],
       task:"preparing a 20-question test on “Photosynthesis” for 9th grade"},
-     {id:"shif",n:"Shifokor",ic:"yurak",lv:2,
+     {id:"shif",n:"Doctor",ic:"yurak",lv:2,
       ai:["Marking a suspicious spot in medical images (in approved programs)","Draft of admission records and a discharge summary","Briefly reviewing new clinical guidelines and articles","Draft of instructions in language clear to the patient"],
       hu:["Examining the patient, talking, empathy","Diagnosis and the treatment decision","Ethical decisions, delivering bad news to the family","Responsibility and signature"],
       pr:["Rewrite the following diet instructions for the patient in plain English, at a level an 8th-grader would understand. Explain the medical terms. Do not add new recommendations: [text written by the doctor, without personal data]","List the main changes in the following clinical guideline in 5 points and show where in the text each one is: [document text]"],
       xv:["Typing patient data into an open chatbot — a privacy breach","Blind trust in the AI conclusion","Lower accuracy if the model was trained on a different population"],
       task:"preparing instructions on nutrition in diabetes for a patient"},
-     {id:"huq",n:"Huquqshunos",ic:"tarozi",lv:3,
+     {id:"huq",n:"Lawyer",ic:"tarozi",lv:3,
       ai:["Draft structure of an application, a claim, a contract","Briefly reviewing a long document, finding risky clauses","Help searching for the relevant sections of legislation","An explanatory letter to the client"],
       hu:["Checking an article of law in the official source (lex.uz)","Legal strategy and defense in court","Confidential communication with the client","Signature on the document and responsibility"],
       pr:["Analyze the following lease contract from the tenant’s point of view: show the 5 risky clauses in a table (clause number, what is risky, what change is proposed). Don’t make up articles of law, only mark them “needs checking”: [contract, without names]","Explain to a citizen the “procedure for taking labor leave” in 6 steps in plain language. At the end, write which documents need to be checked."],
@@ -1016,7 +1016,7 @@ I should ask. Don’t recommend medicines.</pre></div>
       pr:["In Excel, column A has dates and column B has amounts. Write a formula that calculates the total amount for each month and explain it step by step.","Analyze the following quarterly indicators: 3 main changes, possible causes (mark that they are guesses), a 5-sentence conclusion for the manager: [table, without the company name]"],
       xv:["An AI arithmetic error — not recalculating the number","Outdated tax rates","Leaking the client’s financial data"],
       task:"analyzing the monthly sales report and writing a conclusion for the manager"},
-     {id:"dast",n:"Dasturchi",ic:"kod",lv:4,
+     {id:"dast",n:"Developer",ic:"kod",lv:4,
       ai:["Template code, tests, documents","Explaining an error message, debugging","Explaining unfamiliar code, refactoring","Doing small tasks in agent mode"],
       hu:["Architecture and technical decisions","Security and code quality review (code review)","Understanding client requirements","Responsibility for releasing to production (deploy)"],
       pr:["Write a function in Python for a Telegram bot: if the user sends the /narx command, it should ask for the product name and return the price from a dictionary. Write the code with comments and give 3 test examples.","Here are the error message and the code. Explain the cause of the error, then give the corrected version and list what changed: [code, without secret keys]"],
@@ -1052,7 +1052,7 @@ I should ask. Don’t recommend medicines.</pre></div>
       pr:["Translate the following English text into Uzbek. Official style. Show vague or ambiguous places in a separate list: [text]","Which literary devices are there in the following passage in the style of Abdulla Qodiriy? Give an example for each and explain it: [passage]"],
       xv:["Grammatical and stylistic errors in Uzbek (low-resource languages)","Translating idioms word for word","Uploading a confidential document to an open tool"],
       task:"translating an abstract of a scientific article from English"},
-     {id:"psix",n:"Psixolog",ic:"miya",lv:1,
+     {id:"psix",n:"Psychologist",ic:"miya",lv:1,
       ai:["Processing psychological tests (statistics)","Exercises and scripts for trainings","Reviewing scientific literature","Draft of educational articles"],
       hu:["A therapeutic relationship with the client","Help in a crisis situation","Ethical decisions, confidentiality","Empathy and listening"],
       pr:["Make a 60-minute training plan on the topic “Managing exam stress” for students: 4 exercises, each with its goal and time.","Analyze the following survey results with descriptive statistics and explain the results in plain language: [anonymous table]"],
@@ -1539,7 +1539,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

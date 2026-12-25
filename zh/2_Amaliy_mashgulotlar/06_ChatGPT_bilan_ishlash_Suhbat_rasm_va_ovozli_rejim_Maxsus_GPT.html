@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/06_ChatGPT_bilan_ishlash_Suhbat_rasm_va_ovozli_rejim_Maxsus_GPT.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/2_Amaliy_mashgulotlar/06_ChatGPT_bilan_ishlash_Suhbat_rasm_va_ovozli_rejim_Maxsus_GPT.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/06_ChatGPT_bilan_ishlash_Suhbat_rasm_va_ovozli_rejim_Maxsus_GPT.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/06_ChatGPT_bilan_ishlash_Suhbat_rasm_va_ovozli_rejim_Maxsus_GPT.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/06_ChatGPT_bilan_ishlash_Suhbat_rasm_va_ovozli_rejim_Maxsus_GPT.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "sai", "title": "使用 ChatGPT。对话、图像与语音模式。自定义 GPT 与记忆设置", "lead": "截至 2026 年，ChatGPT 是市场上最受欢迎的 AI 助手，也是“按钮”最多的应用：对话、生成图片、语音模式、摄像头、联网搜索、Canvas、自定义 GPT 和记忆。今天你将亲自试用其中的每一项，并学会最重要的一点：<b>ChatGPT 记住了你的哪些信息</b>，以及如何查看、删除和控制这些信息。", "duration": "2 个学时（80 分钟）", "goals": ["在 chatgpt.com 上注册账号，并把 Data controls 和 Personalization 设置调整到安全状态", "用明确的提示词生成图片，并通过对话一步步修改", "有针对性地使用语音模式、摄像头/图片分析和联网搜索", "在 Canvas 中并排编辑文本或代码", "说明自定义指令（custom instructions）和记忆（memory）如何影响回答，并管理它们", "在合适的场景下使用临时对话（Temporary chat）和自定义 GPT"], "plan": ["使用 ChatGPT", "对话、图片与语音模式", "自定义 GPT 与记忆设置"], "file": "06_ChatGPT_bilan_ishlash_Suhbat_rasm_va_ovozli_rejim_Maxsus_GPT.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "sai", "title": "使用 ChatGPT。对话、图像与语音模式。自定义 GPT 与记忆设置", "lead": "截至 2026 年，ChatGPT 是市场上最受欢迎的 AI 助手，也是“按钮”最多的应用：对话、生成图片、语音模式、摄像头、联网搜索、Canvas、自定义 GPT 和记忆。今天你将亲自试用其中的每一项，并学会最重要的一点：<b>ChatGPT 记住了你的哪些信息</b>，以及如何查看、删除和控制这些信息。", "duration": "2课时（80分钟）", "goals": ["在 chatgpt.com 上注册账号，并把 Data controls 和 Personalization 设置调整到安全状态", "用明确的提示词生成图片，并通过对话一步步修改", "有针对性地使用语音模式、摄像头/图片分析和联网搜索", "在 Canvas 中并排编辑文本或代码", "说明自定义指令（custom instructions）和记忆（memory）如何影响回答，并管理它们", "在合适的场景下使用临时对话（Temporary chat）和自定义 GPT"], "plan": ["使用 ChatGPT", "对话、图片与语音模式", "自定义 GPT 与记忆设置"], "file": "06_ChatGPT_bilan_ishlash_Suhbat_rasm_va_ovozli_rejim_Maxsus_GPT.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AI</span><span>人工智能：使用现代 AI 工具</span></a>
@@ -729,13 +729,13 @@ code{color:var(--accent)}
   <p>要生成图片，在普通对话里写就行（或者 <b>+</b> → 生成图片工具）。图片提示词的公式：<b>对象 + 动作 + 地点 + 风格 + 构图 + 颜色/光线 + 格式</b>。</p>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ 糟糕的提示词</h4><pre class="code">画一张棉花的图片。</pre><p style="margin:0">什么风格？给谁用？多大尺寸？结果是随机的，往往像一张“图库照片”。</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ 好的提示词</h4><pre class="code">Agronomiya fakulteti seminari uchun
-poster: kuzgi paxta dalasi, oldinda
-ochilgan paxta ko‘saklari yaqindan,
-orqada tomchilatib sug‘orish quvurlari.
-Uslub: realistik foto, ertalabki
-yumshoq quyosh nuri. Vertikal 3:4.
-Rasmda hech qanday yozuv bo‘lmasin.</pre><p style="margin:0">对象、地点、风格、光线、格式和限制都很明确。</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ 好的提示词</h4><pre class="code">为农学系研讨会制作海报：
+秋天的棉田，前景是
+绽开的棉铃特写，
+背景是滴灌管道。
+风格：写实照片，清晨
+柔和的阳光。竖版 3:4。
+画面中不要出现任何文字。</pre><p style="margin:0">对象、地点、风格、光线、格式和限制都很明确。</p></div>
   </div>
   <ol class="steps">
     <li><div class="st-title">生成</div><p>发送好的提示词。图片可能需要几秒到一分钟才能生成。</p></li>
@@ -958,7 +958,7 @@ menga keyingi qadam uchun savol ber.</pre><p style="margin:0">检查 OCR 识别�
       if(s.en) why.push('你对给出英文术语的要求');
       var MAP={'记忆：素食者':'vegetarianligingiz','记忆：乳制品过敏':'allergiyangiz','记忆：预算':'byudjetingiz','记忆：安集延':'shahringiz','记忆：起得早':'kun tartibingiz','指令：医学':'kasbingiz','指令：编程':'kasbingiz','指令：农学':'kasbingiz'}, u=[];
       (h.match(/class="a06-tag [a-z]+">[^<]+/g)||[]).forEach(function(x){ var k=x.replace(/^.*">/,''); var v=MAP[k]; if(v&&u.indexOf(v)<0) u.push(v); });
-      why.forEach(function(x){ if(x.charAt(0)==='«'||x.indexOf('inglizcha')===0){ if(u.indexOf(x)<0) u.push(x); } });
+      why.forEach(function(x){ if(x.charAt(0)==='«'||x.indexOf('你对')===0){ if(u.indexOf(x)<0) u.push(x); } });
       h+='<div class="a06-why">'+(s.tmp?'<b>Temporary chat：</b>未使用记忆。 ':'')+(u.length?'已考虑： '+u.join(', ')+'.':'没有使用任何个人背景——给出的是通用回答。')+'</div>';
       return h;
     }
@@ -1083,7 +1083,7 @@ menga keyingi qadam uchun savol ber.</pre><p style="margin:0">检查 OCR 识别�
    {"q":"在哪里可以看到 ChatGPT 记住了你的哪些信息？","o":["Settings → Personalization → Memory → Manage memories","Library","GPTs 目录","Canvas"],"a":0,"e":"在那里也可以删除条目。"},
    {"q":"要让你的对话不被用于训练模型，需要用到哪个部分？","o":["Data controls","Custom instructions","Voice mode","Search"],"a":0,"e":"“Improve the model for everyone”设置。"},
    {"q":"图片提示词中最重要的要素有哪些？","o":["对象、地点、风格、光线、构图和格式","只有一个词","只有颜色","只有尺寸"],"a":0,"e":"描述精确，结果才符合预期。"},
-   {"q":"GPT 里的 Instructions 栏类似于什么？","o":["system prompt","Parolga","文件名","广告文案"],"a":0,"e":"这个 GPT 每次对话中都生效的长期指令。"}]
+   {"q":"GPT 里的 Instructions 栏类似于什么？","o":["system prompt","密码","文件名","广告文案"],"a":0,"e":"这个 GPT 每次对话中都生效的长期指令。"}]
   </script></div>
 </section>
 
@@ -1309,7 +1309,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1323,7 +1323,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1332,7 +1332,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已翻开';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1455,7 +1455,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

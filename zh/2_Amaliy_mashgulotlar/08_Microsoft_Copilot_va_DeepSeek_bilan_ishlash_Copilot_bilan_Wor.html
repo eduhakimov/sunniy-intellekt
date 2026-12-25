@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/08_Microsoft_Copilot_va_DeepSeek_bilan_ishlash_Copilot_bilan_Wor.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/2_Amaliy_mashgulotlar/08_Microsoft_Copilot_va_DeepSeek_bilan_ishlash_Copilot_bilan_Wor.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/08_Microsoft_Copilot_va_DeepSeek_bilan_ishlash_Copilot_bilan_Wor.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/08_Microsoft_Copilot_va_DeepSeek_bilan_ishlash_Copilot_bilan_Wor.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/08_Microsoft_Copilot_va_DeepSeek_bilan_ishlash_Copilot_bilan_Wor.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "sai", "title": "使用 Microsoft Copilot 和 DeepSeek。借助 Copilot 使用 Word、Excel 和 PowerPoint。DeepSeek 与推理模型", "lead": "今天你要用到两种不同的“强项”：<b>Microsoft Copilot</b>——住在 Word、Excel 和 PowerPoint 里的助手，以及 <b>DeepSeek</b>——公开展示思考过程的免费模型。你将以 Copilot 的方式编写 Excel 公式，让“快速”模型和“推理”模型在同一道题上较量，并准确弄清哪些内容不能写给 DeepSeek。", "duration": "2 个学时（80 分钟）", "goals": ["知道在哪里找到 Copilot（网站、Windows、Edge、Microsoft 365），并分清哪些功能取决于订阅", "写出清晰的提示词：在 Word 中生成草稿和缩写，在 Excel 中做公式和分析，在 PowerPoint 中创建演示文稿", "自己检查 AI 建议的 Excel 公式：区域、条件、结果", "解释 DeepSeek 的 DeepThink 模式和思维链（reasoning）是如何工作的", "知道什么是开放模型（open weights），以及在自己电脑上运行它的思路", "说明为什么哪些数据永远不应该写给 DeepSeek 和其他服务"], "plan": ["使用 Microsoft Copilot 和 DeepSeek", "在 Word、Excel 和 PowerPoint 中使用 Copilot", "DeepSeek 与推理模型"], "file": "08_Microsoft_Copilot_va_DeepSeek_bilan_ishlash_Copilot_bilan_Wor.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "sai", "title": "使用 Microsoft Copilot 和 DeepSeek。借助 Copilot 使用 Word、Excel 和 PowerPoint。DeepSeek 与推理模型", "lead": "今天你要用到两种不同的“强项”：<b>Microsoft Copilot</b>——住在 Word、Excel 和 PowerPoint 里的助手，以及 <b>DeepSeek</b>——公开展示思考过程的免费模型。你将以 Copilot 的方式编写 Excel 公式，让“快速”模型和“推理”模型在同一道题上较量，并准确弄清哪些内容不能写给 DeepSeek。", "duration": "2课时（80分钟）", "goals": ["知道在哪里找到 Copilot（网站、Windows、Edge、Microsoft 365），并分清哪些功能取决于订阅", "写出清晰的提示词：在 Word 中生成草稿和缩写，在 Excel 中做公式和分析，在 PowerPoint 中创建演示文稿", "自己检查 AI 建议的 Excel 公式：区域、条件、结果", "解释 DeepSeek 的 DeepThink 模式和思维链（reasoning）是如何工作的", "知道什么是开放模型（open weights），以及在自己电脑上运行它的思路", "说明为什么哪些数据永远不应该写给 DeepSeek 和其他服务"], "plan": ["使用 Microsoft Copilot 和 DeepSeek", "在 Word、Excel 和 PowerPoint 中使用 Copilot", "DeepSeek 与推理模型"], "file": "08_Microsoft_Copilot_va_DeepSeek_bilan_ishlash_Copilot_bilan_Wor.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AI</span><span>人工智能：使用现代 AI 工具</span></a>
@@ -880,7 +880,7 @@ code{color:var(--accent)}
       function(){st.b8='76';st.hit='B8';fx.textContent='=AVERAGE(B2:B7)';say.innerHTML='我在 B8 单元格中加入了公式 <code>=AVERAGE(B2:B7)</code>。平均分是 <b>76</b>。<br><span style="color:var(--text-2)">:ik-koz: 检查：区域从第 2 行到第 7 行——6 名学生都包括在内了吗？是的：(92+67+85+48+76+88)/6 = 456/6 = 76。</span>';},
       function(){st.b8='2';st.hit='B8';fx.textContent='=COUNTIF(B2:B7,">=86")';say.innerHTML='<code>=COUNTIF(B2:B7,"&gt;=86")</code>——结果是 <b>2</b>（Aziza 92，Sardor 88）。<br><span style="color:var(--text-2)">:ik-koz: 条件要写在引号里。“86 及以上”是 <code>&gt;=</code>，如果是“高于 86”则是 <code>&gt;</code>。一个符号就会改变结果！</span>';},
       function(){st.col=true;st.hit=null;fx.textContent='=IF(B2<55,"需补考","通过")';say.innerHTML='我在 D 列加入了“状态”：<code>=IF(B2&lt;55,"Qayta topshiradi","O‘tdi")</code>，并向下填充。只有 Jasur（48）——“需补考”。<br><span style="color:var(--text-2)">:ik-koz: 检查分数线：得 55 分的学生应该是“通过”——条件是 <code>&lt;55</code>，所以是对的。</span>';},
-      function(){st.red=true;st.hit=null;fx.textContent='条件格式：=$C2<75';say.innerHTML='我用红色标出了出勤率低于 75% 的行：<b>Dilnoza（72）</b>和 <b>Jasur（64）</b>。规则：<code>=$C2&lt;75</code>。<br><span style="color:var(--text-2)">:ik-koz: <code>$C</code>——列被固定了，所以规则在每一行都检查 C 列。</span>';},
+      function(){st.red=true;st.hit=null;fx.textContent='条件格式：=$C2<75';say.innerHTML='我用红色标出了出勤率低于 75% 的行：<b>Dilnoza (72)</b> 和 <b>Jasur (64)</b>。规则：<code>=$C2&lt;75</code>。<br><span style="color:var(--text-2)">:ik-koz: <code>$C</code>——列被固定，因此规则在每一行都检查 C 列。</span>';},
       function(){st.d1='Aziza';st.hit='D8';fx.textContent='=INDEX(A2:A7,MATCH(MAX(B2:B7),B2:B7,0))';say.innerHTML='最高分是 92，属于 <b>Aziza</b>。公式：<code>=INDEX(A2:A7,MATCH(MAX(B2:B7),B2:B7,0))</code>。<br><span style="color:var(--text-2)">:ik-koz: 如果两名学生分数相同，这个公式只会显示第一个——AI 可能不会告诉你，你得自己知道。</span>';},
       function(){st.hit=null;fx.textContent='—';say.innerHTML='你想怎样改进表格？例如：<b>（1）</b>把标题加粗并套用表格样式，<b>（2）</b>按分数排序，<b>（3）</b>添加平均值和最大值行，<b>（4）</b>制作图表。<br><span style="color:var(--warn)">:ik-ogoh: 请求含糊——回答也含糊。Copilot 提出了澄清问题；换一种情况，它可能自己猜测，做出你意想不到的改动。</span>';}
     ];
@@ -946,7 +946,7 @@ code{color:var(--accent)}
           else if(/AVERAGE|SUM|MIN|MAX/.test(v)) h+='检查函数名和列（分数——B，出勤率——C）。';
           m.className='a08-m bad'; m.textContent=h; delete done[i];
         }
-        w.querySelector('.a08-sc').textContent='结果：'+Object.keys(done).length+' / 5';
+        w.querySelector('.a08-sc').textContent='结果： '+Object.keys(done).length+' / 5';
       }
       d.querySelector('button').addEventListener('click',chk);
       inp.addEventListener('keydown',function(e){if(e.key==='Enter')chk();});
@@ -1090,7 +1090,7 @@ code{color:var(--accent)}
        fa:'4.',ft:'0.4 s',fk:3,ok:true,
        st:['这是简单的加法。','2 + 2 = 4.','不需要检查，不过还是验一下：4 − 2 = 2 ✓。'],
        sa:'4.',stt:'4 s',sk:90,
-       tr:'两种模式都对。但推理模式多花了 10 倍的时间和 token。<b>结论：</b>简单的问题不需要 DeepThink。'}
+       tr:'两种模式都回答正确。但思考模式多花了 10 倍的时间和 token。<b>结论：</b>简单问题不需要 DeepThink。'}
     ];
     var cur=0, timers=[], stat={you:0,fast:0,slow:0,n:0}, seen={};
     var ps=w.querySelector('.a08-ps'), qd=w.querySelector('.a08-q'), inp=w.querySelector('.a08-in input'), vd=w.querySelector('.a08-v');
@@ -1128,7 +1128,7 @@ code{color:var(--accent)}
 
   <h3>测试案例：哪种模式做什么？</h3>
   <div class="w-trials" data-title="先预测，再解释"><script type="application/json">
-  [{"t":"Tarjima","task":"<p>你在 DeepSeek 中开启了 DeepThink，让它把一封 3 句话的邮件翻译成英语。</p>","predict":{"q":"会发生什么？","o":["翻译质量一般，但比快速模式慢好几倍","翻译绝对没有错误","模型拒绝翻译","回答比快速模式出得更快"],"a":0},"result":"翻译和快速模式的差不多，但模型会先花时间思考“用户要求翻译……”。","why":"在普通的语言任务上，推理几乎没有帮助。","more":"规则：翻译、改写、写信用快速模式；计算和逻辑推理用思考模式。"},
+  [{"t":"翻译","task":"<p>你在 DeepSeek 中开启了 DeepThink，让它把一封 3 句话的邮件翻译成英语。</p>","predict":{"q":"会发生什么？","o":["翻译质量一般，但比快速模式慢好几倍","翻译绝对没有错误","模型拒绝翻译","回答比快速模式出得更快"],"a":0},"result":"翻译和快速模式的差不多，但模型会先花时间思考“用户要求翻译……”。","why":"在普通的语言任务上，推理几乎没有帮助。","more":"规则：翻译、改写、写信用快速模式；计算和逻辑推理用思考模式。"},
    {"t":"推理也会出错","task":"<p>DeepThink 思考了 40 秒，写出了一份漂亮的 12 步解答。在第 7 步它算出 15 × 12 = 170。</p>","predict":{"q":"关于最终答案可以说什么？","o":["多半是错的——错误会传到后面的步骤","肯定是对的，因为模型想了很久","错误不影响答案","模型总会自己纠正错误"],"a":0},"result":"15 × 12 = 180。中间的错误会毁掉最终结果。","why":"推理很长并不是保证。思维链的每一步都可以核查，所以读一读很有用。","more":"重要的计算请用计算器或 Excel 再核对一遍。"},
    {"t":"Search 按钮","task":"<p>你在关闭 <i>Search</i> 的情况下问 DeepSeek：“昨天的足球比赛比分是多少？”</p>","predict":{"q":"最可能的结果？","o":["模型说它不知道，或者给出过时 / 编造的答案","给出准确而新的结果","模型会自动联网","出现错误代码"],"a":0},"result":"没有搜索时，模型只知道训练时用过的数据——不知道知识截止（knowledge cutoff）之后的事件。","why":"对于最新的事件，请开启 Search 并核查来源（实践课 9）。","more":"知识截止在讲座 5 中讲过。"}]
   </script></div>
@@ -1141,7 +1141,7 @@ code{color:var(--accent)}
     <tr><td>需要联网吗？</td><td>需要</td><td>只有下载模型时需要</td></tr>
     <tr><td>质量</td><td>最大、最强的模型</td><td>通常是小型（“蒸馏”）版本——较弱</td></tr>
     <tr><td>速度</td><td>服务器强大——快</td><td>取决于电脑的内存和显卡</td></tr>
-    <tr><td>价格</td><td>聊天免费</td><td>免费，但需要性能强的电脑</td></tr>
+    <tr><td>成本</td><td>聊天免费</td><td>免费，但需要性能强的电脑</td></tr>
   </tbody></table></div>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-terminal: Ollama（通过命令）</h4><p style="font-size:.9rem">从 ollama.com 安装。在终端里，一条命令就能下载模型并开始聊天：</p>
@@ -1460,7 +1460,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1474,7 +1474,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1483,7 +1483,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已翻开';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1606,7 +1606,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -674,11 +674,11 @@ code{color:var(--accent)}
    {"t":"Workflow","d":"The sequence of steps for carrying out a task from start to finish: which step AI performs, which a human performs, and where it is checked."},
    {"t":"Human oversight (human-in-the-loop)","d":"A mandatory step in a workflow: a specialist checks, corrects and approves the AI’s result."},
    {"t":"Image generation","d":"Creating a new image from a text description (prompt) in tools such as ChatGPT, Gemini, Copilot and Midjourney."},
-   {"t":"Aspect ratio","d":"The ratio of an image’s width to its height: 1:1 — square post, 16:9 — YouTube and slides, 9:16 — Stories and Reels, 4:5 — Instagram portrait."},
+   {"t":"Aspect ratio (aspect ratio)","d":"The ratio of an image’s width to its height: 1:1 — square post, 16:9 — YouTube and slides, 9:16 — Stories and Reels, 4:5 — Instagram portrait."},
    {"t":"Negative prompt","d":"A list of things that <b>must not appear</b> in the image: “no text, no logo, no extra people”."},
-   {"t":"Debugging","d":"Finding and fixing an error in a program. AI helps you find the error, but <b>tests</b> prove that the fix is correct."},
+   {"t":"Debugging","d":"Finding and fixing a bug in a program. AI helps to find the bug, but that the fix is correct is proved by <b>tests</b>."},
    {"t":"Test","d":"An input given to a program together with the expected result. AI-written code does not count as “done” until it passes the tests."},
-   {"t":"SWOT tahlil","d":"Assessing a business or project from four sides: strengths, weaknesses, opportunities and threats."}
+   {"t":"SWOT analysis","d":"Assessing a business or project from four sides: strengths, weaknesses, opportunities and threats."}
   ]
   </script></div>
 </section>
@@ -940,7 +940,7 @@ aspect ratio 4:5. No text or logo.</pre></div>
       svg.innerHTML=h;
     }
     function upd(){
-      var n=0, miss=[], names={obj:'obyekt',sty:'uslub',kom:'kompozitsiya',lig:'lighting',ran:'rang',kam:'kamera',nis:'nisbat'};
+      var n=0, miss=[], names={obj:'obyekt',sty:'uslub',kom:'kompozitsiya',lig:'light',ran:'rang',kam:'kamera',nis:'nisbat'};
       K.forEach(function(k){ if(el[k].value) n++; else miss.push(names[k]); });
       var d=det.value.trim(), g=neg.value.trim();
       var uz='', en='';
@@ -950,7 +950,7 @@ aspect ratio 4:5. No text or logo.</pre></div>
       if(el.lig.value) uz+=' Lighting: '+lab('lig','uz')+'.';
       if(el.ran.value) uz+=' Colours: '+lab('ran','uz')+'.';
       if(el.kam.value) uz+=' Camera: '+lab('kam','uz')+'.';
-      if(el.nis.value) uz+=' Aspect ratio: '+el.nis.value+'.';
+      if(el.nis.value) uz+=' Ratio: '+el.nis.value+'.';
       if(g) uz+=' Exclude: '+g+'.';
       en=(lab('sty','en')||'Image')+' of '+(lab('obj','en')||'[subject?]')+(d?', '+d+' (translate this detail)':'')+'.';
       var parts=[]; ['kom','lig','ran','kam'].forEach(function(k){ if(el[k].value) parts.push(lab(k,'en')); });
@@ -1019,7 +1019,7 @@ aspect ratio 4:5. No text or logo.</pre></div>
   <div class="w-trials" data-title="First predict, then explain"><script type="application/json">
   [{"t":"A discount function","task":"<p>AI wrote code that calculates a discount:</p><pre class=\"code\">narx = 150000\nchegirma = 10\nprint(narx - narx * chegirma / 100)</pre>","predict":{"q":"What is printed?","o":["135000.0","135000","15000.0","Error"],"a":0},"result":"<code>135000.0</code>","why":"<code>/</code> division always gives a fractional number (float), so there is <code>.0</code> at the end.","more":"If tiyin are not shown in soum, ask AI explicitly to “print the result as an integer” or use <code>int()</code> / <code>//</code>."},
    {"t":"An empty list","task":"<pre class=\"code\">ballar = []\nprint(sum(ballar) / len(ballar))</pre>","predict":{"q":"What happens?","o":["ZeroDivisionError","0","None","0.0"],"a":0},"result":"<b>ZeroDivisionError</b>: division by zero","why":"If the list is empty, <code>len(ballar)</code> = 0 and dividing by zero raises an error.","more":"The case most often forgotten in AI code is empty input. Add to the prompt: “also handle the empty-list case”."},
-   {"t":"Limit","task":"<p>The condition: “86 and above — 5”. AI wrote:</p><pre class=\"code\">ball = 86\nif ball &gt; 86:\n    print(5)\nelse:\n    print(\"5 emas\")</pre>","predict":{"q":"The result?","o":["5 emas","5","Error","Nothing"],"a":0},"result":"<code>5 emas</code> — wrong!","why":"“86 and above” means <code>&gt;=</code>. AI wrote <code>&gt;</code>, so the student exactly on the boundary loses out.","more":"Always test edge values (85, 86)."}]
+   {"t":"Limit","task":"<p>The condition: “86 and above — 5”. AI wrote:</p><pre class=\"code\">ball = 86\nif ball &gt; 86:\n    print(5)\nelse:\n    print(\"5 emas\")</pre>","predict":{"q":"The result?","o":["Not 5","5","Error","Nothing"],"a":0},"result":"<code>5 emas</code> — wrong!","why":"“86 and above” means <code>&gt;=</code>. AI wrote <code>&gt;</code>, so the student exactly on the boundary loses out.","more":"Always test edge values (85, 86)."}]
   </script></div>
 
   <h3>Task 6. Fix the faulty code written by AI</h3>
@@ -1043,7 +1043,7 @@ else:
 print(f"O‘rtacha: {ortacha:.1f}")
 print("Baho:", baho)
   </script>
-  <script type="application/json" class="testlar">[{"in":"80 90 70","out":"O‘rtacha: 80.0\nBaho: 4","nom":"oddiy holat"},{"in":"86 86","out":"O‘rtacha: 86.0\nBaho: 5","nom":"chegara 86"},{"in":"55","out":"O‘rtacha: 55.0\nBaho: 3","nom":"chegara 55"},{"in":"71 71 71","out":"O‘rtacha: 71.0\nBaho: 4","nom":"chegara 71"},{"in":"100 40","out":"O‘rtacha: 70.0\nBaho: 3"},{"in":"","out":"Ball yo‘q","nom":"bo‘sh kiritish"}]</script>
+  <script type="application/json" class="testlar">[{"in":"80 90 70","out":"O‘rtacha: 80.0\nBaho: 4","nom":"normal case"},{"in":"86 86","out":"O‘rtacha: 86.0\nBaho: 5","nom":"boundary 86"},{"in":"55","out":"O‘rtacha: 55.0\nBaho: 3","nom":"threshold 55"},{"in":"71 71 71","out":"O‘rtacha: 71.0\nBaho: 4","nom":"limit 71"},{"in":"100 40","out":"O‘rtacha: 70.0\nBaho: 3"},{"in":"","out":"Ball yo‘q","nom":"empty input"}]</script>
   <script type="text/plain" class="yechim">
 ballar = list(map(int, input().split()))
 if len(ballar) == 0:
@@ -1079,7 +1079,7 @@ print “Noto‘g‘ri raqam”. Use input() without a prompt text.</pre>
 s = input()
 # faqat raqamlarni ajrating, keyin uzunligini tekshiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"90 123 45 67","out":"+998 90 123 45 67","nom":"9 ta raqam"},{"in":"+998901234567","out":"+998 90 123 45 67","nom":"to‘liq raqam"},{"in":"998-93-555-44-33","out":"+998 93 555 44 33","nom":"chiziqcha bilan"},{"in":"(97) 111-22-33","out":"+998 97 111 22 33","nom":"qavs bilan"},{"in":"12345","out":"Noto‘g‘ri raqam","nom":"qisqa"},{"in":"+7 999 123 45 67","out":"Noto‘g‘ri raqam","nom":"boshqa davlat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"90 123 45 67","out":"+998 90 123 45 67","nom":"9 digits"},{"in":"+998901234567","out":"+998 90 123 45 67","nom":"full number"},{"in":"998-93-555-44-33","out":"+998 93 555 44 33","nom":"with hyphens"},{"in":"(97) 111-22-33","out":"+998 97 111 22 33","nom":"with parentheses"},{"in":"12345","out":"Noto‘g‘ri raqam","nom":"short"},{"in":"+7 999 123 45 67","out":"Noto‘g‘ri raqam","nom":"another country"}]</script>
   <script type="text/plain" class="yechim">
 s = input()
 r = ""
@@ -1570,7 +1570,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -956,7 +956,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
     function yangila(){
       w.querySelectorAll('.m03-sl').forEach(function(r){ var i=r.querySelector('input'); r.querySelector('b').textContent=(+i.value).toFixed(i.step==='0.01'?2:1); });
       var z=zz(S.x1,S.x2), o=f(z), e=xatolar(), pas=(sel.value==='step'?o===1:sel.value==='sig'?o>0.5:o>0);
-      w.querySelector('.m03-f').innerHTML='z = '+S.w1.toFixed(1)+'·'+S.x1.toFixed(2)+' + ('+S.w2.toFixed(1)+')·'+S.x2.toFixed(2)+' + ('+S.b.toFixed(1)+') = <b>'+z.toFixed(2)+'</b><br>выход = '+({step:'ступенька',sig:'sigmoida',relu:'ReLU'}[sel.value])+'(z) = <span class="m03-out" style="color:'+(pas?'var(--ok)':'var(--bad)')+'">'+o.toFixed(sel.value==='step'?0:2)+'</span> → '+(pas?'сдаст':'не сдаст');
+      w.querySelector('.m03-f').innerHTML='z = '+S.w1.toFixed(1)+'·'+S.x1.toFixed(2)+' + ('+S.w2.toFixed(1)+')·'+S.x2.toFixed(2)+' + ('+S.b.toFixed(1)+') = <b>'+z.toFixed(2)+'</b><br>выход = '+({step:'ступенька',sig:'sigmoida',relu:'ReLU'}[sel.value])+'(z) = <span class="m03-out" style="color:'+(pas?'var(--ok)':'var(--bad)')+'">'+o.toFixed(sel.value==='step'?0:2)+'</span> → '+(pas?'проходит':'не сдаст');
       w.querySelector('.m03-st').innerHTML='Ошибок (из 16 студентов): <b style="color:'+(e?'var(--bad)':'var(--ok)')+'">'+e+'</b> · эпоха: '+ep+(e===0?' · :ik-tabrik: Линия разделила всех правильно!':'')+(sel.value!=='step'?'<br><small style="color:var(--text-2)">Кнопки обучения используют правило перцептрона (со ступенчатой функцией) — граничная линия для всех функций одна и та же: z = 0.</small>':'');
       chiz();
     }
@@ -1089,7 +1089,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
     ];
     var rows=w.querySelector('.m03-rows'), pan=w.querySelector('.m03-pn'), bt=[];
     function fmt(n){ return n>=1e9?(n/1e9).toLocaleString('ru-RU',{maximumFractionDigits:0})+' mlrd':n>=1e6?(n/1e6).toLocaleString('ru-RU',{maximumFractionDigits:0})+' mln':n>=1e3?(n/1e3).toLocaleString('ru-RU',{maximumFractionDigits:0})+' тыс.':String(n); }
-    function vaqt(s){ return s<120?Math.round(s)+' сек.':s<7200?Math.round(s/60)+' мин.':s<172800?Math.round(s/3600)+' ч.':s<3e7*2?Math.round(s/86400)+' kun':Math.round(s/31557600).toLocaleString('ru-RU')+' yil'; }
+    function vaqt(s){ return s<120?Math.round(s)+' сек.':s<7200?Math.round(s/60)+' мин':s<172800?Math.round(s/3600)+' ч':s<3e7*2?Math.round(s/86400)+' kun':Math.round(s/31557600).toLocaleString('ru-RU')+' yil'; }
     function hajm(b){ return b<1e3?b+' байт':b<1e6?(b/1e3).toFixed(0)+' KB':b<1e9?(b/1e6).toFixed(0)+' MB':(b/1e9).toFixed(0)+' GB'; }
     R.forEach(function(r,i){
       var b=document.createElement('button'); b.type='button'; b.className='m03-r';
@@ -1152,13 +1152,13 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 3"><script type="application/json">
   [{"q":"В чём главное отличие машинного обучения от классического программирования?","o":["Правила (модель) автоматически находятся из данных и ответов","Программа работает быстрее","Пишется только на Python","Не работает без интернета"],"a":0,"e":"В классическом подходе правила — вход, в ML — выход."},
-   {"q":"«Посещаемость и баллы студента за промежуточные работы» — что это в задаче ML?","o":["Признаки (features)","Результат (label)","Параметры","Epoxalar"],"a":0,"e":"Измерения, описывающие пример, — это признаки."},
+   {"q":"«Посещаемость и баллы студента за промежуточные работы» — что это в задаче ML?","o":["Признаки (features)","Результат (label)","Параметры","Эпохи"],"a":0,"e":"Измерения, описывающие пример, — это признаки."},
    {"q":"Каждому изображению дан правильный ответ — «кошка» или «собака». Какой это вид обучения?","o":["С учителем (supervised)","Без учителя (unsupervised)","С подкреплением (reinforcement)","Ни один из них"],"a":0,"e":"Ответы (метки) есть."},
    {"q":"Нейрон: w₁=2, w₂=−1, b=−1, x₁=1, x₂=0. Чему равно z?","o":["1","2","0","−2"],"a":0,"e":"2·1 + (−1)·0 + (−1) = 1."},
    {"q":"Каков выход ступенчатой функции для приведённого выше z=1?","o":["1","0","0.5","−1"],"a":0,"e":"z > 0 → 1."},
    {"q":"Каково главное ограничение одного нейрона?","o":["Он может разделять только прямой линией","Он принимает только два входа","Его нельзя обучить","Он работает только с изображениями"],"a":0,"e":"Для сложных границ нужно много слоёв."},
    {"q":"Что такое «параметры» модели?","o":["Веса и смещения, настраиваемые при обучении","Вопросы, написанные пользователем","Процессор компьютера","Таблицы в базе данных"],"a":0,"e":"Параметры — обучаемые числа внутри модели."},
-   {"q":"Вы написали вопрос Claude и получили ответ. Что это за этап?","o":["Инференс (вывод, inference)","Обучение (training)","Сбор данных","Epoxa"],"a":0,"e":"Готовая модель ответила на новый вход; параметры не изменились."},
+   {"q":"Вы написали вопрос Claude и получили ответ. Что это за этап?","o":["Инференс (вывод, inference)","Обучение (training)","Сбор данных","Эпоха"],"a":0,"e":"Готовая модель ответила на новый вход; параметры не изменились."},
    {"q":"Что такое переобучение (overfitting)?","o":["Модель заучивает обучающие данные и плохо работает на новых","Модель обучается слишком быстро","Модель слишком маленькая","Слишком много данных"],"a":0,"e":"Как студент, заучивший ответы на упражнения и провалившийся на новом вопросе."},
    {"q":"В чём суть градиентного спуска?","o":["Немного сдвигать каждый параметр в сторону, уменьшающую ошибку","Приравнять все параметры к нулю","Случайно перемешать данные","Выключить и снова включить модель"],"a":0,"e":"Как спуск с туманной горы: на каждом шаге — туда, где самый крутой спуск."}]
   </script></div>
@@ -1532,7 +1532,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

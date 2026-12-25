@@ -880,7 +880,7 @@ rules. Style: simple, few pictures.</pre></div>
       function(){st.b8='76';st.hit='B8';fx.textContent='=AVERAGE(B2:B7)';say.innerHTML='I added the formula <code>=AVERAGE(B2:B7)</code> to cell B8. The average score is <b>76</b>.<br><span style="color:var(--text-2)">:ik-koz: Check: the range is from row 2 to row 7 — are all 6 students included? Yes: (92+67+85+48+76+88)/6 = 456/6 = 76.</span>';},
       function(){st.b8='2';st.hit='B8';fx.textContent='=COUNTIF(B2:B7,">=86")';say.innerHTML='<code>=COUNTIF(B2:B7,"&gt;=86")</code> — the result is <b>2</b> (Aziza 92, Sardor 88).<br><span style="color:var(--text-2)">:ik-koz: The condition is written in quotation marks. “86 or higher” is <code>&gt;=</code>, “higher than 86” would be <code>&gt;</code>. One character changes the result!</span>';},
       function(){st.col=true;st.hit=null;fx.textContent='=IF(B2<55,"Retake","Passed")';say.innerHTML='I added “Status” to column D: <code>=IF(B2&lt;55,"Qayta topshiradi","O‘tdi")</code> and filled it down. Only Jasur (48) — “Retake”.<br><span style="color:var(--text-2)">:ik-koz: Check the threshold: a student with 55 points should be “Passed” — the condition is <code>&lt;55</code>, so it is right.</span>';},
-      function(){st.red=true;st.hit=null;fx.textContent='Conditional formatting: =$C2<75';say.innerHTML='I highlighted the rows with attendance below 75% in red: <b>Dilnoza (72)</b> and <b>Jasur (64)</b>. The rule: <code>=$C2&lt;75</code>.<br><span style="color:var(--text-2)">:ik-koz: <code>$C</code> — the column is locked, so the rule checks column C in every row.</span>';},
+      function(){st.red=true;st.hit=null;fx.textContent='Conditional formatting: =$C2<75';say.innerHTML='I highlighted in red the rows with attendance below 75%: <b>Dilnoza (72)</b> and <b>Jasur (64)</b>. Rule: <code>=$C2&lt;75</code>.<br><span style="color:var(--text-2)">:ik-koz: <code>$C</code> — the column is fixed, so the rule checks column C in every row.</span>';},
       function(){st.d1='Aziza';st.hit='D8';fx.textContent='=INDEX(A2:A7,MATCH(MAX(B2:B7),B2:B7,0))';say.innerHTML='The highest score is 92, and it belongs to <b>Aziza</b>. The formula: <code>=INDEX(A2:A7,MATCH(MAX(B2:B7),B2:B7,0))</code>.<br><span style="color:var(--text-2)">:ik-koz: If two students have equal scores, this formula shows only the first — AI may not tell you this, you have to know.</span>';},
       function(){st.hit=null;fx.textContent='—';say.innerHTML='How would you like to improve the table? For example: <b>(1)</b> make the headings bold and apply a table style, <b>(2)</b> sort by score, <b>(3)</b> add an average and maximum row, <b>(4)</b> make a chart.<br><span style="color:var(--warn)">:ik-ogoh: A vague request — a vague answer. Copilot asked a clarifying question; in another case it could have guessed and made a change you did not expect.</span>';}
     ];
@@ -1090,7 +1090,7 @@ rules. Style: simple, few pictures.</pre></div>
        fa:'4.',ft:'0.4 s',fk:3,ok:true,
        st:['This is simple addition.','2 + 2 = 4.','No need to check, but anyway: 4 − 2 = 2 ✓.'],
        sa:'4.',stt:'4 s',sk:90,
-       tr:'Both modes are right. But the reasoning mode used 10 times more time and tokens. <b>Conclusion:</b> a simple question does not need DeepThink.'}
+       tr:'Both modes are correct. But the thinking mode spent 10 times more time and tokens. <b>Conclusion:</b> a simple question does not need DeepThink.'}
     ];
     var cur=0, timers=[], stat={you:0,fast:0,slow:0,n:0}, seen={};
     var ps=w.querySelector('.a08-ps'), qd=w.querySelector('.a08-q'), inp=w.querySelector('.a08-in input'), vd=w.querySelector('.a08-v');
@@ -1128,7 +1128,7 @@ rules. Style: simple, few pictures.</pre></div>
 
   <h3>Test cases: which mode does what?</h3>
   <div class="w-trials" data-title="First predict, then explain"><script type="application/json">
-  [{"t":"Tarjima","task":"<p>You turned on DeepThink in DeepSeek and asked it to translate a 3-sentence email into English.</p>","predict":{"q":"What happens?","o":["The translation is of average quality, but comes out several times slower than in fast mode","The translation is absolutely error-free","The model refuses to translate","The answer comes out faster than in fast mode"],"a":0},"result":"The translation is similar to the one in fast mode, but the model first spends time thinking “The user is asking for a translation…”.","why":"On an ordinary language task, reasoning gives almost no benefit.","more":"Rule: translation, rewriting, letters — fast mode; calculation and logic — thinking mode."},
+  [{"t":"Translation","task":"<p>You turned on DeepThink in DeepSeek and asked it to translate a 3-sentence email into English.</p>","predict":{"q":"What happens?","o":["The translation is of average quality, but comes out several times slower than in fast mode","The translation is absolutely error-free","The model refuses to translate","The answer comes out faster than in fast mode"],"a":0},"result":"The translation is similar to the one in fast mode, but the model first spends time thinking “The user is asking for a translation…”.","why":"On an ordinary language task, reasoning gives almost no benefit.","more":"Rule: translation, rewriting, letters — fast mode; calculation and logic — thinking mode."},
    {"t":"Reasoning makes mistakes too","task":"<p>DeepThink thought for 40 seconds and wrote a neat 12-step solution. In step 7 it calculated 15 × 12 = 170.</p>","predict":{"q":"What can be said about the final answer?","o":["Probably wrong — the mistake carries into the later steps","Certainly right, because the model thought for a long time","The mistake does not affect the answer","The model always corrects its mistakes itself"],"a":0},"result":"15 × 12 = 180. An intermediate mistake ruins the final result.","why":"Long reasoning is not a guarantee. Every step of the chain can be checked, which is why reading it is useful.","more":"Recheck important calculations with a calculator or Excel."},
    {"t":"The Search button","task":"<p>With <i>Search</i> off, you asked DeepSeek “What was the score of yesterday’s football match?”</p>","predict":{"q":"The most likely result?","o":["The model says it does not know or gives an outdated / made-up answer","It gives the exact, fresh result","The model connects to the internet automatically","An error code appears"],"a":0},"result":"Without search, the model knows only the data it was trained on — it does not know events after its knowledge cutoff.","why":"For fresh events, turn on Search and check the sources (Practical class 9).","more":"The knowledge cutoff was covered in Lecture 5."}]
   </script></div>
@@ -1141,7 +1141,7 @@ rules. Style: simple, few pictures.</pre></div>
     <tr><td>Is the internet needed?</td><td>Yes</td><td>Only to download the model</td></tr>
     <tr><td>Quality</td><td>The biggest, most powerful model</td><td>Usually small (“distilled”) versions — weaker</td></tr>
     <tr><td>Speed</td><td>The server is powerful — fast</td><td>Depends on the computer’s RAM and graphics card</td></tr>
-    <tr><td>Price</td><td>The chat is free</td><td>Free, but a powerful computer is needed</td></tr>
+    <tr><td>Cost</td><td>The chat is free</td><td>Free, but a powerful computer is needed</td></tr>
   </tbody></table></div>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-terminal: Ollama (via commands)</h4><p style="font-size:.9rem">Installed from ollama.com. In the terminal, one command downloads the model and starts the chat:</p>
@@ -1606,7 +1606,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

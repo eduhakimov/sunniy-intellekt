@@ -766,7 +766,7 @@ code{color:var(--accent)}
       if(sel<0){ pan.innerHTML='<p>No event matches this filter. Choose another era or type.</p>'; }
       else { var e=E[sel], t=TN[e[2]];
         pan.innerHTML='<span class="m02-tg" style="background:'+t[1]+';color:'+t[2]+'">'+t[0]+'</span><h4>'+e[0]+' — '+e[3]+'</h4><p>'+e[4]+'</p><p><b>:ik-maqsad: Why it matters:</b> '+e[5]+'</p>'; }
-      his.textContent='Showing: '+kor.length+' / '+E.length+' events · green — breakthrough, blue — winter or crisis, yellow — society and market.';
+      his.textContent='Shown: '+kor.length+' / '+E.length+' events · green — breakthrough, blue — winter or crisis, yellow — society and market.';
     }
     chiz();
   })();
@@ -1085,7 +1085,7 @@ THEN  probable_disease = "fungal disease"  (confidence: 0.6)</pre>
   </ol>
 
   <div class="w-order" data-title="Put the events in chronological order" data-desc="Arrange from oldest to newest (drag or press ↑ ↓)."><script type="application/json">
-  ["Turing's paper «Computing Machinery and Intelligence»","The Dartmouth conference, the term «artificial intelligence»","ELIZA chatboti","Deep Blue beat Kasparov","AlexNet wins the ImageNet competition","AlphaGo beats Lee Sedol","The Transformer paper","explain the idea of the Turing test and its limitations today","DeepSeek-R1 released as an open model"]
+  ["Turing's paper «Computing Machinery and Intelligence»","The Dartmouth conference, the term «artificial intelligence»","ELIZA chatbot","Deep Blue beat Kasparov","AlexNet wins the ImageNet competition","AlphaGo beats Lee Sedol","The Transformer paper","explain the idea of the Turing test and its limitations today","DeepSeek-R1 released as an open model"]
   </script></div>
 </section>
 
@@ -1505,7 +1505,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

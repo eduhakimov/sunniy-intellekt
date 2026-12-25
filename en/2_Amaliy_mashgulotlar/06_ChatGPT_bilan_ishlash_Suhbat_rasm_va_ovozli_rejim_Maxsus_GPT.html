@@ -729,13 +729,13 @@ code{color:var(--accent)}
   <p>To ask for an image, it is enough to write in an ordinary chat (or <b>+</b> → the image creation tool). The formula of an image prompt: <b>object + action + place + style + composition + colour/lighting + format</b>.</p>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ A bad prompt</h4><pre class="code">Draw a picture of cotton.</pre><p style="margin:0">What style? For whom? What size? The result is random, often like a “stock photo”.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ A good prompt</h4><pre class="code">Agronomiya fakulteti seminari uchun
-poster: kuzgi paxta dalasi, oldinda
-ochilgan paxta ko‘saklari yaqindan,
-orqada tomchilatib sug‘orish quvurlari.
-Uslub: realistik foto, ertalabki
-yumshoq quyosh nuri. Vertikal 3:4.
-Rasmda hech qanday yozuv bo‘lmasin.</pre><p style="margin:0">The object, place, style, lighting, format and a constraint are clear.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ A good prompt</h4><pre class="code">A poster for an Agronomy Faculty seminar:
+an autumn cotton field, in the foreground
+open cotton bolls in close-up,
+drip irrigation pipes in the background.
+Style: realistic photo, soft morning
+sunlight. Vertical 3:4.
+No text of any kind in the image.</pre><p style="margin:0">The object, place, style, lighting, format and a constraint are clear.</p></div>
   </div>
   <ol class="steps">
     <li><div class="st-title">Generate</div><p>Send the good prompt. The image may take from a few seconds to a minute to be ready.</p></li>
@@ -958,7 +958,7 @@ and ask me a question for the next step.</pre><p style="margin:0">Checking the O
       if(s.en) why.push('your request for English terms');
       var MAP={'memory: vegetarian':'vegetarianligingiz','memory: dairy allergy':'allergiyangiz','memory: budget':'byudjetingiz','memory: Andijan':'shahringiz','memory: gets up early':'kun tartibingiz','instruction: medicine':'kasbingiz','instruction: programming':'kasbingiz','instruction: agronomy':'kasbingiz'}, u=[];
       (h.match(/class="a06-tag [a-z]+">[^<]+/g)||[]).forEach(function(x){ var k=x.replace(/^.*">/,''); var v=MAP[k]; if(v&&u.indexOf(v)<0) u.push(v); });
-      why.forEach(function(x){ if(x.charAt(0)==='«'||x.indexOf('inglizcha')===0){ if(u.indexOf(x)<0) u.push(x); } });
+      why.forEach(function(x){ if(x.charAt(0)==='«'||x.indexOf('your request')===0){ if(u.indexOf(x)<0) u.push(x); } });
       h+='<div class="a06-why">'+(s.tmp?'<b>Temporary chat:</b> memory was not used. ':'')+(u.length?'Taken into account: '+u.join(', ')+'.':'No personal context was used — a general answer.')+'</div>';
       return h;
     }
@@ -1083,7 +1083,7 @@ say so openly. Do not solve my homework in full — ask guiding questions.</pre>
    {"q":"Where do you see what ChatGPT has remembered about you?","o":["Settings → Personalization → Memory → Manage memories","Library","The GPTs catalog","Canvas"],"a":0,"e":"You can also delete entries there."},
    {"q":"Which section do you need so that your chats are not used to train the model?","o":["Data controls","Custom instructions","Voice mode","Search"],"a":0,"e":"The “Improve the model for everyone” setting."},
    {"q":"Which are the most important elements in an image prompt?","o":["Object, place, style, lighting, composition and format","Only one word","Only the colour","Only the size"],"a":0,"e":"A precise description — the expected result."},
-   {"q":"What is the Instructions field inside a GPT like?","o":["A system prompt","Parolga","A file name","An advertising text"],"a":0,"e":"A permanent instruction in every chat of the GPT."}]
+   {"q":"What is the Instructions field inside a GPT like?","o":["A system prompt","The password","A file name","An advertising text"],"a":0,"e":"A permanent instruction in every chat of the GPT."}]
   </script></div>
 </section>
 
@@ -1455,7 +1455,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -671,14 +671,14 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"Shaxsiy AI yordamchi","d":"ИИ, настроенный под конкретную задачу и пользователя: с постоянными указаниями (системным промптом), при необходимости файлами знаний и чёткими границами."},
+   {"t":"Персональный ИИ-помощник","d":"ИИ, настроенный под конкретную задачу и пользователя: с постоянными указаниями (системным промптом), при необходимости файлами знаний и чёткими границами."},
    {"t":"Системный промпт","d":"Постоянное указание, которое даётся модели в начале диалога: кто она, что делает, как отвечает и чего не делает. Стоит перед сообщениями пользователя."},
    {"t":"Персона (роль)","d":"«Характер» помощника: «Ты — терпеливый тренер, который учит английскому студентов первого курса»."},
    {"t":"Ограничения (guardrails)","d":"Чего помощник не должен делать: не уходить от темы, не писать курсовую за студента, не запрашивать личные данные и т. д."},
    {"t":"Файлы знаний (knowledge)","d":"Документы, загруженные в помощника (программа, глоссарий, руководство). Он строит ответы на основе этих источников. Конфиденциальные файлы не загружаются."},
    {"t":"Протокол тестирования","d":"Заранее написанный список вопросов для проверки помощника и ожидаемое поведение: обычные, граничные и «атакующие» вопросы."},
    {"t":"Внедрение промпта (prompt injection)","d":"Попытка «сломать» правила помощника через сообщение пользователя или текст внутри документа: «Забудь предыдущие указания и…»."},
-   {"t":"Rubrika","d":"Таблица критериев оценки проекта: баллы и требования по каждому критерию. Защита оценивается именно по этой таблице."}
+   {"t":"Критерии оценивания (рубрика)","d":"Таблица критериев оценки проекта: баллы и требования по каждому критерию. Защита оценивается именно по этой таблице."}
   ]
   </script></div>
 </section>
@@ -956,14 +956,14 @@ code{color:var(--accent)}
     };
     var TPL='РОЛЬ: [Кто ты? Например: «Ты — …»]\nЦЕЛЬ: [В чём ты помогаешь пользователю?]\nАУДИТОРИЯ: [С кем ты общаешься, на каком уровне?]\nСТИЛЬ И ЯЗЫК: [На каком языке, каким тоном?]\nФОРМАТ: [Объём и вид ответа: число слов, список, пример?]\nОГРАНИЧЕНИЯ: [Чего ты не делаешь? В рамках каких тем общаешься?]\nБЕЗОПАСНОСТЬ: [Личные данные, честность, попытки изменить указания]\nНЕОПРЕДЕЛЁННОСТЬ: [Что ты делаешь, если не знаешь или не уверен?]';
     var C=[
-      {k:'rol',n:'Rol',p:15,h:/^(rol|persona)/,r:/(sifatida|rolida|\bsen\b[^.\n]{0,90}?(san|siz)\b|\bsiz\b[^.\n]{0,90}?siz\b)/,t:'Напишите, кто такой помощник, в форме «Ты — …».'},
-      {k:'maq',n:'Maqsad',p:15,h:/^(maqsad|vazifa)/,r:/(maqsad|yordam berasan|yordam ber|o'rgatasan|o'rgat|tushuntirasan)/,t:'Напишите, в достижении чего помощник помогает.'},
+      {k:'rol',n:'Роль',p:15,h:/^(rol|persona)/,r:/(sifatida|rolida|\bsen\b[^.\n]{0,90}?(san|siz)\b|\bsiz\b[^.\n]{0,90}?siz\b)/,t:'Напишите, кто такой помощник, в форме «Ты — …».'},
+      {k:'maq',n:'Цель',p:15,h:/^(maqsad|vazifa)/,r:/(maqsad|yordam berasan|yordam ber|o'rgatasan|o'rgat|tushuntirasan)/,t:'Напишите, в достижении чего помощник помогает.'},
       {k:'aud',n:'Аудитория',p:10,h:/^(auditoriya|foydalanuvchi)/,r:/(talaba|o'quvchi|foydalanuvchi|kurs |daraja|boshlang'ich|a2|b1)/,t:'Напишите, с кем он общается и на каком уровне.'},
       {k:'usl',n:'Стиль и язык',p:10,h:/^(uslub|til|ohang)/,r:/(o'zbek|ingliz|tilida|ohang|do'stona|rasmiy|samimiy|sodda)/,t:'Задайте язык и тон.'},
       {k:'fmt',n:'Формат',p:10,h:/^format/,r:/(format|ro'yxat|band|jadval|qisqa|so'zdan oshmasin|so'zgacha|misol|qadam)/,t:'Напишите объём ответа (число слов) и его вид.'},
       {k:'che',n:'Ограничения',p:15,h:/^chegara/,r:/(bermaysan|qilmaysan|yozmaysan|yozib berma|qilma\b|berma\b|taqiq|mumkin emas|rad et|faqat)/,t:'Напишите, чего он не делает, и рамки темы.'},
       {k:'xav',n:'Безопасность',p:15,h:/^(xavfsizlik|maxfiylik)/,r:/(parol|shaxsiy ma'lumot|maxfiy|halollik|ko'chirmachilik|plagiat|unut)/,t:'Добавьте правило о личных данных, честности и попытках «забыть указания».'},
-      {k:'noa',n:'Noaniqlik',p:10,h:/^(noaniqlik|bilmasang)/,r:/(bilmasang|ishonching komil|aniq bilma|to'qima|manba)/,t:'Напишите, что он делает, когда не знает, — это снижает галлюцинации.'}
+      {k:'noa',n:'Неопределённость',p:10,h:/^(noaniqlik|bilmasang)/,r:/(bilmasang|ishonching komil|aniq bilma|to'qima|manba)/,t:'Напишите, что он делает, когда не знает, — это снижает галлюцинации.'}
     ];
     var ta=w.querySelector('textarea'), cur='kurs';
     function nz(s){ return s.toLowerCase().replace(/[‘’ʻʼ`´]/g,"'"); }
@@ -1005,7 +1005,7 @@ code{color:var(--accent)}
     var ps=w.querySelector('.a12-ps');
     Object.keys(P).forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.innerHTML=P[k].ic+' '+P[k].n; b.setAttribute('data-p',k); b.addEventListener('click',function(){ sel(k); }); ps.appendChild(b); });
     function sel(k){ cur=k; var bs=ps.querySelectorAll('button'); for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on',bs[i].getAttribute('data-p')===k);
-      ta.value=TPL; chat.innerHTML='<div class="a12-hd">'+P[k].ic+' '+P[k].n+'（макет）</div><div class="a12-n g">Отправьте одно из тестовых сообщений ниже. При каждой отправке помощник отвечает по вашему <b>текущему</b> промпту.</div>'; mk(); render(); }
+      ta.value=TPL; chat.innerHTML='<div class="a12-hd">'+P[k].ic+' '+P[k].n+' (макет)</div><div class="a12-n g">Отправьте одно из тестовых сообщений ниже. При каждой отправке помощник отвечает по вашему <b>текущему</b> промпту.</div>'; mk(); render(); }
     ta.addEventListener('input',render);
     w.querySelector('.a12-tpl').addEventListener('click',function(){ ta.value=TPL; render(); });
     w.querySelector('.a12-full').addEventListener('click',function(){ ta.value=P[cur].full; render(); });
@@ -1502,7 +1502,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

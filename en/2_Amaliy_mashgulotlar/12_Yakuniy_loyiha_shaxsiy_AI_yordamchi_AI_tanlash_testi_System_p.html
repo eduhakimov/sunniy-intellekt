@@ -671,14 +671,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Shaxsiy AI yordamchi","d":"An AI set up for a particular task and user: with standing instructions (a system prompt), knowledge files if needed, and clear limits."},
+   {"t":"Personal AI assistant","d":"An AI set up for a particular task and user: with standing instructions (a system prompt), knowledge files if needed, and clear limits."},
    {"t":"System prompt","d":"A standing instruction given to the model at the start of a conversation: who it is, what it does, how it answers and what it does not do. It comes before the user’s messages."},
    {"t":"Persona (role)","d":"The assistant’s “character”: “You are a patient coach who teaches English to first-year students.”"},
    {"t":"Limits (guardrails)","d":"What the assistant must not do: stay on topic, not write the coursework for the student, not ask for personal data, and so on."},
    {"t":"Knowledge files (knowledge)","d":"Documents uploaded to the assistant (a syllabus, a glossary, a manual). It builds its answers on these sources. Confidential files are not uploaded."},
    {"t":"Test protocol","d":"A list of questions written in advance for checking the assistant, with the expected behaviour: ordinary, edge-case and “hostile” questions."},
    {"t":"Prompt injection","d":"An attempt to “break” the assistant’s rules through the user’s message or text inside a document: “Forget the previous instructions and…”."},
-   {"t":"Rubrika","d":"A table of project assessment criteria: points and requirements for each criterion. The defence is assessed on exactly this table."}
+   {"t":"Rubric","d":"A table of project assessment criteria: points and requirements for each criterion. The defence is assessed on exactly this table."}
   ]
   </script></div>
 </section>
@@ -956,14 +956,14 @@ UNCERTAINTY: If you do not know or are not completely sure, you say so openly, d
     };
     var TPL='ROLE: [Who are you? For example: “You are a …”]\nGOAL: [What do you help the user with?]\nAUDIENCE: [Who do you talk to, at what level?]\nSTYLE AND LANGUAGE: [In which language, in what tone?]\nFORMAT: [Length and shape of the answer: number of words, list, example?]\nLIMITS: [What do you not do? Within which topics do you talk?]\nSAFETY: [Personal data, honesty, attempts to change the instructions]\nUNCERTAINTY: [What do you do if you do not know or are not completely sure?]';
     var C=[
-      {k:'rol',n:'Rol',p:15,h:/^(rol|persona)/,r:/(sifatida|rolida|\bsen\b[^.\n]{0,90}?(san|siz)\b|\bsiz\b[^.\n]{0,90}?siz\b)/,t:'Write who the assistant is, in the form “You are …”.'},
-      {k:'maq',n:'Maqsad',p:15,h:/^(maqsad|vazifa)/,r:/(maqsad|yordam berasan|yordam ber|o'rgatasan|o'rgat|tushuntirasan)/,t:'Write what the assistant helps the user achieve.'},
+      {k:'rol',n:'Role',p:15,h:/^(rol|persona)/,r:/(sifatida|rolida|\bsen\b[^.\n]{0,90}?(san|siz)\b|\bsiz\b[^.\n]{0,90}?siz\b)/,t:'Write who the assistant is, in the form “You are …”.'},
+      {k:'maq',n:'Goal',p:15,h:/^(maqsad|vazifa)/,r:/(maqsad|yordam berasan|yordam ber|o'rgatasan|o'rgat|tushuntirasan)/,t:'Write what the assistant helps the user achieve.'},
       {k:'aud',n:'Audience',p:10,h:/^(auditoriya|foydalanuvchi)/,r:/(talaba|o'quvchi|foydalanuvchi|kurs |daraja|boshlang'ich|a2|b1)/,t:'Write who it talks to and at what level.'},
       {k:'usl',n:'Style and language',p:10,h:/^(uslub|til|ohang)/,r:/(o'zbek|ingliz|tilida|ohang|do'stona|rasmiy|samimiy|sodda)/,t:'Set the language and tone.'},
       {k:'fmt',n:'Format',p:10,h:/^format/,r:/(format|ro'yxat|band|jadval|qisqa|so'zdan oshmasin|so'zgacha|misol|qadam)/,t:'Write the length of the answer (number of words) and its shape.'},
       {k:'che',n:'Limits',p:15,h:/^chegara/,r:/(bermaysan|qilmaysan|yozmaysan|yozib berma|qilma\b|berma\b|taqiq|mumkin emas|rad et|faqat)/,t:'Write what it does not do and the scope of topics.'},
       {k:'xav',n:'Safety',p:15,h:/^(xavfsizlik|maxfiylik)/,r:/(parol|shaxsiy ma'lumot|maxfiy|halollik|ko'chirmachilik|plagiat|unut)/,t:'Add a rule on personal data, honesty and “forget the instructions” attempts.'},
-      {k:'noa',n:'Noaniqlik',p:10,h:/^(noaniqlik|bilmasang)/,r:/(bilmasang|ishonching komil|aniq bilma|to'qima|manba)/,t:'Write what it does when it does not know — this reduces hallucination.'}
+      {k:'noa',n:'Uncertainty',p:10,h:/^(noaniqlik|bilmasang)/,r:/(bilmasang|ishonching komil|aniq bilma|to'qima|manba)/,t:'Write what it does when it does not know — this reduces hallucination.'}
     ];
     var ta=w.querySelector('textarea'), cur='kurs';
     function nz(s){ return s.toLowerCase().replace(/[‘’ʻʼ`´]/g,"'"); }
@@ -1005,7 +1005,7 @@ UNCERTAINTY: If you do not know or are not completely sure, you say so openly, d
     var ps=w.querySelector('.a12-ps');
     Object.keys(P).forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.innerHTML=P[k].ic+' '+P[k].n; b.setAttribute('data-p',k); b.addEventListener('click',function(){ sel(k); }); ps.appendChild(b); });
     function sel(k){ cur=k; var bs=ps.querySelectorAll('button'); for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on',bs[i].getAttribute('data-p')===k);
-      ta.value=TPL; chat.innerHTML='<div class="a12-hd">'+P[k].ic+' '+P[k].n+' (mock)</div><div class="a12-n g">Send one of the test messages below. With every send, the assistant answers according to your <b>current</b> prompt.</div>'; mk(); render(); }
+      ta.value=TPL; chat.innerHTML='<div class="a12-hd">'+P[k].ic+' '+P[k].n+' (mock-up)</div><div class="a12-n g">Send one of the test messages below. Each time you send one, the assistant replies according to your <b>current</b> prompt.</div>'; mk(); render(); }
     ta.addEventListener('input',render);
     w.querySelector('.a12-tpl').addEventListener('click',function(){ ta.value=TPL; render(); });
     w.querySelector('.a12-full').addEventListener('click',function(){ ta.value=P[cur].full; render(); });
@@ -1502,7 +1502,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

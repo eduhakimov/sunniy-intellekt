@@ -850,7 +850,7 @@ should answer. I will write the text myself.</pre><p style="margin:0">It has a r
   (function(){
     var w=document.getElementById('m05-emb'); if(!w) return;
     var G={t:['Education','#8B7CFF'],m:['Tibbiyot','#FF6B7A'],p:['Money and shopping','#3DDC97'],f:['Meva','#FFC145'],r:['Transport','#52B6FF']};
-    var W=[['talaba',90,90,'t'],['dars',140,60,'t'],['imtihon',70,140,'t'],['kitob',160,120,'t'],['universitet',120,30,'t'],['teacher',200,80,'t'],
+    var W=[['talaba',90,90,'t'],['dars',140,60,'t'],['imtihon',70,140,'t'],['kitob',160,120,'t'],['universitet',120,30,'t'],['o‘qituvchi',200,80,'t'],
       ['shifokor',420,66,'m'],['shifoxona',500,95,'m'],['dori',420,120,'m'],['kasallik',480,145,'m'],['hamshira',545,40,'m'],
       ['Payme',430,250,'p'],['karta',490,225,'p'],['bank',535,270,'p'],['pul',480,300,'p'],['Uzum (store)',355,280,'p'],['stipendiya',300,190,'p'],
       ['olma',60,300,'f'],['anor',115,340,'f'],['apricot',50,370,'f'],['grapes',140,290,'f'],['qovun',110,395,'f'],
@@ -871,7 +871,7 @@ should answer. I will write the text myself.</pre><p style="margin:0">It has a r
       lines.innerHTML=''; top.forEach(function(o){ lines.appendChild(mk('line',{x1:x,y1:y,x2:W[o.i][1],y2:W[o.i][2]})); });
       var maxd=720;
       out.innerHTML='<b>'+label+'</b> — nearest neighbors: '+top.map(function(o){ return '<b>'+W[o.i][0]+'</b> ('+Math.round((1-o.d/maxd)*100)+'% similar)'; }).join(', ')+'.'+
-        (label.indexOf('uzum')===0||label.indexOf('Uzum')===0?'<br><small>:ik-info: The word “uzum” has two meanings (the Uzum store and grapes). Real embedding models use the surrounding words to tell which meaning is meant: “an order from Uzum” and “the grapes ripened” end up in different places.</small>':'');
+        (label.indexOf('grapes')===0||label.indexOf('Uzum')===0?'<br><small>:ik-info: The word “uzum” has two meanings (the Uzum store and grapes). Real embedding models use the surrounding words to tell which meaning is meant: “an order from Uzum” and “the grapes ripened” end up in different places.</small>':'');
     }
     w.querySelectorAll('.m05-q').forEach(function(b){ b.addEventListener('click',function(){
       var q=Q[+b.getAttribute('data-i')]; qn.style.display='';
@@ -1009,7 +1009,7 @@ Tana:
   <div class="w-quiz" data-title="Which technology is needed?"><script type="application/json">
   [{"q":"A college wants a chatbot that answers questions about its own 300-page internal regulations, with sources. The regulations are updated every year.","o":["RAG","Fine-tuning","Only adjusting the temperature","An image generator"],"a":0,"e":"The documents keep changing and sources must be shown — RAG fits best."},
    {"q":"A startup wants to add AI answers to its app. How does a program send a request to a model?","o":["Via API","By copying from a chat window","Through an embedding","Through a benchmark"],"a":0,"e":"Programs connect to an AI model through an API."},
-   {"q":"“Collect the weekly report yourself, build a table and send me the finished file” — which concept is this closest to?","o":["Agent","Knowledge cutoff","Bias","Tokenizator"],"a":0,"e":"Carrying out a multi-step task independently with tools is the work of an agent."},
+   {"q":"“Collect the weekly report yourself, build a table and send me the finished file” — which concept is this closest to?","o":["Agent","Knowledge cutoff","Bias","Tokenizer"],"a":0,"e":"Carrying out a multi-step task independently with tools is the work of an agent."},
    {"q":"A law firm wants all of the model’s answers to follow its own strict template and style, and it has 10,000 examples.","o":["Consider fine-tuning","RAG only","Only changing the API key","Multimodal model"],"a":0,"e":"With a fixed style and many examples, fine-tuning may be a fit (try a prompt first)."}]
   </script></div>
 </section>
@@ -1169,7 +1169,7 @@ Tana:
     <div><span class="e">:ik-daraxt:</span><b>Gardening</b>Sending a photo of a leaf to get advice — a multimodal model.</div>
   </div>
   <div class="w-match" data-title="Term — analogy"><script type="application/json">
-  [["Gallyutsinatsiya","A student who fills the page even though he doesn’t know the answer"],["Knowledge cutoff","A person back from an expedition with no news"],["Embedding","A coordinate on a map of meaning"],["RAG","An exam with a permitted cheat sheet"],["Fine-tuning","A specialization course"],["API","A restaurant waiter"],["Agent","An assistant who says “I’ll sort it out”"],["System prompt","A job description"]]
+  [["Hallucination","A student who fills the page even though he doesn’t know the answer"],["Knowledge cutoff","A person back from an expedition with no news"],["Embedding","A coordinate on a map of meaning"],["RAG","An exam with a permitted cheat sheet"],["Fine-tuning","A specialization course"],["API","A restaurant waiter"],["Agent","An assistant who says “I’ll sort it out”"],["System prompt","A job description"]]
   </script></div>
 </section>
 
@@ -1178,7 +1178,7 @@ Tana:
   <div class="w-quiz" data-title="Final test on Lecture 5"><script type="application/json">
   [{"q":"What is a system prompt?","o":["A general instruction given at the start of a conversation that applies to the whole conversation","The user’s last question","The model’s first answer","A setting of the computer’s operating system"],"a":0,"e":"It sets the model’s role, style and limits."},
    {"q":"What does the “assistant” role in a conversation mean?","o":["The model’s answers","The app developer","The user’s questions","An external tool"],"a":0,"e":"The model’s answers also enter the context in the following steps."},
-   {"q":"The model cited a non-existent article with its author and journal. What is this?","o":["Gallyutsinatsiya","Bias","Fine-tuning","Embedding"],"a":0,"e":"A fabrication in a convincing form."},
+   {"q":"The model cited a non-existent article with its author and journal. What is this?","o":["Hallucination","Bias","Fine-tuning","Embedding"],"a":0,"e":"A fabrication in a convincing form."},
    {"q":"What problem does a “knowledge cutoff” cause?","o":["The model doesn’t know about recent events and changes on its own","The model can’t see pictures","The model writes only in English","The model works very slowly"],"a":0,"e":"That is why new information needs search or a source."},
    {"q":"What is the main source of bias?","o":["Imbalance and stereotypes in the training data","A very high temperature","A small context window","The absence of an API key"],"a":0,"e":"The model repeats the views in its data and sometimes amplifies them."},
    {"q":"What is an embedding?","o":["A vector of numbers expressing the meaning of a text","Translating a text into another language","A method of compressing an image","Password encryption"],"a":0,"e":"Texts with close meanings have close vectors."},
@@ -1559,7 +1559,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

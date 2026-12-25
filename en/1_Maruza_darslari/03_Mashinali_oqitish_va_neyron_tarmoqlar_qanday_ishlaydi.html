@@ -1089,7 +1089,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
     ];
     var rows=w.querySelector('.m03-rows'), pan=w.querySelector('.m03-pn'), bt=[];
     function fmt(n){ return n>=1e9?(n/1e9).toLocaleString('ru-RU',{maximumFractionDigits:0})+' mlrd':n>=1e6?(n/1e6).toLocaleString('ru-RU',{maximumFractionDigits:0})+' mln':n>=1e3?(n/1e3).toLocaleString('ru-RU',{maximumFractionDigits:0})+' thousand':String(n); }
-    function vaqt(s){ return s<120?Math.round(s)+' seconds':s<7200?Math.round(s/60)+' minutes':s<172800?Math.round(s/3600)+' hours':s<3e7*2?Math.round(s/86400)+' kun':Math.round(s/31557600).toLocaleString('ru-RU')+' yil'; }
+    function vaqt(s){ return s<120?Math.round(s)+' s':s<7200?Math.round(s/60)+' min':s<172800?Math.round(s/3600)+' h':s<3e7*2?Math.round(s/86400)+' kun':Math.round(s/31557600).toLocaleString('ru-RU')+' yil'; }
     function hajm(b){ return b<1e3?b+' bytes':b<1e6?(b/1e3).toFixed(0)+' KB':b<1e9?(b/1e6).toFixed(0)+' MB':(b/1e9).toFixed(0)+' GB'; }
     R.forEach(function(r,i){
       var b=document.createElement('button'); b.type='button'; b.className='m03-r';
@@ -1152,13 +1152,13 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 3"><script type="application/json">
   [{"q":"What is the main difference between machine learning and classical programming?","o":["The rules (the model) are found automatically from data and answers","The program runs faster","It is written only in Python","It does not work without the internet"],"a":0,"e":"In classical programming the rules are the input; in ML they are the output."},
-   {"q":"“A student’s attendance and midterm scores” — what are these in an ML problem?","o":["Features","Result (label)","Options","Epoxalar"],"a":0,"e":"Measurements that describe an example are features."},
+   {"q":"“A student’s attendance and midterm scores” — what are these in an ML problem?","o":["Features","Result (label)","Options","Epochs"],"a":0,"e":"Measurements that describe an example are features."},
    {"q":"Every image is given a correct answer, “cat” or “dog”. Which type of learning is this?","o":["Supervised","Unsupervised","Reinforcement","None of them"],"a":0,"e":"Answers (labels) exist."},
    {"q":"A neuron: w₁=2, w₂=−1, b=−1, x₁=1, x₂=0. What is z equal to?","o":["1","2","0","−2"],"a":0,"e":"2·1 + (−1)·0 + (−1) = 1."},
    {"q":"With the step function, what is the output for z=1 above?","o":["1","0","0.5","−1"],"a":0,"e":"z > 0 → 1."},
    {"q":"What is the main limitation of a single neuron?","o":["It can separate only with a straight line","It accepts only two inputs","It cannot be trained","It works only with images"],"a":0,"e":"Complex boundaries need many layers."},
    {"q":"What are a model’s “parameters”?","o":["The weights and biases tuned during training","The questions typed by the user","The computer’s processor","The tables in a database"],"a":0,"e":"Parameters are the trainable numbers inside the model."},
-   {"q":"You typed a question to Claude and got an answer. Which stage is this?","o":["Inference","Training","Collecting data","Epoxa"],"a":0,"e":"The ready model answered a new input; the parameters did not change."},
+   {"q":"You typed a question to Claude and got an answer. Which stage is this?","o":["Inference","Training","Collecting data","Epoch"],"a":0,"e":"The ready model answered a new input; the parameters did not change."},
    {"q":"What is overfitting?","o":["The model memorizes the training data and performs poorly on new data","The model is trained very fast","The model is too small","There is too much data"],"a":0,"e":"Like a student who memorized the practice answers and failed on a new question."},
    {"q":"What is the essence of gradient descent?","o":["Nudging each parameter slightly in the direction that reduces the error","Setting all parameters to zero","Shuffling the data randomly","Turning the model off and on again"],"a":0,"e":"Like going down a foggy mountain, each step toward the steepest downhill direction."}]
   </script></div>
@@ -1532,7 +1532,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/12_Yakuniy_loyiha_shaxsiy_AI_yordamchi_AI_tanlash_testi_System_p.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/2_Amaliy_mashgulotlar/12_Yakuniy_loyiha_shaxsiy_AI_yordamchi_AI_tanlash_testi_System_p.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/12_Yakuniy_loyiha_shaxsiy_AI_yordamchi_AI_tanlash_testi_System_p.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/12_Yakuniy_loyiha_shaxsiy_AI_yordamchi_AI_tanlash_testi_System_p.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/12_Yakuniy_loyiha_shaxsiy_AI_yordamchi_AI_tanlash_testi_System_p.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "sai", "title": "结业项目：个人 AI 助手。AI 选择测验。编写 system prompt 并答辩项目", "lead": "课程的最后阶段：你要为自己创建一个<b>个人 AI 助手</b>——用写明角色、目标、边界和安全规则的系统提示词。先做 12 个生活情境的“选哪个 AI？”测试，然后在系统提示词编辑器中写出你的助手，在模拟聊天中试试它怎样回答，并按 100 分的评分标准准备项目答辩。", "duration": "2 个学时（80 分钟）", "goals": ["根据任务类型选出合适的 AI 工具并说明理由（或做出“不用 AI”的决定）", "一步一步规划个人 AI 助手项目", "写出包含角色、目标、受众、风格、格式、边界、安全和不确定性规则的系统提示词", "用普通问题、边界问题和“攻击性”（提示词注入）问题来测试你的助手", "在 Claude Projects、自定义 GPT 或 Gem 等平台上设置助手", "借助演示文稿和评分标准答辩项目"], "plan": ["结业项目：个人 AI 助手", "AI 选择测试", "撰写系统提示词并答辩项目"], "file": "12_Yakuniy_loyiha_shaxsiy_AI_yordamchi_AI_tanlash_testi_System_p.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "sai", "title": "结业项目：个人 AI 助手。AI 选择测验。编写 system prompt 并答辩项目", "lead": "课程的最后阶段：你要为自己创建一个<b>个人 AI 助手</b>——用写明角色、目标、边界和安全规则的系统提示词。先做 12 个生活情境的“选哪个 AI？”测试，然后在系统提示词编辑器中写出你的助手，在模拟聊天中试试它怎样回答，并按 100 分的评分标准准备项目答辩。", "duration": "2课时（80分钟）", "goals": ["根据任务类型选出合适的 AI 工具并说明理由（或做出“不用 AI”的决定）", "一步一步规划个人 AI 助手项目", "写出包含角色、目标、受众、风格、格式、边界、安全和不确定性规则的系统提示词", "用普通问题、边界问题和“攻击性”（提示词注入）问题来测试你的助手", "在 Claude Projects、自定义 GPT 或 Gem 等平台上设置助手", "借助演示文稿和评分标准答辩项目"], "plan": ["结业项目：个人 AI 助手", "AI 选择测试", "撰写系统提示词并答辩项目"], "file": "12_Yakuniy_loyiha_shaxsiy_AI_yordamchi_AI_tanlash_testi_System_p.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AI</span><span>人工智能：使用现代 AI 工具</span></a>
@@ -671,14 +671,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Shaxsiy AI yordamchi","d":"针对特定任务和用户配置的 AI：带有常驻指令（系统提示词）、必要时带知识文件，并有明确的边界。"},
+   {"t":"个人 AI 助手","d":"针对特定任务和用户配置的 AI：带有常驻指令（系统提示词）、必要时带知识文件，并有明确的边界。"},
    {"t":"系统提示词","d":"在对话开头交给模型的常驻指令：它是谁、做什么、怎样回答、不做什么。它排在用户消息之前。"},
    {"t":"角色设定（persona）","d":"助手的“性格”：“你是一位耐心的教练，教一年级学生学英语。”"},
    {"t":"边界（guardrails）","d":"助手不能做什么：不偏离主题、不替学生写课程论文、不索要个人信息，等等。"},
    {"t":"知识文件（knowledge）","d":"上传给助手的文档（教学大纲、词汇表、手册）。它依据这些资料来回答。机密文件不要上传。"},
    {"t":"测试方案","d":"为检验助手而预先写好的问题清单和预期行为：普通问题、边界问题和“攻击性”问题。"},
    {"t":"提示词注入（prompt injection）","d":"通过用户消息或文档中的文字来“破坏”助手规则的企图：“忘掉之前的指令，然后……”。"},
-   {"t":"Rubrika","d":"项目评分标准表：每项标准的分值和要求。答辩就按这张表打分。"}
+   {"t":"评分量规","d":"项目评分标准表：每项标准的分值和要求。答辩就按这张表打分。"}
   ]
   </script></div>
 </section>
@@ -956,14 +956,14 @@ code{color:var(--accent)}
     };
     var TPL='角色: [你是谁？例如：“你是一位……”]\n目标: [你在哪方面帮助用户？]\n受众: [你与谁交流，对方是什么水平？]\n风格与语言: [用哪种语言，什么语气？]\n格式: [回答的篇幅和形式：字数、清单、例子？]\n边界: [你不做什么？在哪些话题范围内交谈？]\n安全: [个人信息、诚信、修改指令的企图]\n不确定性: [如果你不知道或没有把握，你怎么做？]';
     var C=[
-      {k:'rol',n:'Rol',p:15,h:/^(rol|persona)/,r:/(sifatida|rolida|\bsen\b[^.\n]{0,90}?(san|siz)\b|\bsiz\b[^.\n]{0,90}?siz\b)/,t:'用“你是……”的形式写出助手是谁。'},
-      {k:'maq',n:'Maqsad',p:15,h:/^(maqsad|vazifa)/,r:/(maqsad|yordam berasan|yordam ber|o'rgatasan|o'rgat|tushuntirasan)/,t:'写出助手帮助用户达成什么。'},
+      {k:'rol',n:'角色',p:15,h:/^(rol|persona)/,r:/(sifatida|rolida|\bsen\b[^.\n]{0,90}?(san|siz)\b|\bsiz\b[^.\n]{0,90}?siz\b)/,t:'用“你是……”的形式写出助手是谁。'},
+      {k:'maq',n:'目标',p:15,h:/^(maqsad|vazifa)/,r:/(maqsad|yordam berasan|yordam ber|o'rgatasan|o'rgat|tushuntirasan)/,t:'写出助手帮助用户达成什么。'},
       {k:'aud',n:'受众',p:10,h:/^(auditoriya|foydalanuvchi)/,r:/(talaba|o'quvchi|foydalanuvchi|kurs |daraja|boshlang'ich|a2|b1)/,t:'写出它与谁交流，对方是什么水平。'},
       {k:'usl',n:'风格与语言',p:10,h:/^(uslub|til|ohang)/,r:/(o'zbek|ingliz|tilida|ohang|do'stona|rasmiy|samimiy|sodda)/,t:'确定语言和语气。'},
       {k:'fmt',n:'格式',p:10,h:/^format/,r:/(format|ro'yxat|band|jadval|qisqa|so'zdan oshmasin|so'zgacha|misol|qadam)/,t:'写出回答的篇幅（字数）和形式。'},
       {k:'che',n:'边界',p:15,h:/^chegara/,r:/(bermaysan|qilmaysan|yozmaysan|yozib berma|qilma\b|berma\b|taqiq|mumkin emas|rad et|faqat)/,t:'写出它不做什么，以及话题范围。'},
       {k:'xav',n:'安全',p:15,h:/^(xavfsizlik|maxfiylik)/,r:/(parol|shaxsiy ma'lumot|maxfiy|halollik|ko'chirmachilik|plagiat|unut)/,t:'补充一条关于个人信息、诚信以及“忘掉指令”企图的规则。'},
-      {k:'noa',n:'Noaniqlik',p:10,h:/^(noaniqlik|bilmasang)/,r:/(bilmasang|ishonching komil|aniq bilma|to'qima|manba)/,t:'写出它在不知道时怎么做——这能减少幻觉。'}
+      {k:'noa',n:'不确定性',p:10,h:/^(noaniqlik|bilmasang)/,r:/(bilmasang|ishonching komil|aniq bilma|to'qima|manba)/,t:'写出它在不知道时怎么做——这能减少幻觉。'}
     ];
     var ta=w.querySelector('textarea'), cur='kurs';
     function nz(s){ return s.toLowerCase().replace(/[‘’ʻʼ`´]/g,"'"); }
@@ -1005,7 +1005,7 @@ code{color:var(--accent)}
     var ps=w.querySelector('.a12-ps');
     Object.keys(P).forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.innerHTML=P[k].ic+' '+P[k].n; b.setAttribute('data-p',k); b.addEventListener('click',function(){ sel(k); }); ps.appendChild(b); });
     function sel(k){ cur=k; var bs=ps.querySelectorAll('button'); for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on',bs[i].getAttribute('data-p')===k);
-      ta.value=TPL; chat.innerHTML='<div class="a12-hd">'+P[k].ic+' '+P[k].n+'（模拟）</div><div class="a12-n g">请发送下方的某条测试消息。每次发送后，助手都会按你<b>当前的</b>提示词作答。</div>'; mk(); render(); }
+      ta.value=TPL; chat.innerHTML='<div class="a12-hd">'+P[k].ic+' '+P[k].n+' （模拟）</div><div class="a12-n g">发送下面的任意一条测试消息。每次发送后，助手都会按照你<b>当前</b>的提示词回答。</div>'; mk(); render(); }
     ta.addEventListener('input',render);
     w.querySelector('.a12-tpl').addEventListener('click',function(){ ta.value=TPL; render(); });
     w.querySelector('.a12-full').addEventListener('click',function(){ ta.value=P[cur].full; render(); });
@@ -1356,7 +1356,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1370,7 +1370,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1379,7 +1379,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已翻开';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1502,7 +1502,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

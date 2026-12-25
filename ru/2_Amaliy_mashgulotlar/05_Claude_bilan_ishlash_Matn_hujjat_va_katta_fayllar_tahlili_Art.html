@@ -775,12 +775,12 @@ code{color:var(--accent)}
   <h3>Плохой промпт и хороший промпт</h3>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Плохой промпт</h4><pre class="code">Сократи этот файл.</pre><p style="margin:0">Для кого? Какого объёма? Какую часть? В каком формате? Результат — общий текст, который нельзя проверить.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Хороший промпт</h4><pre class="code">Men 1-kurs talabasiman, ertaga seminar.
-3-bobni 150 so‘zda qisqartir: 5 ta band,
-har bandda sahifa raqami. Oxirida
-seminarda berilishi mumkin bo‘lgan
-3 ta savol yoz. Faqat hujjatdagi
-ma’lumotdan foydalan.</pre><p style="margin:0">Роль, цель, объём, формат, ограничение по источникам — всё есть.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Хороший промпт</h4><pre class="code">Я студент 1-го курса, завтра семинар.
+Сократи 3-ю главу до 150 слов: 5 пунктов,
+в каждом пункте номер страницы. В конце
+напиши 3 вопроса, которые могут
+задать на семинаре. Используй только
+сведения из документа.</pre><p style="margin:0">Роль, цель, объём, формат, ограничение по источникам — всё есть.</p></div>
   </div>
 
   <h3>Полезные «рецепты» работы с документом</h3>
@@ -901,10 +901,10 @@ ma’lumotdan foydalan.</pre><p style="margin:0">Роль, цель, объём,
             ['Какой газ выделяется в результате фотосинтеза?',['Kislorod','Metan','Углекислый газ','Ammiak'],0]];
     var Q2=Q1.concat([['Какого цвета пигмент хлорофилл?',['Зелёный','Красный','Синий','Чёрный'],0],['Что служит источником энергии для фотосинтеза?',['Солнечный свет','Соль в почве','Shamol','Лунный свет'],0]]);
     function quizHTML(q){ return q.map(function(x,i){ return '<div class="a05-qz" data-a="'+x[2]+'"><p>'+(i+1)+'. '+x[0]+'</p>'+x[1].map(function(o,j){return '<button type="button" data-j="'+j+'">'+o+'</button>';}).join('')+'</div>'; }).join('')+'<p class="a05-sc" style="font-weight:700;margin:6px 0 0"></p>'; }
-    function quizCode(q){ return '<!DOCTYPE html>\n<html lang="uz">\n<head><meta charset="utf-8"><title>Тест по фотосинтезу</title></head>\n<body>\n  <h2>Фотосинтез — тест (вопросов: '+q.length+')</h2>\n  <div id="test"></div>\n  <script>\n    const savollar = [\n'+q.map(function(x){return '      { q: "'+x[0]+'", javob: "'+x[1][0]+'" },';}).join('\n')+'\n    ];\n    // ... кнопки и подсчёт баллов для каждого вопроса\n  </scr'+'ipt>\n</body>\n</html>'; }
+    function quizCode(q){ return '<!DOCTYPE html>\n<html lang="uz">\n<head><meta charset="utf-8"><title>Тест по фотосинтезу</title></head>\n<body>\n  <h2>Фотосинтез — тест (вопросов: '+q.length+')</h2>\n  <div id="test"></div>\n  <script>\n    const savollar = [\n'+q.map(function(x){return '      { q: "'+x[0]+'", ответ: "'+x[1][0]+'" },';}).join('\n')+'\n    ];\n    // ... кнопки и подсчёт баллов для каждого вопроса\n  </scr'+'ipt>\n</body>\n</html>'; }
     var TB='<table class="a05-tb"><thead><tr><th>Статья</th><th>Сум / мес.</th></tr></thead><tbody>'+
       [['Стипендия (доход)',0],['Yotoqxona',0],['Питание',0],['Транспорт',0],['Интернет и телефон',0]].map(function(r,i){return '<tr><td>'+r[0]+'</td><td><input type="number" min="0" step="10000" data-i="'+i+'"></td></tr>';}).join('')+
-      '<tr><th>Остаток</th><th class="a05-q">—</th></tr></tbody></table><p style="font-size:.82rem;color:var(--text-2);margin:8px 0 0">Введите числа сами — остаток считается автоматически. (Небольшая программа внутри артефакта.)</p>';
+      '<tr><th>Остаток</th><th class="a05-q">—</th></tr></tbody></table><p style="font-size:.82rem;color:var(--text-2);margin:8px 0 0">Введите числа сами — остаток посчитается автоматически. (Небольшая программа внутри Artifact.)</p>';
     var SVG='<svg viewBox="0 0 320 250" style="width:100%;max-width:420px" role="img" aria-label="Ma’ruza rejasi diagrammasi"><g font-family="Inter,sans-serif" font-size="12">'+
       ['Введение: пример из жизни','Основные понятия','Примеры и упражнения','Итоги и тест'].map(function(t,i){var y=10+i*60;return '<rect x="40" y="'+y+'" width="240" height="40" rx="10" fill="none" stroke="#A78BFA" stroke-width="2"/><text x="160" y="'+(y+25)+'" text-anchor="middle" fill="currentColor">'+(i+1)+'. '+t+'</text>'+(i<3?'<path d="M160 '+(y+40)+' v16" stroke="#2DD4BF" stroke-width="2"/><path d="M155 '+(y+51)+' l5 6 l5 -6" fill="none" stroke="#2DD4BF" stroke-width="2"/>':'');}).join('')+'</g></svg>';
     var P={
@@ -938,7 +938,7 @@ ma’lumotdan foydalan.</pre><p style="margin:0">Роль, цель, объём,
       function finish(){
         var id=p.k+(p.k==='quiz'?(++ver.quiz):''), a={ttl:p.ttl,kind:p.k};
         if(p.k==='quiz'){ var q=ver.quiz>1?Q2:Q1; a.html=quizHTML(q); a.code=quizCode(q); a.v=ver.quiz; a.note='В настоящем Claude код артефакта полный, и им можно поделиться по ссылке через Publish.'; w.querySelector('[data-p=quiz]').disabled=true; w.querySelector('[data-p=quiz2]').disabled=(ver.quiz>1); }
-        if(p.k==='table'){ a.html=TB; a.code='<table>\n  <tr><td>Стипендия</td><td><input type="number"></td></tr>\n  ...\n</table>\n<script>\n  // остаток = доход - (общежитие + питание + транспорт + интернет)\n</scr'+'ipt>'; a.note='Артефакт-таблицу можно расширять запросами вроде «добавь столбец» или «нарисуй диаграмму».'; w.querySelector('[data-p=table]').disabled=true; }
+        if(p.k==='table'){ a.html=TB; a.code='<table>\n  <tr><td>Стипендия</td><td><input type="number"></td></tr>\n  ...\n</table>\n<script>\n  // qoldiq = daromad - (yotoqxona + ovqat + transport + internet)\n</scr'+'ipt>'; a.note='Артефакт-таблицу можно расширять запросами вроде «добавь столбец» или «нарисуй диаграмму».'; w.querySelector('[data-p=table]').disabled=true; }
         if(p.k==='svg'){ a.html=SVG; a.code=SVG.replace(/></g,'>\n<'); a.note='SVG — векторное изображение: его можно увеличивать без потери качества. Но это не фотография!'; w.querySelector('[data-p=svg]').disabled=true; }
         arts[id]=a;
         var c=document.createElement('button'); c.type='button'; c.className='a05-card'; c.innerHTML='<span class="a05-ic">'+(p.k==='svg'?'SVG':p.k==='table'?'TBL':'&lt;/&gt;')+'</span><span><b>'+p.ttl+(a.v?' (v'+a.v+')':'')+'</b><small>'+p.typ+' · нажмите, чтобы открыть</small></span>';
@@ -1112,7 +1112,7 @@ ma’lumotdan foydalan.</pre><p style="margin:0">Роль, цель, объём,
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
   [{"q":"Какая модель в семействе Claude сбалансированная для повседневной работы?","o":["Sonnet","Haiku","Opus","Flash"],"a":0,"e":"Haiku — быстрая, Sonnet — сбалансированная, Opus — самая мощная. Flash относится к семейству Gemini."},
    {"q":"Что такое Artifact?","o":["Самостоятельный результат, создаваемый в панели рядом с чатом: страница, тест, таблица, диаграмма, код","Платный тариф Claude","Загруженный PDF-файл","История чатов"],"a":0,"e":"Artifact можно редактировать, просматривать его версии и делиться им."},
-   {"q":"На что похожи инструкции проекта (instructions)?","o":["Постоянный системный промпт","Разовый вопрос","Parolga","Имя файла"],"a":0,"e":"Они автоматически учитываются в каждом чате проекта."},
+   {"q":"На что похожи инструкции проекта (instructions)?","o":["Постоянный системный промпт","Разовый вопрос","К паролю","Имя файла"],"a":0,"e":"Они автоматически учитываются в каждом чате проекта."},
    {"q":"Как лучше всего повысить надёжность конспекта длинного PDF?","o":["Требовать для каждого пункта номер страницы и цитату и проверять выборочно","Сделать конспект длиннее","Выбрать другой стиль","Загрузить файл дважды"],"a":0,"e":"Привязка к источнику и проверка — главная защита от галлюцинаций."},
    {"q":"Что произойдёт, если попросить у Claude фотореалистичное изображение (по состоянию на 2026 год)?","o":["Он сообщит, что не создаёт изображения, и может предложить описание или SVG/промпт","Он создаст изображение","Создаст видео","Аккаунт блокируется"],"a":0,"e":"Генерация изображений есть в таких инструментах, как ChatGPT, Gemini, Copilot."}]
   </script></div>
@@ -1486,7 +1486,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

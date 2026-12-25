@@ -676,7 +676,7 @@ code{color:var(--accent)}
    {"t":"Augmentation","d":"AI raises the employee’s productivity, but the human runs the work. For example, AI writes a draft and the journalist edits it."},
    {"t":"Deepfake","d":"“Deep learning” + “fake”: a fake video, picture or voice made or altered with the help of AI, in which a person appears to do something they never did."},
    {"t":"Voice cloning","d":"Artificially reproducing a person’s voice from a short recording of it. Used in fraud for the “call from a relative”."},
-   {"t":"Dezinformatsiya","d":"False information that is spread deliberately. A mistaken piece of information spread without knowing is called misinformation."},
+   {"t":"Disinformation","d":"False information that is spread deliberately. A mistaken piece of information spread without knowing is called misinformation."},
    {"t":"Social engineering","d":"Not a technical break-in but a way of deceiving through a person’s emotions (fear, haste, trust)."},
    {"t":"Bias / unfairness","d":"AI systematically giving unfair results toward certain groups. It usually comes from unevenness in the training data."},
    {"t":"Copyright","d":"The author’s right to use, reproduce and distribute a work. Disputes continue over AI training and over works created by AI."},
@@ -794,7 +794,7 @@ code{color:var(--accent)}
      {t:"Video call · work",d:"You work in accounting. The “director” asks on a video call to transfer 50 million soum to a new account today for a confidential deal and says “don’t tell anyone”. The camera quality is low, and the director hardly moves his head.",a:0,
       k:["Secrecy + urgency + a new account — a dangerous combination","Little head movement — so the deepfake doesn’t distort the face","Very similar to the Hong Kong case","The right action: call the director back on a known number, a second-signature procedure"]},
      {t:"Audio · podcast",d:"A 2-hour podcast by a well-known scientist is on his official YouTube channel. The voice has laughter, pauses, corrections of his own mistakes and a natural debate with the interlocutor.",a:1,
-      k:["An official channel","Signs of natural speech: pauses, laughter, self-correction","Long and consistent — hard to fake","But a reminder: an “official” channel can also be hacked — if there is an unusual claim, check"]},
+      k:["Official channel","Signs of natural speech: pauses, laughter, self-correction","Long and consistent — hard to fake","But a reminder: an “official” channel can also be hacked — if there is an unusual claim, check"]},
      {t:"Video · TikTok",d:"A 12-second cut video with a politician’s “sensational statement”. The frame is blurry, the voice sounds slightly “metallic”, but no full video or other source was found.",a:2,
       k:["A very short fragment cut off from its context","The quality is low — hard to analyze","Only one source","Verdict: cannot be determined; look for the full video and a reliable media report; do not share"]}
     ];
@@ -916,7 +916,7 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">A practical takeaway for the student</span><p>Before using an AI-created picture or text commercially, read the tool’s terms of use; do not copy a living artist’s style with “exactly like …”; if your work has AI help, declare it (Lecture 12).</p></div>
 
   <div class="w-match" data-title="Problem and example"><script type="application/json">
-  [["Bias","A face-recognition system makes more errors on some groups"],["Privacy","An employee uploads confidential code to an open chatbot"],["Copyright","A newspaper sues an AI company for training on its articles without permission"],["Dezinformatsiya","An AI-made fake explosion picture briefly drops the stock market"],["Social engineering","A fraudster asks for money through fear, saying “it’s urgent”"]]
+  [["Bias","A face-recognition system makes more errors on some groups"],["Privacy","An employee uploads confidential code to an open chatbot"],["Copyright","A newspaper sues an AI company for training on its articles without permission"],["Disinformation","An AI-made fake explosion picture briefly drops the stock market"],["Social engineering","A fraudster asks for money through fear, saying “it’s urgent”"]]
   </script></div>
 </section>
 
@@ -1424,7 +1424,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

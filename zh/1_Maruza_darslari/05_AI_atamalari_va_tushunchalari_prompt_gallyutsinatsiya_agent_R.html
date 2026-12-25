@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/05_AI_atamalari_va_tushunchalari_prompt_gallyutsinatsiya_agent_R.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/1_Maruza_darslari/05_AI_atamalari_va_tushunchalari_prompt_gallyutsinatsiya_agent_R.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/1_Maruza_darslari/05_AI_atamalari_va_tushunchalari_prompt_gallyutsinatsiya_agent_R.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/1_Maruza_darslari/05_AI_atamalari_va_tushunchalari_prompt_gallyutsinatsiya_agent_R.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/05_AI_atamalari_va_tushunchalari_prompt_gallyutsinatsiya_agent_R.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "sai", "title": "AI 术语与概念：提示词、幻觉、智能体、RAG", "lead": "“提示词（prompt）”“幻觉”“RAG”“智能体”“embedding”……每一篇 AI 文章、每一个视频和招聘启事里都充满了这些词。这一讲用三步来学习最重要的术语：<b>通俗定义 → 生活类比 → 示例</b>。学完后，你会得到一份涵盖 70 多个术语、可搜索的 <b>AI 词汇表</b>，还能亲眼看到词语如何分布在“语义地图”上，以及 RAG 是如何工作的。", "duration": "2 个学时（80 分钟）", "goals": ["解释什么是提示词、系统提示词和对话结构（system / user / assistant 角色），并用例子说明", "说明什么是幻觉、偏见（bias）和知识截止日期（knowledge cutoff），以及如何避免它们的影响", "用生活类比解释多模态模型、embedding 和向量检索", "区分智能体、RAG、微调（fine-tuning）和 API，并选出适合不同任务的方案", "在词汇表中查到 AI 文章和新闻里出现的 70 多个术语，并用自己的话解释", "开始编写你自己的个人 AI 词汇表"], "plan": ["提示词、系统提示词与对话结构", "幻觉、偏见（bias）与知识截止日期（knowledge cutoff）", "多模态模型、embedding 与向量检索", "智能体、RAG、微调（fine-tuning）与 API"], "file": "05_AI_atamalari_va_tushunchalari_prompt_gallyutsinatsiya_agent_R.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "sai", "title": "AI 术语与概念：提示词、幻觉、智能体、RAG", "lead": "“提示词（prompt）”“幻觉”“RAG”“智能体”“embedding”……每一篇 AI 文章、每一个视频和招聘启事里都充满了这些词。这一讲用三步来学习最重要的术语：<b>通俗定义 → 生活类比 → 示例</b>。学完后，你会得到一份涵盖 70 多个术语、可搜索的 <b>AI 词汇表</b>，还能亲眼看到词语如何分布在“语义地图”上，以及 RAG 是如何工作的。", "duration": "2课时（80分钟）", "goals": ["解释什么是提示词、系统提示词和对话结构（system / user / assistant 角色），并用例子说明", "说明什么是幻觉、偏见（bias）和知识截止日期（knowledge cutoff），以及如何避免它们的影响", "用生活类比解释多模态模型、embedding 和向量检索", "区分智能体、RAG、微调（fine-tuning）和 API，并选出适合不同任务的方案", "在词汇表中查到 AI 文章和新闻里出现的 70 多个术语，并用自己的话解释", "开始编写你自己的个人 AI 词汇表"], "plan": ["提示词、系统提示词与对话结构", "幻觉、偏见（bias）与知识截止日期（knowledge cutoff）", "多模态模型、embedding 与向量检索", "智能体、RAG、微调（fine-tuning）与 API"], "file": "05_AI_atamalari_va_tushunchalari_prompt_gallyutsinatsiya_agent_R.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AI</span><span>人工智能：使用现代 AI 工具</span></a>
@@ -736,7 +736,7 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-match" data-title="为对话的各部分配对"><script type="application/json">
-  [["system","“你是为医学院校学生讲授拉丁语术语的老师”"],["user","“Cor 这个词是什么意思？”"],["assistant","“Cor 的意思是心脏。例如：cor pulmonale……”"],["Prompt","发给模型的全部请求与指令"],["上下文","系统提示词 + 历史记录 + 文件——模型能看到的全部内容"]]
+  [["system","“你是为医学院校学生讲授拉丁语术语的老师”"],["user","“Cor 这个词是什么意思？”"],["assistant","“Cor 的意思是心脏。例如：cor pulmonale……”"],["提示词（Prompt）","发给模型的全部请求与指令"],["上下文","系统提示词 + 历史记录 + 文件——模型能看到的全部内容"]]
   </script></div>
 </section>
 
@@ -850,7 +850,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m05-emb'); if(!w) return;
     var G={t:['教育','#8B7CFF'],m:['Tibbiyot','#FF6B7A'],p:['金钱与购物','#3DDC97'],f:['Meva','#FFC145'],r:['传输','#52B6FF']};
-    var W=[['talaba',90,90,'t'],['dars',140,60,'t'],['imtihon',70,140,'t'],['kitob',160,120,'t'],['universitet',120,30,'t'],['老师',200,80,'t'],
+    var W=[['talaba',90,90,'t'],['dars',140,60,'t'],['imtihon',70,140,'t'],['kitob',160,120,'t'],['universitet',120,30,'t'],['o‘qituvchi',200,80,'t'],
       ['shifokor',420,66,'m'],['shifoxona',500,95,'m'],['dori',420,120,'m'],['kasallik',480,145,'m'],['hamshira',545,40,'m'],
       ['Payme',430,250,'p'],['karta',490,225,'p'],['bank',535,270,'p'],['pul',480,300,'p'],['Uzum（商店）',355,280,'p'],['stipendiya',300,190,'p'],
       ['olma',60,300,'f'],['anor',115,340,'f'],['杏',50,370,'f'],['葡萄',140,290,'f'],['qovun',110,395,'f'],
@@ -871,7 +871,7 @@ code{color:var(--accent)}
       lines.innerHTML=''; top.forEach(function(o){ lines.appendChild(mk('line',{x1:x,y1:y,x2:W[o.i][1],y2:W[o.i][2]})); });
       var maxd=720;
       out.innerHTML='<b>'+label+'</b> — 最近的邻居： '+top.map(function(o){ return '<b>'+W[o.i][0]+'</b> ('+Math.round((1-o.d/maxd)*100)+'% 相似）'; }).join(', ')+'.'+
-        (label.indexOf('uzum')===0||label.indexOf('Uzum')===0?'<br><small>:ik-info: “uzum” 这个词有两个意思（Uzum 商店和葡萄）。真正的 embedding 模型会根据周围的词判断是哪个意思：“从 Uzum 下的订单”和“葡萄熟了”会落在不同的位置。</small>':'');
+        (label.indexOf('葡萄')===0||label.indexOf('Uzum')===0?'<br><small>:ik-info: “uzum” 这个词有两个意思（Uzum 商店和葡萄）。真正的 embedding 模型会根据周围的词判断是哪个意思：“从 Uzum 下的订单”和“葡萄熟了”会落在不同的位置。</small>':'');
     }
     w.querySelectorAll('.m05-q').forEach(function(b){ b.addEventListener('click',function(){
       var q=Q[+b.getAttribute('data-i')]; qn.style.display='';
@@ -1009,7 +1009,7 @@ Tana:
   <div class="w-quiz" data-title="需要哪种技术？"><script type="application/json">
   [{"q":"一所学院想要一个能依据自己 300 页内部规章回答问题并给出来源的聊天机器人。规章每年都会更新。","o":["RAG","Fine-tuning","只调整 temperature（温度）","图像生成器"],"a":0,"e":"文档不断变化，还需要给出来源——RAG 最合适。"},
    {"q":"一家初创公司想在自己的应用里加入 AI 回答。程序该怎样调用模型？","o":["通过 API","从聊天窗口复制","通过 embedding","通过基准测试（benchmark）"],"a":0,"e":"程序通过 API 连接 AI 模型。"},
-   {"q":"“自己汇总周报、做好表格，再把成品文件发给我”——这最接近哪个概念？","o":["Agent","知识截止日期（knowledge cutoff）","Bias","Tokenizator"],"a":0,"e":"借助工具独立完成多步骤任务，是智能体的工作。"},
+   {"q":"“自己汇总周报、做好表格，再把成品文件发给我”——这最接近哪个概念？","o":["代理（Agent）","知识截止日期（knowledge cutoff）","Bias","分词器"],"a":0,"e":"借助工具独立完成多步骤任务，是智能体的工作。"},
    {"q":"一家律师事务所希望模型的所有回答都采用自己严格的模板和风格，并且手头有 10 000 个样例。","o":["可以考虑微调（fine-tuning）","仅用 RAG","只更换 API 密钥","多模态模型"],"a":0,"e":"风格固定且样例很多时，微调可能合适（先用提示词试一试）。"}]
   </script></div>
 </section>
@@ -1169,7 +1169,7 @@ Tana:
     <div><span class="e">:ik-daraxt:</span><b>园艺</b>发一张叶片照片来获取建议——这就是多模态模型。</div>
   </div>
   <div class="w-match" data-title="术语——类比"><script type="application/json">
-  [["Gallyutsinatsiya","明明不会答，却把整页写满的学生"],["知识截止日期（knowledge cutoff）","结束探险回来、对新闻一无所知的人"],["Embedding","语义地图上的坐标"],["RAG","允许带小抄的考试"],["Fine-tuning","专业进修课程"],["API","餐厅服务员"],["Agent","说“我来搞定”的助手"],["系统提示词","岗位说明"]]
+  [["幻觉","明明不会答，却把整页写满的学生"],["知识截止日期（knowledge cutoff）","结束探险回来、对新闻一无所知的人"],["Embedding","语义地图上的坐标"],["RAG","允许带小抄的考试"],["Fine-tuning","专业进修课程"],["API","餐厅服务员"],["代理（Agent）","说“我来搞定”的助手"],["系统提示词","岗位说明"]]
   </script></div>
 </section>
 
@@ -1178,7 +1178,7 @@ Tana:
   <div class="w-quiz" data-title="第5讲总测验"><script type="application/json">
   [{"q":"什么是系统提示词？","o":["在对话开始时给出、对整个对话都有效的总体指令","用户的最后一个问题","模型的第一个回答","计算机操作系统的一项设置"],"a":0,"e":"它规定模型的角色、风格和限制。"},
    {"q":"对话中的“assistant”角色指什么？","o":["模型的回答","应用开发者","用户的问题","外部工具"],"a":0,"e":"模型的回答在之后的步骤中也会进入上下文。"},
-   {"q":"模型引用了一篇并不存在的文章，还给出作者和期刊。这是什么？","o":["Gallyutsinatsiya","Bias","Fine-tuning","Embedding"],"a":0,"e":"以可信的形式出现的杜撰。"},
+   {"q":"模型引用了一篇并不存在的文章，还给出作者和期刊。这是什么？","o":["幻觉","Bias","Fine-tuning","Embedding"],"a":0,"e":"以可信的形式出现的杜撰。"},
    {"q":"“知识截止日期”会带来什么问题？","o":["模型自己不知道最近发生的事件和变化","模型看不见图片","模型只会用英语写作","模型运行得非常慢"],"a":0,"e":"所以，对于新信息，需要搜索或提供来源。"},
    {"q":"偏见（bias）的主要来源是什么？","o":["训练数据中的不均衡和刻板印象","过高的 temperature（温度）","较小的上下文窗口","没有 API 密钥"],"a":0,"e":"模型会重复数据中的观点，有时还会放大它们。"},
    {"q":"什么是 embedding？","o":["表示文本含义的一组数字（向量）","把文本翻译成另一种语言","一种压缩图像的方法","密码加密"],"a":0,"e":"含义相近的文本，向量也相近。"},
@@ -1413,7 +1413,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1427,7 +1427,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1436,7 +1436,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已翻开';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1559,7 +1559,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

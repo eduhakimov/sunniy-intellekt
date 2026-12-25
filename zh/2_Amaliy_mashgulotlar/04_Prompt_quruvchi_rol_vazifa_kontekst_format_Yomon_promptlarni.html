@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "sai", "title": "提示词构建器：角色、任务、上下文、格式。修改糟糕的提示词。评估提示词质量", "lead": "今天是本课程最重要的训练器。在<b>提示词构建器</b>中，你把角色、任务、上下文、格式、示例、限制和语气分别写进各个字段，组装成完整的提示词；<b>提示词检查器</b>会按 0–100 分给它打分，并给出明确的建议。然后你要修正 6 条真实的“糟糕”提示词——每一条都会被自动检查——最后写出一份同组同学可以重复使用的<b>提示词模板</b>。", "duration": "2 个学时（80 分钟）", "goals": ["用提示词构建器组装出由 7 个部分组成的完整提示词，并把它复制到任何 AI 工具中", "迅速看出一条糟糕的提示词缺少什么（上下文、受众、格式、篇幅、含糊的词）", "修正 6 个不同领域的糟糕提示词，使检查器给出至少 70 分，并包含所有必备要素", "依据评分量表，分别评估提示词的质量和 AI 回答的质量", "用 A/B 方式比较两条提示词，并说明哪条更好", "写出带有 {占位符} 的提示词模板，让其他人也能重复使用"], "plan": ["提示词构建器：角色、任务、上下文、格式", "修正糟糕的提示词", "评估提示词质量"], "file": "04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "sai", "title": "提示词构建器：角色、任务、上下文、格式。修改糟糕的提示词。评估提示词质量", "lead": "今天是本课程最重要的训练器。在<b>提示词构建器</b>中，你把角色、任务、上下文、格式、示例、限制和语气分别写进各个字段，组装成完整的提示词；<b>提示词检查器</b>会按 0–100 分给它打分，并给出明确的建议。然后你要修正 6 条真实的“糟糕”提示词——每一条都会被自动检查——最后写出一份同组同学可以重复使用的<b>提示词模板</b>。", "duration": "2课时（80分钟）", "goals": ["用提示词构建器组装出由 7 个部分组成的完整提示词，并把它复制到任何 AI 工具中", "迅速看出一条糟糕的提示词缺少什么（上下文、受众、格式、篇幅、含糊的词）", "修正 6 个不同领域的糟糕提示词，使检查器给出至少 70 分，并包含所有必备要素", "依据评分量表，分别评估提示词的质量和 AI 回答的质量", "用 A/B 方式比较两条提示词，并说明哪条更好", "写出带有 {占位符} 的提示词模板，让其他人也能重复使用"], "plan": ["提示词构建器：角色、任务、上下文、格式", "修正糟糕的提示词", "评估提示词质量"], "file": "04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AI</span><span>人工智能：使用现代 AI 工具</span></a>
@@ -840,8 +840,8 @@ textarea.a04-in{min-height:70px}
       <div><label for="a04-rol" style="color:#A78BFA">角色 <small>——以谁的身份？</small></label><input class="a04-in" id="a04-rol" data-f="rol" placeholder="你是一位经验丰富的……"></div>
       <div><label for="a04-ohg" style="color:#2DD4BF">语气 <small>——什么风格？</small></label><input class="a04-in" id="a04-ohg" data-f="ohang" placeholder="亲切、正式、学术……"></div>
       <div class="full"><label for="a04-vaz" style="color:#F472B6">任务 * <small>——究竟要做什么？（用动词）</small></label><textarea class="a04-in" id="a04-vaz" data-f="vazifa" placeholder="……解释 / 编写 / 比较"></textarea></div>
-      <div class="full"><label for="a04-kon" style="color:#60A5FA">上下文 <small>——你是谁，为什么，给谁？</small></label><textarea class="a04-in" id="a04-kon" data-f="kontekst" placeholder="Men … ; natija … uchun kerak; auditoriya — …"></textarea></div>
-      <div><label for="a04-frm" style="color:#34D399">格式 <small>——样子和篇幅</small></label><textarea class="a04-in" id="a04-frm" data-f="format" placeholder="jadval: … | … ; 5 band; 80 so‘zgacha"></textarea></div>
+      <div class="full"><label for="a04-kon" style="color:#60A5FA">上下文 <small>——你是谁，为什么，给谁？</small></label><textarea class="a04-in" id="a04-kon" data-f="kontekst" placeholder="我是……；结果用于……；受众是……"></textarea></div>
+      <div><label for="a04-frm" style="color:#34D399">格式 <small>——样子和篇幅</small></label><textarea class="a04-in" id="a04-frm" data-f="format" placeholder="表格：… | … ；5 条；80 词以内"></textarea></div>
       <div><label for="a04-mis" style="color:#D97706">示例 <small>——样例（可选）</small></label><textarea class="a04-in" id="a04-mis" data-f="misol" placeholder="例如：……"></textarea></div>
       <div class="full"><label for="a04-che" style="color:#FB7185">限制 <small>——不要做什么，不要超出哪条界限</small></label><input class="a04-in" id="a04-che" data-f="cheklov" placeholder="不超过……；不要猜测；预留 [姓名] 空位"></div>
     </div>
@@ -883,7 +883,7 @@ textarea.a04-in{min-height:70px}
   <h3>测试用例：检查器会怎么打分？</h3>
   <div class="w-trials" data-title="先预测，再检验"><script type="application/json">
   [{"t":"有角色，但一切都含糊","task":"<p>在构建器中只填两个字段。角色：<i>“你是一位很棒的老师”</i>。任务：<i>“编写一份很棒的测验”</i>。</p>","predict":{"q":"分数会落在哪个范围？","o":["90–100","60–80","40 分以下","正好 50 分"],"a":2},"result":"大约 20–25 分，“较弱”。","why":"有任务和角色，但没有上下文、受众、格式、篇幅，而且“很棒”出现两次要扣分。提示词也不足 10 个词。"},
-   {"t":"加上篇幅之后","task":"<p>在上一条提示词的“格式”字段中加上<i>“10 个问题，每个 4 个选项”</i>。</p>","predict":{"q":"哪些检查项会变绿？","o":["只有“格式”","“格式”和“篇幅”","都不变","Ohang"],"a":1},"result":"“格式”和“篇幅”都变绿。","why":"“10 个问题”“4 个选项”——数字 + 单位（篇幅），以及关键词“选项”（格式）。"},
+   {"t":"加上篇幅之后","task":"<p>在上一条提示词的“格式”字段中加上<i>“10 个问题，每个 4 个选项”</i>。</p>","predict":{"q":"哪些检查项会变绿？","o":["只有“格式”","“格式”和“篇幅”","都不变","语气"],"a":1},"result":"“格式”和“篇幅”都变绿。","why":"“10 个问题”“4 个选项”——数字 + 单位（篇幅），以及关键词“选项”（格式）。"},
    {"t":"没有动词的任务","task":"<p>在“任务”字段里只写<i>“光合作用主题的笔记”</i>。</p>","predict":{"q":"“祈使动词”检查项会显示什么？","o":["✓——有“笔记”这个词","· ——没有找到祈使动词","会报错","分数变成 100"],"a":1},"result":"“祈使动词”检查项变灰（未找到）。","why":"“笔记”是名词。补上动词：“……<b>编写</b>笔记”。","more":"人能听懂这样的请求，但如果写明具体动作（编写、缩写、整理成表格），结果就变得可预测。"},
    {"t":"用关键词“作弊”","task":"<p>在“任务”字段里写：<i>“表格 正式 例如 只 5 个学生 写”</i>——写一个毫无意义、但关键词很多的句子。</p>","predict":{"q":"检查器会怎么做？","o":["察觉这是胡话，给 0 分","“找到”许多部分，给出高得多的分数","页面停止工作","自动纠正"],"a":1},"result":"分数明显上升。","why":"这就是基于规则的检查器的局限：它不理解含义。所以在 4.3 节里你要学会用评分量表评估结果。"}]
   </script></div>
@@ -1346,7 +1346,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1360,7 +1360,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1369,7 +1369,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已翻开';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1492,7 +1492,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

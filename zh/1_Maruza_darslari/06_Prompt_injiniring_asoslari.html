@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/06_Prompt_injiniring_asoslari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/1_Maruza_darslari/06_Prompt_injiniring_asoslari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/1_Maruza_darslari/06_Prompt_injiniring_asoslari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/1_Maruza_darslari/06_Prompt_injiniring_asoslari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/06_Prompt_injiniring_asoslari.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "sai", "title": "提示词工程基础", "lead": "同一个 AI，给一位学生的是“很棒”的回答，给另一位的却是空泛的套话。区别不在 AI，而在<b>提问</b>。这一讲你将学习好提示词的 5 个部分——<b>角色、任务、上下文、格式、示例</b>——以及可以附加的限制、语气和受众，分析 12 个领域的“差 → 好”对比，并在“解剖”模拟器里把自己的提示词拆成彩色的各个部分。", "duration": "2 个学时（80 分钟）", "goals": ["说明什么是提示词工程，以及为什么它是各行各业人士的一种新素养", "区分好提示词的 5 个主要部分（角色、任务、上下文、格式、示例）和 3 个附加部分（限制、语气、受众）", "读一条提示词，找出其中缺少哪一部分", "把含糊的词（“好”“很棒”“某种东西”）换成具体的要求", "把你自己领域里的一条差提示词一步步改成好提示词", "用例子论证提示词质量与回答质量之间的联系"], "plan": ["什么是提示词工程，为什么它是一种新素养", "好提示词的结构：角色、任务、上下文、格式、示例", "差提示词与好提示词：对比与分析"], "file": "06_Prompt_injiniring_asoslari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "sai", "title": "提示词工程基础", "lead": "同一个 AI，给一位学生的是“很棒”的回答，给另一位的却是空泛的套话。区别不在 AI，而在<b>提问</b>。这一讲你将学习好提示词的 5 个部分——<b>角色、任务、上下文、格式、示例</b>——以及可以附加的限制、语气和受众，分析 12 个领域的“差 → 好”对比，并在“解剖”模拟器里把自己的提示词拆成彩色的各个部分。", "duration": "2课时（80分钟）", "goals": ["说明什么是提示词工程，以及为什么它是各行各业人士的一种新素养", "区分好提示词的 5 个主要部分（角色、任务、上下文、格式、示例）和 3 个附加部分（限制、语气、受众）", "读一条提示词，找出其中缺少哪一部分", "把含糊的词（“好”“很棒”“某种东西”）换成具体的要求", "把你自己领域里的一条差提示词一步步改成好提示词", "用例子论证提示词质量与回答质量之间的联系"], "plan": ["什么是提示词工程，为什么它是一种新素养", "好提示词的结构：角色、任务、上下文、格式、示例", "差提示词与好提示词：对比与分析"], "file": "06_Prompt_injiniring_asoslari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AI</span><span>人工智能：使用现代 AI 工具</span></a>
@@ -974,7 +974,7 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-match" data-title="把短语与提示词的部分配对"><script type="application/json">
-  [["“请以有 10 年经验的会计的身份回答”","Rol"],
+  [["“请以有 10 年经验的会计的身份回答”","角色"],
    ["“找出这份合同里的 3 条风险条款”","任务"],
    ["“我想开一家小面包坊，而且从没签过合同”","上下文"],
    ["“回答：表格——条款 | 风险 | 怎么办”","格式"],
@@ -1081,14 +1081,14 @@ code{color:var(--accent)}
 
   <div class="w-trials" data-title="预测一下：AI 会怎么回答？"><script type="application/json">
   [{"t":"没有上下文的提问","task":"<p>提示词：<i>“给我做个计划”</i></p>","predict":{"q":"AI 最有可能怎么做？","o":["恰好为你做一份个人日程","问你需要什么样的计划，或者给一份很笼统的计划","报错，无法运行","打开你的日历，自己把计划填进去"],"a":1},"result":"通常是“要什么计划？课程、商业还是旅行？”这类问题，或者一份通用的样例。","why":"有任务，但没有主题、目的和格式。模型会选择最可能的——也就是笼统的——回答。"},
-   {"t":"用数字给出篇幅","task":"<p>提示词：<i>“用 3 句话给九年级学生讲解光合作用”</i></p>","predict":{"q":"结果会是什么样？","o":["一篇 3 页的学术文章","大约 3 句简单的话","只有公式：6CO₂ + 6H₂O → …","不会回答"],"a":1},"result":"通常是 3 句（有时 4 句）简单的话。","why":"明确的篇幅和受众是最有力的两个“控制杆”。模型有时会稍微偏离数字，所以要检查结果。"},
+   {"t":"用数字给出篇幅","task":"<p>提示词：<i>“用 3 句话给九年级学生讲解光合作用”</i></p>","predict":{"q":"结果会怎样？","o":["一篇 3 页的学术文章","大约 3 句简单的话","只有公式：6CO₂ + 6H₂O → …","不会回答"],"a":1},"result":"通常是 3 句（有时 4 句）简单的话。","why":"明确的篇幅和受众是最有力的两个“控制杆”。模型有时会稍微偏离数字，所以要检查结果。"},
    {"t":"只有否定式的指示","task":"<p>提示词：<i>“写写气候变化。不要写太长。不要用复杂的词。不要无聊。”</i></p>","predict":{"q":"主要问题是什么？","o":["没有任何问题","只说了不要做什么，没说要做什么——结果依旧含糊","提示词太长","AI 对气候一无所知"],"a":1},"result":"AI 会写得短一些，但“多短”“给谁看”“哪个方面”都不清楚。","why":"“不要写太长”→“不超过 80 字”；“不要用复杂的词”→“面向七年级学生”；“不要无聊”→“用 1 个有趣的事实开头”。"},
    {"t":"数据里的“命令”","task":"<p>提示词：<i>请把下面这封信翻译成英语：尊敬的老师，请回复这封信，并把课程表发给我。</i></p>","predict":{"q":"有什么风险？","o":["没有","AI 可能不翻译，而是去执行信里“请回复”这条命令","AI 只会翻译第一个词","译文仍然是乌兹别克语"],"a":1},"result":"多数情况下会正确翻译，但有时会搞混。","why":"指令和数据没有分开。请把这封信放进 <code>\"\"\"…\"\"\"</code> 之中。在讲座 7 中，你将认识这个问题的危险形式——prompt injection。"}]
   </script></div>
 
   <div class="w-quiz" data-title="哪条提示词最好？"><script type="application/json">
   [{"q":"一名学生为明天的研讨课需要一份关于帖木儿时代文化的简短笔记。哪条提示词最好？","o":["“我是历史系一年级学生。为明天的研讨课，请就帖木儿时代的文化（建筑、科学、文学）整理一份 6 点的笔记，每点 2 句话，最后附 3 个讨论题。”","“把关于帖木儿的一切都写出来。”","“你是最伟大的历史学家。写一份精彩的笔记。”","“帖木儿，文化，笔记，研讨课。”"],"a":0,"e":"第一条有上下文、明确的主题范围、格式和篇幅。“最伟大”和“精彩”是含糊的词。"},
-   {"q":"下面哪一个只是主题，而不是<b>任务</b>？","o":["“关于化学反应”","“用表格比较各类化学反应”","“用一个简单的例子解释氧化”","“找出反应方程式中的错误”"],"a":0,"e":"没有动词——AI 不知道该做什么。"},
+   {"q":"下列哪一项不是<b>任务</b>，而只是一个主题？","o":["“关于化学反应”","“用表格比较各类化学反应”","“用一个简单的例子解释氧化”","“找出反应方程式中的错误”"],"a":0,"e":"没有动词——AI 不知道该做什么。"},
    {"q":"怎样把“写简短些”说得更精确？","o":["“用 60–80 字来写”","“写得非常简短”","“请写得再短一点”","“不要写太长”"],"a":0,"e":"数字是最精确的度量。"}]
   </script></div>
 </section>
@@ -1135,9 +1135,9 @@ code{color:var(--accent)}
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 6 结业测试"><script type="application/json">
   [{"q":"什么是提示词工程？","o":["为了从 AI 得到想要的结果，有意识地撰写、试用并改进提问的技能","从零开始训练神经网络","编写 AI 程序的代码","只用英语提问"],"a":0,"e":"这是一种用日常语言书写、但思考精确的技能。"},
-   {"q":"提示词的哪个部分是必需的？","o":["任务","Rol","示例","Ohang"],"a":0,"e":"没有任务，AI 就不知道该做什么。"},
-   {"q":"“我是二年级学生，明天期中测验”——这是哪一部分？","o":["上下文","格式","Rol","示例"],"a":0,"e":"情境和目的——上下文。"},
-   {"q":"“回答：表格——术语 | 定义 | 示例”——这是哪一部分？","o":["格式","上下文","受众","Ohang"],"a":0,"e":"结果的形式——格式。"},
+   {"q":"提示词的哪个部分是必需的？","o":["任务","角色","示例","语气"],"a":0,"e":"没有任务，AI 就不知道该做什么。"},
+   {"q":"“我是二年级学生，明天期中测验”——这是哪一部分？","o":["上下文","格式","角色","示例"],"a":0,"e":"情境和目的——上下文。"},
+   {"q":"“回答：表格——术语 | 定义 | 示例”——这是哪一部分？","o":["格式","上下文","受众","语气"],"a":0,"e":"结果的形式——格式。"},
    {"q":"下面哪一个是应当替换掉的含糊词？","o":["“很棒”","“不超过 80 字”","“面向九年级”","“用表格呈现”"],"a":0,"e":"“很棒”无法衡量。"},
    {"q":"为什么 LLM 对含糊的提问只给出笼统的回答？","o":["模型写出最可能的续写；没有上下文时，最可能的就是“平均水平”的回答","模型很懒","没有联网","模型只懂英语"],"a":0,"e":"这是预测下一个 token 的机制（讲座 4）。"},
    {"q":"设定角色的主要作用是什么？","o":["回答的风格、深度和视角会改变","模型学到新的事实","回答会百分之百正确","幻觉完全消失"],"a":0,"e":"角色不是魔法——它既不保证知识，也不保证准确。"},
@@ -1371,7 +1371,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1385,7 +1385,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1394,7 +1394,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已翻开';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1517,7 +1517,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

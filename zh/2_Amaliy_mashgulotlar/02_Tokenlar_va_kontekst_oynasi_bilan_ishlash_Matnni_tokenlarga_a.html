@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "sai", "title": "使用 token 和上下文窗口。把文本拆分成 token。计算上下文窗口与费用", "lead": "在讲座中你已经了解了什么是 token。今天是计算日：我们把文本拆分成 token，比较乌兹别克语、俄语和英语，算一算一份 200 页的文档能否放进模型，并算出一个院系的 AI 机器人每月要花多少钱。所有计算都会自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["在教学用分词器和真实分词器中数出文本的 token 数，并算出“字符/token”和“token/词”的比值", "比较同一段文本在乌兹别克语（拉丁字母和西里尔字母）、俄语和英语中的 token 数，并解释差异的原因", "估算文档的大小（页 → 词 → token），并计算它能否放进给定的上下文窗口", "按示例价格，算出通过 API 运行的 AI 服务的日费用和月费用", "用数字论证降低费用的办法（精简提示词、RAG、限制输出）"], "plan": ["使用 token 与上下文窗口", "把文本拆分成 token", "计算上下文窗口与费用"], "file": "02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "sai", "title": "使用 token 和上下文窗口。把文本拆分成 token。计算上下文窗口与费用", "lead": "在讲座中你已经了解了什么是 token。今天是计算日：我们把文本拆分成 token，比较乌兹别克语、俄语和英语，算一算一份 200 页的文档能否放进模型，并算出一个院系的 AI 机器人每月要花多少钱。所有计算都会自动检查。", "duration": "2课时（80分钟）", "goals": ["在教学用分词器和真实分词器中数出文本的 token 数，并算出“字符/token”和“token/词”的比值", "比较同一段文本在乌兹别克语（拉丁字母和西里尔字母）、俄语和英语中的 token 数，并解释差异的原因", "估算文档的大小（页 → 词 → token），并计算它能否放进给定的上下文窗口", "按示例价格，算出通过 API 运行的 AI 服务的日费用和月费用", "用数字论证降低费用的办法（精简提示词、RAG、限制输出）"], "plan": ["使用 token 与上下文窗口", "把文本拆分成 token", "计算上下文窗口与费用"], "file": "02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AI</span><span>人工智能：使用现代 AI 工具</span></a>
@@ -671,7 +671,7 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Token","d":"模型处理的文本片段。在英语中约 4 个字符 ≈ 0.75 个词。"},
+   {"t":"记号（Token）","d":"模型处理的文本片段。在英语中约 4 个字符 ≈ 0.75 个词。"},
    {"t":"字符/token 比","d":"文本中的字符数除以 token 数。数值越大，这种语言对这个分词器来说就越“便宜”。"},
    {"t":"token/词 系数","d":"平均每个词对应多少个 token。用来快速估算体量（本课中：EN ≈ 1.3，RU ≈ 2.0，UZ ≈ 2.5——教学用数值）。"},
    {"t":"输入 token（input tokens）","d":"发送给模型的所有内容：system prompt、对话历史、文档、问题。"},
@@ -832,7 +832,7 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-quiz" data-title="任务 4. 关于 token 的推理"><script type="application/json">
-  [{"q":"下面几种意思相同的文本中，哪一种通常 token 最少？","o":["英语","乌兹别克语（拉丁字母）","乌兹别克语（西里尔字母）","Ruscha"],"a":0,"e":"因为分词器的词表主要是根据英语文本构建的。"},
+  [{"q":"下面几种意思相同的文本中，哪一种通常 token 最少？","o":["英语","乌兹别克语（拉丁字母）","乌兹别克语（西里尔字母）","俄语"],"a":0,"e":"因为分词器的词表主要是根据英语文本构建的。"},
    {"q":"在“字符/token”比值为 4.0 和 2.0 的两段文本中，哪一段对分词器来说更“便宜”？","o":["比值为 4.0 的","比值为 2.0 的","一样","这个比值不影响价格"],"a":0,"e":"每个 token 涵盖更多字符——同样的文本所需 token 更少。"},
    {"q":"一位学生复制了一份 30 页的 PDF 并粘贴到对话里，文本每一行后面都有多余的换行和空格。应该怎么做？","o":["先清理文本——多余的字符也算 token","什么都不用做——空格是免费的","把 PDF 转成图片总是更便宜","把文本全部转成大写字母"],"a":0,"e":"去掉不需要的字符能节省 token 和窗口空间。"},
    {"q":"如果乌兹别克语文本的 token 更多，下面哪种做法是不对的？","o":["破坏拼写，去掉撇号","只发送需要的那一部分","限制回答的长度","先要一份简短的摘要"],"a":0,"e":"不能为了省一点点而破坏规范书写——差别很小，损害却很大。"}]
@@ -1059,7 +1059,7 @@ code{color:var(--accent)}
   [{"q":"一份 20 页的英语文本（300 词/页，1.3 token/词）有多少个 token？","o":["7 800","6 000","4 615","78 000"],"a":0,"e":"20 × 300 × 1.3 = 7 800."},
    {"q":"计算上下文窗口时要把哪些内容加起来？","o":["System prompt + 文档 + 问题 + 回答","只有文档","只有问题和回答","只有系统提示词"],"a":0,"e":"单次请求中的所有 token 都必须放进窗口。"},
    {"q":"示例价格：输入 2 $ / 100 万。250 000 个输入 token 要花多少钱？","o":["0.5 $","5 $","500 $","0.05 $"],"a":0,"e":"250 000 × 2 / 1 000 000 = 0.5 $."},
-   {"q":"机器人的月费用比预期高得多。你首先检查什么？","o":["每次请求用掉多少输入 token（历史、文档、system prompt）","机器人的名字","减少学生人数","Temperaturani"],"a":0,"e":"通常“隐藏的”输入 token 才是主要开销。"},
+   {"q":"机器人的月费用比预期高得多。你首先检查什么？","o":["每次请求用掉多少输入 token（历史、文档、system prompt）","机器人的名字","减少学生人数","温度"],"a":0,"e":"通常“隐藏的”输入 token 才是主要开销。"},
    {"q":"为什么 RAG 能降低费用？","o":["每个问题只发送相关的片段，而不是整份文档","模型是免费运行的","回答的 token 不计费","上下文窗口变大"],"a":0,"e":"输入 token 会大幅减少。"}]
   </script></div>
 </section>
@@ -1286,7 +1286,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1300,7 +1300,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1309,7 +1309,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已翻开';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1432,7 +1432,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
