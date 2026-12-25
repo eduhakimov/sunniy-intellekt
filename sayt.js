@@ -19,7 +19,7 @@
     // Dars raqami -> YouTube video ID. Yangi video chiqqanda shu yerga bitta qator qo'shiladi.
     videolar: {},
     // Ustoz ovozidagi darslar (faqat o'zbekcha): audio/<kalit>.mp3 va .json bo'lsa, shu yerga qo'shiladi
-    audiolar: { m1: 1 },
+    audiolar: { m1: 1, m2: 1, m3: 1, m4: 1, m5: 1, m6: 1 },
     // ===== Kurs tuzilishi (boshqa kursga ko'chirilganda faqat shu qism o'zgaradi) =====
     forum: "sunniy-intellekt-vazifalari",
     rolNomi: "Sun’iy intellekt: zamonaviy AI vositalaridan foydalanish",
