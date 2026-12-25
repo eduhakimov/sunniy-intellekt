@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/04_Katta_til_modellari_LLM_va_tokenlar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/1_Maruza_darslari/04_Katta_til_modellari_LLM_va_tokenlar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/1_Maruza_darslari/04_Katta_til_modellari_LLM_va_tokenlar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/1_Maruza_darslari/04_Katta_til_modellari_LLM_va_tokenlar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/04_Katta_til_modellari_LLM_va_tokenlar.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "sai", "title": "大语言模型（LLM）与 token", "lead": "ChatGPT、Claude 或 Gemini 能瞬间为你写出一篇作文——仿佛在思考、在理解。其实在它们内部，只有一件简单、但规模极其庞大的事：<b>猜测下一个片段（token）</b>。在这节课里，你将亲自在模拟器中试验：大语言模型是如何“说话”的，文本是如何被拆分成 token 的，为什么乌兹别克语文本更贵，模型“记住”什么又忘记什么，以及为什么同一个问题每次的回答都不一样。", "duration": "2 个学时（80 分钟）", "goals": ["你能用自己的话解释：大语言模型（LLM）依据概率选择下一个 token 来生成文本", "你能通过例子说明什么是 token 和分词（tokenization），以及词、音节和 token 的区别", "你能解释为什么乌兹别克语文本比英语占用更多 token，以及这对价格、速度和质量有何影响", "你能解释什么是上下文窗口，以及为什么在长对话中模型会“忘记”之前的话", "你能预测温度、top-p 和 top-k 设置如何影响回答的准确性和多样性", "你能用事实驳斥关于 LLM 的常见误解（它“知道”、“记得”、“读互联网”）"], "plan": ["什么是 LLM：预测下一个 token 的模型", "token 与分词：为什么乌兹别克语文本占用更多 token", "上下文窗口与模型的“记忆”", "温度与采样：为什么每次回答都不一样"], "file": "04_Katta_til_modellari_LLM_va_tokenlar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "sai", "title": "大语言模型（LLM）与 token", "lead": "ChatGPT、Claude 或 Gemini 能瞬间为你写出一篇作文——仿佛在思考、在理解。其实在它们内部，只有一件简单、但规模极其庞大的事：<b>猜测下一个片段（token）</b>。在这节课里，你将亲自在模拟器中试验：大语言模型是如何“说话”的，文本是如何被拆分成 token 的，为什么乌兹别克语文本更贵，模型“记住”什么又忘记什么，以及为什么同一个问题每次的回答都不一样。", "duration": "2 个学时（80 分钟）", "goals": ["用自己的话解释：大语言模型（LLM）依据概率选择下一个 token 来生成文本", "通过例子说明什么是 token 和分词（tokenization），以及词、音节和 token 的区别", "解释为什么乌兹别克语文本比英语占用更多 token，以及这对价格、速度和质量有何影响", "解释什么是上下文窗口，以及为什么在长对话中模型会“忘记”之前的话", "预测温度、top-p 和 top-k 设置如何影响回答的准确性和多样性", "用事实驳斥关于 LLM 的常见误解（它“知道”、“记得”、“读互联网”）"], "plan": ["什么是 LLM：预测下一个 token 的模型", "token 与分词：为什么乌兹别克语文本占用更多 token", "上下文窗口与模型的“记忆”", "温度与采样：为什么每次回答都不一样"], "file": "04_Katta_til_modellari_LLM_va_tokenlar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AI</span><span>人工智能：使用现代 AI 工具</span></a>
@@ -659,18 +659,18 @@ code{color:var(--accent)}
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 4</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
-    <span class="chip">:ik-robot: <b>AI模拟器</b> · 提示词练习器</span>
-    <span class="chip">⚡ 猜下一个词</span>
+    <span class="chip">:ik-robot: <b>AI 模拟器</b> · 提示词训练器</span>
+    <span class="chip">⚡ 猜出下一个词</span>
   </div>
   <div class="num">04</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能用自己的话解释：大语言模型（LLM）依据概率选择下一个 token 来生成文本</li><li>你能通过例子说明什么是 token 和分词（tokenization），以及词、音节和 token 的区别</li><li>你能解释为什么乌兹别克语文本比英语占用更多 token，以及这对价格、速度和质量有何影响</li><li>你能解释什么是上下文窗口，以及为什么在长对话中模型会“忘记”之前的话</li><li>你能预测温度、top-p 和 top-k 设置如何影响回答的准确性和多样性</li><li>你能用事实驳斥关于 LLM 的常见误解（它“知道”、“记得”、“读互联网”）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划</h4><ol class="plan"><li>什么是 LLM：预测下一个 token 的模型</li><li>token 与分词：为什么乌兹别克语文本占用更多 token</li><li>上下文窗口与模型的“记忆”</li><li>温度与采样：为什么每次回答都不一样</li></ol></div></div><div class="pyto"><p>今天的课没有魔法——只有概率。在每个模拟器里，先自己猜，再检验“模型”。猜测正是 LLM 所做的事，所以今天你会当几分钟“语言模型”。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>用自己的话解释：大语言模型（LLM）依据概率选择下一个 token 来生成文本</li><li>通过例子说明什么是 token 和分词（tokenization），以及词、音节和 token 的区别</li><li>解释为什么乌兹别克语文本比英语占用更多 token，以及这对价格、速度和质量有何影响</li><li>解释什么是上下文窗口，以及为什么在长对话中模型会“忘记”之前的话</li><li>预测温度、top-p 和 top-k 设置如何影响回答的准确性和多样性</li><li>用事实驳斥关于 LLM 的常见误解（它“知道”、“记得”、“读互联网”）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划</h4><ol class="plan"><li>什么是 LLM：预测下一个 token 的模型</li><li>token 与分词：为什么乌兹别克语文本占用更多 token</li><li>上下文窗口与模型的“记忆”</li><li>温度与采样：为什么每次回答都不一样</li></ol></div></div><div class="pyto"><p>今天的课没有魔法——只有概率。在每个模拟器里，先自己猜，再检验“模型”。猜测正是 LLM 所做的事，所以今天你会当几分钟“语言模型”。</p></div></section>
 <div class="hook"><b class="q">你手机的键盘和你有什么不同？</b><p>在 Telegram 里输入“明天见面，时间是……”，键盘上方会出现“五点”“几点”“六点”之类的建议。键盘并不“理解”你——它只是记住了在数百万条消息里，哪个词后面最常跟着哪个词。现在想象这个键盘变得<b>大十亿倍</b>，并且在书籍、文章、代码和对话上训练过。它能逐词“建议”的不是一个词，而是一整篇作文、一段代码或一首诗。这就是大语言模型。它看起来多么聪明，又会犯多么粗糙的错误，都源自这个简单的机制。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回忆术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"大语言模型（LLM，large language model）","d":"在海量文本上训练出的神经网络。它的主要任务是预测给定文本之后出现哪个 token。ChatGPT、Claude、Gemini、Copilot、DeepSeek 都建立在这类模型之上。"},
    {"t":"token（词元）","d":"模型处理的最小文本片段：整个词、词的一部分、一个字符或标点符号。在英语中，平均 1 个 token ≈ 4 个字母 ≈ 0.75 个词。"},
@@ -805,7 +805,7 @@ code{color:var(--accent)}
   </script>
 
   <h3>为什么简单的预测看起来“聪明”？</h3>
-  <p>要想<b>准确</b>预测下一个词，模型被迫“吃透”很多东西：语法（否则词尾会出错）、事实（“首都是”之后是什么）、逻辑链（“因为”之后是原因），甚至文风（正式信函还是给朋友的短信）。所以，预测下一个 token 的模型能翻译、写代码、得出结论——尽管没有人单独教过它这些。</p>
+  <p>要想<b>准确地</b>预测下一个词，模型不得不“掌握”很多东西：语法（否则词尾会出错）、事实（“首都是——”后面接什么）、逻辑链条（“因为”后面跟着原因），甚至文体（正式信函还是发给朋友的短信）。因此，一个只是预测下一个 token 的模型能翻译、写代码、做推断，尽管这些事从没单独教过它。</p>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--ok)">:ik-ok: 凭这个机制而强大</h4><ul>
       <li>常见的知识（语法、著名事实、标准代码）——可靠。</li>
@@ -820,7 +820,7 @@ code{color:var(--accent)}
   </div>
 
   <h3>基础模型与助手模型</h3>
-  <p>只在互联网文本上训练的<b>基础模型</b>（base model）不会回答问题——它会<i>续写</i>文本。如果你说“写 3 个关于安集延的事实”，它可能接着写出一串测验题：“……并写 3 个关于纳曼干的事实”。我们使用的聊天机器人还经历了另外两个阶段：<b>指令微调</b>（instruction tuning）——在成千上万个“问题 → 好回答”的样例上训练，以及<b>基于人类评分的训练</b>（RLHF）——人们比较并给回答打分，模型学会像得分更高的那些回答一样去写。但内部机制不变：助手也是在预测下一个 token。</p>
+  <p>只用互联网文本训练的<b>基座模型</b>（base model）不会回答问题，它只会把文本<i>续写下去</i>。如果你说“写出关于安集延的 3 个事实”，它可能会接着列考题：“……再写出关于纳曼干的 3 个事实”。我们使用的聊天机器人还经过了两个阶段：<b>指令微调</b>（instruction tuning），即用成千上万条“问题 → 优质回答”样例训练；以及<b>基于人类评价的训练</b>（RLHF），即人们比较回答并打分，模型学着写出像高分回答那样的内容。但内部机制没有变：助手同样是在预测下一个 token。</p>
 
   <div class="callout info"><span class="ct">你知道吗？</span><p>现代的“会思考”的（reasoning）模型在回答之前，会先为自己写下一份很长的“草稿”——推理链。这些也是 token：模型先一个 token 一个 token 地写出解题思路，然后再给出最终答案。所以它们运行得更慢、消耗更多 token，但在难题上更准确。我们将在第 7 讲详细讨论。</p></div>
 
@@ -836,7 +836,7 @@ code{color:var(--accent)}
   <h2>token 与分词：为什么乌兹别克语文本占用更多 token</h2>
   <p class="lead-p">模型既看不到字母，也看不到词。它把文本拆成称为<b> token</b>的片段，并把每个片段变成数字。AI 服务的价格、速度和“记忆”也都以 token 来计量。</p>
 
-  <div class="callout def"><span class="ct">定义</span><p><strong>token</strong>是语言模型的最小文本单位：整个词（<code>the</code>）、词的一部分（<code>ing</code>、<code>lar</code>）、单个字符或标点符号。<strong>分词</strong>就是把文本拆成这样的片段，并给每个片段赋予它在词表中的序号（ID）。</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>Token（词元）</strong>是语言模型处理文本的最小单位：可以是整个单词（<code>the</code>）、单词的一部分（<code>ing</code>、<code>lar</code>）、单个字符或标点符号。<strong>分词</strong>就是把文本切成这样的片段，并给每个片段分配它在词表中的编号（ID）。</p></div>
 
   <p>为什么不按词来拆？如果每个词都是一个独立的 token，乌兹别克语中“kitob, kitoblar, kitoblarimiz, kitoblarimizdagi……”这样的数百万种形式就装不进词表。如果每个字母都是一个 token，文本会变得很长，模型也会很慢。所以选择了折中的办法：</p>
   <div class="table-wrap"><div class="cap">表 4.1。拆分文本的三种方式</div>
@@ -968,12 +968,12 @@ code{color:var(--accent)}
   </div>
 
   <div class="table-wrap"><div class="cap">表 4.2。占用大量 token 的实际后果</div>
-  <table><thead><tr><th>影响什么</th><th>怎样影响</th><th>给学生的建议</th></tr></thead><tbody>
+  <table><thead><tr><th>影响什么</th><th>如何进行</th><th>给学生的建议</th></tr></thead><tbody>
     <tr><td><b>价格</b>（API）</td><td>API 费用按 token 数收取：同样的含义用乌兹别克语要贵一些</td><td>在大批量自动化任务中，要事先计算价格（实践课 2）</td></tr>
     <tr><td><b>上下文窗口</b></td><td>乌兹别克语文档会更快把窗口填满</td><td>把长文档分段提供，或挑出主要部分</td></tr>
     <tr><td><b>速度</b></td><td>模型逐个生成 token——token 越多 = 等得越久</td><td>要求简短而精确的回答</td></tr>
     <tr><td><b>免费额度</b></td><td>聊天服务中的每日限额往往与 token 挂钩</td><td>不要复制粘贴不必要的长文本</td></tr>
-    <tr><td><b>质量</b></td><td>在数据少的语言里，语法和文风错误可能更多</td><td>阅读回答并修改；核对术语</td></tr>
+    <tr><td><b>形容词</b></td><td>在数据少的语言里，语法和文风错误可能更多</td><td>阅读回答并修改；核对术语</td></tr>
   </tbody></table></div>
 
   <div class="callout tip"><span class="ct">查看真实的分词器</span><p>OpenAI 在一个公开页面上展示了自己的分词器：<code>platform.openai.com/tokenizer</code> <span class="ai-logo" role="img" aria-label="ChatGPT (OpenAI)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span> （如果地址变了，请搜索“OpenAI tokenizer”）。把本课的句子放进去，与我们的教学用分词器比较。不同公司的模型使用不同的分词器，所以同一段文本的 token 数在 Claude、Gemini 和 ChatGPT 中略有差异。</p></div>
@@ -1088,7 +1088,7 @@ code{color:var(--accent)}
     <div class="card"><h4 style="margin-top:0">:ik-hujjat: 摘要</h4><p>有些应用会把旧的部分变成简短的摘要。细节可能会丢失。</p></div>
     <div class="card"><h4 style="margin-top:0">:ik-toxta: 停止</h4><p>出现提示“对话太长，请开启新对话”。具体行为因应用而异。</p></div>
   </div>
-  <div class="callout warn"><span class="ct">窗口大不等于什么都看得到</span><p>研究表明，在很长的上下文中，模型有时对<b>中间</b>的信息考虑得不如开头和结尾的好（英文文献中称为“lost in the middle”）。所以最重要的指令要写在提示词的开头或结尾。</p></div>
+  <div class="callout warn"><span class="ct">窗口大不等于什么都看得到</span><p>研究表明，在很长的上下文中，模型有时对<b>中间部分</b>信息的利用不如开头和结尾（英文文献中称为“lost in the middle”）。因此，最重要的指令要写在提示词的开头或结尾。</p></div>
 
   <h3>实用规则</h3>
   <ul>
@@ -1107,7 +1107,7 @@ code{color:var(--accent)}
 
   <div class="grid c3">
     <div class="feature"><div class="ic">T≈0</div><h4>低温度</h4><p>几乎总是选择概率最高的 token（这种方式称为“贪心”选择，greedy）。回答稳定、可重复，但可能很无聊。</p></div>
-    <div class="feature"><div class="ic">T≈0.7–1</div><h4>平均值</h4><p>平衡：主要是概率高的 token，但偶尔也有出人意料的选择。大多数聊天机器人在这个范围附近工作。</p></div>
+    <div class="feature"><div class="ic">T≈0.7–1</div><h4>中等</h4><p>平衡：主要是概率高的 token，但偶尔也有出人意料的选择。大多数聊天机器人在这个范围附近工作。</p></div>
     <div class="feature"><div class="ic">T&gt;1</div><h4>高温度</h4><p>概率较低的 token 也会经常出现：有创意、出人意料，但出现不合逻辑和错误回答的风险上升。</p></div>
   </div>
 
@@ -1185,7 +1185,7 @@ code{color:var(--accent)}
   <div class="callout note"><span class="ct">数学小提示（可选）</span><p>模型为每个 token 计算一个“原始分数”（logit）。这些分数除以温度，再用 <b>softmax</b> 函数转换为百分比：<code>p<sub>i</sub> = e<sup>z<sub>i</sub>/T</sup> / Σ e<sup>z<sub>j</sub>/T</sup></code>。T 小时，差距被放大（最强的 token“通吃”）；T 大时，差距缩小（分布变平）。</p></div>
 
   <div class="table-wrap"><div class="cap">表 4.4。什么任务用什么设置（大致建议）</div>
-  <table><thead><tr><th>任务</th><th>温度</th><th>原因</th></tr></thead><tbody>
+  <table><thead><tr><th>任务</th><th>温度</th><th>为什么</th></tr></thead><tbody>
     <tr><td>数学、事实、代码、提取数据（例如从文档中取出日期）</td><td>0 – 0.3</td><td>只有一个正确答案，“创意”只会碍事</td></tr>
     <tr><td>正式信函、摘要、翻译</td><td>0.3 – 0.7</td><td>需要自然的语言，但意思不能变</td></tr>
     <tr><td>一般对话、建议</td><td>0.7 – 1</td><td>生动、不重复，但合乎逻辑</td></tr>
@@ -1205,7 +1205,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
-  <div class="table-wrap"><table><thead><tr><th>错误认识</th><th>实际上</th><th>该怎么做</th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th>错误认识</th><th>实际情况</th><th>应该怎么做</th></tr></thead><tbody>
     <tr><td>“AI 通过在互联网上搜索来找到答案”</td><td>在普通模式下，模型只使用它训练时学到的知识和上下文。搜索是单独的工具（第 5 讲）</td><td>如果需要新信息，请打开搜索模式或自己提供来源</td></tr>
     <tr><td>“AI 会记住我”</td><td>模型只看得到上下文窗口里的内容；在新对话中它不知道你说过的旧话</td><td>重新输入重要信息，或使用记忆/项目功能</td></tr>
     <tr><td>“它写得很自信——所以是对的”</td><td>自信的语气取决于概率，而不是真相</td><td>根据来源核实事实</td></tr>
@@ -1232,7 +1232,7 @@ code{color:var(--accent)}
     <li>低温度——稳定；高温度——有创意但易出错；top-p/top-k 截掉荒唐的“尾巴”。</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">:ik-telefon:</span><b>键盘建议</b>你手机上的词语建议，是 LLM 的一个非常小的“亲戚”。</div>
+    <div><span class="e">:ik-telefon:</span><b>键盘联想</b>手机上的词语联想是 LLM 的一个很小的“亲戚”。</div>
     <div><span class="e">:ik-pul:</span><b>API 账单</b>使用 AI 服务的初创公司按 token 数付费——乌兹别克语的客户文本更贵。</div>
     <div><span class="e">:ik-chat:</span><b>长对话</b>“我一开始不是说过吗！”——说明那句话已经滑出了上下文窗口。</div>
     <div><span class="e">:ik-qalam:</span><b>诗歌与记账</b>写诗用高温度，做会计账目用低温度。</div>
@@ -1282,7 +1282,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>课程大纲中的自主学习主题：<b>“比较同一段文本在乌兹别克语、俄语和英语中的 token 数，并写出结论”</b>（4 学时）。</p>
+  <p>课程大纲中的自主学习题目：<b>“比较同一段文本的乌兹别克语、俄语和英语版本的 token 数量，并写出结论”</b>（4 学时）。</p>
   <ol class="num-list">
     <li>用乌兹别克语写出你所选方案中的文本，80–120 个词（不要让 AI 来写——自己写，或取自教材）。</li>
     <li>把它翻译成俄语和英语（可以使用 AI 翻译，但要检查并修改，并说明这一点）。</li>
@@ -1294,7 +1294,7 @@ code{color:var(--accent)}
   ["关于安集延市及其名胜的简短介绍","给朋友的一封信，讲述我被大学录取","学生宿舍规则（5–6 条）","通过 Payme 或 Click 缴纳水电费的指南","种植棉花的主要阶段","医院预约挂号的流程","在 Uzum Market 下单的指南","晨练的好处","诺鲁孜节的传统","通过 my.gov.uz 办理证明的流程","备考的 5 条建议","关于我最喜欢的一本书的简短书评"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（自主作业）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>三种语言的文本含义一致，符合篇幅要求</td><td>1</td></tr>
     <tr><td>在两种分词器中正确统计了 token、字符和词的数量，有表格和图表</td><td>2</td></tr>
     <tr><td>结论中有理有据地解释了原因和实际后果（价格、上下文）</td><td>1</td></tr>

@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "sai", "title": "温度与采样实验。概率与下一个 token 的选择。适用于创意任务和精确任务的设置", "lead": "今天你要掌握语言模型的“方向盘”。在模拟器里调整 temperature（温度）、top-p 和 top-k，对同一个请求各生成 10 个回答：你会亲眼看到什么时候回答完全一样，什么时候丰富多样，什么时候变得荒唐。然后你会手工计算概率，并学会为不同任务选择合适的设置。", "duration": "2 个学时（80 分钟）", "goals": ["你能通过实验展示 temperature、top-p 和 top-k 如何影响回答的多样性与质量", "你能解释从概率分布中随机选择 token（“轮盘赌”）是如何工作的", "你能用简单的计算求出 top-k 和 top-p 过滤之后剩下的概率，以及温度的影响", "你能为精确任务（计算、代码、事实）和创意任务（诗歌、口号、点子）有理有据地选择合适的设置", "当聊天应用没有设置项时，你能用提示词的措辞来控制“创造力”"], "plan": ["温度与采样实验", "概率与选择下一个 token", "适用于创意任务与精确任务的设置"], "file": "03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "sai", "title": "温度与采样实验。概率与下一个 token 的选择。适用于创意任务和精确任务的设置", "lead": "今天你要掌握语言模型的“方向盘”。在模拟器里调整 temperature（温度）、top-p 和 top-k，对同一个请求各生成 10 个回答：你会亲眼看到什么时候回答完全一样，什么时候丰富多样，什么时候变得荒唐。然后你会手工计算概率，并学会为不同任务选择合适的设置。", "duration": "2 个学时（80 分钟）", "goals": ["通过实验展示 temperature、top-p 和 top-k 如何影响回答的多样性与质量", "解释从概率分布中随机选择 token（“轮盘赌”）是如何工作的", "用简单的计算求出 top-k 和 top-p 过滤之后剩下的概率，以及温度的影响", "为精确任务（计算、代码、事实）和创意任务（诗歌、口号、点子）有理有据地选择合适的设置", "当聊天应用没有设置项时，你能用提示词的措辞来控制“创造力”"], "plan": ["温度与采样实验", "概率与选择下一个 token", "适用于创意任务与精确任务的设置"], "file": "03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AI</span><span>人工智能：使用现代 AI 工具</span></a>
@@ -664,12 +664,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能通过实验展示 temperature、top-p 和 top-k 如何影响回答的多样性与质量</li><li>你能解释从概率分布中随机选择 token（“轮盘赌”）是如何工作的</li><li>你能用简单的计算求出 top-k 和 top-p 过滤之后剩下的概率，以及温度的影响</li><li>你能为精确任务（计算、代码、事实）和创意任务（诗歌、口号、点子）有理有据地选择合适的设置</li><li>当聊天应用没有设置项时，你能用提示词的措辞来控制“创造力”</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划</h4><ol class="plan"><li>温度与采样实验</li><li>概率与选择下一个 token</li><li>适用于创意任务与精确任务的设置</li></ol></div></div><div class="pyto"><p>在模拟器里只有一条规则：<b>每次只调整一个滑块</b>。如果两个同时调整，你就无法知道到底是哪一个起了作用。这是一切科学实验的黄金法则。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>通过实验展示 temperature、top-p 和 top-k 如何影响回答的多样性与质量</li><li>解释从概率分布中随机选择 token（“轮盘赌”）是如何工作的</li><li>用简单的计算求出 top-k 和 top-p 过滤之后剩下的概率，以及温度的影响</li><li>为精确任务（计算、代码、事实）和创意任务（诗歌、口号、点子）有理有据地选择合适的设置</li><li>当聊天应用没有设置项时，你能用提示词的措辞来控制“创造力”</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划</h4><ol class="plan"><li>温度与采样实验</li><li>概率与选择下一个 token</li><li>适用于创意任务与精确任务的设置</li></ol></div></div><div class="pyto"><p>在模拟器里只有一条规则：<b>每次只调整一个滑块</b>。如果两个同时调整，你就无法知道到底是哪一个起了作用。这是一切科学实验的黄金法则。</p></div></section>
 <div class="hook"><b class="q">为什么同一个问题，AI 每次的回答都不一样？</b><p>两位同学用完全相同的话请 ChatGPT“写一首关于安集延的诗”。两人得到了不同的诗。接着他们问“2 + 2 等于几？”——两人得到的答案却一样。可见模型有时“有创意”，有时“很精确”。这种表现取决于设置和概率分布。今天你要亲手摆弄这些设置——还要把它们玩坏。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"采样（sampling）","d":"按概率随机选择下一个 token。概率为 30% 的 token，大约每 10 次尝试会出现 3 次。"},
    {"t":"温度（temperature）","d":"使分布更尖锐（T &lt; 1）或更平坦（T &gt; 1）。T = 0——始终选概率最高的 token。"},
@@ -693,7 +693,7 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">这些设置在哪里？</span><p>在普通的聊天应用（ChatGPT、Claude、Gemini、Copilot、DeepSeek）中，温度通常<b>看不到</b>——它是由开发者选定的。你可以在下面这些地方修改它（截至 2026 年；界面和可用性会变化，该服务能否在乌兹别克斯坦使用，请到官网的国家和地区列表中核实）：</p></div>
   <div class="table-wrap"><div class="cap">表 3.2. 可以用设置做实验的地方</div>
-  <table><thead><tr><th>工具</th><th>位置</th><th>说明</th></tr></thead><tbody>
+  <table><thead><tr><th>工具</th><th>应用场合</th><th>说明</th></tr></thead><tbody>
     <tr><td><span class="ai-logo" role="img" aria-label="Google Gemini"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#4285F4" fill-rule="evenodd" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span> Google AI Studio</td><td><code>aistudio.google.com</code>，右侧面板中的“Temperature”“Top P”等设置</td><td>用 Google 账号登录；面向开发者</td></tr>
     <tr><td><span class="ai-logo" role="img" aria-label="ChatGPT（OpenAI）"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span> OpenAI Playground</td><td><code>platform.openai.com</code> → Playground</td><td>需要 API 账号；可能需要付费</td></tr>
     <tr><td><span class="ai-logo" role="img" aria-label="Anthropic"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg></span> Claude Console (Anthropic)</td><td><code>platform.claude.com</code> → Workbench</td><td>需要 API 账号；Claude 的温度范围是 0–1</td></tr>
@@ -759,7 +759,7 @@ code{color:var(--accent)}
     <h4 style="margin-bottom:4px">:ik-maqsad: 模拟器任务（自动检查）</h4>
     <div class="a03-ch">
       <div data-c="c1">S1. “2 + 2 =”：找出能让 <b>10 个回答全都相同且正确</b> 的设置。</div>
-      <div data-c="c2">S2. “正式信函的开头”：<b>0 个错误</b>（没有随意的称呼），但至少有 <b>3 种不同的</b>回答。</div>
+      <div data-c="c2">S2.“正式信函的开头”：<b>0 处错误</b>（不能有非正式称呼），但至少要有 <b>3 种不同的</b>回答。</div>
       <div data-c="c3">S3. “咖啡馆名字的点子”：至少 <b>7 个不同的</b>名字，且 <b>0 个</b>荒唐的选项。</div>
       <div data-c="c4">S4. “玩坏它”：在任意请求上，10 个回答中至少出现 <b>4 个</b>错误或荒唐的回答。</div>
     </div>
@@ -1038,7 +1038,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"Top-k = 1 等同于哪种方式？","o":["贪心——始终选概率最高的 token","高温度","Top-p = 1","随机选择"],"a":0,"e":"只剩下一个 token——没有选择余地。"},
    {"q":"概率为 0.5 / 0.3 / 0.2。top-k = 2 之后，第一个 token 的概率是多少？","o":["0.625","0.5","0.8","0.375"],"a":0,"e":"0.5 / (0.5 + 0.3) = 0.625."},
    {"q":"温度升高时会发生什么？","o":["分布变平，低概率的 token 出现得更多","分布变得更尖锐","模型变快","上下文窗口变大"],"a":0,"e":"p^(1/T)：T 越大，差距越小。"},
@@ -1074,7 +1074,7 @@ code{color:var(--accent)}
   ["1）贷款：1200 万苏姆，24 个月，年利率 24%——大致计算每月还款额；2）从文本中提取 10 个日期（JSON）；3）逻辑谜题：3 个朋友和 3 种职业。","1）奖学金预算：每月开支表；2）把评论分为正面/负面/中性（6 条评论）；3）火车与公共汽车的时间问题。","1）棉花单产：3 块田的平均值和百分比变化；2）把申请书文本改写成正式文体；3）“谁在说谎”的谜题。","1）咖啡馆成本：由 5 种产品的价格求利润率；2）把 8 个问题按主题分组；3）钟表指针夹角的问题。","1）比较手机资费（3 种资费，2 种使用情形）；2）把地址拆分为“街道、门牌、城市”；3）关于年龄的逻辑题。","1）装修预算：房间面积和涂料用量；2）把消息标记为“垃圾信息 / 非垃圾信息”；3）排队问题（5 个人，若干条件）。","1）百分比问题：打折之后再打折；2）把 5 个英语句子正式翻译成乌兹别克语；3）数列的下一项。","1）路程问题：安集延—塔什干，速度与停靠时间；2）找出表格中最大的 3 个值并加以解释；3）棋盘上棋子的谜题。","1）水电燃气费：由用电和用气量计算每月金额；2）按小组对学生名单排序；3）“黑白帽子”逻辑题。","1）运动：跑步速度与卡路里；2）从简历中提取技能；3）过河问题（狼、羊、白菜）。","1）货币兑换（用示例汇率）与手续费；2）从新闻文本中提取 5W（谁、什么、哪里、何时、为什么）；3）日历问题（星期几）。","1）花园的树苗数量与间距；2）从 6 条商品评论中提取主要投诉；3）用天平在 9 枚硬币中找出假币。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（自主作业）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>每个任务的普通提示词和增强提示词（few-shot + 逐步）都构造正确</td><td>2</td></tr>
     <tr><td>每条提示词都运行了 3 次，结果放在表格中，并独立核实了正确性</td><td>1</td></tr>
     <tr><td>结论中有理有据地解释了稳定性、准确性与采样的关系</td><td>1</td></tr>

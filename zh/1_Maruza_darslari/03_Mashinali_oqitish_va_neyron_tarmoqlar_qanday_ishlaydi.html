@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "sai", "title": "机器学习和神经网络如何工作", "lead": "垃圾邮件过滤器该怎么写？第一种办法是手工列出一份词表，比如“你中奖了”“免费”“点击链接”。第二种办法是给计算机看成千上万封垃圾邮件和正常邮件，让它<b>自己找出</b>区别。第二种办法就是机器学习。这节课不用公式，你将亲手看到它是如何工作的：用两种方式构建垃圾邮件过滤器，用滑块控制一个人工神经元，并用一个按钮“训练”它。", "duration": "2 个学时（80 分钟）", "goals": ["你能通过例子说明经典编程与机器学习的区别", "你能把一个 ML 问题描述为“数据—特征—结果”，并区分学习的类型（监督学习、无监督学习、强化学习）", "你能解释人工神经元如何工作（输入、权重、偏置、激活），并观察它的训练过程", "你能说出神经网络的层和“深度”学习是什么", "你能区分模型、参数、训练和推理（inference）这些概念", "你能说明过拟合（死记硬背）的风险以及数据质量的重要性"], "plan": ["机器学习：不是编写程序，而是从数据中学习", "神经元与神经网络：权重、层、激活", "模型、参数、训练（training）与推理（inference）"], "file": "03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "sai", "title": "机器学习和神经网络如何工作", "lead": "垃圾邮件过滤器该怎么写？第一种办法是手工列出一份词表，比如“你中奖了”“免费”“点击链接”。第二种办法是给计算机看成千上万封垃圾邮件和正常邮件，让它<b>自己找出</b>区别。第二种办法就是机器学习。这节课不用公式，你将亲手看到它是如何工作的：用两种方式构建垃圾邮件过滤器，用滑块控制一个人工神经元，并用一个按钮“训练”它。", "duration": "2 个学时（80 分钟）", "goals": ["通过例子说明经典编程与机器学习的区别", "把一个 ML 问题描述为“数据—特征—结果”，并区分学习的类型（监督学习、无监督学习、强化学习）", "解释人工神经元如何工作（输入、权重、偏置、激活），并观察它的训练过程", "说出神经网络的层和“深度”学习是什么", "区分模型、参数、训练和推理（inference）这些概念", "说明过拟合（死记硬背）的风险以及数据质量的重要性"], "plan": ["机器学习：不是编写程序，而是从数据中学习", "神经元与神经网络：权重、层、激活", "模型、参数、训练（training）与推理（inference）"], "file": "03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AI</span><span>人工智能：使用现代 AI 工具</span></a>
@@ -659,18 +659,18 @@ code{color:var(--accent)}
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 3</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
-    <span class="chip">:ik-robot: <b>AI模拟器</b> · 提示词练习器</span>
+    <span class="chip">:ik-robot: <b>AI 模拟器</b> · 提示词训练器</span>
     <span class="chip">⚡ 从数据中学习</span>
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能通过例子说明经典编程与机器学习的区别</li><li>你能把一个 ML 问题描述为“数据—特征—结果”，并区分学习的类型（监督学习、无监督学习、强化学习）</li><li>你能解释人工神经元如何工作（输入、权重、偏置、激活），并观察它的训练过程</li><li>你能说出神经网络的层和“深度”学习是什么</li><li>你能区分模型、参数、训练和推理（inference）这些概念</li><li>你能说明过拟合（死记硬背）的风险以及数据质量的重要性</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划</h4><ol class="plan"><li>机器学习：不是编写程序，而是从数据中学习</li><li>神经元与神经网络：权重、层、激活</li><li>模型、参数、训练（training）与推理（inference）</li></ol></div></div><div class="pyto"><p>这节课没有数学——只有<b>加法和乘法</b>。神经元就是“加权投票”：每个输入投出自己的一票，有些票更有分量。放心拖动滑块：弄乱了也没关系，“随机”按钮会让一切重新开始。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>通过例子说明经典编程与机器学习的区别</li><li>把一个 ML 问题描述为“数据—特征—结果”，并区分学习的类型（监督学习、无监督学习、强化学习）</li><li>解释人工神经元如何工作（输入、权重、偏置、激活），并观察它的训练过程</li><li>说出神经网络的层和“深度”学习是什么</li><li>区分模型、参数、训练和推理（inference）这些概念</li><li>说明过拟合（死记硬背）的风险以及数据质量的重要性</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划</h4><ol class="plan"><li>机器学习：不是编写程序，而是从数据中学习</li><li>神经元与神经网络：权重、层、激活</li><li>模型、参数、训练（training）与推理（inference）</li></ol></div></div><div class="pyto"><p>这节课没有数学——只有<b>加法和乘法</b>。神经元就是“加权投票”：每个输入投出自己的一票，有些票更有分量。放心拖动滑块：弄乱了也没关系，“随机”按钮会让一切重新开始。</p></div></section>
 <div class="hook"><b class="q">你怎样分辨苹果和梨？</b><p>你一眼就能分辨。现在试着用规则向计算机解释：“圆的就是苹果”？可是也有长形的苹果。“红的就是苹果”？那青苹果和泛红的梨呢？每条规则都有例外。而你小时候并没有背过任何规则——只是<b>见过</b>成百上千个苹果和梨。机器学习正是基于这一想法：我们不去写规则，而是给机器看大量例子，规律由它自己找出。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回忆术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"机器学习（machine learning，ML）","d":"不手工为程序编写规则，而是让它从例子（数据）中找出规律。"},
    {"t":"特征（feature）","d":"描述每个例子的测量值或属性：水果的重量和颜色、消息中的词、学生的出勤情况。"},
@@ -692,7 +692,7 @@ code{color:var(--accent)}
   <figure class="fig">
     <svg viewBox="0 0 660 220" role="img" aria-label="经典编程与机器学习示意图">
       <g font-family="Inter, Segoe UI, sans-serif" font-size="14" text-anchor="middle">
-        <text x="165" y="22" fill="#8F89B8" font-weight="700">经典编程</text>
+        <text x="165" y="22" fill="#8F89B8" font-weight="700">传统编程</text>
         <rect x="10" y="40" width="120" height="44" rx="10" fill="#60A5FA" fill-opacity=".14" stroke="#60A5FA"/><text x="70" y="67" fill="#60A5FA">规则</text>
         <rect x="10" y="100" width="120" height="44" rx="10" fill="#60A5FA" fill-opacity=".14" stroke="#60A5FA"/><text x="70" y="127" fill="#60A5FA">数据</text>
         <rect x="160" y="70" width="90" height="44" rx="10" fill="#A78BFA" fill-opacity=".18" stroke="#A78BFA"/><text x="205" y="97" fill="#A78BFA">程序</text>
@@ -701,7 +701,7 @@ code{color:var(--accent)}
         <text x="495" y="22" fill="#8F89B8" font-weight="700">机器学习</text>
         <rect x="345" y="40" width="120" height="44" rx="10" fill="#2DD4BF" fill-opacity=".14" stroke="#2DD4BF"/><text x="405" y="67" fill="#2DD4BF">数据</text>
         <rect x="345" y="100" width="120" height="44" rx="10" fill="#2DD4BF" fill-opacity=".14" stroke="#2DD4BF"/><text x="405" y="127" fill="#2DD4BF">答案</text>
-        <rect x="495" y="70" width="90" height="44" rx="10" fill="#A78BFA" fill-opacity=".18" stroke="#A78BFA"/><text x="540" y="97" fill="#A78BFA">培训</text>
+        <rect x="495" y="70" width="90" height="44" rx="10" fill="#A78BFA" fill-opacity=".18" stroke="#A78BFA"/><text x="540" y="97" fill="#A78BFA">训练</text>
         <text x="630" y="97" fill="#FBBF24" font-weight="700">模型</text>
         <path d="M465 62 L493 85 M465 122 L493 100 M585 92 L605 92" stroke="#8F89B8" stroke-width="2"/>
         <text x="495" y="180" fill="#8F89B8" font-size="13">模型 = 找到的“规则”。之后它去回答新数据的问题。</text>
@@ -712,7 +712,7 @@ code{color:var(--accent)}
   </figure>
 
   <h3>实验：用两种方式构建垃圾邮件过滤器</h3>
-  <p>左边是<b>经典方法</b>：你自己挑选关键词并写规则。右边是<b>机器学习</b>：模型根据 12 条已标注的消息自己计算每个词的“垃圾程度”。两者都在它们没见过的<b>8 条新消息</b>上测试。哪一个效果更好？</p>
+  <p>左边是<b>传统方法</b>：你自己挑选关键词并编写规则。右边是<b>机器学习</b>：模型根据 12 条已标注的消息自行计算各个词的“垃圾权重”。两者都在之前没见过的 <b>8 条新消息</b>上接受测试。哪一种效果更好？</p>
   <div class="card" id="m03-spam">
     <style>
       #m03-spam .m03-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -825,7 +825,7 @@ code{color:var(--accent)}
     <tr><td>医学</td><td>患者的化验结果（匿名）</td><td>年龄、血压、血糖水平</td><td>风险组：低 / 中 / 高</td></tr>
     <tr><td>零售（Uzum、集市）</td><td>前几个月的销量</td><td>月份、节日、价格、天气</td><td>下周的销售量</td></tr>
     <tr><td>银行</td><td>有贷款记录的客户历史</td><td>收入、以往贷款、工作年限</td><td>会 / 不会还贷</td></tr>
-    <tr><td>语言学</td><td>作者已知的文本</td><td>词长、常用词</td><td>作者是谁</td></tr>
+    <tr><td>语言文学</td><td>作者已知的文本</td><td>词长、常用词</td><td>作者是谁</td></tr>
   </tbody></table></div>
 
   <h3>三种学习类型</h3>
@@ -882,7 +882,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
   </tbody></table></div>
 
   <h3>实验：玩一玩单个神经元并训练它</h3>
-  <p>任务：学生能否<b>通过</b>考试？<b>x₁</b>——准备程度（0——完全没准备，1——准备得非常好），<b>x₂</b>——出勤（0 到 1）。图上的<span style="color:var(--ok)">绿色</span>点是通过的学生，<span style="color:var(--bad)">红色</span>点是没通过的学生。神经元的分界线（z = 0）应当把他们分成两组。</p>
+  <p>任务：学生能否<b>通过</b>考试？<b>x₁</b> 表示备考程度（0 表示完全没准备，1 表示准备得很好），<b>x₂</b> 表示出勤率（0 到 1）。图中<span style="color:var(--ok)">绿色</span>点是通过的学生，<span style="color:var(--bad)">红色</span>点是没通过的学生。神经元的分界线（z = 0）需要把它们分成两部分。</p>
   <ol class="steps">
     <li><div class="st-title">手动调整</div><p>拖动 w₁、w₂ 和 b 滑块，直到这条线把绿点和红点分开。“错误”的数量应为 0。</p></li>
     <li><div class="st-title">测试一名学生</div><p>用 x₁ 和 x₂ 滑块（或点击图表）选择一名新学生——神经元会预测他的结果。这就是<b>推理（inference）</b>。</p></li>
@@ -979,7 +979,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
     rd(); yangila();
   })();
   </script>
-  <div class="callout info"><span class="ct">单个神经元的局限</span><p>单个神经元只能用<b>一条直线</b>来分隔。如果通过的学生位于图的中间，而没通过的学生分布在周围，一条线就不够了。1969 年的《感知机》一书指出的正是这一局限（第 2 讲）。解决办法是把许多神经元组合成<b>层</b>。</p></div>
+  <div class="callout info"><span class="ct">单个神经元的局限</span><p>单个神经元只能用一条<b>直线</b>来划分。如果通过的学生位于图的中央，没通过的分布在周围，一条直线就不够了。1969 年出版的《Perceptrons》一书指出的正是这一局限（第2讲）。解决办法是把许多神经元组合成<b>层</b>。</p></div>
 
   <h3>神经网络：层</h3>
   <p>神经元按层排列：<b>输入层</b>接收数据，<b>隐藏层</b>（hidden layers）逐步处理，<b>输出层</b>给出答案。每一层都用上一层找到的东西构建更复杂的“概念”。例如，在识别图像的网络中，最初的层识别线条和拐角，中间的层识别眼睛和耳朵的形状，最后的层识别“猫脸”。如果隐藏层很多，就是<b>深度</b>神经网络，训练它就是<b>深度学习</b>（deep learning）。</p>
@@ -1016,7 +1016,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
 <section class="sec" data-toc="模型、训练、推理" data-sub="主题 3.3">
   <h2>模型、参数、训练（training）与推理（inference）</h2>
   <p class="lead-p">在神经元演示区，你做了两种不同的事：点击<b>训练</b>按钮时，神经元改变了权重；拖动 x₁ 和 x₂ 时，权重没有变——神经元只是作出回答。这两个阶段就是任何 AI 的生命周期。</p>
-  <div class="callout def"><span class="ct">定义</span><p><strong>模型</strong>——从数据中学到的“规则集合”：架构（层的结构）+ 参数。<strong>参数</strong>——模型内部可训练的数（权重和偏置）。<strong>训练</strong>——调整参数以使误差减小。<strong>推理（inference）</strong>——把现成的模型用于新数据。</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>模型</strong>是从数据中学到的一套“规则”：架构（各层的结构）+ 参数。<strong>参数</strong>是模型内部可训练的数值（权重和偏置）。<strong>训练</strong>是调整参数，使误差减小。<strong>推理（inference）</strong>是把训练好的模型应用到新数据上。</p></div>
 
   <h3>类比：备考与考试</h3>
   <div class="grid c2">
@@ -1041,7 +1041,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
     <li><div class="st-title">预测（前向计算）</div><p>模型看一个例子，用当前的参数作答。起初参数是随机的——所以答案也是随机的。</p></li>
     <li><div class="st-title">衡量误差（loss）</div><p>把答案与正确结果比较，算出一个表示“错得有多离谱”的数——<b>损失函数</b>（loss function）。</p></li>
     <li><div class="st-title">调整参数</div><p>每个参数朝着减小误差的方向<b>稍微</b>移动一点。这种方法叫<b>梯度下降</b>（gradient descent）：在雾中下山的人，每一步都朝脚下最陡的下坡方向走。计算每个参数该负多大责任，就是第 2 讲中的<b>反向传播</b>。</p></li>
-    <li><div class="st-title">复习</div><p>这个循环在所有例子上一遍遍重复。把所有例子过一遍，就是一个<b>轮次</b>（epoch）。</p></li>
+    <li><div class="st-title">复习</div><p>这个循环在全部样例上反复进行。把所有样例过一遍称为一个<b>轮次</b>（epoch）。</p></li>
   </ol>
 
   <h3>死记硬背的风险：过拟合</h3>
@@ -1052,7 +1052,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
     <tr><td>验证集（validation set）</td><td>监控训练过程、选择设置</td><td>模拟考试</td></tr>
     <tr><td>测试集（test set）</td><td>最终、无偏的评估——模型从未见过它</td><td>真正的考试——题目事先未知</td></tr>
   </tbody></table></div>
-  <p>在垃圾邮件实验中我们正是这样做的：模型在 12 条消息上训练，却在<b>另外</b> 8 条消息上评估。</p>
+  <p>我们在垃圾邮件实验室里正是这么做的：模型用 12 条消息训练，却用<b>另外</b> 8 条消息评估。</p>
 
   <h3>参数规模：从 3 个到数千亿个</h3>
   <p>神经元演示区里的模型只有<b> 3 个</b>参数（w₁、w₂、b）。真正的模型有多大？点击某一行。刻度是<b>对数</b>的：每一格大 10 倍。</p>
@@ -1130,7 +1130,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
     <li>ML 问题：<b>数据</b>、<b>特征</b>（features）、<b>结果</b>（label）。类型：监督、无监督、强化。</li>
     <li>神经元：<b>z = w₁x₁ + w₂x₂ + … + b</b>，输出 = f(z)。权重——重要性，偏置——阈值。</li>
     <li>多层 = 深度网络。参数 = 所有权重和偏置。</li>
-    <li><b>训练</b>——调整参数（慢、贵）；<b>推理</b>——使用现成模型（快）。测试——在没见过的数据上进行。</li>
+    <li><b>训练</b>是修正参数（慢、成本高）；<b>推理</b>是使用训练好的模型（快）。测试要在模型没见过的数据上进行。</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-xat:</span><b>Gmail</b>一个用数十亿条“垃圾邮件”标记训练出来的分类器——当你点击“垃圾邮件”按钮时，就是在给它一个新例子。</div>
@@ -1152,7 +1152,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
   <h2>总测验</h2>
   <div class="w-quiz" data-title="第 3 讲结业测试"><script type="application/json">
   [{"q":"机器学习与经典编程的主要区别是什么？","o":["规则（模型）是从数据和答案中自动找出的","程序运行得更快","只能用 Python 编写","没有网络就无法工作"],"a":0,"e":"在经典编程中规则是输入，在 ML 中规则是输出。"},
-   {"q":"“学生的出勤和期中成绩”——它们在 ML 问题中是什么？","o":["特征（features）","结果（label）","参数","Epoxalar"],"a":0,"e":"描述例子的测量值就是特征。"},
+   {"q":"“学生的出勤和期中成绩”——它们在 ML 问题中是什么？","o":["特征（features）","结果（label）","挂载参数","Epoxalar"],"a":0,"e":"描述例子的测量值就是特征。"},
    {"q":"每张图片都给出了正确答案：“猫”或“狗”。这是哪种学习类型？","o":["监督学习（supervised）","无监督学习（unsupervised）","强化学习（reinforcement）","都不是"],"a":0,"e":"有答案（标签）。"},
    {"q":"神经元：w₁=2，w₂=−1，b=−1，x₁=1，x₂=0。z 等于多少？","o":["1","2","0","−2"],"a":0,"e":"2·1 + (−1)·0 + (−1) = 1."},
    {"q":"对上面的 z=1，阶跃函数的输出是多少？","o":["1","0","0.5","−1"],"a":0,"e":"z > 0 → 1。"},
@@ -1181,7 +1181,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>课程大纲中的自主学习主题：<b>“为自己领域的一个任务描述机器学习问题（数据、特征、结果）”</b>（4 学时）。</p>
+  <p>课程大纲中的自主学习题目：<b>“针对本专业领域的一项任务，描述一个机器学习问题（数据、特征、结果）”</b>（4 学时）。</p>
   <ol class="num-list">
     <li>把你所选方案中的任务调整为你自己的专业方向（或与教师商定后自己提出）。</li>
     <li>按下面的结构撰写描述：<b>1）问题</b>——预测什么，对谁有用；<b>2）数据</b>——来自哪里，有多少，由谁标注；<b>3）特征</b>——至少 5 个；<b>4）结果</b>——以什么形式；<b>5）学习类型</b>；<b>6）如何评估</b>（测试集）；<b>7）风险</b>——偏见、隐私、出错的代价。</li>
@@ -1191,7 +1191,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
   ["提前识别学生在学期末出现欠学分风险","预测棉花或小麦的产量","根据果园树木的叶片图片判断病害","预测安集延集市下周的水果和蔬菜价格","在图书馆向学生推荐图书","评估医院患者再次就诊的概率","把 Telegram 店铺收到的消息分为“订单 / 提问 / 投诉”","预测每日用电量","识别银行卡上的可疑交易","把学生手写的文字转换为电子文本","预测公交车到站时间","体育：根据训练数据评估足球运动员受伤的风险"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>数据、至少 5 个特征和结果表述清晰、合乎逻辑</td><td>2</td></tr>
     <tr><td>学习类型选择正确，评估方法（测试集）解释清楚</td><td>1</td></tr>
     <tr><td>风险（偏见、隐私、出错的代价）分析透彻</td><td>1</td></tr>
@@ -1206,10 +1206,10 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
     <div><b>问题结构</b>数据 → 特征 → 结果；监督、无监督、强化。</div>
     <div><b>神经元</b>z = Σ wx + b，输出 = f(z)：加权投票。</div>
     <div><b>激活</b>阶跃、sigmoid、ReLU——把求和结果变成输出。</div>
-    <div><b>网络</b>许多神经元、许多层——复杂概念；深度学习。</div>
+    <div><b>网络</b>多神经元、多层结构可以表达复杂概念；这就是深度学习。</div>
     <div><b>训练</b>预测 → 误差 → 稍微调整参数 → 重复（梯度下降）。</div>
     <div><b>推理</b>向现成的模型提问：快，参数不变。</div>
-    <div><b>注意</b>死记硬背（过拟合）、低质量数据、“黑箱”——务必在测试数据上检查。</div>
+    <div><b>注意</b>死记硬背（过拟合）、数据质量差、“黑箱”问题：一定要用测试数据检验。</div>
   </div>
 </section>
 <section class="final" id="natija">

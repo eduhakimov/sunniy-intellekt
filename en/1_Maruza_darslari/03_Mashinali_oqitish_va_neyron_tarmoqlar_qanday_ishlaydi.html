@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html">
 </head>
 <body data-prog="sai">
-<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "sai", "title": "How machine learning and neural networks work", "lead": "How would you write a spam filter? The first way is to compile a list of words like “you won”, “free”, “click the link” by hand. The second way is to show the computer thousands of spam and normal emails and <b>let it find</b> the difference on its own. The second way is machine learning. In this lesson you will see how it works without formulas, with your own hands: build a spam filter in two ways, control a single artificial neuron with sliders and “train” it with one button.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain the difference between classical programming and machine learning with an example", "you can describe an ML problem as “data — features — result” and tell the types of learning apart (supervised, unsupervised, reinforcement)", "you can explain how an artificial neuron works (inputs, weights, bias, activation) and follow the process of training it", "you can say what neural network layers and “deep” learning are", "you can tell apart the concepts of model, parameter, training and inference", "you can explain the risk of overfitting (memorization) and the importance of data quality"], "plan": ["Machine learning: teaching from data instead of writing the program", "The neuron and the neural network: weights, layers, activation", "Model, parameters, training and inference"], "file": "03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "sai", "title": "How machine learning and neural networks work", "lead": "How would you write a spam filter? The first way is to compile a list of words like “you won”, “free”, “click the link” by hand. The second way is to show the computer thousands of spam and normal emails and <b>let it find</b> the difference on its own. The second way is machine learning. In this lesson you will see how it works without formulas, with your own hands: build a spam filter in two ways, control a single artificial neuron with sliders and “train” it with one button.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the difference between classical programming and machine learning with an example", "describe an ML problem as “data — features — result” and tell the types of learning apart (supervised, unsupervised, reinforcement)", "explain how an artificial neuron works (inputs, weights, bias, activation) and follow the process of training it", "say what neural network layers and “deep” learning are", "tell apart the concepts of model, parameter, training and inference", "explain the risk of overfitting (memorization) and the importance of data quality"], "plan": ["Machine learning: teaching from data instead of writing the program", "The neuron and the neural network: weights, layers, activation", "Model, parameters, training and inference"], "file": "03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">AI</span><span>Artificial Intelligence: Using Modern AI Tools</span></a>
@@ -664,7 +664,7 @@ code{color:var(--accent)}
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can explain the difference between classical programming and machine learning with an example</li><li>you can describe an ML problem as “data — features — result” and tell the types of learning apart (supervised, unsupervised, reinforcement)</li><li>you can explain how an artificial neuron works (inputs, weights, bias, activation) and follow the process of training it</li><li>you can say what neural network layers and “deep” learning are</li><li>you can tell apart the concepts of model, parameter, training and inference</li><li>you can explain the risk of overfitting (memorization) and the importance of data quality</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan</h4><ol class="plan"><li>Machine learning: teaching from data instead of writing the program</li><li>The neuron and the neural network: weights, layers, activation</li><li>Model, parameters, training and inference</li></ol></div></div><div class="pyto"><p>There is no math in this lesson — only <b>addition and multiplication</b>. A neuron is “weighted voting”: every input casts its own vote, and some votes are stronger. Move the sliders without fear: if you break something, the “Random” button starts everything over.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the difference between classical programming and machine learning with an example</li><li>describe an ML problem as “data — features — result” and tell the types of learning apart (supervised, unsupervised, reinforcement)</li><li>explain how an artificial neuron works (inputs, weights, bias, activation) and follow the process of training it</li><li>say what neural network layers and “deep” learning are</li><li>tell apart the concepts of model, parameter, training and inference</li><li>explain the risk of overfitting (memorization) and the importance of data quality</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan</h4><ol class="plan"><li>Machine learning: teaching from data instead of writing the program</li><li>The neuron and the neural network: weights, layers, activation</li><li>Model, parameters, training and inference</li></ol></div></div><div class="pyto"><p>There is no math in this lesson — only <b>addition and multiplication</b>. A neuron is “weighted voting”: every input casts its own vote, and some votes are stronger. Move the sliders without fear: if you break something, the “Random” button starts everything over.</p></div></section>
 <div class="hook"><b class="q">How do you tell an apple from a pear?</b><p>You tell them apart instantly. Now try explaining that to a computer with rules: “if it is round, it is an apple”? But there are elongated apples too. “If it is red, it is an apple”? What about green apples and reddish pears? Every rule has an exception. Yet in childhood you did not memorize any rules — you simply <b>saw</b> hundreds of apples and pears. Machine learning is based on exactly this idea: instead of writing rules, we show the machine many examples and it finds the pattern itself.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -712,7 +712,7 @@ code{color:var(--accent)}
   </figure>
 
   <h3>Lab: we build a spam filter in two ways</h3>
-  <p>On the left — <b>the classical approach</b>: you choose keywords and write the rule yourself. On the right — <b>machine learning</b>: the model calculates each word’s “spam weight” from 12 labeled messages on its own. Both are tested on <b>8 new messages</b> they have not seen before. Which one works better?</p>
+  <p>On the left is the <b>classical approach</b>: you choose the keywords yourself and write a rule. On the right is <b>machine learning</b>: from 12 labelled messages the model itself calculates the “spam weight” of words. Both are tested on <b>8 new messages</b> they have not seen before. Which one works better?</p>
   <div class="card" id="m03-spam">
     <style>
       #m03-spam .m03-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -882,7 +882,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
   </tbody></table></div>
 
   <h3>Lab: play with a single neuron and train it</h3>
-  <p>Task: will a student <b>pass</b> the exam? <b>x₁</b> — preparation (0 — not prepared at all, 1 — very well prepared), <b>x₂</b> — attendance (from 0 to 1). The <span style="color:var(--ok)">green</span> dots on the chart are students who passed, the <span style="color:var(--bad)">red</span> dots are those who failed. The neuron’s boundary line (z = 0) must separate them into two groups.</p>
+  <p>The task: will a student <b>pass</b> the exam? <b>x₁</b> is preparation (0: not prepared at all, 1: very well prepared), <b>x₂</b> is attendance (from 0 to 1). The <span style="color:var(--ok)">green</span> points on the chart are students who passed, the <span style="color:var(--bad)">red</span> points are those who failed. The neuron's boundary line (z = 0) must split them into two groups.</p>
   <ol class="steps">
     <li><div class="st-title">Tune by hand</div><p>Move the w₁, w₂ and b sliders until the line separates the green and red dots. The number of “Errors” must be 0.</p></li>
     <li><div class="st-title">Test one student</div><p>Choose a new student with the x₁ and x₂ sliders (or by clicking the chart) — the neuron predicts the result. This is <b>inference</b>.</p></li>
@@ -979,7 +979,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
     rd(); yangila();
   })();
   </script>
-  <div class="callout info"><span class="ct">The limit of a single neuron</span><p>A single neuron can separate only with <b>a straight line</b>. If the students who passed are in the middle of the chart and those who failed are around them, one line is not enough. The 1969 book “Perceptrons” pointed out exactly this limitation (Lecture 2). The solution is to combine many neurons into <b>layers</b>.</p></div>
+  <div class="callout info"><span class="ct">The limit of a single neuron</span><p>A single neuron can only separate with a <b>straight line</b>. If the students who passed are in the middle of the chart and those who failed are around them, one line is not enough. The 1969 book “Perceptrons” showed exactly this limitation (Lecture 2). The solution is to combine many neurons into <b>layers</b>.</p></div>
 
   <h3>Neural network: layers</h3>
   <p>Neurons are arranged in layers: the <b>input layer</b> receives the data, the <b>hidden layers</b> process it step by step, and the <b>output layer</b> gives the answer. Each layer builds a more complex “concept” from what the previous one found. For example, in a network that recognizes images, the first layers recognize lines and corners, the middle ones recognize the shapes of eyes and ears, and the last ones recognize a “cat’s face”. If there are many hidden layers, it is a <b>deep</b> neural network, and training it is <b>deep learning</b>.</p>
@@ -1016,7 +1016,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
 <section class="sec" data-toc="Model, training, inference" data-sub="Topic 3.3">
   <h2>Model, parameters, training and inference</h2>
   <p class="lead-p">In the neuron playground you did two kinds of things: when you clicked the <b>training</b> button, the neuron changed its weights; when you moved x₁ and x₂, the weights did not change — the neuron only answered. These two stages are the life cycle of any AI.</p>
-  <div class="callout def"><span class="ct">Definitions</span><p><strong>Model</strong> — a “set of rules” learned from data: architecture (the structure of layers) + parameters. <strong>Parameters</strong> — the trainable numbers inside the model (weights and biases). <strong>Training</strong> — tuning the parameters so that the error decreases. <strong>Inference</strong> — applying a ready model to new data.</p></div>
+  <div class="callout def"><span class="ct">Definitions</span><p>A <strong>model</strong> is a “set of rules” learned from data: the architecture (the structure of the layers) + the parameters. <strong>Parameters</strong> are the trainable numbers inside the model (weights and biases). <strong>Training</strong> is adjusting the parameters so that the error decreases. <strong>Inference</strong> is applying the finished model to new data.</p></div>
 
   <h3>Analogy: preparing for an exam and the exam itself</h3>
   <div class="grid c2">
@@ -1041,7 +1041,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
     <li><div class="st-title">Prediction (forward pass)</div><p>The model looks at an example and answers with its current parameters. At the start the parameters are random — so the answer is random too.</p></li>
     <li><div class="st-title">Measuring the error (loss)</div><p>The answer is compared with the correct result, and a number saying “how wrong we were” is computed — the <b>loss function</b>.</p></li>
     <li><div class="st-title">Adjusting the parameters</div><p>Each parameter is nudged <b>slightly</b> in the direction that reduces the error. This method is called <b>gradient descent</b>: a person walking down a foggy mountain takes each step toward the steepest downhill direction under their feet. Working out how much each parameter is to blame is the <b>backpropagation</b> from Lecture 2.</p></li>
-    <li><div class="st-title">Review</div><p>This cycle is repeated over all the examples again and again. Going through all the examples once is one <b>epoch</b>.</p></li>
+    <li><div class="st-title">Review</div><p>This cycle is repeated over and over on all the examples. One pass through all the examples is one <b>epoch</b>.</p></li>
   </ol>
 
   <h3>The risk of memorizing: overfitting</h3>
@@ -1052,7 +1052,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
     <tr><td>Validation set</td><td>Monitoring the training process, choosing settings</td><td>A practice (mock) exam</td></tr>
     <tr><td>Test set</td><td>Final, unbiased evaluation — the model has never seen it</td><td>The real exam — the questions are unknown in advance</td></tr>
   </tbody></table></div>
-  <p>In the spam lab we did exactly this: the model was trained on 12 messages but evaluated on <b>another</b> 8 messages.</p>
+  <p>That is exactly what we did in the spam lab: the model was trained on 12 messages but evaluated on 8 <b>other</b> messages.</p>
 
   <h3>Parameter scale: from 3 to hundreds of billions</h3>
   <p>The model in the neuron playground had only <b>3</b> parameters (w₁, w₂, b). How big are real models? Click a row. The scale is <b>logarithmic</b>: each division is 10 times more.</p>
@@ -1130,7 +1130,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
     <li>ML problem: <b>data</b>, <b>features</b>, <b>result</b> (label). Types: supervised, unsupervised, reinforcement.</li>
     <li>Neuron: <b>z = w₁x₁ + w₂x₂ + … + b</b>, output = f(z). Weight — importance, bias — threshold.</li>
     <li>Many layers = a deep network. Parameters = all weights and biases.</li>
-    <li><b>Training</b> — adjusting the parameters (slow, expensive); <b>inference</b> — using the ready model (fast). Testing — on unseen data.</li>
+    <li><b>Training</b> means correcting the parameters (slow, expensive); <b>inference</b> means using the finished model (fast). Testing is done on unseen data.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-xat:</span><b>Gmail</b>A classifier trained on billions of “spam” marks — when you press the “Spam” button, you give it a new example.</div>
@@ -1152,7 +1152,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 3"><script type="application/json">
   [{"q":"What is the main difference between machine learning and classical programming?","o":["The rules (the model) are found automatically from data and answers","The program runs faster","It is written only in Python","It does not work without the internet"],"a":0,"e":"In classical programming the rules are the input; in ML they are the output."},
-   {"q":"“A student’s attendance and midterm scores” — what are these in an ML problem?","o":["Features","Result (label)","Parameters","Epoxalar"],"a":0,"e":"Measurements that describe an example are features."},
+   {"q":"“A student’s attendance and midterm scores” — what are these in an ML problem?","o":["Features","Result (label)","Options","Epoxalar"],"a":0,"e":"Measurements that describe an example are features."},
    {"q":"Every image is given a correct answer, “cat” or “dog”. Which type of learning is this?","o":["Supervised","Unsupervised","Reinforcement","None of them"],"a":0,"e":"Answers (labels) exist."},
    {"q":"A neuron: w₁=2, w₂=−1, b=−1, x₁=1, x₂=0. What is z equal to?","o":["1","2","0","−2"],"a":0,"e":"2·1 + (−1)·0 + (−1) = 1."},
    {"q":"With the step function, what is the output for z=1 above?","o":["1","0","0.5","−1"],"a":0,"e":"z > 0 → 1."},
@@ -1181,7 +1181,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>Independent study topic in the course syllabus: <b>“Describe a machine learning problem for one task in your own field (data, features, result)”</b> (4 hours).</p>
+  <p>Independent work topic from the course syllabus: <b>“Describe a machine learning problem for one task in your field (data, features, outcome)”</b> (4 hours).</p>
   <ol class="num-list">
     <li>Adapt the task in your variant to your own field of study (or propose your own in agreement with the teacher).</li>
     <li>Write the description in the following structure: <b>1) problem</b> — what is predicted and who benefits; <b>2) data</b> — from where, how much, who labels it; <b>3) features</b> — at least 5; <b>4) result</b> — in what form; <b>5) type of learning</b>; <b>6) how it is evaluated</b> (test set); <b>7) risks</b> — bias, privacy, the cost of a mistake.</li>
@@ -1206,10 +1206,10 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
     <div><b>Problem structure</b>Data → features → result; supervised, unsupervised, reinforcement.</div>
     <div><b>Neuron</b>z = Σ wx + b, output = f(z): weighted voting.</div>
     <div><b>Activation</b>Step, sigmoid, ReLU — turn the sum into the output.</div>
-    <div><b>Network</b>Many neurons, many layers — complex concepts; deep learning.</div>
-    <div><b>Training</b>Prediction → error → nudging the parameters slightly → repeat (gradient descent).</div>
+    <div><b>Network</b>Many neurons and many layers capture complex concepts; this is deep learning.</div>
+    <div><b>Training</b>Prediction → error → adjust the parameters a little → repeat (gradient descent).</div>
     <div><b>Inference</b>Asking a ready model: fast, the parameters do not change.</div>
-    <div><b>Caution</b>Memorization (overfitting), poor-quality data, the “black box” — always check on test data.</div>
+    <div><b>Caution</b>Memorisation (overfitting), poor-quality data, the “black box”: always check on test data.</div>
   </div>
 </section>
 <section class="final" id="natija">

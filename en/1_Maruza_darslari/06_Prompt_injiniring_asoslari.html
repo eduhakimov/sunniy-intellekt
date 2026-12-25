@@ -664,7 +664,7 @@ code{color:var(--accent)}
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain what prompt engineering is and why it is a new literacy for people in any profession</li><li>tell apart the 5 main parts of a good prompt (role, task, context, format, examples) and its 3 additional parts (constraint, tone, audience)</li><li>read a prompt and identify which part is missing from it</li><li>replace vague words (“good”, “great”, “something”) with specific requirements</li><li>turn a bad prompt from your own field into a good prompt step by step</li><li>justify, with examples, the link between the quality of a prompt and the quality of an answer</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan</h4><ol class="plan"><li>What prompt engineering is and why it is a new literacy</li><li>The structure of a good prompt: role, task, context, format, examples</li><li>Bad and good prompts: comparison and analysis</li></ol></div></div><div class="pyto"><p>The main idea for today: AI is a very knowledgeable new assistant who <b>doesn’t know you at all</b>. It doesn’t know who you are, why you are asking, or what form you need the result in. A prompt is the short set of instructions that fills those gaps.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain what prompt engineering is and why it is a new literacy for people in any profession</li><li>tell apart the 5 main parts of a good prompt (role, task, context, format, examples) and its 3 additional parts (constraint, tone, audience)</li><li>read a prompt and identify which part is missing from it</li><li>replace vague words (“good”, “great”, “something”) with specific requirements</li><li>turn a bad prompt from your own field into a good prompt step by step</li><li>justify, with examples, the link between the quality of a prompt and the quality of an answer</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan</h4><ol class="plan"><li>What prompt engineering is and why it is a new literacy</li><li>The structure of a good prompt: role, task, context, format, examples</li><li>Bad and good prompts: comparison and analysis</li></ol></div></div><div class="pyto"><p>The main idea for today: AI is a very knowledgeable new assistant who <b>doesn’t know you at all</b>. It doesn’t know who you are, why you are asking, or what form you need the result in. A prompt is the short set of instructions that fills those gaps.</p></div></section>
 <div class="hook"><b class="q">Why does a student who asks “Write me a report” get nothing useful?</b><p>Two students opened the same AI tool. The first wrote: <i>“Write about cotton”</i>. The second wrote: <i>“I am a first-year student at the agricultural university. For a seminar, make notes of 5 points, each 2–3 sentences, on ways to save water in cotton growing in Andijan region. Give the advantage and drawback of each method, and at the end give 3 review questions”</i>. The first got a generic encyclopedic text from the internet. The second got a plan ready for tomorrow’s seminar. The same AI, the same model. The difference is <b>the quality of the request</b>. Today we learn how that “quality” is made.</p></div>
 
 <style>
@@ -804,7 +804,7 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Table 6.2. The 5 main parts of a prompt</div>
   <table><thead><tr><th>Part</th><th>Which question it answers</th><th>Example</th><th>When it’s needed</th></tr></thead><tbody>
     <tr><td><span class="m06-k rol">Role</span></td><td>Who should it answer as?</td><td>“You are an experienced chemistry teacher”</td><td>When a specialist’s point of view or style matters</td></tr>
-    <tr><td><span class="m06-k vaz">Task</span></td><td>What exactly should it do?</td><td>“…explain the topic and write 5 questions”</td><td><b>Always</b> (the only mandatory part)</td></tr>
+    <tr><td><span class="m06-k vaz">Task</span></td><td>What exactly should it do?</td><td>“…explain the topic and write 5 questions”</td><td><b>Always</b> (the only compulsory part)</td></tr>
     <tr><td><span class="m06-k kon">Context</span></td><td>Why, and in what situation?</td><td>“Tomorrow is the midterm and I didn’t understand this topic”</td><td>Almost always — it adapts the result to “you”</td></tr>
     <tr><td><span class="m06-k frm">Format</span></td><td>In what form?</td><td>“A table: term | definition | example; up to 150 words”</td><td>If you want to use the result directly</td></tr>
     <tr><td><span class="m06-k mis">Examples</span></td><td>What should the result look like?</td><td>“For example: ‘A cell is a brick of a living organism’”</td><td>If a special style, shape or classification is needed</td></tr>
@@ -873,7 +873,7 @@ write the number of grammar mistakes and one main piece of advice. Answer as a t
 2. Javohir: Andijan is my favourite city, there are many gardens there...
 <span class="ts">"""</span></pre>
 
-  <div class="callout warn"><span class="ct">Careful: a role is not magic</span><p>Writing “You are a professor” does not turn the AI into a professor, and doesn’t make it know a fact it didn’t know. A role changes only <b>style, depth and point of view</b>. In medical, legal or financial questions, an answer written as “You are a doctor” is <b>not</b> a doctor’s advice either.</p></div>
+  <div class="callout warn"><span class="ct">Careful: a role is not magic</span><p>Writing “You are a professor” does not turn AI into a professor or make it know a fact it did not know. A role only changes the <b>style, depth and point of view</b>. In medical, legal or financial questions, an answer to a prompt saying “You are a doctor” is still <b>not</b> a doctor's advice.</p></div>
 
   <h3>Simulator: prompt anatomy</h3>
   <p>Write your own prompt or pick one of the samples. The simulator finds the parts by keywords and phrases in the text, paints them in the colours above, shows the missing parts and gives a score from 0 to 100.</p>
@@ -903,7 +903,7 @@ write the number of grammar mistakes and one main piece of advice. Answer as a t
       <button class="btn sm" type="button" data-p="3">Sample: farmer</button>
     </div>
     <textarea id="m06-in" aria-label="Prompt text" placeholder="Write or paste your prompt here…"></textarea>
-    <div class="m06-row"><button class="btn primary sm" type="button" id="m06-go">:ik-qidiruv: Analyse</button><button class="btn sm" type="button" id="m06-clr">Clear</button></div>
+    <div class="m06-row"><button class="btn primary sm" type="button" id="m06-go">:ik-qidiruv: Analyse</button><button class="btn sm" type="button" id="m06-clr">Clearing</button></div>
     <div class="m06-out" id="m06-out">The result appears here in colour.</div>
     <div class="m06-parts" id="m06-parts"></div>
     <div class="m06-sc"><span class="m06-num" id="m06-num">0</span><div class="m06-bar"><i id="m06-bar"></i></div><span class="m06-lvl" id="m06-lvl"></span></div>
@@ -921,7 +921,7 @@ write the number of grammar mistakes and one main piece of advice. Answer as a t
       ['kon','Context',15,'(?:i\\s+am|i\\s+have|i\\s+need|i\\s+want|i‘m|we\\s+are|my|our)\\s+'+L+'+|because|in\\s+order\\s+to|so\\s+that|goal|purpose'+L+'*|situation'+L+'*|tomorrow|today|right\\s+now|[0-9]+(?:st|nd|rd|th)[\\s-]+year|first[\\s-]year|second[\\s-]year|third[\\s-]year'+L+'*|[0-9]+(?:st|nd|rd|th)[\\s-]+grade|grade\\s+[0-9]+'+L+'*|exam'+L+'*|seminar'+L+'*|midterm|quiz'+L+'*|project'+L+'*|shop|store'+L+'*|channel'+L+'*|greenhouse|class'+L+'*'],
       ['frm','Format',15,'jadval'+L+'*|table|list|bullet\\s+points?|bullets?'+L+'*|points'+L+'*|markdown|headings?'+L+'*|json|csv|slides?'+L+'*|[0-9]+\\s*(?:words?|sentences?|points?|items?|lines?|paragraphs?|pages?|minutes?|questions?|options?|variants?|ideas?|tips?|steps?|tests?|examples?|columns?|rows?)'+L+'*|short|brief|detailed|step[\\s-]by[\\s-]step'],
       ['mis','Example',10,'for\\s+example|for\\s+instance|example|e\\.g\\.'+L+'*|sample'+L+'*|like\\s+this|as\\s+follows|→'],
-      ['che','Constraint',10,'only|avoid|never|without'+L+'*|don‘t'+L+'*|do\\s+not'+L+'*|must\\s+not|should\\s+not|not\\s+exceed|no\\s+more\\s+than|at\\s+most|do\\s+not\\s+guess|don‘t\\s+guess'+L+'*|limit|limited|within'+L+'*'],
+      ['che','Limitation',10,'only|avoid|never|without'+L+'*|don‘t'+L+'*|do\\s+not'+L+'*|must\\s+not|should\\s+not|not\\s+exceed|no\\s+more\\s+than|at\\s+most|do\\s+not\\s+guess|don‘t\\s+guess'+L+'*|limit|limited|within'+L+'*'],
       ['ohg','Ohang',5,'ohang'+L+'*|tone|style'+L+'*|formal|informal|friendly|casual|humou?r|humorous|funny|warm'+L+'*|scientific|serious|inspiring|inspirational|polite'],
       ['noa','Vague word',0,'good|great|nice|beautiful|wonderful|something|anything|some\\s+kind\\s+of|more|less|perfect|better|and\\s+so\\s+on|etc\\.']
     ];
@@ -979,7 +979,7 @@ write the number of grammar mistakes and one main piece of advice. Answer as a t
    ["“I want to open a small bakery and have never signed a contract before”","Context"],
    ["“Answer: a table — clause | risk | what to do”","Format"],
    ["“For example: ‘Clause 7.2: the amount of the penalty is not stated’”","Example"],
-   ["“Each comment must not exceed 20 words”","Constraint"],
+   ["“Each comment must not exceed 20 words”","Limitation"],
    ["“So that a person who is not a lawyer can understand it”","Audience"]]
   </script></div>
 </section>
@@ -1165,7 +1165,7 @@ write the number of grammar mistakes and one main piece of advice. Answer as a t
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The independent-study topic in the course program: <b>“Writing 10 good prompts for your own studies and evaluating the result of each”</b> (4 hours).</p>
+  <p>Independent work topic from the course syllabus: <b>“Write 10 good prompts for your own studies and evaluate the result of each”</b> (4 hours).</p>
   <ol class="num-list">
     <li>Choose 10 real tasks from your own subjects (notes, understanding a topic, self-testing with a quiz, a text outline, translation, calculation…).</li>
     <li>For each, first write the “first thing that comes to mind” prompt, then improve it with the 5 parts + constraint/tone/audience. Save both.</li>
@@ -1191,7 +1191,7 @@ write the number of grammar mistakes and one main piece of advice. Answer as a t
     <div><b>GIGO</b>A vague prompt → a general answer. A precise prompt → a useful result.</div>
     <div><b>5 parts</b>Role, task, context, format, examples. Only the task is mandatory.</div>
     <div><b>+3 parts</b>Constraint, tone, audience — fit the result to the exact situation.</div>
-    <div><b>Precision rules</b>The task — with a verb, the size — with a number, the data — with <code>"""</code>.</div>
+    <div><b>Precision rules</b>State the task with a verb, the length with a number, and mark off data with <code>"""</code>.</div>
     <div><b>Vague words</b>“Good”, “great”, “something” → a measurable requirement.</div>
     <div><b>A role is not magic</b>It changes style but doesn’t guarantee correctness.</div>
     <div><b>Checking is a must</b>Even the best prompt does not fully protect against hallucination.</div>

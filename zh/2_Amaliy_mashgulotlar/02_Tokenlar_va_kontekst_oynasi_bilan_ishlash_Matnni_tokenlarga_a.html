@@ -664,12 +664,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">02</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>在教学用分词器和真实分词器中数出文本的 token 数，并算出“字符/token”和“token/词”的比值</li><li>比较同一段文本在乌兹别克语（拉丁字母和西里尔字母）、俄语和英语中的 token 数，并解释差异的原因</li><li>估算文档的大小（页 → 词 → token），并计算它能否放进给定的上下文窗口</li><li>按示例价格，算出通过 API 运行的 AI 服务的日费用和月费用</li><li>用数字论证降低费用的办法（精简提示词、RAG、限制输出）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划</h4><ol class="plan"><li>使用 token 与上下文窗口</li><li>把文本拆分成 token</li><li>计算上下文窗口与费用</li></ol></div></div><div class="pyto"><p>今天计算器是你最好的朋友。每道题先粗略估计一下（“大概应该是 10 万左右”），再精确计算。如果估计和结果相差很大，说明哪里丢了一个零。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>在教学用分词器和真实分词器中数出文本的 token 数，并算出“字符/token”和“token/词”的比值</li><li>比较同一段文本在乌兹别克语（拉丁字母和西里尔字母）、俄语和英语中的 token 数，并解释差异的原因</li><li>估算文档的大小（页 → 词 → token），并计算它能否放进给定的上下文窗口</li><li>按示例价格，算出通过 API 运行的 AI 服务的日费用和月费用</li><li>用数字论证降低费用的办法（精简提示词、RAG、限制输出）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划</h4><ol class="plan"><li>使用 token 与上下文窗口</li><li>把文本拆分成 token</li><li>计算上下文窗口与费用</li></ol></div></div><div class="pyto"><p>今天计算器是你最好的朋友。每道题先粗略估计一下（“大概应该是 10 万左右”），再精确计算。如果估计和结果相差很大，说明哪里丢了一个零。</p></div></section>
 <div class="hook"><b class="q">院系的机器人每月花 7 美元，还是 700 美元？</b><p>院系办公室想做一个回答学生问题的 Telegram 机器人。开发者说：“AI 的 API 很便宜，100 万个 token 才几美分！”可一个月后账单来了，大家都惊呆了：金额比预期高出一百倍。原因是每个问题都附带了整份 40 页的规章，而文本是乌兹别克语，所以占用的 token 多了一倍。今天你将学会<b>事先</b>算出这类错误。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"Token","d":"模型处理的文本片段。在英语中约 4 个字符 ≈ 0.75 个词。"},
    {"t":"字符/token 比","d":"文本中的字符数除以 token 数。数值越大，这种语言对这个分词器来说就越“便宜”。"},
@@ -1055,7 +1055,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"一份 20 页的英语文本（300 词/页，1.3 token/词）有多少个 token？","o":["7 800","6 000","4 615","78 000"],"a":0,"e":"20 × 300 × 1.3 = 7 800."},
    {"q":"计算上下文窗口时要把哪些内容加起来？","o":["System prompt + 文档 + 问题 + 回答","只有文档","只有问题和回答","只有系统提示词"],"a":0,"e":"单次请求中的所有 token 都必须放进窗口。"},
    {"q":"示例价格：输入 2 $ / 100 万。250 000 个输入 token 要花多少钱？","o":["0.5 $","5 $","500 $","0.05 $"],"a":0,"e":"250 000 × 2 / 1 000 000 = 0.5 $."},
@@ -1091,7 +1091,7 @@ code{color:var(--accent)}
   ["文本：大学图书馆的规则。情景：每天回答 300 个问题的图书馆机器人。","文本：通过 Payme 付款的说明。情景：每天 5 000 个客户问题。","文本：棉花种植建议。情景：农民每天提出 800 个问题。","文本：医院预约挂号的流程。情景：每天 1 500 次咨询。","文本：Uzum Market 的退货规则。情景：每天 10 000 个问题。","文本：在 my.gov.uz 上办理证明。情景：每天 3 000 个问题。","文本：宿舍规定。情景：每天 200 个问题。","文本：安集延的旅游景点。情景：游客每天提出 600 个问题。","文本：考试规定。情景：考试周期间每天 4 000 个问题。","文本：英语课程的招生通知。情景：每天 400 个问题。","文本：在地铁和公交车上支付车费。情景：每天 7 000 个问题。","文本：园艺：杏树的养护。情景：每天 900 个问题。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（自主作业）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>四种写法的文本意思一致，两个分词器中的 token 计数都正确</td><td>2</td></tr>
     <tr><td>月费用的计算正确，输入/输出已分开，并标明是“示例价格”</td><td>1</td></tr>
     <tr><td>结论论据充分：原因和实际后果</td><td>1</td></tr>
@@ -1109,7 +1109,7 @@ code{color:var(--accent)}
     <div><b>价格公式</b>输入 × 价格 + 输出 × 价格（各按 $ / 100 万），× 请求数 × 天数。</div>
     <div><b>隐藏的开销</b>system prompt 和历史在每次请求里都要重新付费。</div>
     <div><b>节省</b>RAG、简短的提示词和限制回答长度，可以把费用降低几十倍。</div>
-    <div><b>诚信</b>示例价格 ≠ 真实价格：从官方网站获取，并注明日期。</div>
+    <div><b>诚实</b>示例价格 ≠ 实际价格：要从官网查取并注明日期。</div>
   </div>
 </section>
 <section class="final" id="natija">

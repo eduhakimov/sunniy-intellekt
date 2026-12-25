@@ -660,11 +660,11 @@ code{color:var(--accent)}
     <span class="chip">:ik-kitob: <b>Lecture 5</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">:ik-robot: <b>AI simulators</b> · prompt trainers</span>
-    <span class="chip">⚡ Let’s speak the language of AI</span>
+    <span class="chip">⚡ Speaking the language of AI</span>
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain what a prompt, a system prompt and the structure of a conversation (the system / user / assistant roles) are, and show them with an example</li><li>explain what hallucination, bias and a knowledge cutoff are, and how to protect yourself from them</li><li>explain multimodal models, embeddings and vector search using everyday analogies</li><li>tell agents, RAG, fine-tuning and an API apart, and choose which one suits which task</li><li>find in the glossary more than 70 terms that appear in AI texts and news, and explain them in your own words</li><li>start building your own personal AI glossary</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan</h4><ol class="plan"><li>Prompt, system prompt and conversation structure</li><li>Hallucination, bias and knowledge cutoff</li><li>Multimodal models, embeddings and vector search</li><li>Agent, RAG, fine-tuning and API</li></ol></div></div><div class="pyto"><p>Don’t memorize every term — remember it through an <b>analogy</b>. “An embedding is an address on a map of meaning”, “RAG is an exam where you are allowed a cheat sheet”. If the analogy sticks, you can rebuild the definition yourself.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain what a prompt, a system prompt and the structure of a conversation (the system / user / assistant roles) are, and show them with an example</li><li>explain what hallucination, bias and a knowledge cutoff are, and how to protect yourself from them</li><li>explain multimodal models, embeddings and vector search using everyday analogies</li><li>tell agents, RAG, fine-tuning and an API apart, and choose which one suits which task</li><li>find in the glossary more than 70 terms that appear in AI texts and news, and explain them in your own words</li><li>start building your own personal AI glossary</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan</h4><ol class="plan"><li>Prompt, system prompt and conversation structure</li><li>Hallucination, bias and knowledge cutoff</li><li>Multimodal models, embeddings and vector search</li><li>Agent, RAG, fine-tuning and API</li></ol></div></div><div class="pyto"><p>Don’t memorize every term — remember it through an <b>analogy</b>. “An embedding is an address on a map of meaning”, “RAG is an exam where you are allowed a cheat sheet”. If the analogy sticks, you can rebuild the definition yourself.</p></div></section>
 <div class="hook"><b class="q">Why does AI sometimes lie with great confidence?</b><p>A student asked ChatGPT for 5 sources for a term paper. The answer included authors, book titles, years and even page numbers. In the library, not one of those books could be found. This phenomenon has a name — <b>hallucination</b>. How can it be reduced? The answer is also a single term — <b>RAG</b>. And to understand it, you need to know <b>embeddings</b> and <b>vector search</b>. In the world of AI, terms are linked like a chain: understand one, and the next opens up easily.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -701,7 +701,7 @@ code{color:var(--accent)}
   <table><thead><tr><th>Role</th><th>Who writes it</th><th>Purpose</th><th>Example</th></tr></thead><tbody>
     <tr><td><code>system</code></td><td>The app developer (or you, in the settings)</td><td>General rules: who to speak as, style, prohibitions</td><td>“You are a study assistant who helps ADU students. Answer only in Uzbek.”</td></tr>
     <tr><td><code>user</code></td><td>User</td><td>Questions, tasks, files</td><td>“Make a plan for tomorrow’s seminar.”</td></tr>
-    <tr><td><code>assistant</code></td><td>The model</td><td>Answers (these are also added to the context at the next step)</td><td>“Of course! Seminar plan: 1) …”</td></tr>
+    <tr><td><code>assistant</code></td><td>Model</td><td>Answers (these are also added to the context at the next step)</td><td>“Of course! Seminar plan: 1) …”</td></tr>
   </tbody></table></div>
   <p>The app developer sends the conversation to the model roughly like this (a simplified view of an API request):</p>
   <pre class="code"><span class="code-cap">the conversation through the model’s eyes</span>[
@@ -746,7 +746,7 @@ should answer. I will write the text myself.</pre><p style="margin:0">It has a r
 
   <h3>1. Hallucination</h3>
   <div class="grid c3">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">A plain definition</h4><p>A model confidently “making up” a fact, source, number or quotation that <b>does not exist</b>.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">A plain definition</h4><p>A model confidently “making up” a fact, source, figure or quotation that <b>does not exist</b>.</p></div>
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">An everyday analogy</h4><p>A student who didn’t know the answer on an exam, but filled the page with beautiful, confident sentences rather than leave it blank.</p></div>
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">Example</h4><p>When you ask for “3 books about the history of Andijan”, you get real authors’ names paired with <b>non-existent books</b> titles and years.</p></div>
   </div>
@@ -808,7 +808,7 @@ should answer. I will write the text myself.</pre><p style="margin:0">It has a r
     <div><span class="e">:ik-kamera:</span><b>Image → text</b>Take a photo of a formula on the board and ask for an explanation.</div>
     <div><span class="e">:ik-mikrofon:</span><b>Audio → text</b>Prepare lecture notes from a lecture recording (if it was recorded with permission).</div>
     <div><span class="e">:ik-hujjat:</span><b>PDF → table</b>Pull the numbers from a scanned invoice into a table.</div>
-    <div><span class="e">:ik-rasm:</span><b>Text → image</b>Create a picture for an event poster (diffusion models).</div>
+    <div><span class="e">:ik-rasm:</span><b>Text → image</b>Creating a picture for an event poster (diffusion models).</div>
   </div>
 
   <h3>Embedding: the “address” of meaning</h3>
@@ -1043,7 +1043,7 @@ Tana:
   <script>
   (function(){
     var w=document.getElementById('m05-lug'); if(!w) return;
-    var K={asos:'Core concepts',model:'Models and training',prompt:'Prompts and conversation',xavf:'Risks and ethics',tex:'Technical and API',vos:'Tools and capabilities'};
+    var K={asos:'Basic concepts',model:'Models and training',prompt:'Prompts and conversation',xavf:'Risks and ethics',tex:'Technical and API',vos:'Tools and capabilities'};
     var T=[
 ['Artificial intelligence','AI, artificial intelligence','asos','Computer systems that perform tasks that normally require human intelligence (recognizing, understanding, making decisions, creating).','Just as a calculator helps with arithmetic, AI is a “digital assistant” that helps with mental work.','A phone unlocking by recognizing your face; a navigator finding a way around a traffic jam.'],
 ['Machine learning','machine learning, ML','asos','Instead of writing a program’s rules by hand, the computer “finds” them itself from many examples.','A child learns to recognize a cat not from a definition of “what a cat is” but by seeing hundreds of cats.','A mail spam filter: it learned from millions of “spam / not spam” messages.'],
@@ -1207,7 +1207,7 @@ Tana:
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The independent-study topic in the course program: <b>“A personal AI glossary: explaining 30 terms in your own words and with examples”</b> (4 hours).</p>
+  <p>Independent work topic from the course syllabus: <b>“A personal AI glossary: explain 30 terms in your own words and with examples”</b> (4 hours).</p>
   <ol class="num-list">
     <li>Choose 30 terms from the “AI glossary” above and Lectures 1–5: at least 3 from each category.</li>
     <li>For each term, a table row: <b>the term (in English)</b> | <b>a definition in your own words</b> (1–2 sentences) | <b>your own analogy</b> | <b>an example from your assigned field</b>. Don’t copy the glossary’s analogies — come up with your own.</li>
@@ -1230,7 +1230,7 @@ Tana:
   <h2>Summary</h2>
   <div class="takeaways">
     <div><b>Conversation structure</b>system + user + assistant; the system prompt is the “instruction” for the whole conversation.</div>
-    <div><b>Hallucination</b>A confident fabrication — it follows from the nature of an LLM; reduced with sources and checking.</div>
+    <div><b>Hallucination</b>Confident fabrication; it follows from the nature of LLMs and is reduced with sources and checking.</div>
     <div><b>Bias</b>A model may repeat the skews and stereotypes in its data — be especially careful in important decisions.</div>
     <div><b>Knowledge cutoff</b>For new information you need search or a source.</div>
     <div><b>Multimodal</b>Text, images, sound, documents — understood together.</div>

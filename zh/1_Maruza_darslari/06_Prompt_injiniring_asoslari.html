@@ -659,12 +659,12 @@ code{color:var(--accent)}
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 6</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
-    <span class="chip">:ik-robot: <b>AI模拟器</b> · 提示词练习器</span>
-    <span class="chip">⚡ 问得精准，答得精准</span>
+    <span class="chip">:ik-robot: <b>AI 模拟器</b> · 提示词训练器</span>
+    <span class="chip">⚡ 问得精确，答得精确</span>
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>说明什么是提示词工程，以及为什么它是各行各业人士的一种新素养</li><li>区分好提示词的 5 个主要部分（角色、任务、上下文、格式、示例）和 3 个附加部分（限制、语气、受众）</li><li>读一条提示词，找出其中缺少哪一部分</li><li>把含糊的词（“好”“很棒”“某种东西”）换成具体的要求</li><li>把你自己领域里的一条差提示词一步步改成好提示词</li><li>用例子论证提示词质量与回答质量之间的联系</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划</h4><ol class="plan"><li>什么是提示词工程，为什么它是一种新素养</li><li>好提示词的结构：角色、任务、上下文、格式、示例</li><li>差提示词与好提示词：对比与分析</li></ol></div></div><div class="pyto"><p>今天的核心观点：AI 是一位知识非常渊博的新助手，但它<b>完全不认识你</b>。它不知道你是谁、为什么要问，也不知道你需要什么样的成品。提示词就是用来填补这些空白的简短说明。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>说明什么是提示词工程，以及为什么它是各行各业人士的一种新素养</li><li>区分好提示词的 5 个主要部分（角色、任务、上下文、格式、示例）和 3 个附加部分（限制、语气、受众）</li><li>读一条提示词，找出其中缺少哪一部分</li><li>把含糊的词（“好”“很棒”“某种东西”）换成具体的要求</li><li>把你自己领域里的一条差提示词一步步改成好提示词</li><li>用例子论证提示词质量与回答质量之间的联系</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划</h4><ol class="plan"><li>什么是提示词工程，为什么它是一种新素养</li><li>好提示词的结构：角色、任务、上下文、格式、示例</li><li>差提示词与好提示词：对比与分析</li></ol></div></div><div class="pyto"><p>今天的核心观点：AI 是一位知识非常渊博的新助手，但它<b>完全不认识你</b>。它不知道你是谁、为什么要问，也不知道你需要什么样的成品。提示词就是用来填补这些空白的简短说明。</p></div></section>
 <div class="hook"><b class="q">为什么只说“给我写篇报告”的学生什么有用的东西也得不到？</b><p>两位学生打开了同一个 AI 工具。第一位写道：<i>“写一写棉花”</i>。第二位写道：<i>“我是农业大学一年级学生。为研讨课整理一份笔记，共 5 点，每点 2–3 句，介绍安集延州棉花种植中的节水方法。写出每种方法的优点和缺点，最后给出 3 道复习题”</i>。第一位得到的是网上随处可见的泛泛百科文字；第二位得到的是明天研讨课现成的提纲。AI 是同一个，模型也是同一个。区别在于<b>提问的质量</b>。今天我们就来学习这种“质量”是怎样造出来的。</p></div>
 
 <style>
@@ -702,7 +702,7 @@ code{color:var(--accent)}
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回想一下术语的含义，再点击卡片核对。“提示词”和“系统提示词”这两个术语你在讲座 5 中已经学过——现在我们把它们用起来。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"提示词（prompt）","d":"写给 AI 的请求或指令：问题、任务、文本、示例——模型看到的一切。"},
    {"t":"提示词工程（prompt engineering）","d":"为了从 AI 得到想要的结果，有意识地撰写、试用并改进提问的技能。"},
@@ -804,10 +804,10 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">表 6.2。提示词的 5 个主要部分</div>
   <table><thead><tr><th>部分</th><th>回答什么问题</th><th>示例</th><th>何时需要</th></tr></thead><tbody>
     <tr><td><span class="m06-k rol">角色</span></td><td>以谁的身份作答？</td><td>“你是一位经验丰富的化学老师”</td><td>当专业人士的视角、风格很重要时</td></tr>
-    <tr><td><span class="m06-k vaz">任务</span></td><td>具体要做什么？</td><td>“……讲解这个主题，并编写 5 道题”</td><td><b>始终需要</b>（唯一必不可少的部分）</td></tr>
+    <tr><td><span class="m06-k vaz">任务</span></td><td>具体要做什么？</td><td>“……讲解这个主题，并编写 5 道题”</td><td><b>始终需要</b>（唯一必备的部分）</td></tr>
     <tr><td><span class="m06-k kon">上下文</span></td><td>为什么？处于什么情境？</td><td>“明天期中测验，我没弄懂这个主题”</td><td>几乎总是需要——让结果“贴合你”</td></tr>
     <tr><td><span class="m06-k frm">格式</span></td><td>什么形式？</td><td>“表格：术语 | 定义 | 示例；不超过 150 字”</td><td>当你想直接使用结果时</td></tr>
-    <tr><td><span class="m06-k mis">示例</span></td><td>结果应该是什么样子？</td><td>“例如：‘细胞是生物体的砖块’”</td><td>当需要特殊的风格、形式或分类时</td></tr>
+    <tr><td><span class="m06-k mis">例子</span></td><td>结果应该是什么样子？</td><td>“例如：‘细胞是生物体的砖块’”</td><td>当需要特殊的风格、形式或分类时</td></tr>
   </tbody></table></div>
 
   <h3>三个附加部分：限制、语气、受众</h3>
@@ -829,7 +829,7 @@ code{color:var(--accent)}
     <span class="m06-k che">每个单元格不超过 15 个字，拉丁语术语只放在括号里。</span>
     <span class="m06-k ohg">语气友好，但科学上要准确。</span>
     <div class="m06-leg">
-      <span class="m06-k rol">角色</span><span class="m06-k kon">上下文</span><span class="m06-k vaz">任务</span><span class="m06-k aud">受众</span><span class="m06-k frm">格式</span><span class="m06-k mis">示例</span><span class="m06-k che">限制</span><span class="m06-k ohg">语气</span>
+      <span class="m06-k rol">角色</span><span class="m06-k kon">背景</span><span class="m06-k vaz">任务</span><span class="m06-k aud">受众</span><span class="m06-k frm">格式</span><span class="m06-k mis">示例</span><span class="m06-k che">限制</span><span class="m06-k ohg">语气</span>
     </div>
   </div>
   <p style="margin-top:12px">请注意：这条提示词一共只有 6 句话。好提示词不一定要<b>长</b>——它要<b>完整</b>。每句话各司其职，没有多余的字。</p>
@@ -873,7 +873,7 @@ code{color:var(--accent)}
 2. Javohir：安集延是我最喜欢的城市，那里有很多花园...
 <span class="ts">"""</span></pre>
 
-  <div class="callout warn"><span class="ct">注意：角色不是魔法</span><p>写上“你是教授”，并不会让 AI 变成教授，也不会让它知道原本不知道的事实。角色改变的只是<b>风格、深度和视角</b>。在医疗、法律或金融问题上，按“你是医生”写出的回答，同样<b>不是</b>医生的建议。</p></div>
+  <div class="callout warn"><span class="ct">注意：角色不是魔法</span><p>写上“你是一位教授”并不会让 AI 变成教授，也不会让它知道原本不知道的事实。角色只会改变<b>风格、深度和视角</b>。在医疗、法律或金融问题上，即使写了“你是一名医生”，得到的回答也<b>不是</b>医生的建议。</p></div>
 
   <h3>模拟器：提示词解剖</h3>
   <p>写下你自己的提示词，或选一个样例。模拟器会根据文本中的关键词和短语找出各个部分，用上面的颜色标出，指出缺少的部分，并给出 0–100 分。</p>
@@ -903,7 +903,7 @@ code{color:var(--accent)}
       <button class="btn sm" type="button" data-p="3">样例：农民</button>
     </div>
     <textarea id="m06-in" aria-label="提示词文本" placeholder="在这里写下或粘贴你的提示词……"></textarea>
-    <div class="m06-row"><button class="btn primary sm" type="button" id="m06-go">:ik-qidiruv: 分析</button><button class="btn sm" type="button" id="m06-clr">清除</button></div>
+    <div class="m06-row"><button class="btn primary sm" type="button" id="m06-go">:ik-qidiruv: 分析</button><button class="btn sm" type="button" id="m06-clr">清空</button></div>
     <div class="m06-out" id="m06-out">结果会以彩色形式显示在这里。</div>
     <div class="m06-parts" id="m06-parts"></div>
     <div class="m06-sc"><span class="m06-num" id="m06-num">0</span><div class="m06-bar"><i id="m06-bar"></i></div><span class="m06-lvl" id="m06-lvl"></span></div>
@@ -921,7 +921,7 @@ code{color:var(--accent)}
       ['kon','上下文',15,'\\p{L}*?(?:我是|我在|我正|我想|我需要|我们|我的|因为|为了|目的|目标|情况|明天|今天|现在|考试|期末|期中|研讨|测验|小测|项目|商店|网店|店铺|频道|温室|年级|大一|大二|大三|课程)\\p{L}*|(?!)'+L+'+(?!)|(?!)'+L+'*(?!)|(?!)'+L+'*(?!)|(?!)'+L+'*(?!)|(?!)'+L+'*(?!)|(?!)'+L+'*(?!)|(?!)'+L+'*(?!)|(?!)'+L+'*(?!)|(?!)'+L+'*(?!)|(?!)'+L+'*(?!)|(?!)'+L+'*(?!)|(?!)'+L+'*'],
       ['frm','格式',15,'jadval'+L+'*(?!)|\\p{L}*?(?:表格|列表|清单|要点|条目|分点|分条|markdown|标题|json|csv|幻灯片|[0-9]+\\s*(?:个|条|点|句|字|行|段|页|分钟|道|种|项|列|栏)|简短|简要|详细)\\p{L}*'+L+'*|(?!)'+L+'*(?!)|(?!)'+L+'*(?!)|(?!)'+L+'*(?!)|(?!)'+L+'*(?!)|(?!)'],
       ['mis','示例',10,'\\p{L}*?(?:例如|比如|举例|示例|范例|样例|类似下面|像下面|如下|→)\\p{L}*|(?!)'+L+'*(?!)|(?!)'+L+'*(?!)|(?!)'],
-      ['che','限制',10,'\\p{L}*?(?:只用|只能|仅|不要|不得|避免|不超过|不能|切勿|不许|不准|禁止|限制|以内|控制在)\\p{L}*|(?!)'+L+'*(?!)|(?!)'+L+'*(?!)|(?!)'+L+'*(?!)|(?!)'+L+'*(?!)|(?!)'+L+'*'],
+      ['che','局限',10,'\\p{L}*?(?:只用|只能|仅|不要|不得|避免|不超过|不能|切勿|不许|不准|禁止|限制|以内|控制在)\\p{L}*|(?!)'+L+'*(?!)|(?!)'+L+'*(?!)|(?!)'+L+'*(?!)|(?!)'+L+'*(?!)|(?!)'+L+'*'],
       ['ohg','Ohang',5,'ohang'+L+'*(?!)|\\p{L}*?(?:语气|口吻|风格|文风|正式|非正式|口语|亲切|友好|友善|幽默|严谨|严肃|励志|礼貌|热情)\\p{L}*'+L+'*|(?!)'+L+'*(?!)|(?!)'],
       ['noa','含糊的词',0,'\\p{L}*?(?:不错|漂亮|精彩|完美|出色|某种|某些|一些|更多|更少|更好|等等|好东西|好看|很好|最好)\\p{L}*']
     ];
@@ -961,7 +961,7 @@ code{color:var(--accent)}
       score=Math.max(0,Math.min(100,score)); if(!raw.trim()) score=0;
       document.getElementById('m06-num').textContent=score;
       document.getElementById('m06-bar').style.width=score+'%';
-      var lv=score>=85?['优秀','var(--ok)']:score>=65?['良好','var(--ok)']:score>=40?['中等','var(--warn)']:['较弱','var(--bad)'];
+      var lv=score>=85?['优秀','var(--ok)']:score>=65?['好的写法','var(--ok)']:score>=40?['中等','var(--warn)']:['较弱','var(--bad)'];
       var lvEl=document.getElementById('m06-lvl'); lvEl.textContent=raw.trim()?lv[0]:''; lvEl.style.color=lv[1];
       document.getElementById('m06-tips').innerHTML=raw.trim()?(tips.length?tips.map(function(x){return '<li>'+x+'</li>';}).join(''):'<li>:ik-ok: 所有主要部分都齐全了。现在把提示词拿到真正的 AI 里试一试，再根据结果改进。</li>'):'';
     }
@@ -979,7 +979,7 @@ code{color:var(--accent)}
    ["“我想开一家小面包坊，而且从没签过合同”","上下文"],
    ["“回答：表格——条款 | 风险 | 怎么办”","格式"],
    ["“例如：‘第 7.2 条：未写明罚款金额’”","示例"],
-   ["“每条说明不超过 20 个字”","限制"],
+   ["“每条说明不超过 20 个字”","局限"],
    ["“要让不是法律专业的人也能看懂”","受众"]]
   </script></div>
 </section>
@@ -1165,7 +1165,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>课程大纲中的自主学习主题：<b>“为自己的学习写 10 条好的提示词，并评估每一条的结果”</b>（4 学时）。</p>
+  <p>课程大纲中的自主学习题目：<b>“为自己的学习编写 10 条优质提示词，并评价每条的结果”</b>（4 学时）。</p>
   <ol class="num-list">
     <li>从你自己的课程中挑出 10 个真实任务（笔记、理解主题、用测验自测、文章提纲、翻译、计算……）。</li>
     <li>对每一个任务，先写下“脑子里冒出的第一个”提示词，再用 5 个部分 + 限制/语气/受众把它改进。两个版本都保存下来。</li>
@@ -1176,7 +1176,7 @@ code{color:var(--accent)}
   ["数学：用于理解导数这一主题的提示词——用你自己做过的例子逐步核对。","历史：为浩罕汗国研讨课准备的 6 点笔记和 3 个讨论题。","英语：用于学习 20 个新单词的表格和小测验，附例句。","物理：用日常例子（公共汽车、足球）讲解牛顿定律。","生物：细胞分裂（有丝分裂与减数分裂）差异表，以及 5 道复习题。","经济学：以家庭预算为例讲解通货膨胀的概念，并附自测题。","信息学：以你自己的表格为例，学习 Excel 中的 VLOOKUP 函数。","母语：编写作文提纲，并找出成文作文中的文体错误（AI 不代写——只做点评）。","教育学：适用于 15 分钟课段的互动方法清单及其优点。","化学：逐步学习配平氧化还原反应。","法学：用通俗语言讲解宪法中与学生有关的条款，并给出 5 个问题。","农业：比较滴灌系统优缺点的表格。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（自主作业）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>10 对提示词（差 → 好），完整且贴合你的领域</td><td>2</td></tr>
     <tr><td>每条好提示词至少包含任务、上下文、格式和受众；没有含糊的词</td><td>1</td></tr>
     <tr><td>结果按 4 项标准如实评分，表格填写完整</td><td>1</td></tr>
@@ -1191,7 +1191,7 @@ code{color:var(--accent)}
     <div><b>GIGO</b>含糊的提示词 → 泛泛的回答。精确的提示词 → 有用的结果。</div>
     <div><b>5 个部分</b>角色、任务、上下文、格式、示例。只有任务是必需的。</div>
     <div><b>+3 个部分</b>限制、语气、受众——让结果贴合具体情境。</div>
-    <div><b>精确性规则</b>任务用动词，篇幅用数字，数据用 <code>"""</code> 隔开。</div>
+    <div><b>精确性规则</b>任务用动词表述，篇幅用数字指定，数据用 <code>"""</code> 标出。</div>
     <div><b>含糊的词</b>“好”“很棒”“某种东西”→ 可衡量的要求。</div>
     <div><b>角色不是魔法</b>它改变风格，但不保证正确。</div>
     <div><b>必须核实</b>再好的提示词也不能完全避免幻觉。</div>
