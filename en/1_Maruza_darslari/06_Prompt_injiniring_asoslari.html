@@ -1001,7 +1001,7 @@ write the number of grammar mistakes and one main piece of advice. Answer as a t
   <p>In the first answer the AI itself even asked “please give more precise information”. In the second it could work without extra questions — because there was a role, context, audience, format, constraint and tone.</p>
 
   <div class="tabs">
-    <div class="tab" data-label="Talaba">
+    <div class="tab" data-label="Student">
       <h4>1. Exam preparation</h4>
       <div class="m06-pair"><div class="m06-bad"><h5>✕ Bad</h5><p>Explain economics.</p></div>
       <div class="m06-good"><h5>✓ Good</h5><p>I am a first-year student of the Faculty of Economics, with a midterm on “Supply and demand” in 3 days. Explain the law of supply and demand using the price of tomatoes at the Andijan farmers’ market as an example: why does the price change in winter and in summer? Then give 5 review questions, and write the answers separately at the very end.</p></div></div>
@@ -1012,7 +1012,7 @@ write the number of grammar mistakes and one main piece of advice. Answer as a t
 """[article text]"""</p></div></div>
       <div class="m06-why"><b>What changed:</b> “read it to me” is vague — what was actually needed was a summary, arguments and a glossary. A level (B1) and a constraint (“do not add anything that is not in the article”) were added, and the text was separated with <code>"""</code>.</div>
     </div>
-    <div class="tab" data-label="O‘qituvchi">
+    <div class="tab" data-label="Teacher">
       <h4>3. Writing a test</h4>
       <div class="m06-pair"><div class="m06-bad"><h5>✕ Bad</h5><p>Make a test on biology.</p></div>
       <div class="m06-good"><h5>✓ Good</h5><p>You are an experienced biology teacher. Write 10 tests for grade 9 on the topic “Photosynthesis”: 6 easy (recall) and 4 harder (understanding and application). Each has 4 options, only one correct; the wrong options should also be plausible. At the end, give the answer key and a one-sentence explanation for each in a table.</p></div></div>
@@ -1022,7 +1022,7 @@ write the number of grammar mistakes and one main piece of advice. Answer as a t
       <div class="m06-good"><h5>✓ Good</h5><p>As the class teacher, write a message to the Telegram group of the parents of class 7-“B”: a school meeting on Saturday 15 December at 10:00, topic — quarterly grades and the winter break. A respectful but not overly formal tone; up to 70 words; at the end ask them to confirm attendance with “+”.</p></div></div>
       <div class="m06-why"><b>What changed:</b> “nice” is a word that can’t be measured. It was replaced with a precise tone (“respectful, not overly formal”), a size and a call to action (confirming with “+”).</div>
     </div>
-    <div class="tab" data-label="Dizayner">
+    <div class="tab" data-label="Designer">
       <h4>5. A logo idea</h4>
       <div class="m06-pair"><div class="m06-bad"><h5>✕ Bad</h5><p>Give me great logo ideas.</p></div>
       <div class="m06-good"><h5>✓ Good</h5><p>You are a brand designer. I need logo ideas for a young atlas (ikat silk) workshop in Margilan: a traditional abr pattern + modern minimalism. The audience is women aged 20–35 who shop online. Give 5 ideas: for each, a name, a 2-sentence description, 2–3 colours (with HEX codes) and why it fits. Avoid cliché images (a cotton flower, a teapot).</p></div></div>
@@ -1032,19 +1032,19 @@ write the number of grammar mistakes and one main piece of advice. Answer as a t
       <div class="m06-good"><h5>✓ Good</h5><p>Andijan farmers’ market in the early morning: pomegranates, melons and grapes on the stalls, a samsa tandoor with rising steam, an elderly seller smiling in the foreground. Warm golden colour, from a low angle, wide shot, photorealistic, 16:9. No text or logos.</p></div></div>
       <div class="m06-why"><b>What changed:</b> in an image prompt, the “format” means composition, light, angle, style and size. You will study image prompts in detail in Practical class 11.</div>
     </div>
-    <div class="tab" data-label="Shifokor">
+    <div class="tab" data-label="Doctor">
       <h4>7. A guide for a patient</h4>
       <div class="m06-pair"><div class="m06-bad"><h5>✕ Bad</h5><p>Write about diabetes.</p></div>
       <div class="m06-good"><h5>✓ Good</h5><p>You are a medical editor helping an endocrinologist. Prepare a one-page reminder for patients aged 50–65 who have just been diagnosed with type 2 diabetes: eating, activity, measuring sugar, when to see a doctor urgently. Simple sentences, no medical terms, 8 points. Do not write drug names or doses — only a doctor decides those. At the end, include the sentence “Consult your doctor”.</p></div></div>
       <div class="m06-why"><b>What changed:</b> the purpose (a patient reminder, not a diagnosis), the audience, the structure and, most importantly, <b>a safety constraint</b> (no doses). A doctor will certainly check the final text.</div>
     </div>
-    <div class="tab" data-label="Fermer">
+    <div class="tab" data-label="Farmer">
       <h4>8. A crop problem</h4>
       <div class="m06-pair"><div class="m06-bad"><h5>✕ Bad</h5><p>My tomato is sick, what should I do?</p></div>
       <div class="m06-good"><h5>✓ Good</h5><p>You are an agronomist adviser. In my greenhouse in Andijan region, yellow spots have been appearing for 5 days on the lower leaves of the tomato seedlings, and then the leaf dries up. It is hot in the daytime, the humidity is high at night, and I water every day. Give the 4 most likely causes in a table: cause | symptom | how to check | first measure. State openly where you are guessing, and write which specialist or laboratory to consult for an exact diagnosis.</p></div></div>
       <div class="m06-why"><b>What changed:</b> the symptoms, the duration, the conditions (humidity, watering) — that is, context the AI cannot see for itself. The table steers toward practical action, and the constraint guards against overconfidence.</div>
     </div>
-    <div class="tab" data-label="Tadbirkor">
+    <div class="tab" data-label="Entrepreneur">
       <h4>9. A product description for Uzum</h4>
       <div class="m06-pair"><div class="m06-bad"><h5>✕ Bad</h5><p>Write a description for my product.</p></div>
       <div class="m06-good"><h5>✓ Good</h5><p>Write a product description for my store on Uzum Market. Product: a hand-stitched children’s quilt with cotton filling, 100×140 cm, 100% cotton fabric, 5 colours. The buyer is young mothers. Structure: a 1-sentence catchy headline, 4 advantages (one line each), 2 care tips. No more than 90 words, without unproven claims like “the best” or “No. 1”.</p></div></div>
@@ -1055,7 +1055,7 @@ write the number of grammar mistakes and one main piece of advice. Answer as a t
 """[customer message]"""</p></div></div>
       <div class="m06-why"><b>What changed:</b> the situation, the structure of the reply, the tone and the size. Instead of personal data, “blanks” such as [DATE] and [CODE] were left — a useful habit for privacy (Lecture 12).</div>
     </div>
-    <div class="tab" data-label="Boshqa sohalar">
+    <div class="tab" data-label="Other fields">
       <h4>11. Programming / Excel</h4>
       <div class="m06-pair"><div class="m06-bad"><h5>✕ Bad</h5><p>I need a formula in Excel.</p></div>
       <div class="m06-good"><h5>✓ Good</h5><p>In my Excel table, column B has students’ scores (0–100). Write a formula for column C that outputs the grade: 86 and above — 5, 71–85 — 4, 55–70 — 3, below 55 — 2. If cell B is empty, C should stay empty too. Give the formula for C2 and explain each part of it in 1 sentence.</p></div></div>

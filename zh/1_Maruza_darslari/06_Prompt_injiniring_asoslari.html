@@ -1001,7 +1001,7 @@ code{color:var(--accent)}
   <p>在第一次回答里，AI 自己还要求“请提供更准确的信息”。在第二次里，它不用追问就能开工——因为有角色、上下文、受众、格式、限制和语气。</p>
 
   <div class="tabs">
-    <div class="tab" data-label="Talaba">
+    <div class="tab" data-label="学生">
       <h4>1. 备考</h4>
       <div class="m06-pair"><div class="m06-bad"><h5>✕ 差</h5><p>给我讲讲经济学。</p></div>
       <div class="m06-good"><h5>✓ 好</h5><p>我是经济系一年级学生，3 天后有“供给与需求”的期中测验。请以安集延农贸市场上番茄的价格为例，讲解供求规律：为什么冬天和夏天的价格会变？然后给出 5 道复习题，答案单独写在最后。</p></div></div>
@@ -1012,7 +1012,7 @@ code{color:var(--accent)}
 """[文章正文]"""</p></div></div>
       <div class="m06-why"><b>改了什么：</b>“读给我听”太含糊——其实需要的是概要、论据和术语表。加上了水平（B1）和限制（“不要添加文章里没有的内容”），并用 <code>"""</code> 把文本隔开。</div>
     </div>
-    <div class="tab" data-label="O‘qituvchi">
+    <div class="tab" data-label="教师">
       <h4>3. 编写测验</h4>
       <div class="m06-pair"><div class="m06-bad"><h5>✕ 差</h5><p>出一份生物测验。</p></div>
       <div class="m06-good"><h5>✓ 好</h5><p>你是一位经验丰富的生物老师。请为九年级编写 10 道“光合作用”主题的测验题：6 道简单的（记忆），4 道较难的（理解与应用）。每题 4 个选项，只有一个正确；错误选项也要看上去合理。最后用表格给出答案要点，并为每题配一句话的解释。</p></div></div>
@@ -1022,7 +1022,7 @@ code{color:var(--accent)}
       <div class="m06-good"><h5>✓ 好</h5><p>请以班主任的身份，给七年级（B）班家长的 Telegram 群写一条消息：12 月 15 日（周六）上午 10:00 召开学校家长会，主题是季度成绩和寒假安排。语气恭敬但不官腔；不超过 70 字；结尾请家长回复“+”确认出席。</p></div></div>
       <div class="m06-why"><b>改了什么：</b>“漂亮”是个无法衡量的词。它被换成了明确的语气（“恭敬，不官腔”）、篇幅和行动号召（回复“+”确认）。</div>
     </div>
-    <div class="tab" data-label="Dizayner">
+    <div class="tab" data-label="设计师">
       <h4>5. 标志创意</h4>
       <div class="m06-pair"><div class="m06-bad"><h5>✕ 差</h5><p>给我一些很棒的标志创意。</p></div>
       <div class="m06-good"><h5>✓ 好</h5><p>你是一位品牌设计师。我需要为玛尔吉兰一家年轻的艾德莱斯绸（扎染丝绸）作坊设计标志创意：传统的 abr（云纹）图案 + 现代极简风格。受众是 20–35 岁、在网上购物的女性。请给出 5 个创意：每个包括名称、2 句话的描述、2–3 种颜色（附 HEX 代码）以及为什么合适。避免陈词滥调的图案（棉花、茶壶）。</p></div></div>
@@ -1032,19 +1032,19 @@ code{color:var(--accent)}
       <div class="m06-good"><h5>✓ 好</h5><p>清晨的安集延农贸市场：摊位上摆着石榴、甜瓜和葡萄，烤包子的馕坑冒着热气，前景里一位年长的摊主笑着。暖金色调，低角度，广角画面，写实照片风格，16:9。不要出现文字和标志。</p></div></div>
       <div class="m06-why"><b>改了什么：</b>在图像提示词里，“格式”指的是构图、光线、角度、风格和尺寸。图像提示词会在实践课 11 中详细学习。</div>
     </div>
-    <div class="tab" data-label="Shifokor">
+    <div class="tab" data-label="医生">
       <h4>7. 患者须知</h4>
       <div class="m06-pair"><div class="m06-bad"><h5>✕ 差</h5><p>写写糖尿病。</p></div>
       <div class="m06-good"><h5>✓ 好</h5><p>你是协助内分泌科医生的医学编辑。请为刚确诊 2 型糖尿病的 50–65 岁患者准备一页纸的提示：饮食、运动、测血糖、什么时候要立即就医。用简单的句子，不用医学术语，共 8 点。不要写药名和剂量——这些只能由医生决定。结尾要有一句“请咨询您的医生”。</p></div></div>
       <div class="m06-why"><b>改了什么：</b>目的（患者提示，而不是诊断）、受众、结构，以及最重要的——<b>安全限制</b>（不写剂量）。最终文本一定要由医生检查。</div>
     </div>
-    <div class="tab" data-label="Fermer">
+    <div class="tab" data-label="农民">
       <h4>8. 作物问题</h4>
       <div class="m06-pair"><div class="m06-bad"><h5>✕ 差</h5><p>我的番茄病了，怎么办？</p></div>
       <div class="m06-good"><h5>✓ 好</h5><p>你是一位农艺顾问。我在安集延州的温室里，番茄苗下部叶片上连续 5 天出现黄斑，随后叶片干枯。白天很热，夜间湿度大，我每天浇水。请用表格给出 4 个最可能的原因：原因 | 症状 | 检查方法 | 首要措施。请坦率说明哪些地方是推测，并写出为了确诊应该咨询哪位专家或去哪个实验室。</p></div></div>
       <div class="m06-why"><b>改了什么：</b>症状、持续时间、条件（湿度、浇水）——也就是 AI 自己看不到的上下文。表格引导你采取实际行动，限制则避免了过度自信。</div>
     </div>
-    <div class="tab" data-label="Tadbirkor">
+    <div class="tab" data-label="企业家">
       <h4>9. Uzum 商品描述</h4>
       <div class="m06-pair"><div class="m06-bad"><h5>✕ 差</h5><p>给我的商品写一段描述。</p></div>
       <div class="m06-good"><h5>✓ 好</h5><p>请为我在 Uzum Market 上的店铺写一段商品描述。商品：手工缝制的儿童棉被，棉花填充，100×140 厘米，100% 纯棉面料，共 5 种颜色。买家是年轻妈妈。结构：1 句吸引人的标题、4 个优点（每个一行）、2 条保养建议。不超过 90 字，不要出现“最好”“第一名”这类没有证据的说法。</p></div></div>
@@ -1055,7 +1055,7 @@ code{color:var(--accent)}
 """[客户消息]"""</p></div></div>
       <div class="m06-why"><b>改了什么：</b>情境、回复的结构、语气和篇幅。个人信息用 [日期]、[代码] 这样的“空位”代替——这是保护隐私的好习惯（讲座 12）。</div>
     </div>
-    <div class="tab" data-label="Boshqa sohalar">
+    <div class="tab" data-label="其他领域">
       <h4>11. 编程 / Excel</h4>
       <div class="m06-pair"><div class="m06-bad"><h5>✕ 差</h5><p>我需要一个 Excel 公式。</p></div>
       <div class="m06-good"><h5>✓ 好</h5><p>我的 Excel 表格里，B 列是学生的分数（0–100）。请为 C 列写一个输出等级的公式：86 及以上为 5，71–85 为 4，55–70 为 3，低于 55 为 2。如果 B 单元格为空，C 也要保持为空。请给出 C2 的公式，并用 1 句话解释公式的每个部分。</p></div></div>
