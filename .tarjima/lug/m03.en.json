@@ -449,5 +449,5 @@
 "⟦1⟧Inference⟦2⟧Tayyor modelga savol: tez, parametrlar o‘zgarmaydi.": "⟦1⟧Inference⟦2⟧Asking a ready model: fast, the parameters do not change.",
 "⟦1⟧Ehtiyot⟦2⟧Yodlab olish (overfitting), sifatsiz ma’lumot, «qora quti» — har doim test ma’lumotida tekshiring.": "⟦1⟧Caution⟦2⟧Memorization (overfitting), poor-quality data, the “black box” — always check on test data.",
 "⟦1⟧← Oldingi dars⟦2⟧2-ma’ruza. Sun’iy intellekt tarixi: Turing testidan bugungi chatbotlargacha⟦3⟧Keyingi dars →⟦4⟧4-ma’ruza. Katta til modellari (LLM) va tokenlar⟦5⟧": "⟦1⟧← Previous lesson⟦2⟧Lecture 2. The History of Artificial Intelligence: From the Turing Test to Today's Chatbots⟦3⟧Next lesson →⟦4⟧Lecture 4. Large Language Models (LLM) and Tokens⟦5⟧",
-"© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · mualliflik kursi · Andijon davlat universiteti · ⟦1⟧Kurs sahifasi⟦2⟧ · ⟦3⟧:ik-uy: Bosh sahifa · eduhakimov.github.io⟦4⟧": "© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · author's course · Andijan State University · ⟦1⟧Course page⟦2⟧ · ⟦3⟧:ik-uy: Home · eduhakimov.github.io⟦4⟧"
+"© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · mualliflik kursi · Andijon davlat universiteti · ⟦1⟧Kurs sahifasi⟦2⟧ · ⟦3⟧:ik-uy: Bosh sahifa · eduhakimov.uz⟦4⟧": "© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · author's course · Andijan State University · ⟦1⟧Course page⟦2⟧ · ⟦3⟧:ik-uy: Home · eduhakimov.uz⟦4⟧"
 }

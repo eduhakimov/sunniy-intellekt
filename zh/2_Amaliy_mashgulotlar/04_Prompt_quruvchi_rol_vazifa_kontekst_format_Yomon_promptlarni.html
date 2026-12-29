@@ -6,7 +6,7 @@
 <title>实践课 4. 提示词构建器：角色、任务、上下文、格式。修改糟糕的提示词。评估提示词质量 — 人工智能：使用现代 AI 工具</title>
 <meta name="description" content="今天是本课程最重要的训练器。在提示词构建器中，你把角色、任务、上下文、格式、示例、限制和语气分别写进各个字段，组装成完整的提示词；提示词检查器会按 0–100 分给它打分，并给出明确的建议。然后你要修正 6 条真实的“糟糕”提示词——每一条都会被自动检">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html">
+<link rel="canonical" href="https://eduhakimov.uz/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html">
 <meta name="theme-color" content="#0B0A1A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('si26:theme')||'dark')}catch(e){}</script>
@@ -630,7 +630,7 @@ code{color:var(--accent)}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/sunniy-intellekt/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/sunniy-intellekt/en/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/sunniy-intellekt/2_Amaliy_mashgulotlar/04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html">
 </head>
 <body data-prog="sai">
 <script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "sai", "title": "提示词构建器：角色、任务、上下文、格式。修改糟糕的提示词。评估提示词质量", "lead": "今天是本课程最重要的训练器。在<b>提示词构建器</b>中，你把角色、任务、上下文、格式、示例、限制和语气分别写进各个字段，组装成完整的提示词；<b>提示词检查器</b>会按 0–100 分给它打分，并给出明确的建议。然后你要修正 6 条真实的“糟糕”提示词——每一条都会被自动检查——最后写出一份同组同学可以重复使用的<b>提示词模板</b>。", "duration": "2课时（80分钟）", "goals": ["用提示词构建器组装出由 7 个部分组成的完整提示词，并把它复制到任何 AI 工具中", "迅速看出一条糟糕的提示词缺少什么（上下文、受众、格式、篇幅、含糊的词）", "修正 6 个不同领域的糟糕提示词，使检查器给出至少 70 分，并包含所有必备要素", "依据评分量表，分别评估提示词的质量和 AI 回答的质量", "用 A/B 方式比较两条提示词，并说明哪条更好", "写出带有 {占位符} 的提示词模板，让其他人也能重复使用"], "plan": ["提示词构建器：角色、任务、上下文、格式", "修正糟糕的提示词", "评估提示词质量"], "file": "04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"}</script>
@@ -1182,7 +1182,7 @@ textarea.a04-in{min-height:70px}
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><small>← 上一课</small><b>实践课 3. 温度与采样实验。概率与下一个 token 的选择。适用于创意任务和精确任务的设置</b></a><a class="next" href="05_Claude_bilan_ishlash_Matn_hujjat_va_katta_fayllar_tahlili_Art.html"><small>下一课 →</small><b>实践课 5. 使用 Claude。分析文本、文档和大文件。Artifacts 与 Projects</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 原创课程 · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 原创课程 · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

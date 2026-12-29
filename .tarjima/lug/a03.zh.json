@@ -417,5 +417,5 @@
 "⟦1⟧Bir necha urinish⟦2⟧Muhim masalada bir nechta javobni solishtiring (self-consistency).": "⟦1⟧多试几次⟦2⟧遇到重要的问题，比较多个回答（self-consistency）。",
 "⟦1⟧T = 0 ≠ to‘g‘ri⟦2⟧Barqarorlik haqiqatni kafolatlamaydi — natijani tekshiring.": "⟦1⟧T = 0 ≠ 正确⟦2⟧稳定不保证真实——请核实结果。",
 "⟦1⟧← Oldingi dars⟦2⟧2-amaliy mashg‘ulot. Tokenlar va kontekst oynasi bilan ishlash. Matnni tokenlarga ajratish. Kontekst oynasi va narxni hisoblash⟦3⟧Keyingi dars →⟦4⟧4-amaliy mashg‘ulot. Prompt quruvchi: rol, vazifa, kontekst, format. Yomon promptlarni tuzatish. Prompt sifatini baholash⟦5⟧": "⟦1⟧← 上一讲⟦2⟧实践课 2. 使用 token 与上下文窗口。把文本拆分成 token。计算上下文窗口与费用⟦3⟧下一讲 →⟦4⟧实践课 4. 提示词构建器：角色、任务、上下文、格式。修正糟糕的提示词。评估提示词质量⟦5⟧",
-"© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · mualliflik kursi · Andijon davlat universiteti · ⟦1⟧Kurs sahifasi⟦2⟧ · ⟦3⟧:ik-uy: Bosh sahifa · eduhakimov.github.io⟦4⟧": "© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 作者课程 · 安集延国立大学 · ⟦1⟧课程页面⟦2⟧ · ⟦3⟧:ik-uy: 首页 · eduhakimov.github.io⟦4⟧"
+"© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · mualliflik kursi · Andijon davlat universiteti · ⟦1⟧Kurs sahifasi⟦2⟧ · ⟦3⟧:ik-uy: Bosh sahifa · eduhakimov.uz⟦4⟧": "© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 作者课程 · 安集延国立大学 · ⟦1⟧课程页面⟦2⟧ · ⟦3⟧:ik-uy: 首页 · eduhakimov.uz⟦4⟧"
 }

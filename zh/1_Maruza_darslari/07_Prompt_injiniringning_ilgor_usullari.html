@@ -6,7 +6,7 @@
 <title>讲座 7. 提示词工程的进阶技巧 — 人工智能：使用现代 AI 工具</title>
 <meta name="description" content="在讲座 6 中你学了好提示词的“积木”。现在是高手的技巧：用 3 个示例教 AI 学会新任务（few-shot）、让 AI 逐步解决复杂问题、把大工作拆成提示词链、可复用的模板，以及设置你自己的 AI 助手。最后，你会亲眼找出最重要的安全话题——提示词注入攻击：藏在文档里的一条命令就可能“劫持”AI。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/sunniy-intellekt/zh/1_Maruza_darslari/07_Prompt_injiniringning_ilgor_usullari.html">
+<link rel="canonical" href="https://eduhakimov.uz/sunniy-intellekt/zh/1_Maruza_darslari/07_Prompt_injiniringning_ilgor_usullari.html">
 <meta name="theme-color" content="#0B0A1A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('si26:theme')||'dark')}catch(e){}</script>
@@ -630,7 +630,7 @@ code{color:var(--accent)}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/07_Prompt_injiniringning_ilgor_usullari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/1_Maruza_darslari/07_Prompt_injiniringning_ilgor_usullari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/1_Maruza_darslari/07_Prompt_injiniringning_ilgor_usullari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/1_Maruza_darslari/07_Prompt_injiniringning_ilgor_usullari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/07_Prompt_injiniringning_ilgor_usullari.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/sunniy-intellekt/1_Maruza_darslari/07_Prompt_injiniringning_ilgor_usullari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/sunniy-intellekt/en/1_Maruza_darslari/07_Prompt_injiniringning_ilgor_usullari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/sunniy-intellekt/ru/1_Maruza_darslari/07_Prompt_injiniringning_ilgor_usullari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/sunniy-intellekt/zh/1_Maruza_darslari/07_Prompt_injiniringning_ilgor_usullari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/sunniy-intellekt/1_Maruza_darslari/07_Prompt_injiniringning_ilgor_usullari.html">
 </head>
 <body data-prog="sai">
 <script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "sai", "title": "提示词工程的进阶技巧", "lead": "在讲座 6 中你学了好提示词的“积木”。现在是高手的技巧：<b>用 3 个示例</b>教 AI 学会新任务（few-shot）、让 AI <b>逐步</b>解决复杂问题、把大工作拆成<b>提示词链</b>、可复用的<b>模板</b>，以及设置你自己的 AI 助手。最后，你会亲眼找出最重要的安全话题——<b>提示词注入</b>攻击：藏在文档里的一条命令就可能“劫持”AI。", "duration": "2课时（80分钟）", "goals": ["区分 zero-shot、one-shot 和 few-shot，并为 few-shot 提示词挑选优质示例", "在复杂问题上运用逐步思考，并说明使用“推理型”模型时的区别", "通过后续消息的迭代来改进回答", "把一项大任务拆成 4–5 个步骤的提示词链", "编写带有 {占位符} 的可复用提示词模板，以及供个人 AI 助手使用的指令（system prompt）", "识别提示词注入攻击，并运用防范它的规则"], "plan": ["Zero-shot、few-shot 与用示例教学", "逐步思考、迭代与提示词链", "提示词模板、你自己的 AI 助手与提示词注入风险"], "file": "07_Prompt_injiniringning_ilgor_usullari.html"}</script>
@@ -1225,7 +1225,7 @@ code{color:var(--accent)}
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="06_Prompt_injiniring_asoslari.html"><small>← 上一课</small><b>讲座 6. 提示词工程基础</b></a><a class="next" href="08_Eng_ommabop_5_ta_AI_vositasi_sharh_taqqoslash_va_tanlash.html"><small>下一课 →</small><b>讲座 8. 最流行的 5 款 AI 工具：介绍、对比与选择</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 原创课程 · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 原创课程 · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

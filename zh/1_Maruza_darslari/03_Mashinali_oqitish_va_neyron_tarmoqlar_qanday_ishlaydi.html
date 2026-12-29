@@ -6,7 +6,7 @@
 <title>讲座 3. 机器学习和神经网络如何工作 — 人工智能：使用现代 AI 工具</title>
 <meta name="description" content="垃圾邮件过滤器该怎么写？第一种办法是手工列出一份词表，比如“你中奖了”“免费”“点击链接”。第二种办法是给计算机看成千上万封垃圾邮件和正常邮件，让它自己找出区别。第二种办法就是机器学习。这节课不用公式，你将亲手看到它是如何工作的：用两种方式构建垃圾邮件过滤器，用滑块控制一个人工神经元，并用一个按钮“训练”它。 ">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/sunniy-intellekt/zh/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html">
+<link rel="canonical" href="https://eduhakimov.uz/sunniy-intellekt/zh/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html">
 <meta name="theme-color" content="#0B0A1A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('si26:theme')||'dark')}catch(e){}</script>
@@ -630,7 +630,7 @@ code{color:var(--accent)}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/sunniy-intellekt/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/sunniy-intellekt/en/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/sunniy-intellekt/ru/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/sunniy-intellekt/zh/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/sunniy-intellekt/1_Maruza_darslari/03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html">
 </head>
 <body data-prog="sai">
 <script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "sai", "title": "机器学习和神经网络如何工作", "lead": "垃圾邮件过滤器该怎么写？第一种办法是手工列出一份词表，比如“你中奖了”“免费”“点击链接”。第二种办法是给计算机看成千上万封垃圾邮件和正常邮件，让它<b>自己找出</b>区别。第二种办法就是机器学习。这节课不用公式，你将亲手看到它是如何工作的：用两种方式构建垃圾邮件过滤器，用滑块控制一个人工神经元，并用一个按钮“训练”它。", "duration": "2课时（80分钟）", "goals": ["通过例子说明经典编程与机器学习的区别", "把一个 ML 问题描述为“数据—特征—结果”，并区分学习的类型（监督学习、无监督学习、强化学习）", "解释人工神经元如何工作（输入、权重、偏置、激活），并观察它的训练过程", "说出神经网络的层和“深度”学习是什么", "区分模型、参数、训练和推理（inference）这些概念", "说明过拟合（死记硬背）的风险以及数据质量的重要性"], "plan": ["机器学习：不是编写程序，而是从数据中学习", "神经元与神经网络：权重、层、激活", "模型、参数、训练（training）与推理（inference）"], "file": "03_Mashinali_oqitish_va_neyron_tarmoqlar_qanday_ishlaydi.html"}</script>
@@ -1222,7 +1222,7 @@ chiqish = pog‘ona(z) = 1, chunki z &gt; 0    <span class="tc"># → «Boraman!
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="02_Suniy_intellekt_tarixi_Turing_testidan_bugungi_chatbotlargach.html"><small>← 上一课</small><b>讲座 2. 人工智能的历史：从图灵测试到今天的聊天机器人</b></a><a class="next" href="04_Katta_til_modellari_LLM_va_tokenlar.html"><small>下一课 →</small><b>讲座 4. 大语言模型（LLM）与 token</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 原创课程 · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 原创课程 · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

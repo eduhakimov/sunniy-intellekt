@@ -6,7 +6,7 @@
 <title>实践课 2. 使用 token 和上下文窗口。把文本拆分成 token。计算上下文窗口与费用 — 人工智能：使用现代 AI 工具</title>
 <meta name="description" content="在讲座中你已经了解了什么是 token。今天是计算日：我们把文本拆分成 token，比较乌兹别克语、俄语和英语，算一算一份 200 页的文档能否放进模型，并算出一个院系的 AI 机器人每月要花多少钱。所有计算都会自动检查。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html">
+<link rel="canonical" href="https://eduhakimov.uz/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html">
 <meta name="theme-color" content="#0B0A1A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('si26:theme')||'dark')}catch(e){}</script>
@@ -630,7 +630,7 @@ code{color:var(--accent)}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/sunniy-intellekt/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/sunniy-intellekt/en/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/sunniy-intellekt/2_Amaliy_mashgulotlar/02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html">
 </head>
 <body data-prog="sai">
 <script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "sai", "title": "使用 token 和上下文窗口。把文本拆分成 token。计算上下文窗口与费用", "lead": "在讲座中你已经了解了什么是 token。今天是计算日：我们把文本拆分成 token，比较乌兹别克语、俄语和英语，算一算一份 200 页的文档能否放进模型，并算出一个院系的 AI 机器人每月要花多少钱。所有计算都会自动检查。", "duration": "2课时（80分钟）", "goals": ["在教学用分词器和真实分词器中数出文本的 token 数，并算出“字符/token”和“token/词”的比值", "比较同一段文本在乌兹别克语（拉丁字母和西里尔字母）、俄语和英语中的 token 数，并解释差异的原因", "估算文档的大小（页 → 词 → token），并计算它能否放进给定的上下文窗口", "按示例价格，算出通过 API 运行的 AI 服务的日费用和月费用", "用数字论证降低费用的办法（精简提示词、RAG、限制输出）"], "plan": ["使用 token 与上下文窗口", "把文本拆分成 token", "计算上下文窗口与费用"], "file": "02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"}</script>
@@ -1122,7 +1122,7 @@ code{color:var(--accent)}
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="01_Birinchi_suhbat_AI_yordamchi_bilan_tanishish_Hisob_ochish_va.html"><small>← 上一课</small><b>实践课 1. 第一次对话：认识 AI 助手。创建账号与安全设置。界面、对话与最初的提问</b></a><a class="next" href="03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><small>下一课 →</small><b>实践课 3. 温度与采样实验。概率与下一个 token 的选择。适用于创意任务和精确任务的设置</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 原创课程 · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 原创课程 · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

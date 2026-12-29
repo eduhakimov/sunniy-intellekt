@@ -6,7 +6,7 @@
 <title>实践课 3. 温度与采样实验。概率与下一个 token 的选择。适用于创意任务和精确任务的设置 — 人工智能：使用现代 AI 工具</title>
 <meta name="description" content="今天你要掌握语言模型的“方向盘”。在模拟器里调整 temperature（温度）、top-p 和 top-k，对同一个请求各生成 10 个回答：你会亲眼看到什么时候回答完全一样，什么时候丰富多样，什么时候变得荒唐。然后你会手工计算概率，并">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html">
+<link rel="canonical" href="https://eduhakimov.uz/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html">
 <meta name="theme-color" content="#0B0A1A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('si26:theme')||'dark')}catch(e){}</script>
@@ -630,7 +630,7 @@ code{color:var(--accent)}
 }
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/sunniy-intellekt/en/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/sunniy-intellekt/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/sunniy-intellekt/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/sunniy-intellekt/en/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/sunniy-intellekt/ru/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/sunniy-intellekt/zh/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/sunniy-intellekt/2_Amaliy_mashgulotlar/03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html">
 </head>
 <body data-prog="sai">
 <script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "sai", "title": "温度与采样实验。概率与下一个 token 的选择。适用于创意任务和精确任务的设置", "lead": "今天你要掌握语言模型的“方向盘”。在模拟器里调整 temperature（温度）、top-p 和 top-k，对同一个请求各生成 10 个回答：你会亲眼看到什么时候回答完全一样，什么时候丰富多样，什么时候变得荒唐。然后你会手工计算概率，并学会为不同任务选择合适的设置。", "duration": "2课时（80分钟）", "goals": ["通过实验展示 temperature、top-p 和 top-k 如何影响回答的多样性与质量", "解释从概率分布中随机选择 token（“轮盘赌”）是如何工作的", "用简单的计算求出 top-k 和 top-p 过滤之后剩下的概率，以及温度的影响", "为精确任务（计算、代码、事实）和创意任务（诗歌、口号、点子）有理有据地选择合适的设置", "当聊天应用没有设置项时，你能用提示词的措辞来控制“创造力”"], "plan": ["温度与采样实验", "概率与选择下一个 token", "适用于创意任务与精确任务的设置"], "file": "03_Temperatura_va_sampling_tajribalari_Ehtimollar_va_keyingi_tok.html"}</script>
@@ -1105,7 +1105,7 @@ code{color:var(--accent)}
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="02_Tokenlar_va_kontekst_oynasi_bilan_ishlash_Matnni_tokenlarga_a.html"><small>← 上一课</small><b>实践课 2. 使用 token 和上下文窗口。把文本拆分成 token。计算上下文窗口与费用</b></a><a class="next" href="04_Prompt_quruvchi_rol_vazifa_kontekst_format_Yomon_promptlarni.html"><small>下一课 →</small><b>实践课 4. 提示词构建器：角色、任务、上下文、格式。修改糟糕的提示词。评估提示词质量</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 原创课程 · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 原创课程 · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

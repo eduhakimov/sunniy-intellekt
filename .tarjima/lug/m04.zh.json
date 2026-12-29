@@ -571,5 +571,5 @@
 "⟦1⟧Temperatura⟦2⟧Past — barqaror va aniq, yuqori — ijodiy va xatoga moyil; top-p/top-k «dum»ni kesadi.": "⟦1⟧温度⟦2⟧低——稳定而精确，高——有创意但易出错；top-p/top-k 截掉“尾巴”。",
 "⟦1⟧Chatda — so‘z bilan⟦2⟧Sozlama yashirin bo‘lsa, aniqlik yoki ijodkorlikni prompt matni bilan boshqaring.": "⟦1⟧在聊天中——用语言⟦2⟧如果设置被隐藏，就用提示词的文字来控制精确性或创造性。",
 "⟦1⟧← Oldingi dars⟦2⟧3-ma’ruza. Mashinali o‘qitish va neyron tarmoqlar qanday ishlaydi⟦3⟧Keyingi dars →⟦4⟧5-ma’ruza. AI atamalari va tushunchalari: prompt, gallyutsinatsiya, agent, RAG⟦5⟧": "⟦1⟧← 上一讲⟦2⟧讲座 3. 机器学习与神经网络是如何工作的⟦3⟧下一讲 →⟦4⟧讲座 5. AI 术语与概念：提示词、幻觉、智能体、RAG⟦5⟧",
-"© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · mualliflik kursi · Andijon davlat universiteti · ⟦1⟧Kurs sahifasi⟦2⟧ · ⟦3⟧:ik-uy: Bosh sahifa · eduhakimov.github.io⟦4⟧": "© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 作者课程 · 安集延国立大学 · ⟦1⟧课程页面⟦2⟧ · ⟦3⟧:ik-uy: 首页 · eduhakimov.github.io⟦4⟧"
+"© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · mualliflik kursi · Andijon davlat universiteti · ⟦1⟧Kurs sahifasi⟦2⟧ · ⟦3⟧:ik-uy: Bosh sahifa · eduhakimov.uz⟦4⟧": "© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 作者课程 · 安集延国立大学 · ⟦1⟧课程页面⟦2⟧ · ⟦3⟧:ik-uy: 首页 · eduhakimov.uz⟦4⟧"
 }

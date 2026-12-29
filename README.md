@@ -2,7 +2,7 @@
 
 Sun’iy intellekt: zamonaviy AI vositalaridan foydalanish – interaktiv darslik
 
-**Ochish:** https://eduhakimov.github.io/sunniy-intellekt/
+**Ochish:** https://eduhakimov.uz/sunniy-intellekt/
 
 O'rnatish talab qilinmaydi: brauzerda ishlaydi.
 
